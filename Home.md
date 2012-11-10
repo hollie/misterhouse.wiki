@@ -6,4 +6,4 @@ This wiki contains information on configuring and using misterhouse. Topic inclu
 
 * [Getting started](https://github.com/hollie/misterhouse/wiki/Getting-started)
 * [Configuration]
-* [Contributing]
+* [Contributing](https://github.com/hollie/misterhouse/wiki/Contributing)
