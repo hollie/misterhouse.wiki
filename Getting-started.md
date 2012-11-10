@@ -1,0 +1,1 @@
+To be completed. The idea is here to present the recommended way of installing MH (with a user-specific code folder and a folder where the clone of the MH repo is checked out).
