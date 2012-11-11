@@ -1,0 +1,18 @@
+This page details how to configure MisterHouse. This includes setting up support for devices, configuring the access to services and to configure features in MisterHouse.
+
+_Note to contributors: to add information, please create a 'page' with the information and link to that page. This page should be an index page that only contains links._
+
+Device configuration
+---------------------
+
+e.g. configuring xPL devices in MisterHouse
+
+Service access configuration
+----------------------------
+
+e.g. configuring the ability to send and receive email
+
+Feature configuration
+---------------------
+
+e.g. setting up the iPhone interface
