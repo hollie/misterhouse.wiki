@@ -6,7 +6,7 @@ Design Diagram (Partial)
 
                               BaseInsteon.pm          BaseInsteon.pm
                              +------------------+   +-----------------+
-                             |    BaseController|   | DeviceController|
+                             |  BaseController  |   | DeviceController|
                              +------------------+   +-----------------+
                              |                  |   |                 |
                              |                  |   |                 |
