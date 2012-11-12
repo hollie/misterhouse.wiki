@@ -1,5 +1,4 @@
-
-*Note*: Information on this page is reverse engineering from insteon branch (Insteon Redux version).   It is incomplete and may be innacurate.  Refer to the source code current state.
+Note: Information on this page is reverse engineering from insteon branch (Insteon Redux version).   It is incomplete and may be inaccurate.  Refer to the source code current state.
 
 
 Partial Design Diagram
