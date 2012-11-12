@@ -1,8 +1,8 @@
 Note: Information on this page is reverse engineering from insteon branch (Insteon Redux version).   It is incomplete and may be inaccurate.  Refer to the source code current state.
 
 
-Partial Design Diagram
-----------------------
+Design Diagram (Partial)
+-----------------------
 
                               BaseInsteon.pm          BaseInsteon.pm
                              +------------------+   +-----------------+
