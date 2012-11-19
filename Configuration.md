@@ -19,4 +19,4 @@ e.g. setting up the iPhone interface
 
 Web interface
 --------------
-* Modify the existing ia5 web interface with custom content
+* Modify the existing ia5 web interface with [custom content](ia5 web interface customization).
