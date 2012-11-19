@@ -4,7 +4,7 @@ Misterhouse is a Perl-based home automation software that contains support for l
 
 This wiki contains information on configuring and using misterhouse. Topics include:
 
-* [Getting started](https://github.com/hollie/misterhouse/wiki/Getting-started)
-* [Configuration]
-* [Contributing](https://github.com/hollie/misterhouse/wiki/Contributing)
-* [Developer documentation](https://github.com/hollie/misterhouse/wiki/Developer-documentation)
+* [[Getting started]]
+* [[Configuration]]
+* [[Contributing]]
+* [[Developer documentation]]
