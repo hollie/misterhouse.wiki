@@ -36,7 +36,9 @@ $mode_xmastree->set_states('on', 'off'); #noloop
 
 * Edit mh.private.ini and add this line:
 
-`html_alias_ia5 = /home/mrhouse/web`
+```
+html_alias_ia5 = /home/mrhouse/web
+```
 
 In my installation, the MH distribution is installed at 
 /opt/misterhouse. This is the official MH code, and it is read-only for 
@@ -68,4 +70,4 @@ Look at bin/mh.ini and search for "alias" to see them.
 
 _Contributed by Eloy Paris through the mailing list._
 
-_ Lieven Hollevoet tried this out, works fine!_
+_Lieven Hollevoet tried this out, works fine!_
