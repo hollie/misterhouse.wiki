@@ -12,7 +12,15 @@ Advantages of the github account compared to the SVN repository include:
 
 It is currently unclear if the git repository will become the main development base in the future, as there is not clear decision made by the MisterHouse developers. Over the last years, the idea of creating a github repository for MisterHouse has been suggested a few times, but it never actually happened. I (Lieven) decided to try it out. IMHO everything that makes contributing code easier can help bringing new life to MisterHouse. Of course, if we see that nobody actually uses the git repo , then we can call it a failed experiment at a certain point in time and continue using the SVN repository. I will from my side in the mean time port SVN commits to the git repo until at least the end of 2012. This way the only risk of fragmentation (which some developers fear) is when commits that are made to git are not backported to the SVN repo.
 
-# Developing using git
+# Checking out the code from git for installing MisterHouse
+
+Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. If you plan to contribute, please see [below](#developer_access).
+
+* Install git
+* Navigate to the folder where you want to clone the code (a folder will be created by the next command)
+* execute `git clone git://github.com/hollie/misterhouse.git` 
+
+# <a id="developer_access"></a>Developing using git
 
 A quick-start guide into using git.
 
