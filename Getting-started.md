@@ -19,13 +19,26 @@ The idea is to create a folder that can keep your local settings, and a folder t
 * cd into the folder
 * create a subfolder called 'misterhouse' and copy the content of the tgz file into it, or perform a `git clone` as described above.
 * create a folder called 'local'. This folder will contain your settings.
+* create a folder called 'data' and a folder called 'code' under local. Those folders will be used to store data and code for running MisterHouse.
 
 The directory structure is now:
 ```
   mrhouse
    +-> misterhouse
    +-> local
+        +-> code
+        +-> data
 ```
+
+Create a file called 'mh.private.ini' in the folder 'local'. This file will contain your custom settings to control certain settings of misterhouse.
+ 
+A basic initial version of the mh.private.ini file should look like this:
+```
+code_dir=$Pgm_Root/../local/code
+data_dir=$Pgm_Root/../local/dat
+gd=0
+tk=0
+``
 
 Create in the mrhouse folder a script file with this content:
 ```
