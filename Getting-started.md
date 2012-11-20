@@ -1,6 +1,6 @@
 MisterHouse is written in Perl. This basically means you can run it on any platform of your choice, as long as it has a Perl interpreter.
 
-This article shows you the basics of installing MisterHouse.
+This article shows you the basics of installing MisterHouse. Note that it tries to be a short and clear document that explains the idea behind installing MisterHouse. It does not detail installing some specific add-ins like Text-To-Speech and the speech recognition engine.
 
 # Where to get MisterHouse
 
@@ -10,3 +10,34 @@ Whatever option you choose, the idea is to install the MisterHouse main code in 
 
 * To download a release version, head [here](https://github.com/hollie/misterhouse/tags)
 * To clone the git repository, see the documentation [here](Contributing#wiki-user_access)
+
+# Recommended way to install MisterHouse
+
+The idea is to create a folder that can keep your local settings, and a folder that contains the MisterHouse base code. You already got a copy of that code from the previous step. Now, how to setup the system:
+
+* create the folder that will contain all Misterhouse code and custom settings, e.g. 'mrhouse'
+* cd into the folder
+* create a subfolder called 'misterhouse' and copy the content of the tgz file into it, or perform a `git clone` as described above.
+* create a folder called 'local'. This folder will contain your settings.
+
+The directory structure is now:
+```
+  mrhouse
+   +-> misterhouse
+   +-> local
+```
+
+Create in the mrhouse folder a script file with this content:
+```
+export mh_parms=<absolute path to>/mrhouse/local/mh.private.ini
+cd misterhouse/bin
+./mhl
+```
+
+This script does the following: it tells MisterHouse where to find your custom settings, and then it starts the MisterHouse program.
+
+If all goes well, you should be able to navigate to the web interface on http://localhost:8080
+
+# If things go wrong
+
+This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions) and [here](http://misterhouse.wikispaces.com/HowTo). Also, if you get stuck, you can ask the friendly people at the [mailing list](http://sourceforge.net/mail/?group_id=1365) for help.
