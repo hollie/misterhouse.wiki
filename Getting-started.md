@@ -38,7 +38,7 @@ code_dir=$Pgm_Root/../local/code
 data_dir=$Pgm_Root/../local/dat
 gd=0
 tk=0
-``
+```
 
 Create in the mrhouse folder a script file with this content:
 ```
@@ -50,6 +50,10 @@ cd misterhouse/bin
 This script does the following: it tells MisterHouse where to find your custom settings, and then it starts the MisterHouse program.
 
 If all goes well, you should be able to navigate to the web interface on http://localhost:8080
+
+# Where to go from here
+
+After playing around with the basic install, you can start [adding your own devices](http://misterhouse.wikispaces.com).
 
 # If things go wrong
 
