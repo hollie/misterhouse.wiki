@@ -14,6 +14,8 @@ Whatever option you choose, the idea is to install the MisterHouse main code in 
 
 # Recommended way to install MisterHouse
 
+_Note: the instructions below are the opinion of a single user. Other 'intro' articles on getting started with MisterHouse exist and are linked to [at the bottom of this page](#References)._
+
 The idea is to create a folder that can keep your local settings, and a folder that contains the MisterHouse base code. You already got a copy of that code from the previous step. Now, how to setup the system:
 
 * create the folder that will contain all Misterhouse code and custom settings, e.g. 'mrhouse'
@@ -59,3 +61,8 @@ After playing around with the basic install, you can start [adding your own devi
 # If things go wrong
 
 This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions) and [here](http://misterhouse.wikispaces.com/HowTo). Also, if you get stuck, you can ask the friendly people at the [mailing list](http://sourceforge.net/mail/?group_id=1365) for help.
+
+# <a name="References"></a>References to other documentation
+
+[Quickstart guide of Marc Merlin](http://misterhouse.wikispaces.com/Insteon#Insteon%20Specific%20Info-Quick%20mh%20setup%20guide%20for%20the%20beginner).
+
