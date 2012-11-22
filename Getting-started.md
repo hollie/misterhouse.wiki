@@ -10,6 +10,7 @@ Whatever option you choose, the idea is to install the MisterHouse main code in 
 
 * To download a release version, head [here](https://github.com/hollie/misterhouse/tags)
 * To clone the git repository, see the documentation [here](Contributing#wiki-user_access)
+* To cooperate on the source code as a developer, see [here](Contributing#wiki-developer_access)
 
 # Recommended way to install MisterHouse
 
