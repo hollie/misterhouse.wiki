@@ -100,7 +100,7 @@ To git@github.com:hollie/misterhouse.git
 
 Done!
 
-# <a id="cherrypick"></a>-picking certain commits from others
+# <a id="cherrypick"></a>Cherrypicking a specific commit from other repos/branches
 
 If you don't want to merge a complete branch from a contributor, but you only want to apply a specific commit, proceed as follows. The working assumption is that jduda has made a commit to a branch of his fork, and we want to get that change into master.
 
