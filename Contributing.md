@@ -82,7 +82,7 @@ So, git is a different beast compared to SVN. The reasoning behind going for git
 
 It can happen that somebody accidentally accepts a pull request that should not have been accepted. To revert the master to the state before the merge, proceed as follows:
 
-First determine the ID of the commit that is the last correct one.
+First determine the ID of the commit that is the last correct one. You can do that through the [web interface](https://github.com/hollie/misterhouse/network).
 
 Then perform the following commands:
 ```
@@ -96,6 +96,59 @@ iMac:misterhouse lieven$ git push -f origin master
 Total 0 (delta 0), reused 0 (delta 0)
 To git@github.com:hollie/misterhouse.git
  + ff69f1f...06f01c3 master -> master (forced update)
+```
+
+Done!
+
+# <a id="cherrypick"></a>-picking certain commits from others
+
+If you don't want to merge a complete branch from a contributor, but you only want to apply a specific commit, proceed as follows. The working assumption is that jduda has made a commit to a branch of his fork, and we want to get that change into master.
+
+We have a clone of hollie/master that is up to date with origin, and we proceed like this. First we determine the SHA ID of the commit we're searching for (e.g. through the web interface). Once we have this we do:
+
+```
+foamy:misterhouse lieven$ git remote add jduda git://github.com/jduda/misterhouse.git
+foamy:misterhouse lieven$ git remote show 
+jduda
+origin
+foamy:misterhouse lieven$ git remote show jduda
+* remote jduda
+  Fetch URL: git://github.com/jduda/misterhouse.git
+  Push  URL: git://github.com/jduda/misterhouse.git
+  HEAD branch: master
+  Remote branches:
+    add_android_callerid_master new (next fetch will store in remotes/jduda)
+    android_callerid            new (next fetch will store in remotes/jduda)
+    insteon                     new (next fetch will store in remotes/jduda)
+    jduda_working               new (next fetch will store in remotes/jduda)
+    master                      new (next fetch will store in remotes/jduda)
+  Local refs configured for 'git push':
+    insteon pushes to insteon (local out of date)
+    master  pushes to master  (up to date)
+foamy:misterhouse lieven$ git fetch jduda
+From git://github.com/jduda/misterhouse
+ * [new branch]      add_android_callerid_master -> jduda/add_android_callerid_master
+ * [new branch]      android_callerid -> jduda/android_callerid
+ * [new branch]      insteon    -> jduda/insteon
+ * [new branch]      jduda_working -> jduda/jduda_working
+ * [new branch]      master     -> jduda/master
+foamy:misterhouse lieven$ git cherry-pick c3df16f5ade77f9f080c7cc0f76b27fb36c62e8e
+[master 6662dd0] Remove default android_server_port.
+ Author: Jim Duda <jim@duda.tzo.com>
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+foamy:misterhouse lieven$ git status
+# On branch master
+# Your branch is ahead of 'origin/master' by 1 commit.
+#
+nothing to commit (working directory clean)
+foamy:misterhouse lieven$ git push origin
+Counting objects: 7, done.
+Delta compression using up to 2 threads.
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 496 bytes, done.
+Total 4 (delta 3), reused 0 (delta 0)
+To git@github.com:hollie/misterhouse.git
+   06f01c3..6662dd0  master -> master
 ```
 
 Done!
