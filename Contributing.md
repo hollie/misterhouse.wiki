@@ -77,3 +77,25 @@ So, git is a different beast compared to SVN. The reasoning behind going for git
 * Commit: `git commit`. In the editor that appears, enter a first line with a short description of the change, then an empty line and then a longer description. This will be useful when creating the pull request later.
 * Publish the branch with the change: `git push origin feature_xyz`
 * Then in the web interface navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line.
+
+# <a id="undo_merge"></a>Undo an invalid merge
+
+It can happen that somebody accidentally accepts a pull request that should not have been accepted. To revert the master to the state before the merge, proceed as follows:
+
+First determine the ID of the commit that is the last correct one.
+
+Then perform the following commands:
+```
+foamy:misterhouse lieven$ git checkout master
+Already on 'master'
+foamy:misterhouse lieven$ git pull
+Already up-to-date.
+foamy:misterhouse lieven$ git reset --hard 06f01c3b7fca24bf55449077bd8c6dee0de668ae
+HEAD is now at 06f01c3 Add support for CALLERID popup and other basic NOTIFICATIONS.
+iMac:misterhouse lieven$ git push -f origin master
+Total 0 (delta 0), reused 0 (delta 0)
+To git@github.com:hollie/misterhouse.git
+ + ff69f1f...06f01c3 master -> master (forced update)
+```
+
+Done!
