@@ -38,7 +38,7 @@ Create a file called 'mh.private.ini' in the folder 'local'. This file will cont
 A basic initial version of the mh.private.ini file should look like this:
 ```
 code_dir=$Pgm_Root/../local/code
-data_dir=$Pgm_Root/../local/dat
+data_dir=$Pgm_Root/../local/data
 gd=0
 tk=0
 ```
