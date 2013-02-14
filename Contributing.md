@@ -60,6 +60,8 @@ When developing an open source project, it is important to not have a single per
     hollie (Lieven Hollevoet)
     marcmerlin (Marc Merlin)
     jdud (Jim Duda)
+    mstovenour (Michael Stovenour)
+    krkeegan (Kevin)
 
 Just send a request to the MisterHouse mailing list with the reason why you'd like to be added and we'll grant you access. Even better is contributing a code change through a pull request.
 
