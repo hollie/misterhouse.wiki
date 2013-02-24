@@ -28,7 +28,7 @@ A quick-start guide into using git.
 
 * Create a github account an prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
 * Fork the misterhouse repo I created (single button click in the right upper corner here: https://github.com/hollie/misterhouse)
-* Clone your fork to your local machine with: `git clone git://github.com/<username>/misterhouse.git` This automatically sets the origin to your repository
+* Clone your fork to your local machine with: `git clone git@github.com/<username>/misterhouse.git` This automatically sets the origin to your repository
 * Create a branch where you will develop your change (`cd misterhouse; git checkout -b feature_x`)
 * Develop, test
 * Stage the files you want to commit (this means telling git what files you will commit in the next step): `git stage <files>`
