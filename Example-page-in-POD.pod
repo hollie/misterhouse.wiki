@@ -1,8 +1,7 @@
 
-
 =head1 Example page for the mailing list
 
-editor/README.pod - Productivity Comes in Pretty Colors
+This page was copied from another project, the content doesn't really matter.
 
 =head1 Syntax Highlighting and Other Editor Assistance
 
