@@ -22,6 +22,8 @@ Follow this procedure if you just want to get the code from the repository to us
 * The master branch of misterhouse is now cloned in the folder 'misterhouse'
 * If you need a specific branch you can now perform `git checkout <branch_name>`
 
+Note: if you're not sure what URL to use to access the source code, read [this article](https://github.com/hollie/misterhouse/wiki/Authentication-to-github).
+
 # <a id="developer_access"></a>Developing using git
 
 A quick-start guide into using git.
