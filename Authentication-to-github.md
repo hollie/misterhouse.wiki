@@ -23,6 +23,7 @@ git@github.com:hollie/misterhouse.git
 ```
 
 all point to the same repo, but the first URL gives you read-only access (no authentication required), while the second and third URL give you writing possibilities and hence require authentication.
+This means that you might get a link from a person to the misterhouse repo telling you to use `git@github.com:…`, but if you decide that read-only access is fine, just replace the url with the matching `git://github.com/...` one.
 
 ## Read-only access, no authentication
 
@@ -35,4 +36,3 @@ Navigate to the [Misterhouse home page on github](https://github.com/hollie/mist
 ## Authenticated access
 
 The other options of accessing the Misterhouse repository require you to setup authentication to github. This means that you'll need to provide a username/password (setup [HTTP access](https://help.github.com/articles/set-up-git)) or you'll need to setup a private/public key pair (setup [SSH access](https://help.github.com/articles/generating-ssh-keys)).
-
