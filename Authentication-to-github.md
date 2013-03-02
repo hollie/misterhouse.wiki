@@ -16,9 +16,11 @@ To download the zip file, navigate to the [Misterhouse home page on github](http
 
 If you select to use git to get the source code on your computer, the URL you use to clone the repo matters.
 
-`git://github.com/hollie/misterhouse.git
+```
+git://github.com/hollie/misterhouse.git
 https://github.com/hollie/misterhouse.git
-git@github.com:hollie/misterhouse.git`
+git@github.com:hollie/misterhouse.git
+```
 
 all point to the same repo, but the first URL gives you read-only access (no authentication required), while the second and third URL give you writing possibilities and hence require authentication.
 
