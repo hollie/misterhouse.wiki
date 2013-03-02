@@ -8,7 +8,7 @@ The MisterHouse code base is maintained in the git repository that accompanies t
 
 Whatever option you choose, the idea is to install the MisterHouse main code in a subfolder that is separated from your local code and settings. The reason to do so is that it is then easy to replace MisterHouse with a newer version without losing your local modifications.
 
-* To download a release version, head [here](https://github.com/hollie/misterhouse/tags)
+* To download a release version, head [here](https://github.com/hollie/misterhouse)
 * To clone the git repository, see the documentation [here](Contributing#wiki-user_access)
 * To cooperate on the source code as a developer, see [here](Contributing#wiki-developer_access)
 
