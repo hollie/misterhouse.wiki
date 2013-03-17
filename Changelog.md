@@ -1,3 +1,6 @@
+
+***
+
 # Waiting for next release
 
 * Bugfix #77: in xPL message handling that missed messages when a space was present in the value section of a key/value pair
