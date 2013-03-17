@@ -1,7 +1,13 @@
-# Upcoming for next release
+# Waiting for next release
 
 * Bugfix #77: in xPL message handling that missed messages when a space was present in the value section of a key/value pair
 * Feature #33: Added initial support for TTS on OS X using the native TTS program. Does not support pushing audio to other devices yet.
+* Feature #123: Version is now kept in a single location (VERSION file in the root of the MisterHouse folder)
+* Lots and lots of documentation updates
+* Naming of the program is now consistently MisterHouse.
+
+
+***
 
 # v2.200 (20130302)
 
