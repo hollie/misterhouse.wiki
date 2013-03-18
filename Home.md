@@ -9,3 +9,5 @@ This wiki contains information on configuring and using MisterHouse. Topics incl
 * [[Contributing]]
 * [[Developer Documentation]]
 * [[Project Governance]]
+
+* [[Changelog]]
