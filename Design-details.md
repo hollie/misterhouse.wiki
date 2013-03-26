@@ -1,13 +1,11 @@
-
 # Insteon Class Diagrams
 ## Creation Tools
 Created using `UML::Class::Simple` and Graphviz and the following command lines:
 
     perl -I lib/site `which umlclass.pl`  -o insteon.gif -p "Insteon.*" lib/Serial_Item.pm  lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
-
-    umlclass.pl -o insteon_message.gif -p "Insteon::.*Message" lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
-    umlclass.pl -o insteon_aldb.gif -p "Insteon::AllLinkDatabase|Insteon::ALDB.*" lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
-    perl -I lib/site `which umlclass.pl` -o insteon_interface.gif -p "Insteon_PLM|Insteon::BaseInterface" lib/Serial_Item.pm lib/Generic_Item.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    umlclass.pl -o insteon_message.gif -p "Insteon::.*Message" -s 4.5x5.5 lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    umlclass.pl -o insteon_aldb.gif -p "Insteon::AllLinkDatabase|Insteon::ALDB.*" -s 5x6 lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    perl -I lib/site `which umlclass.pl` -o insteon_interface.gif -p "Insteon_PLM|Insteon::BaseInterface" -s 2x7 lib/Serial_Item.pm lib/Generic_Item.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
     perl -I lib/site `which umlclass.pl`  -o insteon_devices.gif -p "Insteon::.*Object|Insteon::.*Controller|Insteon::.*Device|Insteon::.*Linc.*|Insteon::MotionSensor|Insteon::.*Light" lib/Serial_Item.pm  lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
 ## Insteon Devices
 ![Class Diagram: Insteon Devices](images/insteon_devices.gif)
