@@ -1,119 +1,28 @@
-Note: Information on this page is reverse engineered from insteon branch (Insteon Redux version).   It is incomplete and may be inaccurate.  Refer to the source code current state.
 
+# Insteon Class Diagrams
+## Creation Tools
+Created using `UML::Class::Simple` and Graphviz and the following command lines:
 
-Design Diagram (Partial)
------------------------
+    perl -I lib/site `which umlclass.pl`  -o insteon.gif -p "Insteon.*" lib/Serial_Item.pm  lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
 
-                                 BaseInsteon.pm         BaseInsteon.pm
-                               +------------------+   +-----------------+
-                               |  BaseController  |   | DeviceController|
-                               +------------------+   +-----------------+
-                               |                  |   |                 |
-                               |                  |   |                 |
-                           +-->|                  |<--|                 |<--+   Controller.pm
-                           |   |                  |   |                 |   |  +-----------------+
-                           |   |                  |   |                 |   |  |  RemoteLinc     |
-     BaseInsteon.pm        |   +------------------+   +-----------------+   |  +-----------------+
-    +-------------------+  |                                                |  |                 |
-    |InterfaceController|  |                                                +--|                 |
-    +-------------------+  |                                                |  |                 |
-    |INSTEON_ICONTROLLER|--+    BaseInsteon.pm         BaseInsteon.pm       |  +-----------------+
-    |a.k.a. PLM Scene   |      +------------------+   +-----------------+   |                   
-    |                   |--+   |  BaseObject      |   | BaseDevice      |   |   Security.pm
-    |                   |  |   +------------------+   +-----------------+   |  +-----------------+
-    |                   |  |   |                  |   |                 |   |  | MotionSensor    |
-    +-------------------+  |   |                  |   |                 |   |  +-----------------+
-                           +-->|                  |<--|                 |   +--|                 |
-                               |                  |   |                 |   |  |                 |
-                               |                  |   |                 |<--+  |                 |
-                               +------------------+   |                 |      |                 |
-                                                      |                 |      +-----------------+
-                                                      +-----------------+
-                                                                 ^ 
-                                                                 |
-                                                     Lighting.pm |
-                                                    +-----------------+
-                                                    |    BaseLight    |
-                                                    +-----------------+
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    +-----------------+
-                                                                 ^
-                                                                 |
-                                                     Lighting.pm |
-                                                    +-----------------+
-                                                    |  DimmableLight  |
-                                                    +-----------------+
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    |                 |
-                                                    +-----------------+
-
-
-     BaseInterface.pm                                   
-    +------------------+            +-----------------+
-    |  BaseInterface   |            | Singleton       |
-    +------------------+            +-----------------+
-    |                  |            |                 |
-    |                  |            |                 |
-    |                  |            |                 |
-    |                  |----------->|                 |
-    |                  |            |                 |
-    |                  |            |                 |
-    |                  |            |                 |
-    +------------------+            +-----------------+                    
-
-
-
-
-                                     AllLinkDatabase.pm
-                                    +-----------------+
-                                    |    ALDB_i1      |
-                                    +-----------------+
-                                    |                 |
-                                    |                 |
-                                    |                 |
-                              +-----|                 |
-                              |     |                 |
-                              |     |                 |
-                              |     +-----------------+
-                              |                         
-     AllLinkDatabase.pm       |      AllLinkDatabase.pm
-    +------------------+      |     +-----------------+
-    |  AllLinkDatabase |      |     |    ALDB_i2      |
-    +------------------+      |     +-----------------+
-    |                  |      |     |                 |
-    |                  |      |     |                 |
-    |                  |      |     |                 |
-    |                  |<-----+-----|                 |
-    |                  |      |     |                 |
-    |                  |      |     |                 |
-    |                  |      |     +-----------------+
-    +------------------+      |                         
-                              |      AllLinkDatabase.pm
-                              |     +-----------------+
-                              |     |    ALDB_PLM     |
-                              |     +-----------------+
-                              |     |                 |
-                              |     |                 |
-                              |     |                 |
-                              +-----|                 |
-                                    |                 |
-                                    |                 |
-                                    +-----------------+
-
-
-Mapping to User Interface
+    umlclass.pl -o insteon_message.gif -p "Insteon::.*Message" lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    umlclass.pl -o insteon_aldb.gif -p "Insteon::AllLinkDatabase|Insteon::ALDB.*" lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    perl -I lib/site `which umlclass.pl` -o insteon_interface.gif -p "Insteon_PLM|Insteon::BaseInterface" lib/Serial_Item.pm lib/Generic_Item.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+    perl -I lib/site `which umlclass.pl`  -o insteon_devices.gif -p "Insteon::.*Object|Insteon::.*Controller|Insteon::.*Device|Insteon::.*Linc.*|Insteon::MotionSensor|Insteon::.*Light" lib/Serial_Item.pm  lib/Generic_Item.pm lib/Insteon.pm lib/Insteon_PLM.pm lib/Insteon*/*.pm
+## Insteon Devices
+![Class Diagram: Insteon Devices](images/insteon_devices.gif)
+## Insteon Interface
+![Class Diagram: Insteon Interface](images/insteon_interface.gif)
+## Insteon AllLinkDatabase
+![Class Diagram: Insteon AllLinkDatabase](images/insteon_aldb.gif)
+## Insteon Message
+![Class Diagram: Insteon Message](images/insteon_message.gif)
+# Mapping to User Interface
 -------------------------
 
 Note: This is rough guide only.   See code for conditional logic which updates the UI based on device specific values.
 
-    Insteon_PLM:
+## Insteon_PLM:
 
     UI                                  Action                                          Notes
     complete linking as responder       $obj->complete_linking_as_responder             
@@ -128,7 +37,7 @@ Note: This is rough guide only.   See code for conditional logic which updates t
     AUDIT - sync all links              &Insteon::sync_all_links(1)
 
 
-    BaseController
+## BaseController
 
     UI                                  Action                                          Notes
     initiate linking as controller      $obj->initiate_linking_as_controller("$group")
@@ -142,7 +51,7 @@ Note: This is rough guide only.   See code for conditional logic which updates t
     off                                 ($obj, 'off')
 
 
-    BaseDevice
+## BaseDevice
 
     UI                                  Action                                          Notes
     <list of states>                    <take action with the state>                    
