@@ -19,8 +19,8 @@ Follow this procedure if you just want to get the code from the repository to us
 * Install git
 * Navigate to the folder where you want to clone the code (a folder will be created by the next command)
 * execute `git clone git://github.com/hollie/misterhouse.git` 
-* The master branch of misterhouse is now cloned in the folder 'misterhouse'
-* If you need a specific branch you can now perform `git checkout <branch_name>`
+* The stable branch of misterhouse is now cloned in the folder 'misterhouse'. This is the branch you want for using MisterHouse. 
+* If you need a specific branch you can now perform `git checkout <branch_name>`. E.g. if you want to develop code, then you'll probably want to checkout the branch called 'master'.
 
 Note: if you're not sure what URL to use to access the source code with the clone command above, read [this article](https://github.com/hollie/misterhouse/wiki/Authentication-to-github).
 
@@ -31,6 +31,7 @@ A quick-start guide into using git.
 * Create a github account an prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
 * Fork the misterhouse repo I created (single button click in the right upper corner here: https://github.com/hollie/misterhouse)
 * Clone your fork to your local machine with: `git clone git@github.com/<username>/misterhouse.git` This automatically sets the origin to your repository
+* Checkout the branch called `master`. This is the branch on which the development takes place. `git checkout master`.
 * Create a branch where you will develop your change (`cd misterhouse; git checkout -b feature_x`)
 * Develop, test
 * Stage the files you want to commit (this means telling git what files you will commit in the next step): `git stage <files>`
