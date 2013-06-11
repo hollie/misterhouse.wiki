@@ -10,7 +10,13 @@
 * Issue [#133](https://github.com/hollie/misterhouse/pull/133): Removed tracking script from doc page.
 * Lots and lots of documentation updates
 * Naming of the program is now consistently MisterHouse.
+* Issue [#30](https://github.com/hollie/misterhouse/pull/30): Fallback to distributed remarks file if no user file defined for tagline.pl
 
+Insteon Specific Fixes
+* Feature [#1](https://github.com/hollie/misterhouse/pull/1): Add human readable explanations for NACK messages in the log
+* Issue [#24](https://github.com/hollie/misterhouse/pull/24): MisterHouse registers devices as off when Off_Fast command received
+* Issue [#25](https://github.com/hollie/misterhouse/issues/25): Fix bug in Update_Local_Settings command
+* Issue [#26](https://github.com/hollie/misterhouse/issues/1), [#29](https://github.com/hollie/misterhouse/issues/29): Better handling of sequential PLM Scenes.
 
 ***
 
