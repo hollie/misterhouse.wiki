@@ -22,7 +22,7 @@
     * Feature [#31](https://github.com/hollie/misterhouse/issues/31): Provide human readable warning when new i2cs devices are added
     * Feature [#32](https://github.com/hollie/misterhouse/issues/32): New PLM serial terminal for debugging
     * Feature [#32](https://github.com/hollie/misterhouse/issues/32): Detailed formatted insteon message decoding for level 4 debugging
-    * Numerous Fixes related to the storage of Link Databases within MisterHouse
+    * Numerous fixes related to the storage and management of link databases
         * Issue [#37](https://github.com/hollie/misterhouse/issues/37): Check for hash existance
         * Issue [#38](https://github.com/hollie/misterhouse/issues/38): Stop trying to write to non existant address
         * Issue [#40](https://github.com/hollie/misterhouse/issues/40): Return 0 if no address
@@ -35,6 +35,9 @@
         * Issue [#74](https://github.com/hollie/misterhouse/issues/74): Track ALDB Version Numbers on Devices
             * The voice command "Scan Changed Device Link Tables" will skip the scanning of devices whose link tables have not changed.
             * Prevent add, update, and delete links actions on devices whose ALDB is out of sync, request that the user re-scan the device.
+        * Issue [#90](https://github.com/hollie/misterhouse/issues/90): Fix error causing sync_links to occur out of order
+        * Issue [#147](https://github.com/hollie/misterhouse/issues/147): Fix mismatch between on_level created by add_link and update_link
+        * Issue [#148](https://github.com/hollie/misterhouse/issues/148): Recover from PLM NACK during sync links
     * Significant Changes to Message Hop Counts
         * Feature [#47](https://github.com/hollie/misterhouse/issues/47): Allow a hop count of 0
         * Feature [#62](https://github.com/hollie/misterhouse/issues/62): Self adjusting hop counts.        
@@ -43,11 +46,30 @@
         * Feature [#47](https://github.com/hollie/misterhouse/issues/47): Briefly pause between receiving and sending of messages
         * Feature [#47](https://github.com/hollie/misterhouse/issues/47): Increase the allowed timeout for peek related messages
         * Feature [#56](https://github.com/hollie/misterhouse/issues/51): Validate Cmd1 of peek related messages before storing
+        * Feature [#169](https://github.com/hollie/misterhouse/issues/169): Add sophisticated filter to catch duplicate messages
     * Issue [#52](https://github.com/hollie/misterhouse/issues/52): Fix Link_to_ and Unlink_from_interface voice commands
     * Issue [#63](https://github.com/hollie/misterhouse/issues/63): Fix error in delete orphans which caused the print log to become garbled
     * Issue [#64](https://github.com/hollie/misterhouse/issues/64): Prevent error if PLM is reset
     * Issue [#65](https://github.com/hollie/misterhouse/issues/65): Fix overlooked change in ramp rate
     * Issue [#69](https://github.com/hollie/misterhouse/issues/69): Fix errors in callback namespaces
+    * Issue [#83](https://github.com/hollie/misterhouse/issues/83): Validate all commands sent to the PLM
+    * Support for Additional Insteon Devices
+        * Feature [#160](https://github.com/hollie/misterhouse/issues/160): Update Insteon Irrigation support to work with new Insteon code
+        * Feature [#174](https://github.com/hollie/misterhouse/issues/174): Add support for FanLinc devices
+        * Feature [#206](https://github.com/hollie/misterhouse/issues/206): Add support for IOLinc devices
+        * Feature [#205](https://github.com/hollie/misterhouse/issues/205): Update motion sensor to support battery level tracking
+        * Feature [#207](https://github.com/hollie/misterhouse/issues/207): Update RemoteLinc to support battery level tracking
+        * Feature [#188](https://github.com/hollie/misterhouse/issues/188): Add support for i2 messages
+    * Issue [#143](https://github.com/hollie/misterhouse/issues/143): Don't call level command on devices that cannot level
+    * Issue [#145](https://github.com/hollie/misterhouse/issues/145): Add error message if root object cannot be found
+    * Feature [#153](https://github.com/hollie/misterhouse/issues/153): MisterHouse will now react to AllLink Broadcast messages received from devices.
+    * Issue [#154](https://github.com/hollie/misterhouse/issues/154): Catch excess all link failure messages
+    * Issue [#158](https://github.com/hollie/misterhouse/issues/158): Don't dump entire buffer if PLM busy message received
+    * Issue [#168](https://github.com/hollie/misterhouse/issues/168): Catch and print new link_cleanup_report messages to log
+    * Issue [#177](https://github.com/hollie/misterhouse/issues/177): Update PLM Scene States on Change
+    * Issue [#57](https://github.com/hollie/misterhouse/issues/57): Redefine Active_Interface on code reload
+    * Beta Feature [#213](https://github.com/hollie/misterhouse/issues/213): Add initial support for linking i2cs devices within MisterHouse
+
 
 
 
