@@ -47,6 +47,8 @@
         * Feature [#47](https://github.com/hollie/misterhouse/issues/47): Increase the allowed timeout for peek related messages
         * Feature [#56](https://github.com/hollie/misterhouse/issues/51): Validate Cmd1 of peek related messages before storing
         * Feature [#169](https://github.com/hollie/misterhouse/issues/169): Add sophisticated filter to catch duplicate messages
+        * Feature: Pause to allow remaining hops to be transmitted
+        * Feature: Pause while devices are sending AllLink commands
     * Issue [#52](https://github.com/hollie/misterhouse/issues/52): Fix Link_to_ and Unlink_from_interface voice commands
     * Issue [#63](https://github.com/hollie/misterhouse/issues/63): Fix error in delete orphans which caused the print log to become garbled
     * Issue [#64](https://github.com/hollie/misterhouse/issues/64): Prevent error if PLM is reset
@@ -60,6 +62,9 @@
         * Feature [#205](https://github.com/hollie/misterhouse/issues/205): Update motion sensor to support battery level tracking
         * Feature [#207](https://github.com/hollie/misterhouse/issues/207): Update RemoteLinc to support battery level tracking
         * Feature [#188](https://github.com/hollie/misterhouse/issues/188): Add support for i2 messages
+            * Add "get_engine_version" voice command
+            * Use i2 commands for scanning the ALDB of i2 devices
+            * Beta Feature [#213](https://github.com/hollie/misterhouse/issues/213): Add initial support for linking i2cs devices within MisterHouse
     * Issue [#143](https://github.com/hollie/misterhouse/issues/143): Don't call level command on devices that cannot level
     * Issue [#145](https://github.com/hollie/misterhouse/issues/145): Add error message if root object cannot be found
     * Feature [#153](https://github.com/hollie/misterhouse/issues/153): MisterHouse will now react to AllLink Broadcast messages received from devices.
@@ -68,7 +73,7 @@
     * Issue [#168](https://github.com/hollie/misterhouse/issues/168): Catch and print new link_cleanup_report messages to log
     * Issue [#177](https://github.com/hollie/misterhouse/issues/177): Update PLM Scene States on Change
     * Issue [#57](https://github.com/hollie/misterhouse/issues/57): Redefine Active_Interface on code reload
-    * Beta Feature [#213](https://github.com/hollie/misterhouse/issues/213): Add initial support for linking i2cs devices within MisterHouse
+
 
 
 
