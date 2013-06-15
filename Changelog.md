@@ -12,12 +12,14 @@
 * Naming of the program is now consistently MisterHouse.
 * Issue [#30](https://github.com/hollie/misterhouse/pull/30): Fallback to distributed remarks file if no user file defined for tagline.pl
 * Feature [#43](https://github.com/hollie/misterhouse/issues/43): Print log message if there is an error in the user code
+* Issue [#220](https://github.com/hollie/misterhouse/issues/220): Enable subdirectories in update_docs and fix pod2html so links actually work
 * New Insteon Features
     * Feature [#1](https://github.com/hollie/misterhouse/pull/1): Human readable explanations for NACK messages in the log
     * Feature [#31](https://github.com/hollie/misterhouse/issues/31): Human readable warning when new i2cs devices are added
     * Feature [#32](https://github.com/hollie/misterhouse/issues/32): PLM serial terminal for debugging
     * Feature [#32](https://github.com/hollie/misterhouse/issues/32): Print decoded messages to log
     * Feature [#153](https://github.com/hollie/misterhouse/issues/153): React to AllLink Broadcast messages received from devices
+    * Feature [#221](https://github.com/hollie/misterhouse/issues/221): Add documentation to all Insteon files.  
     * Smarter Handling of Message Hop Counts
         * Feature [#47](https://github.com/hollie/misterhouse/issues/47): Allow a hop count of 0
         * Feature [#62](https://github.com/hollie/misterhouse/issues/62): Self adjusting hop counts        
