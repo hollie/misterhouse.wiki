@@ -10,8 +10,6 @@ Advantages of the github account compared to the SVN repository include:
 * Invites people to actually contribute code back to the main code tree when they develop some local changes (through pull requests)
 * Inherent availability of tgz files when creating a tag for people that just want to download and use such a version
 
-It is currently unclear if the git repository will become the main development base in the future, as there is not clear decision made by the MisterHouse developers. Over the last years, the idea of creating a github repository for MisterHouse has been suggested a few times, but it never actually happened. I (Lieven) decided to try it out. IMHO everything that makes contributing code easier can help bringing new life to MisterHouse. Of course, if we see that nobody actually uses the git repo , then we can call it a failed experiment at a certain point in time and continue using the SVN repository. I will from my side in the mean time port SVN commits to the git repo until at least the end of 2012. This way the only risk of fragmentation (which some developers fear) is when commits that are made to git are not backported to the SVN repo.
-
 # <a id="user_access"></a>Checking out the code from git for installing MisterHouse
 
 Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. If you plan to contribute, please see [below](#developer_access).
@@ -157,3 +155,32 @@ To git@github.com:hollie/misterhouse.git
 ```
 
 Done!
+
+# <a id="master_stable"></a>Branches naming convention and stable releases
+
+The working assumption in the MisterHouse repository is that active development is taking place in the branch called 'master'. Stable releases are created from master when the developers agree it makes sense to do so. 
+
+To create a stable release, proceed as follows:
+
+Ensure the master branch is in sync with the stable branch
+```
+git checkout master
+git merge stable
+```
+
+Fix any pending conflicts if they pop up (they should not, unless the same file was changed at the same location in the file in both branches).
+
+The merge master into stable and push to the origin
+
+```
+git checkout stable
+git merge master
+git push origin stable
+```
+
+Finally, make a tag and publish it
+
+```
+git tag -a v3.x -m "New stable release v3.x"
+git push origin v3.x
+```
