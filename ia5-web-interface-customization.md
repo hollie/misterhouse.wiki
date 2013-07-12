@@ -1,5 +1,7 @@
 This page describes how to replace existing pages from the ia5 web interface with custom content.
 
+You can also visit the [official documentation](http://misterhouse.sourceforge.net/mh.html#customizing_the_web_interface) for a more detail:
+
 **Question:**
 
 I have setup some modes in the past to be able to quickly enable
