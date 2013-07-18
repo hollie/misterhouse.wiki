@@ -158,29 +158,4 @@ Done!
 
 # <a id="master_stable"></a>Branches naming convention and stable releases
 
-The working assumption in the MisterHouse repository is that active development is taking place in the branch called 'master'. Stable releases are created from master when the developers agree it makes sense to do so. 
-
-To create a stable release, proceed as follows:
-
-Ensure the master branch is in sync with the stable branch
-```
-git checkout master
-git merge stable
-```
-
-Fix any pending conflicts if they pop up (they should not, unless the same file was changed at the same location in the file in both branches).
-
-The merge master into stable and push to the origin
-
-```
-git checkout stable
-git merge master
-git push origin stable
-```
-
-Finally, make a tag and publish it
-
-```
-git tag -a v3.x -m "New stable release v3.x"
-git push origin v3.x
-```
+See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release)
