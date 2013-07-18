@@ -30,4 +30,4 @@ Now stable is ready for tagging.
 
 That is all, the [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the github page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
-
+Finally, don't forget to update the [changelog page](https://github.com/hollie/misterhouse/wiki/Changelog) for the new release and add a placeholder for adding new info for the upcoming release.
