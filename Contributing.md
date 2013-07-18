@@ -158,4 +158,4 @@ Done!
 
 # <a id="master_stable"></a>Branches naming convention and stable releases
 
-See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release)
+See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release) to see how to create a new stable release.
