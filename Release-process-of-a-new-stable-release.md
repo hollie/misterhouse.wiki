@@ -6,7 +6,7 @@ New development takes place on master until the developers decide it is time for
 
 Up to now Lieven Hollevoet has created the stable releases but in fact [everybody who had write access](https://github.com/hollie/misterhouse/wiki/Contributing#people-able-to-merge-pull-requests-in-the-main-mh-branch) to the main MisterHouse repository can create a new stable release.
 
-NOTE:  The steps here assume you have write access to the repository _and_ have already setup a clone of hollie/misterhouse.  If you are unsure of how to do this then lets talk about it on the mail list.
+NOTE:  The steps here assume you have write access to the repository _and_ have already setup a clone of hollie/misterhouse.  If you are unsure of how to do this then first [read up the docs](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git) and lets then talk about it on the mail list.
 
 To create and publish a new stable release go through the following steps:
 ```
@@ -17,7 +17,7 @@ To create and publish a new stable release go through the following steps:
 
 This ensures your local clone is up to date with hollie/misterhouse, changes the working copy to stable and then merges all changes that were applied from master into stable.
 
-Then, update the version number in the VERSION file (should contain <major>.<minor>).
+Then, update the version number in the VERSION file (should contain major_version.minor_version).
 ```
    git stage VERSION
    git commit -m "Upped version to v3.0"
