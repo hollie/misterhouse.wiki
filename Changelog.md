@@ -2,6 +2,23 @@
 
 # Upcoming in next release
 
+* Bugfix [#224] - Allow mixed case city names in WeatherBug module
+* Bugfix [#227] - Remove Weather AWS as it is no longer available
+* Bugfix [#232] - Update version checking to match new version system
+* Bugfix [#234] - Fix path comparison in Update_Docs to work in windows
+* Enhancement [#239] - Use monospace font in web print log
+
+
+Insteon Specific Changes
+
+* Bugfix [#212] - Enable dimming of Insteon lights from web
+* Enhancement [#164 #165] - Enable per device user defined min/max and timeout settings
+* Enhancement [#181] - Redesign Voice Command creation for easier development.  Add a number of voice commands.
+
+
+
+
+
 ***
 
 # v3.0 (20130620)
