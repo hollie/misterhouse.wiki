@@ -2,18 +2,18 @@
 
 # Upcoming in next release
 
-* Bugfix [#224] - Allow mixed case city names in WeatherBug module
-* Bugfix [#227] - Remove Weather AWS as it is no longer available
-* Bugfix [#232] - Update version checking to match new version system
-* Bugfix [#234] - Fix path comparison in Update_Docs to work in windows
-* Enhancement [#239] - Use monospace font in web print log
+* Bugfix [#224](https://github.com/hollie/misterhouse/issues/224) - Allow mixed case city names in WeatherBug module
+* Bugfix [#227](https://github.com/hollie/misterhouse/issues/227) - Remove Weather AWS as it is no longer available
+* Bugfix [#232](https://github.com/hollie/misterhouse/issues/232) - Update version checking to match new version system
+* Bugfix [#234](https://github.com/hollie/misterhouse/issues/234) - Fix path comparison in Update_Docs to work in windows
+* Enhancement [#239](https://github.com/hollie/misterhouse/issues/239) - Use monospace font in web print log
 
 
 Insteon Specific Changes
 
-* Bugfix [#212] - Enable dimming of Insteon lights from web
-* Enhancement [#164 #165] - Enable per device user defined min/max and timeout settings
-* Enhancement [#181] - Redesign Voice Command creation for easier development.  Add a number of voice commands.
+* Bugfix [#212](https://github.com/hollie/misterhouse/issues/212) - Enable dimming of Insteon lights from web
+* Enhancement [#164](https://github.com/hollie/misterhouse/issues/164) [#165](https://github.com/hollie/misterhouse/issues/165) - Enable per device user defined min/max and timeout settings
+* Enhancement [#181](https://github.com/hollie/misterhouse/issues/181) - Redesign Voice Command creation for easier development.  Add a number of voice commands.
 
 
 
