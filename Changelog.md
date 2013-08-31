@@ -7,7 +7,8 @@
 * Bugfix [#232](https://github.com/hollie/misterhouse/issues/232) - Update version checking to match new version system
 * Bugfix [#234](https://github.com/hollie/misterhouse/issues/234) - Fix path comparison in Update_Docs to work in windows
 * Enhancement [#239](https://github.com/hollie/misterhouse/issues/239) - Use monospace font in web print log
-
+* Enhancement [#253](https://github.com/hollie/misterhouse/pull/253) - Added Notify My Android support
+* Enhancement [#235](https://github.com/hollie/misterhouse/pull/235) - Added Google TTS support
 
 Insteon Specific Changes
 
