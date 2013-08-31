@@ -79,7 +79,7 @@ So, git is a different beast compared to SVN. The reasoning behind going for git
 * Stage: `git stage <files>`
 * Commit: `git commit`. In the editor that appears, enter a first line with a short description of the change, then an empty line and then a longer description. This will be useful when creating the pull request later.
 * Publish the branch with the change: `git push origin feature_xyz`
-* Then in the web interface navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line.
+* Then in the web interface [navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message](New-pull-request). Title will be the first line of the commit, body will be the content you added to the commit message after the empty line.
 
 # <a id="undo_merge"></a>Undo an invalid merge
 
