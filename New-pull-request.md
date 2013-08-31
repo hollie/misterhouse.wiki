@@ -15,8 +15,10 @@ Now you're ready to create the pull request through the web interface of github:
  ![Edit the pull request](images/New-pull-02.png)
  and
  ![Select the master branch](images/New-pull-03.png)
- * Add context to your pull request (if it is not already generated from the commit message you added, see <...>) and generate the pull request.
+ * Add context to your pull request (if it is not already generated from the commit message you added, you can do that by using the [well-formatted commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html)) and generate the pull request.
  ![Select the master branch](images/New-pull-04.png)
  
  Optionally, notify the mailing list to ensure everybody knows an incoming pull request is available for testing.
+
+More info on [using pull requests](https://help.github.com/articles/using-pull-requests) from github is also an interesting read.
  
