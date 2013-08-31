@@ -1,6 +1,4 @@
-Creating a pull request
-
-To contribute code you generate a pull request. A pull request allows the other developers to evaluate the changes you propose to do to the code. This page details how to create a valid pull request.
+To contribute code you generate a so-called `pull request`. A pull request allows the other developers to evaluate the changes you propose to do to the code. This page details how to create a valid pull request.
 
 First of all, it is assumed that you have been following the directions on [this page](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git) to add your modifications. Steps you should not miss are: 
  * clone the original hollie/misterhouse repo to your own github account.
