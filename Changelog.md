@@ -9,15 +9,46 @@
 * Enhancement [#239](https://github.com/hollie/misterhouse/issues/239) - Use monospace font in web print log
 * Enhancement [#253](https://github.com/hollie/misterhouse/pull/253) - Added Notify My Android support
 * Enhancement [#235](https://github.com/hollie/misterhouse/pull/235) - Added Google TTS support
+* Enhancement [#108](https://github.com/hollie/misterhouse/issues/108) - Added XBMC Notifier
+* Bugfix [#244](https://github.com/hollie/misterhouse/issues/244) - Do not move tabbed 'Add' entries in user code
+* Bugfix [#210](https://github.com/hollie/misterhouse/issues/210) - Fix bugs in web/bin/ListManager.pl
+* Bugfix [#268](https://github.com/hollie/misterhouse/issues/268) - Use html_alias_cache config value for web cache
+* Bugfix [#290](https://github.com/hollie/misterhouse/issues/290) - Fix web_hook error related to Audrey Speak
+* Enhancement [#257](https://github.com/hollie/misterhouse/issues/257) [#263](https://github.com/hollie/misterhouse/issues/263) - Sound enhancements
+* Enhancement [#302](https://github.com/hollie/misterhouse/issues/302) - Add build number to unstable version of MisterHouse
+* Enhancement [#317](https://github.com/hollie/misterhouse/issues/317) - Normalize line endings throughout MisterHouse code
+* Enhancement [#320](https://github.com/hollie/misterhouse/issues/320) - Add 2 second delay after calling "Restart MisterHouse" to allow for a message to be printed to the log
+* Bugfix [#321](https://github.com/hollie/misterhouse/issues/321) - Strip excess whitespace in debug configuration parameter
+* Bugfix [#322](https://github.com/hollie/misterhouse/issues/322) - Don't add X10 devices to an Insteon PLM
 
 Insteon Specific Changes
 
 * Bugfix [#212](https://github.com/hollie/misterhouse/issues/212) - Enable dimming of Insteon lights from web
 * Enhancement [#164](https://github.com/hollie/misterhouse/issues/164) [#165](https://github.com/hollie/misterhouse/issues/165) - Enable per device user defined min/max and timeout settings
 * Enhancement [#181](https://github.com/hollie/misterhouse/issues/181) - Redesign Voice Command creation for easier development.  Add a number of voice commands.
-
-
-
+* Bugfix [#57](https://github.com/hollie/misterhouse/issues/57) - Stop Delete Orphans from Freezing up after a Force Reload Code.
+* Enhancement [#172](https://github.com/hollie/misterhouse/issues/172) - Add support for Low Battery and Light Messages from Motion Sensors
+* Enhancement [#240](https://github.com/hollie/misterhouse/issues/240) - Add Message Stats Voice Commands
+* Enhancement [#242](https://github.com/hollie/misterhouse/issues/242) - Add Support for Update_Flags and Update_OnLevel/RampRate for I2 Devices
+* Enhancement [#241](https://github.com/hollie/misterhouse/issues/241) - Add ping and stress test routines for diagnostic testing
+* Enhancement [#243](https://github.com/hollie/misterhouse/issues/243) - Add on/off commands to PLM Scenes
+* Bugfix [#271](https://github.com/hollie/misterhouse/issues/271) - Fix sync_links voice command in ApplianceLinc
+* Enhancement [#255](https://github.com/hollie/misterhouse/issues/255) - Add SCENE_BUILD tag to read_table_A files.
+* Enhancement [#277](https://github.com/hollie/misterhouse/issues/277) - Improvements to Message Decoder
+* Bugfix [#276](https://github.com/hollie/misterhouse/issues/276) - Reset ALDB scan time on successful scan only.
+* Enhancement [#213](https://github.com/hollie/misterhouse/issues/213) - Add support for Link_to_Interface for I2CS devices
+* Enhancement [#245](https://github.com/hollie/misterhouse/issues/245) - Add support for triggerlinc devices
+* BugFix [#278](https://github.com/hollie/misterhouse/issues/278) [#270](https://github.com/hollie/misterhouse/issues/270) [#281](https://github.com/hollie/misterhouse/issues/281) - Fix bugs with RemoteLinc
+* Enhancement [#267](https://github.com/hollie/misterhouse/issues/267) - Add support for I2CS Thermostats
+* Enhancement [#282](https://github.com/hollie/misterhouse/issues/282) - Add is_deaf routine
+* Enhancement [#266](https://github.com/hollie/misterhouse/issues/266) - Change hop count to moving average
+* Enhancement [#286](https://github.com/hollie/misterhouse/issues/286) - Rework the set routine to be more straight forward.
+* Bugfix [#258](https://github.com/hollie/misterhouse/issues/258) - Don't stall if ALDB_i2 data received out of order.
+* Enhancement [#81](https://github.com/hollie/misterhouse/issues/81) - Allow for log verbosity control on a per device basis
+* Enhancement [#85](https://github.com/hollie/misterhouse/issues/85) - Add Sync_All_Links for Multigroup items such as KeypadLincs
+* Enhancement [#293](https://github.com/hollie/misterhouse/issues/293) - Complete rewrite of Sync_Links & Delete_Orphans routines.
+* Enhancement [#73](https://github.com/hollie/misterhouse/issues/73) - Print list of failed devices after Sync_Links and Delete_Orphans.
+* Bugfix [#82](https://github.com/hollie/misterhouse/issues/82) - Detect hangs in Delete Orphans
 
 
 ***
