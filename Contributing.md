@@ -22,6 +22,20 @@ Follow this procedure if you just want to get the code from the repository to us
 
 Note: if you're not sure what URL to use to access the source code with the clone command above, read [this article](https://github.com/hollie/misterhouse/wiki/Authentication-to-github).
 
+Note 2: it is important to understand that if you just clone the repository, we have configured the repo to ensure you end up with the latest stable release of MisterHouse. The latest stable release is exactly what its name implies: it is a stable version that was released at a certain point in time. This version does __not include the latest and greatest code__. So I'f you want to experiment with the cutting-edge code you need to checkout the __master branch__. This is done with the commands that are listed below. These commands will create a directory named "misterhouse" in your current working directory. This means if you "cd /usr/local", the following command will create /usr/local/misterhouse
+
+```
+git clone git://github.com/hollie/misterhouse.git
+cd misterhouse
+git checkout master
+```
+
+Of course, once you have cloned the repository you want to keep track of the latest updates other developers commit to the repository. This is done with this command:
+```
+cd {path to misterhouse}
+git pull
+```
+
 # <a id="developer_access"></a>Developing using git
 
 A quick-start guide into using git.
