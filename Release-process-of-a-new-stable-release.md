@@ -29,6 +29,7 @@ Now stable is ready for tagging.
    git tag -a v3.0 -m "New stable release version 3.0"
    git push origin v3.0
 ```
+**NOTE:** The tag must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface
 
 That is all, the [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the github page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
