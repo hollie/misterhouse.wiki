@@ -1,3 +1,13 @@
+This page will outline the steps required to generate a new release.  Each step will be defined below in detail.  Creating a new stable release has the following steps:
+* Merge the master branch into the stable branch
+* Test until most are reasonably satisfied
+* Tag the release in the stable branch
+* Update the change log
+* Regenerate and push user documentation to SourceForge
+* Push a new zip file to SourceForge
+* Announce the new release
+
+## Merge master into stable
 A while ago on the mailing list we (kind of) agreed to use the following branch structure in the MisterHouse repository:
  * **master** branch is the branch where we actively develop code on
  * **stable** branch is the branch that contains stable releases for normal users
@@ -17,20 +27,52 @@ To create and publish a new stable release go through the following steps:
 
 This ensures your local clone is up to date with hollie/misterhouse, changes the working copy to stable and then merges all changes that were applied from master into stable.
 
-Then, update the version number in the VERSION file (should contain major_version.minor_version).
+Update the version numbers in the user documentation `docs/download.pod`.
+
+Then, update the version number in the VERSION file:
 ```
    git stage VERSION
    git commit -m "Upped version to v3.0"
    git push origin stable
 ```
+**NOTE:** The string in the VERSION file must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface
 
-Now stable is ready for tagging.
+The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable.  Now it is time to ask others to test the new stable version.  This process should be repeated from the top until all intended defects have been corrected.  It might be worth while to use `rc99` in the version string (i.e. `v3.1-rc1`) until ready to tag the release.
+
+## Tag the release in the stable branch
+Once all of the desired defects have been corrected and any user documentation updates are complete, it is time to finalize the release.  This starts by tagging release.
 ```
    git tag -a v3.0 -m "New stable release version 3.0"
    git push origin v3.0
 ```
 **NOTE:** The tag must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface
 
-That is all, the [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the github page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
+The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
-Finally, don't forget to update the [changelog page](https://github.com/hollie/misterhouse/wiki/Changelog) for the new release and add a placeholder for adding new info for the upcoming release.
+## Update the change log
+Update the [changelog page](https://github.com/hollie/misterhouse/wiki/Changelog) for the new release and add a placeholder for adding new info for the upcoming release.
+
+## Regenerate and push user documentation to SourceForge
+First make sure that any required user documentation changes were made as part of the defect corrections for the release above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process to changes to these documentation files is the same as for any other source code change.
+* Update local Git repository
+```
+cd { where your MH git clone lives }
+git checkout master
+git pull origin (or upstream)
+```
+* Generate the HTML from .pod where needed
+```
+cd docs
+../bin/update_docs (ignore the complaint about html_alias_docs)
+```
+* Use SCP to copy the files to html.sourceforge.net
+```
+scp *.html *.css *.gif lib/*.html \
+{yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
+```
+The web site is currently [misterhouse.sourceforge.net](http://misterhouse.sourceforge.net). This site can only be updated by individuals that have been given specific permissions to update the files.
+
+## Push a new zip file to SourceForge
+
+## Announce the new release
+
