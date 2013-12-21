@@ -1,4 +1,10 @@
-There are four classes of documentation for MisterHouse. This page defines these classes, the intended audience for each, and the process used to update that documentation. This page is a living document and will be updated periodically until the MisterHouse developer community reaches consensus regarding the best way to manage each of the document classes.
+So you want to help with the documentation?  Excellent.  Please read the following so that you might understand how the documentation is organized, updated, and maintained.  There are four classes of documentation for MisterHouse. This page defines these classes, the intended audience for each, and the process used to update that documentation.
+
+For the impatient I've provided a link that describes how to update each documentation category:
+* User Documentation ManPage Files
+* [[INI File and Common Code Documentation|INI-File-and-Common-Code-Documentation]]
+* User Contributed Documentation - [Wikispaces Wiki] (http://misterhouse.wikispaces.com/home)
+* Developer Documentation - [GitHub Wiki](https://github.com/hollie/misterhouse/wiki)
 
 ## Motivation for Separate Classes
 Below is a broad categorization of for classes of documentation in MisterHouse. Each of these has a unique purpose, audience, and unique content. The reason for separate classes is to:
@@ -38,7 +44,7 @@ The latter is necessary to ensure the primary user documentation remains stable 
 ### User Documentation of mh.ini parameters and common code files
 The rules for maintaining this documentation is is hard coded into the MisterHouse code.  See below for details:
 
-[INI file and common code documentation practices](http://misterhouse.wikispaces.com/BP-Documentation)
+[[INI File and Common Code Documentation|INI-File-and-Common-Code-Documentation]]
 
 ### User Contributed Documentation
 User contributed documentation is maintained on the [MisterHouse.wikispaces.com](http://misterhouse.wikispaces.com/home) wiki. Anyone can request a login on the MisterHouse mail list.
