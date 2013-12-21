@@ -27,4 +27,4 @@ Just like Script categories, INI parameters are presented in categories when usi
 ```
 #Category=Category Name
 ```
-New categories are created by simply referencing a previously undefined category. The reserved category "Other" should not be use. Any parameters defined in the users private INI file (e.g. `mh.private.ini`) that are not first found in the `mh.ini` file will be listed under the "Other" category.
+New categories are created by simply referencing a previously undefined category. The reserved category "Other" should not be used. Any parameters defined in the users private INI file (e.g. `mh.private.ini`) that are not first found in the `mh.ini` file will be listed under the "Other" category.
