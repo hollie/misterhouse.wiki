@@ -75,4 +75,4 @@ The web site is currently [misterhouse.sourceforge.net](http://misterhouse.sourc
 ## <a id="publish-code"></a>Push a new zip file to SourceForge
 
 ## <a id="announce"></a>Announce the new release
-
+Send a message to both the MisterHouse Users and MisterHouse Announce mailing lists.
