@@ -35,7 +35,7 @@ Then, update the version number in the VERSION file and finally commit the updat
    git commit -m "Upped version to v3.0"
    git push origin stable
 ```
-**NOTE:** The string in the VERSION file must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface
+**NOTE:** The string in the VERSION file must be in the format \<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface.  Note there is NO leading "v".
 
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable.  Now it is time to ask others to test the new stable version.  This process should be repeated from the top until all intended defects have been corrected.  It might be worth while to use `rc99` in the version string (i.e. `v3.1-rc1`) until ready to tag the release.
 
@@ -45,7 +45,7 @@ Once all of the desired defects have been corrected and any user documentation u
    git tag -a v3.0 -m "New stable release version 3.0"
    git push origin v3.0
 ```
-**NOTE:** The tag must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface
+**NOTE:** The tag must be in the format v\<major\>.\<minor\>, no more or less, to support automated version checking in the MisterHouse interface.  Note the leading "v".
 
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
