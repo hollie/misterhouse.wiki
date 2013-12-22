@@ -1,12 +1,11 @@
 This page will outline the steps required to generate a new release.  Each step will be defined below in detail.  Creating a new stable release has the following steps:
-* [[Merge the master branch into the stable branch|Release-process-of-a-new-stable-release#merge]]
+* Merge the master branch into the stable branch
 * Test until most are reasonably satisfied
-* [[Tag the release in the stable branch|Release-process-of-a-new-stable-release#tag]]
-* [[Update the change log|Release-process-of-a-new-stable-release#update-change-log]]
-* [[Regenerate and push user documentation to SourceForge|Release-process-of-a-new-stable-release#publish-docs]]
-* [[Push a new zip file to SourceForge|Release-process-of-a-new-stable-release#publish-code]]
-* [Announce the new release](#Announce-the-new-release)
-* [Foo](#foo)
+* Tag the release in the stable branch
+* Update the change log
+* Regenerate and push user documentation to SourceForge
+* Push a new zip file to SourceForge
+* Announce the new release
 
 ## <a id="merge"></a>Merge master into stable
 A while ago on the mailing list we (kind of) agreed to use the following branch structure in the MisterHouse repository:
@@ -75,5 +74,5 @@ The web site is currently [misterhouse.sourceforge.net](http://misterhouse.sourc
 
 ## <a id="publish-code"></a>Push a new zip file to SourceForge
 
-##Announce the new release
-# Foo
+## <a id="announce"></a>Announce the new release
+
