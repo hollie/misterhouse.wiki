@@ -84,10 +84,8 @@ This step requires administrative access to the SourceForge site.  Anyone wishin
 * Pull the zip and tar balls to your local system
 Replace `{version}` with the version tag (e.g. `v3.0`)
 ```
-wget --no-check-certificate https://api.github.com/repos/hollie/misterhouse/zipball/{version}
-mv {version} {version}.zip
-wget --no-check-certificate https://api.github.com/repos/hollie/misterhouse/tarball/{version}
-mv {version} {version}.zip
+wget --no-check-certificate -O {version}.zip https://api.github.com/repos/hollie/misterhouse/zipball/{version}
+wget --no-check-certificate -O {version}.tar https://api.github.com/repos/hollie/misterhouse/tarball/{version}
 ```
 * Push them to SourceForge
 ```
