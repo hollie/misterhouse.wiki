@@ -53,7 +53,9 @@ The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) 
 Update the [changelog page](https://github.com/hollie/misterhouse/wiki/Changelog) for the new release and add a placeholder for adding new info for the upcoming release.
 
 ## <a id="publish-docs"></a>Regenerate and push user documentation to SourceForge
-First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process to changes to these documentation files is the same as for any other source code change.
+First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process for making changes to these documentation files is the same as for any other source code change.
+
+Regenerating the documentation involves running the `bin/update_docs` script to create `.html` files from all the `.pod` files and from POD comments in the source code.  I recommend that this be performed in a freshly cloned repository to make it simple since the script will generate a lot of files that should not be checked back into the repository.  Another option is to `git reset --hard HEAD` when done transferring the files to SourceForge.
 * Update local Git repository
 ```
 cd { where your MH git clone lives }
@@ -67,12 +69,30 @@ cd docs
 ```
 * Use SCP to copy the files to html.sourceforge.net
 ```
-scp *.html *.css *.gif lib/*.html \
-{yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
+scp *.html *.css *.gif *.txt {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
+scp lib/*.html {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs/lib
 ```
-The web site is currently [misterhouse.sourceforge.net](http://misterhouse.sourceforge.net). This site can only be updated by individuals that have been given specific permissions to update the files.
+* Undo the changes to your local repository
+```
+git reset --hard HEAD
+git status
+```
+The web site hosting the user documentation is currently [misterhouse.sourceforge.net](http://misterhouse.sourceforge.net). This site can only be updated by individuals that have been given specific permissions to update the files.  It is important that the files on SourceForge are only updated using this method.  If the SourceForge files are updated directly, the next release may overwrite the changes.
 
 ## <a id="publish-code"></a>Push a new zip file to SourceForge
+This step requires administrative access to the SourceForge site.  Anyone wishing to take on the role of release manager is welcome to request administrator permissions on the mail list.
+* Pull the zip and tar balls to your local system
+Replace `{version}` with the version tag (e.g. `v3.0`)
+```
+wget --no-check-certificate https://api.github.com/repos/hollie/misterhouse/zipball/{version}
+mv {version} {version}.zip
+wget --no-check-certificate https://api.github.com/repos/hollie/misterhouse/tarball/{version}
+mv {version} {version}.zip
+```
+* Push them to SourceForge
+```
+TBD
+```
 
 ## <a id="announce"></a>Announce the new release
 Send a message to both the MisterHouse Users and MisterHouse Announce mailing lists.
