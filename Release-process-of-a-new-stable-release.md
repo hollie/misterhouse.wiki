@@ -50,10 +50,10 @@ Once all of the desired defects have been corrected and any user documentation u
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
 ## <a id="update-change-log"></a>Update the change log
-Update the [changelog page](https://github.com/hollie/misterhouse/wiki/Changelog) for the new release and add a placeholder for adding new info for the upcoming release.  Ideally the Changelog will be updated as development occurs, however, it is possible to review the closed tickets and pull requests to generate the Changelog entries
+Update the [[changelog page|Changelog]] for the new release and add a placeholder for adding new info for the upcoming release.  Ideally the Changelog will be updated as development occurs, however, it is possible to review the closed tickets and pull requests to generate the Changelog entries
 
 ## <a id="publish-docs"></a>Regenerate and push user documentation to SourceForge
-First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process for making changes to these documentation files is the same as for any other source code change.
+First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process for making changes to these documentation files is the same as for any other source code change.  You should checkout [[Maintaining MisterHouse Documentation|Maintaining-MisterHouse-Documentation]] for guidance.
 
 Regenerating the documentation involves running the `bin/update_docs` script to create `.html` files from all the `.pod` files and from POD comments in the source code.  I recommend that this be performed in a freshly cloned repository to make it simple since the script will generate a lot of files that should not be checked back into the repository.  Another option is to `git reset --hard HEAD` when done transferring the files to SourceForge.
 * Update local Git repository
