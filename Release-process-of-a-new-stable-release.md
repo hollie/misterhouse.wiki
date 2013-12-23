@@ -1,4 +1,4 @@
-This page will outline the steps required to generate a new release.  Each step will be defined below in detail.  Creating a new stable release has the following steps:
+This page outlines the steps required to generate a new release.  Each step is defined below in detail.  Creating a new stable release has the following steps:
 * Merge the master branch into the stable branch
 * Test until most are reasonably satisfied
 * Tag the release in the stable branch
