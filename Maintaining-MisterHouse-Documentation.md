@@ -16,7 +16,7 @@ Below is a broad categorization of for classes of documentation in MisterHouse. 
 ## Documentation Classes
 
 ### User Documentation ManPage Files
-This is the documentation currently at http://misterhouse.sourceforge.net (and redirected by http://misterhouse.net). This documentation is also included in the source; so you can point your browser at: [[http://localhost:8080/ia5/index.shtml]] to see it. This documentation is aimed at the new user for installation and writing the user's own code. For the most part this is not _developer_ documentation. This is the projects _official_ user documentation and should be the most accurate / stable.
+This is the documentation currently at http://misterhouse.sourceforge.net (and redirected by http://misterhouse.net). This documentation is also included in the source; so you can point your browser at: [[http://localhost:8080/docs/]] to see it. This documentation is aimed at the new user for installation and writing the user's own code. For the most part this is not _developer_ documentation. This is the projects _official_ user documentation and should be the most accurate / stable.
 
 ### User Documentation for mh.ini parameters and common code files
 This documentation is embedded directly in the mh.ini and common code files. This documentation is accessed from the web interface when editing the MisterHouse ini file or enabling common code files.
