@@ -88,9 +88,8 @@ wget --no-check-certificate -O {version}.zip https://api.github.com/repos/hollie
 wget --no-check-certificate -O {version}.tar https://api.github.com/repos/hollie/misterhouse/tarball/{version}
 ```
 * Push them to SourceForge
-```
-TBD
-```
+
+This is currently a manual operation that happens through the web browser. Navigate to https://sourceforge.net/projects/misterhouse/files/misterhouse/ and there create a folder named <version_number> (e.g. '3.0') by clicking [create folder]. Enter that folder and upload the file you downloaded in the previous step by clicking the [add file] button. 
 
 ## <a id="announce"></a>Announce the new release
 Send a message to both the MisterHouse Users and MisterHouse Announce mailing lists.
