@@ -38,7 +38,7 @@ The user documentation is the most complex to maintain. This is because it is:
 * Made available both on the Internet and locally in every copy of MisterHouse
 * Changes can only be approved by the core MisterHouse developers, although anyone can submit a pull request
 
-The latter is necessary to ensure the primary user documentation remains stable as users come and go that otherwise desire to update the documentation but that might not finish the job. The source for this documentation exists in the `/docs` directory of the source files. Contributions to this documentation will be performed in the same manner as code updates (i.e. fork code repository, make changes to `docs\` directory, create pull request). Once the source repository is updated, documentation updates can be published to SourceForge using the steps described in [[Release process of a new stable release]].
+The latter is necessary to ensure the primary user documentation remains stable as users come and go that otherwise desire to update the documentation but that might not finish the job. The source for this documentation exists in the `docs/` directory of the source files. Contributions to this documentation will be performed in the same manner as code updates (i.e. fork code repository, make changes to `docs/` directory, create pull request). Once the source repository is updated, documentation updates can be published to SourceForge using the steps described in [[Release process of a new stable release]].
 
 ### User Documentation of mh.ini parameters and common code files
 The rules for maintaining this documentation is is hard coded into the MisterHouse code.  See below for details:
