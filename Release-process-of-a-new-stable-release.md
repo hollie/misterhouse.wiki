@@ -82,13 +82,16 @@ The web site hosting the user documentation is currently [misterhouse.sourceforg
 ## <a id="publish-code"></a>Push a new zip file to SourceForge
 This step requires administrative access to the SourceForge site.  Anyone wishing to take on the role of release manager is welcome to request administrator permissions on the mail list.
 * Pull the zip and tar balls to your local system
+
 Replace `{version}` with the version tag minus the leading v (e.g. `3.0`)
 ```text
 wget --no-check-certificate -O misterhouse_v{version}.zip https://api.github.com/repos/hollie/misterhouse/zipball/v{version}
 wget --no-check-certificate -O misterhouse_v{version}.tar.gz https://api.github.com/repos/hollie/misterhouse/tarball/v{version}
 ```
 * Push them to SourceForge
+
 Replace `{version}` with the version tag minus the leading v (e.g. `3.0`)
+
 Replace `{your SF user name}` with your username on SourceForge.  You must have admin rights.
 ```text
 ssh {your SF user name},misterhouse@shell.sourceforge.net create
