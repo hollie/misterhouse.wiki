@@ -19,7 +19,7 @@ Up to now Lieven Hollevoet has created the stable releases but in fact [everybod
 NOTE:  The steps here assume you have write access to the repository _and_ have already setup a clone of hollie/misterhouse.  If you are unsure of how to do this then first [read up the docs](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git) and lets then talk about it on the mail list.
 
 To create and publish a new stable release go through the following steps:
-```
+```text
    git pull 
    git checkout stable
    git merge master
@@ -30,7 +30,7 @@ This ensures your local clone is up to date with hollie/misterhouse, changes the
 Update the version numbers in the user documentation `docs/download.pod`.  This may not be necessary in the future once Issue #336 has been resolved.
 
 Then, update the version number in the VERSION file and finally commit the updates:
-```
+```text
    git stage VERSION docs/download.pod
    git commit -m "Upped version to v3.0"
    git push origin stable
@@ -41,7 +41,7 @@ The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) 
 
 ## <a id="tag"></a>Tag the release in the stable branch
 Once all of the desired defects have been corrected and any user documentation updates are complete, it is time to finalize the release.  This starts by tagging release.
-```
+```text
    git tag -a v3.0 -m "New stable release version 3.0"
    git push origin v3.0
 ```
@@ -57,23 +57,23 @@ First make sure that any required user documentation changes were made as part o
 
 Regenerating the documentation involves running the `bin/update_docs` script to create `.html` files from all the `.pod` files and from POD comments in the source code.  I recommend that this be performed in a freshly cloned repository to make it simple since the script will generate a lot of files that should not be checked back into the repository.  Another option is to `git reset --hard HEAD` when done transferring the files to SourceForge.
 * Update local Git repository
-```
+```text
 cd { where your MH git clone lives }
 git checkout master
 git pull origin (or upstream)
 ```
 * Generate the HTML from .pod where needed
-```
+```text
 cd docs
 ../bin/update_docs (ignore the complaint about html_alias_docs)
 ```
 * Use SCP to copy the files to html.sourceforge.net
-```
-scp *.html *.css *.gif *.txt {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
-scp lib/*.html {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs/lib
+```text
+scp -p *.html *.css *.gif *.txt {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
+scp -p lib/*.html {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs/lib
 ```
 * Undo the changes to your local repository
-```
+```text
 git reset --hard HEAD
 git status
 ```
@@ -82,14 +82,24 @@ The web site hosting the user documentation is currently [misterhouse.sourceforg
 ## <a id="publish-code"></a>Push a new zip file to SourceForge
 This step requires administrative access to the SourceForge site.  Anyone wishing to take on the role of release manager is welcome to request administrator permissions on the mail list.
 * Pull the zip and tar balls to your local system
-Replace `{version}` with the version tag (e.g. `v3.0`)
-```
-wget --no-check-certificate -O {version}.zip https://api.github.com/repos/hollie/misterhouse/zipball/{version}
-wget --no-check-certificate -O {version}.tar https://api.github.com/repos/hollie/misterhouse/tarball/{version}
+Replace `{version}` with the version tag minus the leading v (e.g. `3.0`)
+```text
+wget --no-check-certificate -O misterhouse_v{version}.zip https://api.github.com/repos/hollie/misterhouse/zipball/v{version}
+wget --no-check-certificate -O misterhouse_v{version}.tar.gz https://api.github.com/repos/hollie/misterhouse/tarball/v{version}
 ```
 * Push them to SourceForge
+Replace `your SF user name}` with the version tag minus the leading v (e.g. `3.0`)
+Replace `your SF user name}` with your username on SourceForge.  You must have admin rights.
+```text
+ssh {your SF user name},misterhouse@shell.sourceforge.net create
+ssh {your SF user name},misterhouse@shell.sourceforge.net "mkdir -p /home/frs/project/misterhouse/misterhouse/{version}"
+scp misterhouse_v{version}.tar.gz {your SF user name},misterhouse@web.sourceforge.net:/home/frs/project/misterhouse/misterhouse/{version}
+scp misterhouse_v{version}.zip {your SF user name},misterhouse@web.sourceforge.net:/home/frs/project/misterhouse/misterhouse/{version}
+```
 
-This is currently a manual operation that happens through the web browser. Navigate to https://sourceforge.net/projects/misterhouse/files/misterhouse/ and there create a folder named <version_number> (e.g. '3.0') by clicking [create folder]. Enter that folder and upload the file you downloaded in the previous step by clicking the [add file] button. 
+OR..
+
+Navigate to https://sourceforge.net/projects/misterhouse/files/misterhouse/ and there create a folder named <version_number> (e.g. '3.0') by clicking [create folder]. Enter that folder and upload the files you downloaded in the previous step by clicking the [add file] button. 
 
 ## <a id="announce"></a>Announce the new release
 Send a message to both the [MisterHouse Users](https://lists.sourceforge.net/lists/listinfo/misterhouse-users) and [MisterHouse Announce](https://lists.sourceforge.net/lists/listinfo/misterhouse-announce) mailing lists.  Only authorized senders can post a message to the MisterHouse Announce list, currently the list of authorized senders includes all user with [GitHub write access](https://github.com/hollie/misterhouse/wiki/Contributing#people-able-to-merge-pull-requests-in-the-main-mh-branch).
