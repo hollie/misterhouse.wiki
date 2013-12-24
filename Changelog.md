@@ -140,3 +140,7 @@ Insteon Specific Changes
 # v2.200 (20130302)
 
 First official release of the github repository. Mainly contains the merged 'HEAD' and 'insteon' branch from the SVN.
+
+# Prior to v2.200
+
+An archived history of changes committed to the old SVN repository can be viewed at [sourceforge](https://sourceforge.net/p/misterhouse/code/2033/log/?path=)
