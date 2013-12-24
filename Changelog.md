@@ -1,6 +1,6 @@
 ***
 
-# Upcoming in next release
+### Upcoming in next release
 
 * Bugfix [#224](https://github.com/hollie/misterhouse/issues/224) - Allow mixed case city names in WeatherBug module
 * Bugfix [#227](https://github.com/hollie/misterhouse/issues/227) - Remove Weather AWS as it is no longer available
@@ -53,7 +53,7 @@ Insteon Specific Changes
 
 ***
 
-# v3.0 (20130620)
+### v3.0 (20130620)
 
 * 416 Commits, with +22,805/-9,125 lines.
 * Bugfix [#77](https://github.com/hollie/misterhouse/issues/77): in xPL message handling that missed messages when a space was present in the value section of a key/value pair
@@ -131,16 +131,12 @@ Insteon Specific Changes
     * Issue [#177](https://github.com/hollie/misterhouse/issues/177): Update PLM Scene States on Change
     * Issue [#57](https://github.com/hollie/misterhouse/issues/57): Redefine Active_Interface on code reload
 
-
-
-
-
 ***
 
-# v2.200 (20130302)
+### v2.200 (20130302)
 
 First official release of the github repository. Mainly contains the merged 'HEAD' and 'insteon' branch from the SVN.
 
-# Prior to v2.200
+### Prior to v2.200
 
 An archived history of changes committed to the old SVN repository can be viewed at [sourceforge](https://sourceforge.net/p/misterhouse/code/2033/log/?path=)
