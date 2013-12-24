@@ -88,8 +88,8 @@ wget --no-check-certificate -O misterhouse_v{version}.zip https://api.github.com
 wget --no-check-certificate -O misterhouse_v{version}.tar.gz https://api.github.com/repos/hollie/misterhouse/tarball/v{version}
 ```
 * Push them to SourceForge
-Replace `your SF user name}` with the version tag minus the leading v (e.g. `3.0`)
-Replace `your SF user name}` with your username on SourceForge.  You must have admin rights.
+Replace `{version}` with the version tag minus the leading v (e.g. `3.0`)
+Replace `{your SF user name}` with your username on SourceForge.  You must have admin rights.
 ```text
 ssh {your SF user name},misterhouse@shell.sourceforge.net create
 ssh {your SF user name},misterhouse@shell.sourceforge.net "mkdir -p /home/frs/project/misterhouse/misterhouse/{version}"
