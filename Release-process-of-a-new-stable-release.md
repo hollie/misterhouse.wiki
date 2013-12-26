@@ -98,6 +98,7 @@ ssh {your SF user name},misterhouse@shell.sourceforge.net create
 ssh {your SF user name},misterhouse@shell.sourceforge.net "mkdir -p /home/frs/project/misterhouse/misterhouse/{version}"
 scp misterhouse_v{version}.tar.gz {your SF user name},misterhouse@web.sourceforge.net:/home/frs/project/misterhouse/misterhouse/{version}
 scp misterhouse_v{version}.zip {your SF user name},misterhouse@web.sourceforge.net:/home/frs/project/misterhouse/misterhouse/{version}
+scp -p README.md {your SF user name},misterhouse@web.sourceforge.net:/home/frs/project/misterhouse
 ```
 
 OR..
