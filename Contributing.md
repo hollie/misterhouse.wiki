@@ -41,17 +41,19 @@ git pull
 A quick-start guide into using git.
 
 * Create a github account an prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
-* Fork the misterhouse repo to your account (single button click in the right upper corner here: https://github.com/hollie/misterhouse)
-* Clone your fork to your local machine with: `git clone git@github.com:<username>/misterhouse.git` This automatically sets the origin to your repository
-* Checkout the branch called `master`. This is the branch on which the development takes place. It is good idea to checkout a so-called tracking branch. This means that your local master branch is immediately linked to the master branch of the remote repository. `git checkout -b master origin/master`.
-* Create a branch where you will develop your change (`cd misterhouse; git checkout -b feature_x`)
-* Develop, test
-* Stage the files you want to commit (this means telling git what files you will commit in the next step): `git stage <files>`
-* Commit. This will commit the changes to your local repo: `git commit -m "Descriptive message here"`
-* Push your changes to your github repository: `git push origin feature_x`
-* Create the pull request by navigating to your github web page, clicking on the commit, and then click the 'pull request' button. More details, see [here](https://help.github.com/articles/using-pull-requests)
+* Fork the misterhouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the toplevel MisterHouse repository. You can now work on your own fork to start contributing.
+* Now, you need to get the code on your computer to work on it. In git this process is called 'cloning the repository'. Clone your fork to your local machine with: `git clone git@github.com:<username>/misterhouse.git`. You now have a copy of the code on your computer that shows you the latest stable release. 
+* For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: `git checkout -b master origin/master`.
+* OK, ready for making your changes. In order to contain your changes in a set of commits that can easily be tested by other developers, you now create a brand new branch specifically for the contribution you want to make. This is done with this command: `git checkout -b <insert_descriptive_branch_name_here>`
+* Develop, test until you're satisfied with the changes.
+* Now we need to tell git we want to put the changes in the repo. This is called 'staging'. Stage the files you want to commit: `git stage <files_you_changed>`. If you are not sure what files to add, to a `git status` and see what the tool reports.
+* Commit the changes you staged to the local repository on your computer: `git commit -m "Descriptive message here"`
+* Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`
+* One final step: tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page, clicking on the commit you just pushed to it, and then click the 'pull request' button. More details, see [here](https://help.github.com/articles/using-pull-requests). Create the pull request against the 'hollie:misterhouse/master' branch.
 
-Now I hear you thinking: "Wow, nine step, and you told us it would be more easy than using SVN man..."
+All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
+
+Now I hear you thinking: "Wow, nine step, and you told us it would be easier than using SVN..."
 
 Well, in practice, when you already have the repo forked and setup on your computer, adding a change is as easy as iterating through steps 4 - 9:
 
