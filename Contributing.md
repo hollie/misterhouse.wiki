@@ -82,11 +82,11 @@ When developing an open source project, it is important to not have a single per
 
 Just send a request to the MisterHouse mailing list with the reason why you'd like to be added and we'll grant you access. Even better is contributing a code change through a pull request.
 
-# Creating a pull request
+# Creating a pull request for new contributors
 
 a.k.a. contributing code.
 
-So, git is a different beast compared to SVN. The reasoning behind going for git were already listed. This section shows you how to contribute code.
+So, git is a different beast compared to SVN. The reasoning behind going for git were already listed. This section shows you step-by-step how to contribute code. The long version is [here](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git).
 
 * Create your account on github.comand log in.
 * Through the web interface, fork the MisterHouse repository from here
