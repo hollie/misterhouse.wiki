@@ -1,13 +1,13 @@
 This page outlines the steps required to generate a new release.  Each step is defined below in detail.  Creating a new stable release has the following steps:
-* Merge the master branch into the stable branch
+* [[Merge the master branch into the stable branch|Release-process-of-a-new-stable-release#merge-master-into-stable]]
 * Test until most are reasonably satisfied
-* Tag the release in the stable branch
-* Update the change log
-* Regenerate and push user documentation to SourceForge
-* Push a new zip file to SourceForge
-* Announce the new release
+* [[Tag the release in the stable branch|Release-process-of-a-new-stable-release#tag-the-release-in-the-stable-branch]]
+* [[Update the change log|Release-process-of-a-new-stable-release#update-the-change-log]]
+* [[Regenerate and push user documentation to SourceForge|Release-process-of-a-new-stable-release#regenerate-and-push-user-documentation-to-sourceforge]]
+* [[Push a new zip file to SourceForge|Release-process-of-a-new-stable-release#push-a-new-zip-file-to-sourceforge]]
+* [[Announce the new release|Release-process-of-a-new-stable-release#announce-the-new-release]]
 
-## <a id="merge"></a>Merge master into stable
+## Merge master into stable
 A while ago on the mailing list we (kind of) agreed to use the following branch structure in the MisterHouse repository:
  * **master** branch is the branch where we actively develop code on
  * **stable** branch is the branch that contains stable releases for normal users
@@ -39,7 +39,7 @@ Then, update the version number in the VERSION file and finally commit the updat
 
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable.  Now it is time to ask others to test the new stable version.  This process should be repeated from the top until all intended defects have been corrected.  It might be worth while to use `rc99` in the version string (i.e. `v3.1-rc1`) until ready to tag the release.
 
-## <a id="tag"></a>Tag the release in the stable branch
+## Tag the release in the stable branch
 Once all of the desired defects have been corrected and any user documentation updates are complete, it is time to finalize the release.  This starts by tagging release.
 ```text
    git tag -a v3.0 -m "New stable release version 3.0"
@@ -49,10 +49,10 @@ Once all of the desired defects have been corrected and any user documentation u
 
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
-## <a id="update-change-log"></a>Update the change log
+## Update the change log
 Update the [[changelog page|Changelog]] for the new release and add a placeholder for adding new info for the upcoming release.  Ideally the Changelog will be updated as development occurs, however, it is possible to review the closed tickets and pull requests to generate the Changelog entries
 
-## <a id="publish-docs"></a>Regenerate and push user documentation to SourceForge
+## Regenerate and push user documentation to SourceForge
 First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process for making changes to these documentation files is the same as for any other source code change.  You should checkout [[Maintaining MisterHouse Documentation|Maintaining-MisterHouse-Documentation]] for guidance.
 
 Regenerating the documentation involves running the `bin/update_docs` script to create `.html` files from all the `.pod` files and from POD comments in the source code.  I recommend that this be performed in a freshly cloned repository to make it simple since the script will generate a lot of files that should not be checked back into the repository.  Another option is to `git reset --hard HEAD` when done transferring the files to SourceForge.
@@ -79,7 +79,7 @@ git status
 ```
 The web site hosting the user documentation is currently [misterhouse.sourceforge.net](http://misterhouse.sourceforge.net). This site can only be updated by individuals that have been given specific permissions to update the files.  It is important that the files on SourceForge are only updated using this method.  If the SourceForge files are updated directly, the next release may overwrite the changes.
 
-## <a id="publish-code"></a>Push a new zip file to SourceForge
+## Push a new zip file to SourceForge
 This step requires administrative access to the SourceForge site.  Anyone wishing to take on the role of release manager is welcome to request administrator permissions on the mail list.
 * Pull the zip and tar balls to your local system
 
@@ -105,5 +105,5 @@ OR..
 
 Navigate to https://sourceforge.net/projects/misterhouse/files/misterhouse/ and there create a folder named <version_number> (e.g. '3.0') by clicking [create folder]. Enter that folder and upload the files you downloaded in the previous step by clicking the [add file] button. 
 
-## <a id="announce"></a>Announce the new release
+## Announce the new release
 Send a message to both the [MisterHouse Users](https://lists.sourceforge.net/lists/listinfo/misterhouse-users) and [MisterHouse Announce](https://lists.sourceforge.net/lists/listinfo/misterhouse-announce) mailing lists.  Only authorized senders can post a message to the MisterHouse Announce list, currently the list of authorized senders includes all user with [GitHub write access](https://github.com/hollie/misterhouse/wiki/Contributing#people-able-to-merge-pull-requests-in-the-main-mh-branch).
