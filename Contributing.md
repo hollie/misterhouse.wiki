@@ -18,11 +18,11 @@ Follow this procedure if you just want to get the code from the repository to us
 * Navigate to the folder where you want to clone the code (a folder will be created by the next command)
 * execute `git clone git://github.com/hollie/misterhouse.git` 
 * The stable branch of misterhouse is now cloned in the folder 'misterhouse'. This is the branch you want for using MisterHouse. 
-* If you need a specific branch you can now perform `git checkout <branch_name>`. E.g. if you want to develop code, then you'll probably want to checkout the branch called 'master'. To link your working copy with the master branch of the remote repository execute the following command: `git checkout -b master origin/master`.
+* The default branch is stable.  If you need a specific branch you can now perform `git checkout <branch_name>`. E.g. if you want the latest feature under development, then you'll probably want to checkout the branch called 'master'.
 
 Note: if you're not sure what URL to use to access the source code with the clone command above, read [this article](https://github.com/hollie/misterhouse/wiki/Authentication-to-github).
 
-Note 2: it is important to understand that if you just clone the repository, we have configured the repo to ensure you end up with the latest stable release of MisterHouse. The latest stable release is exactly what its name implies: it is a stable version that was released at a certain point in time. This version does __not include the latest and greatest code__. So I'f you want to experiment with the cutting-edge code you need to checkout the __master branch__. This is done with the commands that are listed below. These commands will create a directory named "misterhouse" in your current working directory. This means if you "cd /usr/local", the following command will create /usr/local/misterhouse
+Note 2: it is important to understand that if you just clone the repository, we have configured the repo to ensure you end up with the latest stable release of MisterHouse. The latest stable release is exactly what its name implies: it is a stable version that was released at a certain point in time. This version does __not include the latest and greatest code__. So If you want to experiment with the cutting-edge code you need to checkout the __master branch__. This is done with the commands that are listed below. These commands will create a directory named "misterhouse" in your current working directory. This means if you "cd /usr/local", the following command will create /usr/local/misterhouse
 
 ```
 git clone git://github.com/hollie/misterhouse.git
