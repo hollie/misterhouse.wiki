@@ -25,4 +25,8 @@ Due to its age and management style, there are a number of online resources whic
 * Hosts
  * User Contributed Documentation
 * Authority to Add Administrator
- * Any other administrator (although current administrators may not be reachable)
+ * Any other administrator
+* Instructions
+ * Click Members on the left hand navigation column
+ * Locate the specific member
+ * Click "Make Organizer"
