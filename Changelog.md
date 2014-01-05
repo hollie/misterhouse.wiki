@@ -20,6 +20,7 @@
 * Enhancement [#320](https://github.com/hollie/misterhouse/issues/320) - Add 2 second delay after calling "Restart MisterHouse" to allow for a message to be printed to the log
 * Bugfix [#321](https://github.com/hollie/misterhouse/issues/321) - Strip excess whitespace in debug configuration parameter
 * Bugfix [#322](https://github.com/hollie/misterhouse/issues/322) - Don't add X10 devices to an Insteon PLM
+* Enhancement [#348](https://github.com/hollie/misterhouse/issues/348) - Added emacs mode for editing mht files
 
 Insteon Specific Changes
 
