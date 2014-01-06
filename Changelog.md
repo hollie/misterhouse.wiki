@@ -21,7 +21,7 @@
 * Bugfix [#321](https://github.com/hollie/misterhouse/issues/321) - Strip excess whitespace in debug configuration parameter
 * Bugfix [#322](https://github.com/hollie/misterhouse/issues/322) - Don't add X10 devices to an Insteon PLM
 * Enhancement [#348](https://github.com/hollie/misterhouse/issues/348) - Added emacs mode for editing mht files
-* Bugfix [#341](https://github.com/hollie/misterhouse/pull/341) - Dewpoint calculation should occur every time the outdoor humidity is measured and not only at startup
+* Bugfix [#329](https://github.com/hollie/misterhouse/issues/329) - Dewpoint calculation should occur every time the outdoor humidity is measured and not only at startup
 
 Insteon Specific Changes
 
