@@ -52,7 +52,7 @@ Insteon Specific Changes
 * Enhancement [#73](https://github.com/hollie/misterhouse/issues/73) - Print list of failed devices after Sync_Links and Delete_Orphans.
 * Bugfix [#82](https://github.com/hollie/misterhouse/issues/82) - Detect hangs in Delete Orphans
 * Enhancement [#375](https://github.com/hollie/misterhouse/issues/375) - Add support for use of network PLMs.
-
+* Bugfix [#380](https://github.com/hollie/misterhouse/issues/380) - Fix possible lockup events for i1 thermostats.
 
 ***
 
