@@ -22,6 +22,9 @@
 * Bugfix [#322](https://github.com/hollie/misterhouse/issues/322) - Don't add X10 devices to an Insteon PLM
 * Enhancement [#348](https://github.com/hollie/misterhouse/issues/348) - Added emacs mode for editing mht files
 * Bugfix [#329](https://github.com/hollie/misterhouse/issues/329) - Dewpoint calculation should occur every time the outdoor humidity is measured and not only at startup
+* Enhancement [#382](https://github.com/hollie/misterhouse/pull/382) - Documentation updates
+* Enhancement [#362](https://github.com/hollie/misterhouse/pull/382) - Web calendar support (e.g. a Google calendar). Events are show in the web interface and you can enable devices based on calendar entries.
+* Bugfix [#340](https://github.com/hollie/misterhouse/pull/340) - USGS river levels site changed format, updated parser.
 
 Insteon Specific Changes
 
