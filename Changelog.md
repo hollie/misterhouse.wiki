@@ -26,6 +26,7 @@
 * Enhancement [#362](https://github.com/hollie/misterhouse/pull/382) - Web calendar support (e.g. a Google calendar). Events are show in the web interface and you can enable devices based on calendar entries.
 * Bugfix [#340](https://github.com/hollie/misterhouse/pull/340) - USGS river levels site changed format, updated parser.
 * Enhancement [#373](https://github.com/hollie/misterhouse/pull/373) - Added Pushover support.
+* BugFix [#377](https://github.com/hollie/misterhouse/pull/377) - xpl-stat messages generated from MisterHouse contained invalid message type.
 
 Insteon Specific Changes
 
