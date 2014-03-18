@@ -27,6 +27,8 @@
 * Bugfix [#340](https://github.com/hollie/misterhouse/pull/340) - USGS river levels site changed format, updated parser.
 * Enhancement [#373](https://github.com/hollie/misterhouse/pull/373) - Added Pushover support.
 * BugFix [#377](https://github.com/hollie/misterhouse/pull/377) - xpl-stat messages generated from MisterHouse contained invalid message type.
+* Enhancement [#376](https://github.com/hollie/misterhouse/pull/376) - Respect end of line comments in CODE definitions contained in mht files.  Allows for using #noloop entries in CODE definitions.
+* Enhancement [#357](https://github.com/hollie/misterhouse/pull/357) - Pulled Weather{Warning} out of weather_chance_of_rain.pl, and created weather_warnings.pl with more features.
 
 Insteon Specific Changes
 
@@ -43,7 +45,7 @@ Insteon Specific Changes
 * Enhancement [#255](https://github.com/hollie/misterhouse/issues/255) - Add SCENE_BUILD tag to read_table_A files.
 * Enhancement [#277](https://github.com/hollie/misterhouse/issues/277) - Improvements to Message Decoder
 * Bugfix [#276](https://github.com/hollie/misterhouse/issues/276) - Reset ALDB scan time on successful scan only.
-* Enhancement [#213](https://github.com/hollie/misterhouse/issues/213) - Add support for Link_to_Interface for I2CS devices
+* Enhancement [#213](https://github.com/hollie/misterhouse/issues/213)[#368](https://github.com/hollie/misterhouse/issues/368) - Add support for Link_to_Interface for I2CS devices
 * Enhancement [#245](https://github.com/hollie/misterhouse/issues/245) - Add support for triggerlinc devices
 * BugFix [#278](https://github.com/hollie/misterhouse/issues/278) [#270](https://github.com/hollie/misterhouse/issues/270) [#281](https://github.com/hollie/misterhouse/issues/281) - Fix bugs with RemoteLinc
 * Enhancement [#267](https://github.com/hollie/misterhouse/issues/267) - Add support for I2CS Thermostats
@@ -58,6 +60,9 @@ Insteon Specific Changes
 * Bugfix [#82](https://github.com/hollie/misterhouse/issues/82) - Detect hangs in Delete Orphans
 * Enhancement [#375](https://github.com/hollie/misterhouse/issues/375) - Add support for use of network PLMs.
 * Bugfix [#380](https://github.com/hollie/misterhouse/issues/380) - Fix possible lockup events for i1 thermostats.
+* Enhancement [#381](https://github.com/hollie/misterhouse/issues/381) - Enable the programming of IntraDevice links on KeyPadLinc.  Enables the follow and off settings necessary to create radio buttons.
+* Bugfix [#371](https://github.com/hollie/misterhouse/issues/371) - Clear Failure List when initiating a Sync/Delete All command.  Stops erroneously displaying error report on subsequent batch actions.
+* Bugfix [#371](https://github.com/hollie/misterhouse/issues/371) - Fix discrepancy in Data3 interpretation which resulted in a number of link already exists warnings.
 
 ***
 
