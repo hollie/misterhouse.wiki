@@ -29,6 +29,7 @@
 * BugFix [#377](https://github.com/hollie/misterhouse/pull/377) - xpl-stat messages generated from MisterHouse contained invalid message type.
 * Enhancement [#376](https://github.com/hollie/misterhouse/pull/376) - Respect end of line comments in CODE definitions contained in mht files.  Allows for using #noloop entries in CODE definitions.
 * Enhancement [#357](https://github.com/hollie/misterhouse/pull/357) - Pulled Weather{Warning} out of weather_chance_of_rain.pl, and created weather_warnings.pl with more features.
+* Enhancement [#326](https://github.com/hollie/misterhouse/pull/326) - Cbus update to support current CGate 
 
 Insteon Specific Changes
 
