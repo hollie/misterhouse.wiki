@@ -2,6 +2,8 @@
 
 ### Upcoming in next release
 
+### Version 3.1 - Released 3/31/2014
+
 * Bugfix [#224](https://github.com/hollie/misterhouse/issues/224) - Allow mixed case city names in WeatherBug module
 * Bugfix [#227](https://github.com/hollie/misterhouse/issues/227) - Remove Weather AWS as it is no longer available
 * Bugfix [#232](https://github.com/hollie/misterhouse/issues/232) - Update version checking to match new version system
