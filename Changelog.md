@@ -2,6 +2,7 @@
 
 ### Upcoming in next release
 * Enhancement [#388](https://github.com/hollie/misterhouse/issues/388) - Completely rewritten PLM data parser.  This should be better at correctly parsing data.
+* Enhancement [#392](https://github.com/hollie/misterhouse/issues/392) - Add support for Insteon Microswitches.
 
 ### Version 3.1 - Released 3/31/2014
 
