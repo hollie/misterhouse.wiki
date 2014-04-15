@@ -1,6 +1,7 @@
 ***
 
 ### Upcoming in next release
+* Enhancement [#388](https://github.com/hollie/misterhouse/issues/388) - Completely rewritten PLM data parser.  This should be better at correctly parsing data.
 
 ### Version 3.1 - Released 3/31/2014
 
