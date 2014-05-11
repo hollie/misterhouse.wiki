@@ -20,3 +20,4 @@ e.g. setting up the iPhone interface
 Web interface
 --------------
 * Modify the existing ia5 web interface with [custom content](ia5 web interface customization).
+* Install the [GD graphics library on OS X](installing the GD library on OS X) to enable automatic button generation.
