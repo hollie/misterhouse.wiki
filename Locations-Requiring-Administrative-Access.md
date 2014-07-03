@@ -30,3 +30,22 @@ Due to its age and management style, there are a number of online resources whic
  * Click Members on the left hand navigation column
  * Locate the specific member
  * Click "Make Organizer"
+
+### Google App Engine
+* Hosts
+ * The Nest authentication page.  (Requires SSL)
+* Authority to Add Administrator
+ * Currently KRKeegan (Will add all other administrators)
+* Instructions
+ * Sign into https://appengine.google.com/
+ * Select the misterhouse-nest project
+ * Under Administration select Permissions
+ * Invite the new user to be an owner.
+
+### Nest API Access
+* Hosts
+ * Allows the Nest module in MisterHouse to interface with the Nest API
+ * Provides access to the authorization and client codes issued to MisterHouse
+* Administrator
+ * The only current administrator is KRKeegan, it is not clear that other administrators can be added.
+ * If need be, a new request could be submitted for API access and the access and client codes on the Google App Engine page could be replaced.
