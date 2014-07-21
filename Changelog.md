@@ -4,6 +4,7 @@
 * Enhancement [#388](https://github.com/hollie/misterhouse/issues/388) - Completely rewritten PLM data parser.  This should be better at correctly parsing data.
 * Enhancement [#392](https://github.com/hollie/misterhouse/issues/392) - Add support for Insteon Microswitches.
 * Enhancement [#403](https://github.com/hollie/misterhouse/pull/403) - Add support for parallel port digital IO.
+* Enhancement [#422](https://github.com/hollie/misterhouse/pull/422) - Add support for the Pushbullet notification service.
 
 ### Version 3.1 - Released 3/31/2014
 
