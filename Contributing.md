@@ -52,7 +52,7 @@ Additionally, if you develop in a Mac or Linux environment, you can install a co
 <path to mh>/bin/githook-perltidy install
 ```
 
-Finally, a script has also been included which will run perltidy on all perl files in the repository.  It is envisioned that this script would be used by an administrator as part of the release procedure.  This command can be run as follows:
+Finally, a script has also been included which will run perltidy on all perl files in the repository.  It is envisioned that this script would be used by an administrator as part of the [release process](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release).  This command can be run as follows:
 ```
 <path to mh>/bin/perltidyall
 ```
