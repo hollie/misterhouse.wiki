@@ -36,6 +36,27 @@ cd {path to misterhouse}
 git pull
 ```
 
+# <a id="perltidy"></a>Using Perltidy to Make Consistent Formatted Code
+
+<a href="http://perltidy.sourceforge.net/">Perltidy</a> is a Perl script which indents and reformats Perl scripts to make them follow a defined format making them easier to read.  In order to use perltidy, you must install the perltidy program.  Installation instructions can be found on the perltidy website.
+
+Developers are NOT required to submit "tidy'd" code, but it is always appreciated.  Also keep in mind that the entire code base will be "tidy'd" before every release.  This could potentially cause the attribution of your contribution to be buried by a formatting commit performed by an administrator.
+
+MisterHouse includes a configuration template located in `bin/.perltidyrc`.  This template defines the formatting style that has been agreed upon by the MisterHouse community.  You can manually run perltidy on a specific file by executing the following command:
+```
+perltidy -pro=<path to mh>/bin/.perltidyrc SomePerlFile.pl
+```
+
+Additionally, if you develop in a Mac or Linux environment, you can install a commit hook in git that will cause perltidy to be run automatically on any file that you commit.  To install this hook use the following command:
+```
+<path to mh>/bin/githook-perltidy install
+```
+
+Finally, a script has also been included which will run perltidy on all perl files in the repository.  It is envisioned that this script would be used by an administrator as part of the release procedure.  This command can be run as follows:
+```
+<path to mh>/bin/perltidyall
+```
+
 # <a id="developer_access"></a>Developing using git
 
 A quick-start guide into using git.
