@@ -28,10 +28,5 @@ This is a volunteer project, no money is collected, raised, or paid for any work
 
 **So please if you see a mistake or you discover a problem/solution that is not documented here, please add it.**
 
-If you want edit permission, please ask for permission through the standard WikiSpaces request form. Approvals are generally granted within minutes.
+If you want edit permission, just create a github account and you can edit the wiki.
 
-To motivate us all, the following is a list of the top contributers to this wiki, see if you can become #1:
-
-[[include component="editors" days="100000000000" imageSize="small" showUsername="true" ]]
-
-[[media type="custom" key="5285"]]
