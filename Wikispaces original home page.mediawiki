@@ -4,7 +4,7 @@ MisterHouse is an open source home automation program. It's fun, it's free, and 
 
 Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceForge - Deprecated)]] - [[http://misterhouse.sourceforge.net/intro.html|Introduction]] - [[http://misterhouse.sourceforge.net/features.html|Features]] - [[https://github.com/hollie/misterhouse/archive/stable.zip|Download]] - [[configuration|Install]] - [[http://misterhouse.sourceforge.net/mh.html|Docs]] - [[http://misterhouse.sourceforge.net/faq.html|FAQ]] - [[http://misterhouse.sourceforge.net/updates.html|Updates]] - [[http://misterhouse.sourceforge.net/examples.html|Examples]] - [[http://misterhouse.sourceforge.net/maillist.html|Mail Lists]] - [[http://misterhouse.sourceforge.net/articles.html|Articles/Links]] - [[Testimonials]]
 
-**Wiki Table of Contents:**
+==Wiki Table of Contents==
 * [[Don't Panic!]] - New users start here!
 * [[Protocols]] - Supported protocols
 * [[interfaces|Interfaces]] - Supported hardware, software, and network interfaces
