@@ -13,7 +13,7 @@ Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceFor
 * [[PerlInfo|Perl Info and Tips]] - You will need to know a little Perl to use MisterHouse
 * [[DiscussionForums]] - Mail lists are another source for help
 * [[Developers]] - Area for MisterHouse developers
-* [[https://github.com/hollie/misterhouse/wiki/Contributing|GitHub Access]] - How to access and use the git repository
+* [Contributing|GitHub Access]] - How to access and use the git repository
 * [[WIP]] - Work in progress, not ready for prime time
 * [[Example Uses|Example Installations]] - Here are some examples of current uses.
 * [[Graphical Elements, buttons, etc...|Graphical Elements]] - a WIP respository for graphical elements, buttons, pictures, etc...
