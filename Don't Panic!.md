@@ -1,4 +1,4 @@
-# No really - Don't Panic!
+## No really - Don't Panic!
 
 MisterHouse is a VERY large home automation program (well more of a framework really).
 
