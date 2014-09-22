@@ -1,4 +1,3 @@
-===Testimonials=== 
 Here is where we brag about how cool we think MisterHouse is. These are randomly selected (i.e. all) snippets of fan mail. We dropped the author names so we didn't have to bother with permission to post ... also gives us the option of making up stuff :) and lots of self-congratulatory back slapping...
 
 11/2006 Fantastic piece of software. I'm very new to home automation using a PC, and have just started with some simple timers and motion sensors.Its so simple to get it to do what I want, Im amazed. Also the mailing list is full of very helpful knowledgeable people, all eager to help a newbie like me.
