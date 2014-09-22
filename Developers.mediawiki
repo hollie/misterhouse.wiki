@@ -1,5 +1,5 @@
 There is a new trend to move the developers documentation to the GitHub Wiki.  Over time some material may be moved from here to the GitHub Wiki.  There is relatively little core development documentation for MisterHouse; what does exist can be found below and on the GitHub wiki:
-[[@https://github.com/hollie/misterhouse/wiki/Developer-documentation|Github Wiki: hollie / misterhouse]]
+[[Developer-documentation|Github Wiki: hollie / misterhouse]]
 
 =Topics for Developers=
 * [[GitHub Access|Github account]] - Info on using GitHub for contributing code
