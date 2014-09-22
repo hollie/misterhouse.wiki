@@ -5,7 +5,7 @@ Phase I is basic live webcam support
 
 Here is the Basic overview (updates @~5 seconds)
 
-![](https://github.com/hollie/misterhouse.wiki/blob/master/images/mh-1-security-Basic.jpg)
+![Basic](images/mh-1-security-Basic.jpg)
 
 and of course a more interesting scripted version These images update at ~#of frames/2 + 3 sec as an estimate (so for 4 cams it's 5 seconds, for 10 it would be 8 seconds and so on )
 [[image:mh-3-security-overview.jpg]]
