@@ -10,4 +10,6 @@ This wiki contains information on configuring and using MisterHouse. Topics incl
 * [[Developer Documentation]]
 * [[Project Governance]]
 
+* [[Wikispaces-original-home-page]]
+
 * [[Changelog]]
