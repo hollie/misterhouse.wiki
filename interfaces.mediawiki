@@ -1,5 +1,4 @@
-[[toc]]
-**MisterHouse can interface with the following**
+MisterHouse can interface with the following
 ===hardware interfaces=== 
 
 * [[1-Wire Examples|1-wire]] sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20 (-PAR))
