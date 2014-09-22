@@ -8,7 +8,7 @@ Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceFor
 * [[Don't Panic!]] - New users start here!
 * [[Protocols]] - Supported protocols
 * [[interfaces|Interfaces]] - Supported hardware, software, and network interfaces
-* [[configuration|Installation / Configuration]] - Installation and Configuration of MisterHouse
+* [[configuration_wks|Installation / Configuration]] - Installation and Configuration of MisterHouse
 * [[HowTo]] - A collection of short articles on a variety of topics
 * [[PerlInfo|Perl Info and Tips]] - You will need to know a little Perl to use MisterHouse
 * [[DiscussionForums]] - Mail lists are another source for help
