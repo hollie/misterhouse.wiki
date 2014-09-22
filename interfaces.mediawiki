@@ -1,4 +1,3 @@
-[[toc]]
 **MisterHouse can interface with the following**
 ===hardware interfaces=== 
 
