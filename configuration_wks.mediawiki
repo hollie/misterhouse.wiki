@@ -2,7 +2,7 @@
 
 To download and install the MisterHouse, follow the instructions on the GitHub project page:
 
-[[@https://github.com/hollie/misterhouse/wiki/Getting-started|MisterHouse @GithHub]]
+[[Getting-started|MisterHouse @GithHub]]
 
 **<span style="font-family: Arial,sans-serif; font-size: 9.5pt; line-height: 1.5;">Do not use an older version or any packaged version of misterhouse from any source other than GitHub.</span>**
 <span style="font-family: Arial,sans-serif; font-size: 9.5pt;">No more code is being submitted to the sourceforge project. All new work has been submitted to GitHub since Dec-2012.</span>
