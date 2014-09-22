@@ -1,0 +1,16 @@
+There is a new trend to move the developers documentation to the GitHub Wiki.  Over time some material may be moved from here to the GitHub Wiki.  There is relatively little core development documentation for MisterHouse; what does exist can be found below and on the GitHub wiki:
+[[@https://github.com/hollie/misterhouse/wiki/Developer-documentation|Github Wiki: hollie / misterhouse]]
+
+=Topics for Developers=
+* [[GitHub Access|Github account]] - Info on using GitHub for contributing code
+* [[https://github.com/hollie/misterhouse/wiki/Maintaining-MisterHouse-Documentation|Maintaining MisterHouse Documentation]] - Overview of the various MH documentation and how it is maintained
+
+ 
+
+* [[NewClasses|New Class Structure]] - Live design / discussion document for new class structure
+* [[Serial device access]] - Adding serial port access devices to Misterhouse (WIP)
+* [[Coding Best Practices]] - Current best practices to use when developing modules
+* [[Insteon Use Cases]] - Description of the various user activities for Insteon mostly commissioning
+
+=Porting Descriptions=
+* [[WindowsPerl5.12|Porting to Windows Activestate Perl 5.12]] - Work log of steps required to port to Perl 5.12 for Windows

@@ -1,0 +1,14 @@
+Protocols:
+
+* 1-wire
+* EIB
+* Insteon: [[http://www.insteon.net/|Insteon.net]] and [[Insteon|Our MH/Insteon wiki page]]
+* Serial (RS232 and Serial USB to RS232/RS485)
+* Universal Powerline Bus ([[UPB|Our MH UPB wiki page]]): http://www.pcslighting.com/upb/overview.html
+* X10 Infrared
+* X10 Powerline
+* [[X10RFX10SecRFXCOM|X10 Radio Frequency (wireless)]]
+* xAP: http://xapautomation.org
+* xPL: http://wiki.xplproject.org.uk
+* [[Z-Wave]]
+* Zigbee

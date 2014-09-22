@@ -1,0 +1,17 @@
+=Ask a friend= 
+
+Well actually several hundreds of other users/developers!
+There are many entry points to the Misterhouse discussion forum, but only one actual forum. See the [[@https://sourceforge.net/mail/?group_id=1365|MisterHouse-Users]] mail list.
+
+Nabble.com hosts a copy of the Misterhouse forum and presents the content in a clean and logical fashion. It promptly displays new postings and permits you to search the forum for the information you need. http://www.nabble.com/MisterHouse-f14392.html
+
+A new and well presented, spam removed, copy of the forum is also available at http://news.gmane.org/thread.php?group=gmane.comp.misc.misterhouse.user
+
+If you search you can often find help on some common topics, but sadly the explanations are sometimes stilted or aimed at experts.
+Perhaps we can extract some of the wisdom into the Twiki.
+
+If you submit a question //please use a sensible title with the subject name//, not yet another just labelled "Please help me".
+
+==IRC== 
+
+We also have an IRC channel for both user and development support - #misterhouse on freenode. See http://freenode.net/faq.shtml for information on freenode.

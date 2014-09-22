@@ -1,0 +1,29 @@
+[[toc]]
+**Food for thought and creativity**
+
+In my wild and wooly browsing I stumbled across some really Good stuff out there that I thought may have the potential to set MH apart from the pack in HA.
+
+==Speech recognition tools/sites== 
+....in addition to sphinx (of course)
+**Simon** - for linux , recognition and training GUI suite (includes other works)
+http://simon-listens.org/
+
+**Julius** seems to be the best core of all (sphinx alternative ?) well documented, a clear API and cross platform ...
+http://julius.sourceforge.jp/en_index.php
+
+-- and a more acedemic site with pointers
+http://htk.eng.cam.ac.uk/
+http://mi.eng.cam.ac.uk/research/dialogue/atk_home
+
+----
+
+==Face Animation== 
+Oh and for a face the best bet I found is R.U.T.H.
+[[RUTH|RUTH and MH]]
+[[http://www.cs.rutgers.edu/%7Evillage/ruth/|http://www.cs.rutgers.edu/~village/ruth/]]
+[[image:ruth.png caption="Meet RUTH from Rutgers"]]
+RUTH 1.0 is now available (on Solaris, Windows and Linux platforms)
+
+The License Agreement reads partially as follows ....
+r//oyalty-free, non-exclusive, non-transferable right to use the Software solely for a Non-Commercial Purpose://
+And includes language about derivative works, as long as they are not 'commercial'. They can be contacted for permission to include it either wholy or in part (or as an optional overlay?)

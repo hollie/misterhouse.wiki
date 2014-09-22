@@ -1,0 +1,25 @@
+Random collection of Misterhouse Graphical elements
+
+
+SEE ALSO [[misterhouse/WebPages|WebPages]]
+
+Home theatre button (unselected)
+[[image:misterhouse/entertain1.gif]]
+
+Home theatre button (selected)
+
+[[image:misterhouse/entertain2.gif]]
+
+Updated phone button (unselected)
+
+[[image:misterhouse/phone1.gif]]
+
+Updated phone button (selected)
+
+[[image:misterhouse/phone2.gif]]
+
+
+W800 at mh startup
+
+
+[[image:screen.JPG width="800" height="449"]]

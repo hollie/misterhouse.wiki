@@ -1,0 +1,14 @@
+=WIP (Work in progess)= 
+= = 
+
+This is the work in progress page and as it name states everything here is just a work in progress. When the work is complete the links will be removed from here and moved into the appropriate topic.
+----
+[[misterhouse/Gaetan Lord document|Gaetan Lord]] Some Document I'm working on
+[[misterhouse/Insteon|Insteon]] - A new home automation protocol and products that uses power line communications.
+[[misterhouse/Z-Wave|Z-Wave]] - A new home automation protocol and products that just use wireless communications.
+[[misterhouse/Floor Plan|Floor Plan]] - A tutorial on how to create a floor plan to use in Misterhouse.
+[[misterhouse/(web)Cameras|(web)Cameras]] - Web Camera integration to the security section of the ia5 interface
+[[misterhouse/External control of MisterHouse|External control]] - Describing ways of controlling/issuing commands to MisterHouse
+[[misterhouse/Raspeberry Pi|Raspeberry Pi]] - Is a low cost linux Debian server using 4 watts of power to run MisterHouse on
+[[misterhouse/WebControl CIA|WebControl CIA ]]- Is a low cost web server based Analog / Digital controller for home projects.
+.
