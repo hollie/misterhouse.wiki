@@ -21,7 +21,7 @@ Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceFor
 
 ----
 
-=Please Contribute to This Wiki= 
+==Please Contribute to This Wiki==
 
 This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. If you use MisterHouse, please consider paying for it by __contributing some of your time to MisterHouse__. We realize that not everyone is capable of writing software code, but nearly everyone is capable of contributing user documentation. 
 
