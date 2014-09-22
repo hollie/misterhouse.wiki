@@ -26,7 +26,7 @@ Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceFor
 
 This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. If you use MisterHouse, please consider paying for it by __contributing some of your time to MisterHouse__. We realize that not everyone is capable of writing software code, but nearly everyone is capable of contributing user documentation. 
 
-**So please if you see a mistake or you discover a problem/solution that is not documented here, please add it.**
+So please if you see a mistake or you discover a problem/solution that is not documented here, please add it.
 
 If you want edit permission, just create a github account and you can edit the wiki.
 
