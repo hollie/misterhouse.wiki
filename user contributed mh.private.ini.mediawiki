@@ -1,0 +1,3 @@
+The following is an automatically generated list of user contributed mh.private.ini files. You can add your file by creating a new wiki page and tagging that page with the **mh.private.ini** tag. The name of the page you create should be descriptive because it is the only thing that appears on this page. Long names are encouraged.
+
+[[include component="pageList" hideInternal="true" tag="mh.private.ini" limit="1000" ]]

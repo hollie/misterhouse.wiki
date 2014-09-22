@@ -1,0 +1,54 @@
+taken from Ron's email on the Misterhouse mailing list:
+
+Build Kernel from source on CentOS 4.2 with latest updates:
+
+Get depedencies:
+
+# yum install rpm-build kernel-devel.i686
+# yum install redhat-rpm-config.noarch ncurses-devel
+
+Check kernel version:
+
+# uname -r
+2.6.9-22.0.2.EL
+
+Get source package:
+
+# cd /house/install
+# wget
+http://ftp.nluug.nl/ftp/pub/os/Linux/distr/CentOS/4.2/updates/SRPMS/kernel-2
+.6.9-22.0.2.EL.src.rpm
+# rpm -Uvh kernel-2.6.9-22.0.2.EL.src.rpm
+
+Build source-code with all the RedHat patches:
+
+# cd /usr/src/redhat/SPECS
+# rpmbuild -bp --target i686 kernel-2.6.spec
+
+Configure kernel:
+
+# cd ../BUILD/kernel-2.6.9/linux-2.6.9
+# ln -s /usr/src/redhat/BUILD/kernel-2.6.9/linux-2.6.9 /usr/src/linux
+# make mrproper
+# cp /boot/config-2.6.9-22.0.2.EL .config
+
+Optional change kernel name:
+# vi Makefile
+EXTRAVERSION = -22.0.2.EL-CUSTOM
+
+Use menuconfig to enable/disable any non-standard modules.. (here you can disable the HID drivers)
+If you don't plan to modify any settings, you can skip this step.
+# make menuconfig
+
+Build kernel and modules:
+
+# make bzImage
+# make modules && make modules_install
+# make install
+# vi /boot/grub/grub.conf
+default=1 -> default=0
+
+Reboot and confirm new kernel is being used
+
+# uname -r
+2.6.9-22.0.2.EL-CUSTOM

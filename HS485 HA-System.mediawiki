@@ -1,0 +1,25 @@
+In Bearbeitung....
+//Under construction... (I hope it's ok if i write the artickel in german and englisch, i will write 1st in german and translate it then to englisch)//
+//**Please feel free to contact me if i make too much mistakes in the englisch text...**//
+
+Hier entsteht eine Beschreibung zur Steuerung des HS485 Systems mit misterhouse von: [[http://shop.elv.de/output/controller.aspx?cid=74&detail=1&detail2=42|ELV]]
+//Here i create a description to connect the HS485 HA-System from [[http://shop.elv.de/output/controller.aspx?cid=74&detail=1&detail2=42|ELV]] with misterhouse.//
+
+
+Das HS485-System ist ein drahtgebundenes, auf dem RS485 Standard basierendes System zur Gebäudeautomatisierung.
+Vorteil des Systems ist, das die Steuerung auch ohne laufenden rechner möglich ist, da ähnlich wie bei EIB die verknüpfungen in den Modulen netzausfallsicher gespeichert werden.
+
+//The HS485 is a wired system based on the RS485 standard for HA. Advantage of the system is that you could control your House even when your PC isn't running.// //According the EIB-Bus the configuration is stored into the modules.//
+
+z.zt. bekommt man folgende Komponenten / //actually the following modules are available ://
+* Zweikanal-Schaltmodul HS485 S / //two channel appliance modul//
+* Rollladen-Schaltmodul HS485 RS / //shutter and blinder modul//
+* Dimmermodul HS485 D / //Dimmer modul for Lights//
+* 4-fach I/O-Unterputz-Modul HS485IO4UP / //4-Channel I/O modul for hidden mounting (behind wall switches)//
+* Luxsensor HS485 LX1 / //Light-sensor//
+* Temperatur-/Feuchte-Sensor JCU 10 TFS / //Temperature and Humidity sensor//
+* Multi-IO-Modul HS485 IO 127 12xDigital-Eingang 7x Relais-Ausgang
+
+Zur Anbindung an den PC wird das [[http://shop.elv.de/output/controller.aspx?cid=74&detail=10&detail2=8988|HS485PCI-Interface]] benötigt. Zusätzlich werden zwei Perl-Scripte benötigt die in das Verzeichniss /lib/ von misterhouse kopiert werden müssen.
+//to connect with misterhouse you need the// [[http://shop.elv.de/output/controller.aspx?cid=74&detail=10&detail2=8988|HS485PCI-Interface]]. //Additionaly you need two Perl-scripts you have to copy into the /lib/ directory of misterhouse.//
+[[file:HS485PCI.pm]] und [[file:HS485_Item.pm]]

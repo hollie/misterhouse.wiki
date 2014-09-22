@@ -1,0 +1,33 @@
+[[toc]]
+If you have not discovered already, there are two main sources of configuration options inside MisterHouse:
+* <span style="line-height: 1.5;">[[PrivateIni|mh.private.ini]] - This file generally contains global settings, generally not device specific settings</span>
+* <span style="line-height: 1.5;">[[MhtFile|mht files]] - These contain device definitions and links</span>
+=Insteon mh.private.ini Settings= 
+
+A detailed discussion of the mh.private.ini file can be found at [[PrivateIni|Private Ini]]. The only Insteon required entries in the mh.private.ini file are those that define the configuration of your Insteon PLM. These settings are discussed in detail in [[InsteonPLM]], but generally the setting looks something like:
+
+[[code]]
+Insteon_PLM_serial_port=/dev/ttyS4
+[[code]]
+
+Marc Merlin also provided a full sample mh.private.ini file that he uses, this has long served as the standard example [[Marcs mh.private.ini File with Basic Insteon Settings|Marc's mh.private.ini file]]. You can also see a list of other [[user contributed mh.private.ini|user contributed mh.private.ini files]].
+
+=Insteon mht File= 
+
+MHT files are a user friendly way of defining devices, a detailed description of what an mht file is can be found at [[MhtFile|MHT files]]. You can have as many *.mht files as you like. The convention is to name the insteon definition file insteon.mht.<span style="background-color: #ffffff; line-height: 1.5;"> There are a few examples that use items.mht as well. MH will load all .mht files it finds in the code directory so some users find it easier to maintain Insteon settings in a separate file. </span><span style="line-height: 1.5;">Keep in mind two things:</span>
+
+* MHT files are read in alphabetical order. So if you use multiple files, be sure that they order the files are read in will result in good code.
+* All MHT files need to be stored in your code directory (misterhouse/code or equivalent).
+
+The only **required** Insteon definition in an mht file is as follows:
+[[code]]
+INSTEON_PLM,   PLM
+[[code]]
+
+=Start up MisterHouse for the First Time= 
+
+Before spending any time adding devices to MisterHouse, you want to make sure that the most basic form of MisterHouse can run.
+
+<span style="background-color: #ffffff;">By now, you'll want to make sure insteon debugging is enabled in mh.private.ini, run </span>//<span style="background-color: #ffffff;">tail -f /var/local/src/misterhouse/data/logs/print.log </span>//<span style="background-color: #ffffff;">or equivalent, restart mh, and watch the logs to make sure you are not getting any errors.</span>
+
+<span style="background-color: #ffffff;">If all of this goes well, you next want to start [[Insteon Link to Interface|defining the Insteon devices and linking them to the interface]].</span>

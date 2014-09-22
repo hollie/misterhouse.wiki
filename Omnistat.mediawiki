@@ -1,0 +1,13 @@
+Full set of documentation for all HAI devices can be found at
+http://www.worthingtonsolutions.com/Manuals/HAI/
+
+Serial Protocol:
+[[file:Omnistat%20Serial%20Protocol%20r4-98C.pdf]]
+
+Wiring of the serial cable:
+[[file:ThermostatCommCables.pdf]]
+
+RC-80 configuration guide:
+[[file:RC-80 Install.pdf]]
+
+See also: [[hai_stats|Web based control of HAI Omnistats]]

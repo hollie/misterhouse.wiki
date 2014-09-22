@@ -1,0 +1,9 @@
+* Davis Weather Master II Weather Stations
+* iButton weather station (via OWW daemon)
+* Oregon Scientific
+** WX200
+** WM918
+** WMR-918
+** WMR-968
+* Radio Shack Accuweather weather stations
+** Radio Shack Accuweather weather stations

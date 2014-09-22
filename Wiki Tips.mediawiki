@@ -1,0 +1,18 @@
+**Wiki Tips**
+[[toc]]
+Miscellaneous Tips for wiki formatting and features
+
+Full list of wiki syntax [[help:Wikitext]]
+
+==[[#Add a Table Of Contents]]Table of Contents.== 
+This will show a table with all your Headings. headings will show indented as a function of their level
+[[code]]
+[[toc]]
+
+[[code]]
+
+
+===[[#Add an Anchor]]Add an anchor into your text=== 
+[[code]]
+[[#Page Anchor]] Some Text
+[[code]]

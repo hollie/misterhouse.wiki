@@ -1,0 +1,73 @@
+=Using a Philips Pronto Remote (with ProntoScipt support) to Control Misterhouse= 
+
+There are some very good remote controls availible from Philips which have WiFi and a Script Language built in. I use that as main Interface to controll my Misterhouse devices.
+
+I tested the code with the [[http://www.pronto.philips.com/index.cfm?id=1457|Philips Pronto TSU 9400]] but there are some more devices supporting (TSU 9600, TSU 9800, ..)
+
+The logic how it works:
+
+- Philips Pronto Remote running a Prontoscript to Send Commands to Misterhouse as XML formated (to mhxml_server.pl from user contirbuted code)
+- mhxml_server.pl get the command and executes the requested actions and send if requested information formated as xml back
+- The remotes get the data sent back and shows it on the display or changes Icon Status on the remote
+
+To get it work (Server Side):
+* Copy mhxml_server.pl from user contributed code directory to your misterhouse code directory
+* Add the mhxml server definitions to your mh.private.ini file:
+** server_xml_port=8899
+** server_xml_datatype=raw
+* restart your Misterhouse
+* Now you could test if the XML Server works by sending a xml to the socket with cat /tmp/xmldata.xml |netcat 10.10.10.1 8899
+
+The format of the supported XML Command files is a follows:
+[[code]]
+<MisterhouseXML>
+  <Action>
+    <Type>set</Type>
+    <Item>$Stehlampe</Item>
+    <Value>ON</Value>
+  </Action>
+</MisterhouseXML>
+
+[[code]]
+The format of the data sent back from the MHXML server is:
+[[code]]
+<MisterhouseXML>
+  <Response>
+    <Item>$Stehlampe</Item>
+    <Value>ON</Value>
+  </Response>
+</MisterhouseXML>
+
+[[code]]
+
+On the Client Side (Philips Pronto Remote) there are some steps required as well:
+
+* Open you Pronto Configuration in Pronto Edit Professional 2
+* Download the Sample Pronto Configuration file from: [[http://www.microcheese.de/download/HomeRemote-01-03-09.xcf|HERE]]
+* Copy a "Activity" from to your Own Remote Control Configuration e.g. ("Heimsteuerung")
+* Go to the "Page" with the name "PARAMETERS" and add your Misterhouse IP and Port
+* You could add actions to your Buttons by adding an "Script Action" e.g. "mythRemoteButton("set", "Rollo_WZ_RolloFenster", "up");"
+* To have it working, you shold have configured the WiFi module on your Pronto to have access to your network.
+* Download the configuration to your Pronto and cross fingers :-)
+
+The ProntoScript is not yet perfect, I still working on the interface to get information back from Misterhouse, but the main functiallity if working like a charm. I have it in use since about 4 month without any issues.
+
+Have Fun
+Ernst
+--------------------------------------
+I tried to run the mrxml server and got this response. Is this for Linux as i am running PC so maybe that is problem
+<span style="font-family: Verdana;">01/07/10 06:52:35 AM: Can't locate XML/Simple.pm in @INC (@INC contains: ./../code/common C:\mrhouse\mh\bin/../lib C:\mrhouse\mh\bin/../lib/site . CODE(0x28cbdb4) C:\Users\ttowle1\AppData\Local\Temp\par-ttowle1\cache-d7b1785321170457b93c76ff4b559b20ecf8047a\inc\lib C:\Users\ttowle1\AppData\Local\Temp\par-ttowle1\cache-d7b1785321170457b93c76ff4b559b20ecf8047a\inc CODE(0x267072c) CODE(0x2670918) C:\mrhouse\mh\bin/../lib/site_win58) at (eval 1172090) line 2743.</span>
+<span style="color: black; font-family: Verdana;">BEGIN failed--compilation aborted at (eval 1172090) line 2743. </span>
+<span style="color: black; font-family: Verdana;">Line 2738:<span style="mso-spacerun: yes;"> </span>#<span style="mso-tab-count: 1;"> </span><Item>$Stehlampe</Item> </span>
+<span style="color: black; font-family: Verdana;">Line 2739:<span style="mso-spacerun: yes;"> </span>#<span style="mso-tab-count: 1;"> </span><Value>ON</Value> </span>
+<span style="color: black; font-family: Verdana;">Line 2740:<span style="mso-spacerun: yes;"> </span>#<span style="mso-spacerun: yes;"> </span></Response>  </span>
+<span style="color: black; font-family: Verdana;">Line 2741:<span style="mso-spacerun: yes;"> </span>#<span style="mso-spacerun: yes;"> </span></MisterhouseXML> </span>
+<span style="color: black; font-family: Verdana;">Line 2742:<span style="mso-spacerun: yes;"> </span> </span>
+<span style="color: black; font-family: Verdana;">Line 2743:<span style="mso-spacerun: yes;"> </span>use XML::Simple; </span>
+<span style="color: black; font-family: Verdana;">Line 2744:<span style="mso-spacerun: yes;"> </span>use Data::Dumper; </span>
+<span style="color: black; font-family: Verdana;">Line 2745:<span style="mso-spacerun: yes;"> </span>use strict; </span>
+<span style="color: black; font-family: Verdana;">Line 2746:<span style="mso-spacerun: yes;"> </span>use utf8; </span>
+<span style="color: black; font-family: Verdana;">Line 2747:<span style="mso-spacerun: yes;"> </span>use DBI; </span>
+<span style="color: black; font-family: Verdana;">Line 2748:<span style="mso-spacerun: yes;">
+
+any ideas would be helpful. I am trying to access this file with Flex program </span> </span>

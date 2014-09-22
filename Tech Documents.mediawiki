@@ -1,0 +1,11 @@
+=Various Technical Documents, Specifications and Troubleshooting= 
+* ===[[misterhouse/Audrey|Audrey]]=== 
+* ===[[misterhouse/Omnistat|Omnistat]]=== 
+* ===[[misterhouse/One Wire - iButton|One Wire - iButtons]]=== 
+* **[[http://www.shuttle.eu/fileadmin/resources/download/docs/spec/barebones/X50V2_Barebone_e.pdf|X50v2 Shuttle Touchscreen ]]**
+* ===[[misterhouse/X10|X10]]=== 
+=Insteon= 
+* [[@https://www.insteon.com/pdf/insteondetails.pdf|Insteon Details]]
+* [[@http://www.smarthome.com/manuals/2412sdevguide.pdf|Insteon Modem Developers Guide]]
+* [[@http://rs.cs.iastate.edu/smarthome/documents/Manuals%20and%20Tutorials/Insteon/INSTEON_Developers_Guide_20051014a.pdf|Insteon Developer's Guide]]
+* [[@http://www.madreporite.com/insteon/commands.htm|Jonathan Dale's Collection of Insteon Commands]]

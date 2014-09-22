@@ -1,0 +1,73 @@
+=//**Misterhouse Z-Wave Support page**//= 
+
+This is just a filler for right now but work has begun on adding Z-Wave support to Mr. House.
+
+(from Marc, Insteon mh user who gathered UPB and Zwave support data)
+From what I read on the mh list, and people I talked to, Zwave support may be a bit more complete than this page suggests, it may even support two way operation (hopefully someone will update this page to say more).
+If you are trying to pick between multiple HA solutions, you'll definitely want to read the [[Insteon#insteon_x10_zwave_upb|Insteon vs X10 vs Zwave vs UPB]] page for more details on how Zwave differs from the other options, and decide if it's right for you. For one, be careful when buying devices as all may not be compatible for two way operations (as in flipping a switch locally being reported to mh for status updating and local processing). My understanding is that the cheaper Zwave devices (intermatic) may lack that support, making a full 2 way Zwave setup more pricing than a similar Insteon installation. Zwave may still be preferable for your setup though since it does not suffer from powerline noise issues, see the comparison page linked above for more details.
+**If you don't have a neutral (white) wire in your switch boxes, you must use Zwave** as neither UPB nor Insteon will work for you unless you have an electrician bring neutral to all the switch boxes you'll be automating (see page above for details).
+(please fix/improve this comment if you have more info)
+(end of from Marc)
+
+[[http://www.leviton.com/OA_HTML/ibeCCtpSctDspRte.jsp?section=22201&minisite=10024|Leviton]] - Vizia RF Documentation
+[[http://en.wikipedia.org/wiki/Z-Wave|Z-Wave]] - Wikipedia entry for general Z-Wave information
+
+**Do not attempt these steps at this time!!!**
+
+----
+To configure and use Z-Wave just follow these directions:
+
+Add the following to your ~mh/bin/mh.private.ini file:
+
+[[code]]
+# -[ Z-Wave ]-----------------------------
+ZWave_Interface_RZC0P_serial_port = /dev/ttyS0
+ZWave_Interface_RZC0P_baudrate = 9600
+
+[[code]]
+
+Example entry in //~mh/code/items.mht//:
+[[code]]
+Format = A
+# -*- mode: perl-mode; -*-
+#
+# See mh/lib/read_table_A.pl  for definition of Format=A items
+#
+
+# Type          Address   Name          Groups  Other Info
+ZWAVE_LIGHT,    1,        ZCR_Lamp,     ZWAVE,
+ZWAVE_APPLIANCE 2,        ZCR_CF_Lamp,  ZWAVE,
+
+[[code]]
+
+In your user code directory also create //~mh/code/zwave.pl//:
+[[code format="perl"]]
+     # Category=Zwave
+     #@ Z-Wave interface user code
+
+     # Example use, turn the patio lamp at 10 minutes before sun set
+     if(time_now("$Time_Sunset-0:10")) {
+         $ZCR_Lamp->set("ON");
+     }
+
+     # Example use, turn the patio lamp off at midnight
+     if(time_now "12:00 AM") {
+         $ZCR_Lamp->set("OFF");
+     }
+
+[[code]]
+
+Files you'll need to download from the [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/|Misterhouse SVN Trunk]]:
+* [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/read_table_A.pl|read_table_A.pl]]
+* [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/ZWave_Item.pm|ZWave_Item.pm]]
+* [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/ZWave_Interface_RZC0P.pm|ZWave_Interface_RZC0P.pm]]
+* [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/|button.pl]]
+* [[https://misterhouse.svn.sourceforge.net/svnroot/misterhouse/trunk/lib/|list_buttons.pl]]
+
+The file //button.pl// needs to be placed in //~mh/bin/// and the file //list_buttons.pl// needs to be placed in //~mh/web/ia5/lights/// . The rest of the files need to be placed in you //~mh/lib/// directory possibly replacing existing files. I recommend backing up any originals before replacing them to make it easy to restore your previously working Mr. House. Once all the files have been edited and installed you'll need to restart Mr. House to begin using the Z-Wave code.
+
+More updates to follow.
+----
+=Special Thanks= 
+
+Special thanks goes out to Jason Sharpee for finding the Vizia (Z-Wave) information on the Leviton site. And to Dave Houston for the general Z-Wave information from Wikipedia. And to David Satterfield for his code to support Z-Wave and it's modules.

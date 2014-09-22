@@ -1,0 +1,3 @@
+GUI for the slimserver software from slimdevices.com can be controled with [[http://24.5.108.124:8080/bin/browse.pl?/code/common/mp3_slimserver.pl|mp3_slimserver.pl]]
+Although the squeezebox is a great device, the software will control your music library locally.
+[[image:Easton_House.05.JPG]]

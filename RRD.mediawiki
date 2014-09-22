@@ -1,0 +1,4 @@
+=RRDTool= 
+RRDTool is an external program needed to generate the graphs for weather data.
+The current website is http://oss.oetiker.ch/rrdtool/download.en.html
+And the authors main page is at http://tobi.oetiker.ch/

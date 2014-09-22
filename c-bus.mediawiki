@@ -1,0 +1,4 @@
+===Clipsal C-Bus interface===
+Misterhouse supports the C-Bus interface produced by [[http://www.clipsal.com.au|Clipsal]].
+For a brief introduction to C-Bus see [[http://www.cbus-enabled.com/what-cbus.htm|here]].
+

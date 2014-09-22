@@ -1,0 +1,7 @@
+
+This wiki page describes the higher level device control classes involved in Lighting (and other) automated control. The objects in that make up this system are: Base_Item, Light_Item, Motion_Item, Door_Item, Photocell_Item, Light_Restriction, Presence_Monitor, Occupancy_Monitor.
+
+Features:
+- Abstract and share user functionality from specific device control (supports X10, UPB, RS232, JDS Stargate DIO, Hardwired devices)
+- Consitent device interface
+- Turning on lights depending on occupancy

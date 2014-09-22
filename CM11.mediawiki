@@ -1,0 +1,7 @@
+==Erasing CM11 macros==
+
+I had leftover macros downloaded to my cm11a - misterhouse doesn't do downloads, it's all computer based. Problem was, my windows computer is gone, I'm on linux, so how to clear out the old stuff?
+heyu2 - a linux program to program the interface: http://heyu.tanj.com/heyu2/
+
+Installed it, stopped misterhouse and ran "heyu2 erase"
+It does a lot more, but that's all I needed. Might be interesting to play with if you want to program macros that the computer never sees, but keep in mind when you run that it starts a process, do a 'heyu2 stop' before starting misterhouse back up.

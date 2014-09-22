@@ -1,0 +1,2 @@
+Simple Search page for easy access from an Audrey. (I know, not very HA, but helps with the general feel)
+[[image:Easton_House.06.png]]

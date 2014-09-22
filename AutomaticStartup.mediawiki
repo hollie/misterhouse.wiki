@@ -1,0 +1,1 @@
+[[AutomaticStartup-INITTAB method]] -- Allows MisterHouse to automatically restart in the event of failure (ie: bad code)

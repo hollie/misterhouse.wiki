@@ -1,0 +1,42 @@
+Mr House can be run successfully using DJB's daemontools (http://cr.yp.to/daemontools.html).  The following is an example /service/mh/run script that also implements [[WatchDog]] functionality.  The "reload misterhouse" functionality works and it runs mh as a non root user.
+
+[[code format="bash"]]
+#!/bin/sh
+# this is /service/mh/run
+ 
+WATCHDOG=/usr/local/mh/data/watchdog
+touch ${WATCHDOG}
+exec 2>&1
+ 
+MHBIN=/usr/local/mh/mh/bin
+export mh_parms=/usr/local/mh/mh.private.ini
+ 
+echo
+echo Creating startup file
+touch ${MHBIN}/mh.startup
+ 
+# Avoid a memory leak problem in Red Hat 8
+export LANG=C
+ 
+echo Running mh
+exec setuidgid x10 perl ${MHBIN}/mh "$@"
+rc=$?
+echo mh rc=$rc
+
+# rc==1 means that a user requested that mh shut down
+if [ $rc = 1 ]; then
+  echo mh exited normally
+  touch down
+  exit
+fi
+ 
+# if the mh.startup file still exists, then misterhouse didn't
+# start correctly
+if [ -f mh.startup ]; then
+  echo mh failed on startup ... will not restart
+  touch down
+  exit
+fi
+ 
+date >> $MHBIN/mh_restart.log
+[[code]]

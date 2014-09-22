@@ -1,0 +1,13 @@
+=External control of MisterHouse= 
+
+----
+Misterhouse (MH) provides multiple ways to remotely access it. Of course there is the web interface and TK but MH also allows to telnet access to commands (describe here the way to setup MH for telnet access and how the commands work).
+
+==Telnet access== 
+
+----
+
+
+==CLI== 
+
+----

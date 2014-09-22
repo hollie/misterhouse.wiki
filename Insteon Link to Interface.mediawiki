@@ -1,0 +1,59 @@
+[[toc]]
+Adding an Insteon device to MisterHouse is two step process. First, MisterHouse needs to be informed about the existence of the device. Second, we need to link the device to the interface, so that MisterHouse is informed of any changes to the device and so that MisterHouse can program the device.
+
+<span style="line-height: 1.5;">Marc's insteon.mht file has long served as the primary example for new users, see [[Marcs insteon.mht - The Historical Example|Marc's insteon.mht file]]. See a list of other[[User contributed insteon.mht| user contributed insteon.mht files]].</span>
+
+<span style="line-height: 1.5;">You may also find a list of Insteon device definitions in [[Insteon Devices - Quirks and Hints|Insteon Devices]].</span>
+
+==Defining the Device in MisterHouse== 
+Defining a device is relatively simple, but getting this right is fundamental to correctly linking devices using MH. You want to define your devices in the same MHT file you created for the [[InsteonPLM|PLM]]. You also want to make sure that the PLM definition is above any other Insteon device definitions.
+
+The format for specifying an Insteon devices is:
+[[code]]
+<<DEVICE_TYPE>>, <<Address>>, <<Name>>, <<Groups>> #Comments
+[[code]]
+<span style="line-height: 1.5;">Each item is separated by a comma. People generally use tabs to try and keep the file easy to read. You can find a list of Device_Types on the </span>[[Insteon Devices - Quirks and Hints|Insteon Devices]] page. The address is the 6 digit hexadecimal number you wrote down while installing the physical device with the addition of periods between each group of two numbers. The name is anything you want it to be, likely something descriptive of the device's location and load that it controls. A group is a logical collection of devices, such as Living_Room.
+
+You **cannot include dashes** in either the name or group use underscores instead. <span style="line-height: 1.5;">More than one group may be specified by separating them with a pipe | character. </span>
+
+<span style="line-height: 1.5;">Anything on a line after a hash # character will be ignored. Most people add comments after the end of their device line. Marc Merlin recommends, and many of us agree, that you write the various revision numbers and manufacturing dates in the comments section that you collected while [[Insteon Installing Devices|Installing the Physical Devices]]. It is also recommended that you write down the circuit number, so your entry should look something like:</span>
+
+[[code]]
+INSTEON_SWITCHLINC, 01.08.27, living_accent_light, All_Lights|Downstairs # 2477D Rev 6.5 1406 Cir 7
+[[code]]
+===Defining Multigroup Devices=== 
+
+A multigroup device, is a device that has more than one controller or responder object. Some examples include, KeyPadLincs (6 or 8 buttons), FanLincs (Light and Fan), RemoteLincs (4 or 8 button), and Thermostats (Heat, Cool, Humidity).
+
+<span style="line-height: 1.5;">Group numbers are used to distinguish between the various objects on a device. The group number is a two digit hexadecimal number and is zero padded so groups 01-F4 are available. Group numbers are appended to the device_id follow a colon. Group 01 is always the root object of a device and all devices have a group 01 object. Therefore, when defining a device using the </span>definition<span style="line-height: 1.5;"> above, a group 01 object is implicit, you do not need to include it but you can. The above definition could be also written as:</span>
+
+[[code]]
+INSTEON_SWITCHLINC, 01.08.27:01, living_accent_light, All_Lights|Downstairs # 2477D Rev 6.5 1406 Cir 7
+[[code]]
+<span style="line-height: 1.5;">For devices with multiple buttons like the KeypadLinc, each of the non-root buttons needs to include its group number if you are going to define it in MisterHouse. For example:</span>
+[[code]]
+INSTEON_KEYPADLINC, 01.08.27:03, hall_kpl_a, All_Lights|Downstairs
+INSTEON_KEYPADLINC, 01.08.27:04, hall_kpl_b, All_Lights|Downstairs
+[[code]]
+Note the use of ":03" to indicate that this is the A button of a 6 button KeypadLinc. Or ":04" to indicate the B button of a 6 button KeypadLinc. Also note, that each sub-group device needs to have a unique name.
+
+==Restart or Start MisterHouse== 
+
+Once all of your devices have been defined, fire up MisterHouse and see if you have any errors. __It is important to note, that any time you make changes to an MHT file, you need to restart MisterHouse in order for the changes to take effect.__
+
+Once restarted, you should check to make sure all of the devices you defined appear in MisterHouse. You can do this by going to the web interface "MrHouse Home -> Browse Categories -> Insteon" and look for the devices you defined. If you don't see a device, go and check if it is properly defined in the MHT file.
+= = 
+=Link the Device to Interface= 
+
+As soon as you add a device to MisterHouse, you need to link it to the interface, <span style="line-height: 1.5;">so that MisterHouse can track the state of the device. </span>
+
+<span style="line-height: 1.5;">You need to perform the **link to interface** step on each device that you add to MisterHouse. Due to the nature of i2cs the link to interface procedure needs to be done __**before**__ anything else. Until this step is peformed, MH will not be able to communicate with the device at all. </span>Only root objects need to or can be linked. A root object, is the base object the 01 group of a mutltigroup device. The KeyPadLinc for example, only the 01 object needs to be linked.
+
+To perform the **link to interface** step, go to MrHouse Home -> Setup MrHouse -> Browse Categories -> Insteon. Then do the following:
+# <span style="line-height: 1.5;">In the PLM menu, select "Scan all Changed Link Tables" this is required for mh to learn about all your devices and be able to link to them via the web (next step). This step is time consuming, look at the print.log tail and wait for it to complete (you will receive a clear message when this completes). If you installed multiple devices at once, you only need to run this once for all devices before proceeding to the next step. Don't worry if some devices are reported as having problems, these are likely just i2cs devices.</span>
+# <span style="line-height: 1.5;">Find each of your newly added devices and select 'link to interface' for each device. Check your print.log for errors. You will receive a confirmation for each device when this is complete.</span>
+
+Now check and see if this worked. Go to Lights Appliances -> <<Group Name for your Device>> in the web portal. You should see a list of devices. Go and manually change the state of a device. Refresh the
+Lights Appliances -> <<Group Name for your Device>> webpage. You should now see the correct state of your device. You can also check your print.log for some activity. Repeat this for all devices to confirm that the devices were correctly linked.
+
+= = 

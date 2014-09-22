@@ -1,0 +1,25 @@
+==X10 Articles== 
+* [[x10 dimming|X10 Dimming in Misterhouse]]
+* X10 Electrical Signals and Best Practices 
+** [[X10 Signal Path Design]]
+** [[X10 Phase Coupler Homebuilt|X10 Signal Phase Coupling]]
+** [[X10 Signal Suckers|X10 Signal "Suckers", Noise generators, filters.]]
+** [[X10Reliability|X10 Reliability]]
+* [[X10 Homebuilt signal analyzer|X10 Home Build Line Protocol Analyzer]]
+X10 Protocol Reference.
+* [[http://en.wikipedia.org/wiki/INSTEON|X10 (en.wikipedia.org)]]
+==[[Insteon]] (Powerline and RF signalling technology)== 
+* [[http://en.wikipedia.org/wiki/INSTEON|Insteon (en.wikipedia.org)]]
+* [[Insteon|Using Insteon In Misterhouse (Local wiki)]]
+
+==[[UPB]]== 
+* [[UPB|Using UPB In Misterhouse]]
+
+==Z-Wave (RF signalling using wireless mesh)== 
+* [[http://en.wikipedia.org/wiki/Z-Wave|Z-Wave (en.wikipedia.org)]]
+* [[http://www.z-wavealliance.org/modules/start/|Z-Wave Alliance (z-wavealliance.org)]]
+* [[http://www.z-wavealliance.org/modules/Benefits/|Z-Wave Benefits (z-wavealliance.org)]]
+
+Z-Wave is not yet supported on both Linux and Windows platforms by Misterhouse .
+
+==ZigBee== 

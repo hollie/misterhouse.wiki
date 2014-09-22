@@ -1,0 +1,11 @@
+Ideas for the content in these pages are any information that could be useful in making a decision to purchase an item to add to your MH setup.
+
+This information could be:
+Addtional items needed to get it working (cables, adapters, etc...)
+Which module is needed (Weather_wmr968.pm...)
+Tips for smoother integration into your system (set baud rate to 9600,8,N,1)
+Anything else that would help someone...
+
+
+* [[Comparisons...HVAC|HVAC]] - Home Thermostats (RCS, HAI...)
+* [[Comparisons...Weather Stations|Weather Stations]] - Collect weather information from your home (Davis, Oregon Scientific...)

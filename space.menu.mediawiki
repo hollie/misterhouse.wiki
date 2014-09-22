@@ -1,0 +1,18 @@
+[[@http://misterhouse.net|Misterhouse.net]]
+
+[[Interfaces]]
+[[Protocols]]
+----
+
+[[Configuration|Installation / Configuration]]
+[[HowTo|How To]]
+----
+[[https://github.com/hollie/misterhouse|Github repo]]
+[[https://github.com/hollie/misterhouse/archive/stable.zip|Download]]
+[[https://github.com/hollie/misterhouse/wiki|Contribute]]
+----
+
+[[Tech Documents]]
+[[Hardware vs Options]]
+
+[[Wiki Tips]]

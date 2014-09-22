@@ -1,0 +1,48 @@
+==Web based control of HAI Omnistats== 
+This page describes the work from several misterhouse users to build a web interface for their HAI thermostats (the old kind that sells for less than $100 online: RC-80, RC-90, and so forth). There is now also support for the newer Omnistat2 thermostats.
+
+===Credits:=== 
+Kent Noonan: Wrote the original code for the Omnistats.
+Joel Davidson: Got Kent's code working. Helped me understand it, and worked me through some of my errors.
+Marc MERLIN: improved on everyone else's code, rebuilt the caching infrastructure, greatly lowered the blocking sleeps in the code and made sure everything worked with one or multiple thermostats.
+
+**What's available**:
+# Monitor and control the stats via a web interface
+# Display and set user programming schedule via web interface
+
+===Screen shot:=== 
+This is what the page looks like when you first open it. If you want to change one or more values you select what you want to change and then hit the "Send to stat" button. You can change several options at one time.
+Note: the new interface doesn't quite look like this because it's not hardcoded to work for one or more thermostats, but you get the idea -- merlin
+
+[[image:thermostat.jpg]]
+
+===Installation instructions:=== 
+See code/support/hai-omnistat/INSTALL in a freshly checked out misterhouse tree from subversion.
+Relevant files for the new HAI code are:
+
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/INSTALL (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web/README (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web/index.html (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web/menu.html (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web/omnistat_sched_web.pl (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/hai_web/omnistat_setup_web.pl (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> code/support/hai-omnistat/omnistat.pl (new)</span>
+<span style="font-family: 'Courier New',Courier,monospace;"> lib/Omnistat.pm (updated)</span>
+
+You'll want to read <span style="font-family: Arial,Helvetica,sans-serif;">code/support/hai-omnistat/INSTALL and follow the instructions.</span>
+
+===Example uses:=== 
+Controlling your thermostat is an obvious use, but the temperature and zone on/off data also allows for nice graphs. See [[http://marc.merlins.org/perso/homeha/2009-12.html#Temperature-monitoring-and-graphing-with-1wire-devices_-digitemp_-misterhouse_-and-cacti|Temperature and HVAC activation graphing with misterhouse and cacti]] from Marc MERLIN.
+
+===Hardware notes:=== 
+Your setup can use two or more Omnistats. They connect to the MH server via cat5 wires (although you only really need 3 wires). The Omnistats are addressable, which means it's possible to control more than one through a single serial port (you just wire them in parallel on the same serial cable). See the hardware docs on the [[Omnistat]] page
+
+
+===Continued (Pete F):=== 
+Will make a nice Graphical page with interactive graphics like so... and image map the buttons as much as possible (so far)
+This would not be too hard to add now -- merlin
+
+|| [[image:rcxx.gif align="center" caption="Omnistat HVAC Graphic"]] ||
+||   ||

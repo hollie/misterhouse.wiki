@@ -1,0 +1,7 @@
+**CME's Weather centre:**
+I built these graphics to give me a quick outlook on the local weather. All the data to create this comes from get_weather and is parsed into the necessary variables for temp, pressure, wind, rain, and the hi and low temp data is tracked, but not plotted. Need help getting the plotting part going.
+[[image:Easton_House.16.JPG]]
+
+These pages also hold all the weather maps I need for North America and around the globe.
+
+[[image:Easton_House.17.JPG]]

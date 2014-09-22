@@ -1,0 +1,10 @@
+**WebControl CIA**
+
+[[image:misterhouse/netdev.gif]]
+
+This is a low cost device to get the temperature , using 1 wire and humidity readings as well as digital and analog I/O controlled thru a web interface. Great for a home brew security system , garage door monitor or Furnace room smoke , heat gas detection device .
+
+Further information is here [[http://www.cainetworks.com/products/webcontrol/webcontrol-faq.html|WebControl CIA ]].
+
+
+[[image:webcontrol.JPG width="800" height="523"]]

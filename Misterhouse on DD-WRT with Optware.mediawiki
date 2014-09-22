@@ -1,0 +1,192 @@
+**Misterhouse on DD-WRT with Optware**
+
+__**Basics**__
+<span style="font-size: 110%;">Hardware: Asus R**T**-N16 with attached USB HDD</span>
+<span style="font-size: 110%;">DD-WRT DD-WRT v24-sp2 (01/10/12) kingkong - build 18050M </span>
+<span style="font-size: 110%;"> Kernel for this build is 2.6.24.111</span>
+<span style="font-size: 110%;"> I had chosen the kingkong build as it included Samba 3.0 and a Mini-DLNA server</span>
+<span style="font-size: 110%;">Optware OTRW, installed following the [[http://www.dd-wrt.com/wiki/index.php/Optware,_the_Right_Way|DD-WRT Advanced How-To]]</span>
+
+__**Adding a non-Root User**__
+<span style="font-size: 110%;">Optware add packages</span>
+<span style="color: #800000; font-size: 110%;">ipkg install whoami for mkpasswd </span>
+<span style="font-size: 110%;"> </span><span style="color: #800000; font-size: 110%;">ipkg install adduser to add user</span>
+<span style="font-size: 110%;">Discussion</span>
+<span style="font-size: 110%;">The files passwd and group are located in /tmp/etc, which is ram (and lost on reboot). Running adduser adds a user row to the passwd file, but does not implement a password. For example, adduser carl adds the row </span>
+<span style="font-size: 110%;"> **carl:*:1000:100:carl:/opt/home/carl:/bin/sh to /tmp/etc/passwd.**</span>
+<span style="font-size: 110%;">To add a password for the new user, run </span><span style="color: #800000; font-size: 110%;">mkpasswd -m md5 yourpasswdhere</span><span style="font-size: 110%;">, copy the resulting output and paste it into the password field in **/tmp/etc/passwd** with vi or your favorite solution:</span>
+<span style="font-size: 110%;"> **carl:$1$ePWKAcpI$unqZlptY6rDu6/:1000:100:carl:/opt/home/carl:/bin/sh**</span>
+<span style="font-size: 110%;">Group management is also a bit limited. For compatibility with my openSUSE desktop, which I use to manage my RT-N16, I edited the original user:group for my new user from 1000:1000 to 1000:100 in file passwd. I then edited in a row to the file **/tmp/etc/group**</span>
+<span style="font-size: 110%;"> **users:x:100:**</span>
+<span style="font-size: 110%;">With these modifications in place, I was able to log in as user carl over an ssh connection. </span>
+<span style="font-family: Times New Roman,serif;">
+</span>
+<span style="font-family: Times New Roman,serif;"> </span><span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Automation:</span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">To deal with the passwd and group files being volitile, I made copies in a location on my HDD. I then created the following startup script</span>
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 120%;">ll S60fix_user_and_group_cjm</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">-rwxr-xr-x 1 root root 326 Dec 16 12:32 S60fix_user_and_group_cjm</span>**
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;">cat S60fix_user_and_group_cjm</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#!/bin/sh</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">SCRIPT=${0##*/}</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">optlog "${SCRIPT}" "copying passwd and group files to enable user login"</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#cjm Multiusr fixup for Optware</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#This script copies the manually created files to /tmp/etc where dd-wrt expects to find them</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">cp /opt/home/carl/bin/passwd /tmp/etc/passwd</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">cp /opt/home/carl/bin/group /tmp/etc/group</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">exit 0</span>**
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">The script runs on startup. The non-volitile files must manually be kept up to date if changes are made.</span>
+
+<span style="font-family: Times New Roman,serif;">__**Adding Misterhouse**__</span>
+<span style="font-family: Times New Roman,serif;"> </span><span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Following the Misterhouse Installation Wiki, I installed a current SVN of the Misterhouse code in my user directory /opt/home/carl/Misterhouse.</span>
+
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Perl </span>**
+<span style="font-size: 110%;">Optware has several Perl packages available. So far, I have the following installed</span>
+<span style="font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-size: 110%;">ipkg list_installed |grep perl</span>
+**<span style="font-size: 110%;">perl - 5.8.8-24 - Practical Extraction and Report Language.</span>**
+**<span style="font-size: 110%;">perl-compress-zlib - 1.42-3 - Compress-Zlib - Interface to zlib compression library.</span>**
+**<span style="font-size: 110%;">perl-gd - 2.35-2 - GD - Interface to Gd Graphics Library</span>**
+**<span style="font-size: 110%;">perl-html-parser - 3.60-1 - A collection of modules that parse and extract information from HTML documents.</span>**
+**<span style="font-size: 110%;">perl-html-tagset - 3.04-4 - This module contains data tables useful in dealing with HTML.</span>**
+**<span style="font-size: 110%;">perl-io-multiplex - 1.09-1 - IO-Multiplex - Manage IO on many file handles</span>**
+**<span style="font-size: 110%;">perl-io-socket-ssl - 0.999-1 - IO-Socket-SSL - Nearly transparent SSL encapsulation for IO::Socket::INET</span>**
+**<span style="font-size: 110%;">perl-io-string - 1.08-2 - IO-String - Emulate file interface for in-core strings.</span>**
+**<span style="font-size: 110%;">perl-io-stringy - 2.110-2 - IO-stringy - I/O on in-core objects like strings and arrays</span>**
+**<span style="font-size: 110%;">perl-io-zlib - 1.09-1 - IO-Zlib - IO:: style interface to Compress::Zlib.</span>**
+**<span style="font-size: 110%;">perl-libwww - 5.825-1 - libwww-perl - The World-Wide Web library for Perl</span>**
+**<span style="font-size: 110%;">perl-net-ssleay - 1.30-1 - Net_SSLeay - Perl extension for using OpenSSL</span>**
+**<span style="font-size: 110%;">perl-timedate - 1.16-1 - A date and time module for perl.</span>**
+**<span style="font-size: 110%;">perl-uri - 1.35-3 - URI - <module_description></span>**
+
+<span style="font-size: 110%;">With these Misterhouse runs, I can't say for sure they are all needed or if this list is complete as I am still testing.</span>
+<span style="font-family: Times New Roman,serif;">
+</span>
+<span style="font-family: Times New Roman,serif;"> </span>**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">PLM </span>**
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">I use a 2412U USB PLM</span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Getting my USB connected PLM up and running was an adventure. </span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">The base DD-WRT setup is plug and play for USB storage and printers but not for serial interfaces. </span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">After flailing a bit, a [[http://www.dd-wrt.com/phpBB2/viewtopic.php?p=690052|dd-wrt forum post]] pointed me in the right direction.</span>
+* <span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Two kernel modules need to be manually installed</span>
+* <span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">mknode must be run to set up the /dev interface</span>
+* <span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">The permissions on the new node must be adjusted to give my non-root user access to the PLM.</span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">The process is best described in the script I created to automate the procedure on bootup</span>
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Note: The Optware package modutils does not run on kernel 2.6 so we have limited module manipulation functions to work with from Busybox.</span>
+<span style="font-family: Times New Roman,serif;">
+</span>
+<span style="font-family: Times New Roman,serif;"> </span><span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;">ll S60modutils_cjm</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">-rwxr-xr-x 1 root root 1511 Dec 16 12:37 S60modutils_cjm</span>**
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;">cat S60modutils_cjm</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#!/bin/sh</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">SCRIPT=${0##*/}</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#cjm</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#This script hacked by starting with S01modutils from the modutils package which does not run on kernel 2.6 on dd-wrt</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># script to manually load additional modules at boot</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">PATH="/opt/sbin:/opt/bin:/sbin:/bin:/usr/sbin:/usr/bin"</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">optlog "${SCRIPT}" "Inserting ftdi and serial modules and doing mknode and permissions fixup cjm"</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># Load kernel modules provided by the dd-wrt distribution - they don't auto load</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">insmod /lib/modules/2.6.24.111/kernel/drivers/usb/serial/usbserial.ko</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">insmod /lib/modules/2.6.24.111/kernel/drivers/usb/serial/ftdi_sio.ko</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># Although dmesg shows the ftdi serial interface(the device used in the PLM) connected to ttyUSB0 after above, a node does not get created</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># create a node</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">mknod /dev/usb/ttyUSB0 c 188 0</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># mknod creates the node with permissions CRW-R--R--</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># we want a user to be able to access it, so add permissions</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">chmod 666 /dev/usb/ttyUSB0</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">exit 0</span>**
+
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Misterhouse</span>**
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Misterhouse could now be executed in the usual manner my navigating to ~/Misterhouse/mh/bin and running sh ./mhl as my normal user</span>
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">I then created the following service script to automatically start Misterhouse on boot as my non-root user, assuming that the service was enabled by the Opware service management process</span>
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">Note: Optware does not have a daemon command for kernel 2.26.</span>
+
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d#</span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ll S99cjm_misterhouse</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">-rwxr-xr-x 1 root root 2781 Dec 16 12:54 S99cjm_misterhouse</span>**
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d#</span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ll K99cjm_misterhouse</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">lrwxrwxrwx 1 root root 18 Dec 15 20:20 K99cjm_misterhouse -> S99cjm_misterhouse</span>**
+<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">root@RT-N16_2:/opt/etc/init.d# </span><span style="color: #800000; font-family: Arial,Helvetica,sans-serif; font-size: 110%;">cat S99cjm_misterhouse</span>
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#!/bin/sh</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">NAME=Misterhouse</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># The above will identify this script to the Optware service mechanism</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># mrHouse This shell script takes care of starting and stopping </span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># MisterHouse Home Automation Software.</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">[ -x /opt/home/carl/Misterhouse/mh/bin/mh ] || exit 0</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">PIDFILE=/opt/home/carl/Misterhouse/cjm_local/data/mh.pid</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">LOCKFILE=/opt/home/carl/Misterhouse/cjm_local/data/mh.lock</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">DESC="Misterhouse "</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">prog=mh</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">export mh_parms=/opt/home/carl/Misterhouse/cjm_local/mh.private_cjm.ini</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">RETVAL=0</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">#cjm how were we called?</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">if [ -z "$1" ] ; then</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> case `echo "$0" | sed 's:^.*/\(.*\):\1:g'` in</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> S??*) rc="start" ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> K??*) rc="stop" ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> *) rc="usage" ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> esac</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> else</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> rc="$1"</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">fi</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">start () {</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> # start daemon</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> export LANG=en_US</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> cd /opt/home/carl/Misterhouse/mh/bin/</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> #daemon --user=carl --pidfile=$PIDFILE --stdout=/opt/home/carl/Misterhouse/cjm_local/data/logs/cjm_mh.out /opt/home/carl/Misterhouse/mh/bin/mh &</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> sudo -u carl mh_parms=/opt/home/carl/Misterhouse/cjm_local/mh.private_cjm.ini nohup /opt/home/carl/Misterhouse/mh/bin/mh > /opt/home/carl/Misterhouse/cjm_local/data/logs/cjm_mh.out &</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> RETVAL=$?</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo -n $"Starting $prog: "</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> [ $RETVAL = 0 ] && touch $LOCKFILE</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> return $RETVAL</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> }</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">stop () {</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> # stop daemon</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> #killproc /opt/home/carl/Misterhous/mh/bin/mh</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> kill `cat $PIDFILE`</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> RETVAL=$?</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo -n $"Stopping $prog: "</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> [ $RETVAL = 0 ] && rm -f $LOCKFILE</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> return $RETVAL</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> }</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;">restart () {</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> stop</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> sleep 5</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> start </span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> RETVAL=$?</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> return $RETVAL</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> }</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"># Based on how we were called. </span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> case "$rc" in</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> start)</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> start</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> stop)</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> stop</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> status)</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo -n "Status of $DESC: "</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> if [ ! -r "$PIDFILE" ]; then</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo "$NAME is not running."</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> exit 3</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> fi</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> if read pid < "$PIDFILE" && ps -p "$pid" > /dev/null 2>&1; then</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo "$NAME is running."</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> exit 0</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> else</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo "$NAME is not running but $PIDFILE exists."</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> exit 1</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> fi</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> restart)</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> restart</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> ;;</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> *)</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> echo $"Usage: $0 {start|stop|restart|status}"</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> RETVAL=1</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> esac</span>**
+**<span style="font-family: Arial,Helvetica,sans-serif; font-size: 110%;"> exit $RETVAL</span>**

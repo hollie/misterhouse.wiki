@@ -1,0 +1,34 @@
+===Some MisterHouse features=== 
+Check [[http://misterhouse.sourceforge.net/faq.html#6_8_What_sort_of_hardware_do_you|here]] for a list of hardware in Bruce's house.
+* Executes actions based on voice input, time of day, file data, serial port data, and socket data. Serial and speech data can also be read or written to proxies on remote boxes.
+* It has a web interface to allow control and feedback from any browser, either on a local intranet or on the internet. Check the Winter's house at [[http://mh.misterhouse.net/| http://mh.misterhouse.net]]
+* On Windows systems, it uses OLE calls to the free MS VR and TTS engines for voice recognition and text->speech. The high quality AT&T NaturalVoices TTS engine may also be used. If using IE, you can enable remote VR and TTS using an MS Agent.
+* On Unix systems, it uses the free Festival, flite, IBM ViaVoice and non-free AT&T NaturalVoices TTS speech engines for text->speech and on Linux IBM's ViaVoice engine for voice recognition. These engines can also be called from Windows version of mh.
+* Reads/writes any data from any serial attached device.
+* Speaks the speed, course, and position of vehicles, by interfacing to a ham radio modem (TNC). Brian Klier wrote [[http://www.faribault.k12.mn.us/brian/aprs/| has a nice article about it]]. You can see our [[http://mh.misterhouse.net/aprs| car position logs here]]
+* Sends/receives X10 data from the [[http://www.x10.com/automation/x10_ck11a_d.htm|X10 CM11 (ActiveHome) interface]]
+* Sends/receives [[UPB]] data.
+* Sends wireless X10 data using the [[http://www.x10.com/automation/firecracker_d.htm| X10 CM17 (Firecracker) interface]]
+* Send/receive data to the [[http://www.ibutton.com/|Ibutton family]] of devices, including the weather station.
+* Reads/writes data from the [[http://www.jdstechnologies.com/|JDS interfaces (Stargate, Time Commandar, HomeBase) interface]]
+* Reads/writes data from the [[http://www.csi3.com/homevis2.htm|HomeVision interfaces]]
+* Reads/writes serial port data from the [[http://www.weedtech.com/|Weeder Technologies PIC kits ]] that can process X10, digital, analog, callerID, and outgoing phone data.
+* Reads/writes to [[http://www.appdig.com/adicon.html|Applied Digital's]] CPU-XA and Ocelot interfaces via the cpuxad socket deamon.
+* Reads data from [[http://www.evation.com/irman|IRman infrared receiver]] serial interface and writes to [[http://www.x10.com/products/ux17a_bj2.htm|X10 IR Commander]] wireless interface.
+* Code has been written for DSC Alarm pannels, Stargate LCD displays, Alpha BetaBrite LED displays, Slinke IR send/receive, Marrick X10, RCI X10 sprinklers, Xantech preamps, ISDN modems, voice modems, ComPool and Aqualink pool equipment.
+* Reads and writes from the [[http://lcdproc.omnipotent.net/|lcdproc server]] which interfaces to inexpensive LCD modules and keypads.
+* Shares a modem for caller ID and paging.
+* Reads/writes internet mail, http, and ftp files unattended.
+* Sends/receive instant messages using AIM, MSN, or [[http://www.jabbercentral.org/|Jabber]]
+* Reads MS Outlook, Unix ical, or the [[http://localhost:8080/organizer/calendar.pl|built in Organizer]] calendar for event reminders and VCR programing.
+* Uses free internet TV web pages to allow for VCR programing and show reminders.
+* Has an entertaining 'chatbox' web page that will listen to all your problems.
+* Can monitor NetGear RT311 / RT314 or LinkSys syslog router traffic, so you can track stuff like incoming web hits and online game time.
+* Uses Voice XML to interface to [[http://tellme.com/|tellme.com]]. To try it, dial 1-800-555-Tell, then after you ear 'tellme more', enter 1-46630 (1-HOME0). With a XML browser (e.g. IE), you can see a test vxml menu [[http://mh.misterhouse.net/sub?menu_vxml|here]]
+* Use simple menu templates to generate menus for LCD, VXML, or WAP phones. If you have a WAP phone or WAP browser, you can see [[http://misterhouse.net/mh/code/bruce/test.menu|this test menu]] with this url: http://mh.misterhouse.net/sub?menu_wml. You can also walk the menus with an html browser [[http://mh.misterhouse.net/bin/menu.pl|with a frames version]] or a [[http://mh.misterhouse.net/sub?menu_html|a simpler version]] . These menus can also be controled with a single switch (e.g. air sip switch for the disabled), using audible feedback to select items/states. You can also drive menus with an SSH client, like this [[http://misterhouse.net/pictures/terminal-menu_on_nokia.jpg|phone example]]
+* Logs weather data to the [[http://wunderground.com/weatherstation|wunderground personal weather project]]. Here's [[http://www.wunderground.com/weatherstation/WXDailyHistory.asp?ID=KMNROCHE3| weather logs from my house]]
+* Here is a list of some [[http://misterhouse.net/mh/code/public/README.txt|users written code files]] along with [[http://mh.misterhouse.net/bin/code_select.pl|standard code files]] that demonstrate some other MisterHouse features.
+* You can use RSS readers to track various data, like [[http://mh.misterhouse.net/bin/rss_logs.pl?phone|phone]] or [[http://mh.misterhouse.net/bin/rss_logs.pl?speak|speak]] logs.
+* Control of RoboSapien, ESRA, and ER1 robots. Some pictures and videos are in [[http://misterhouse.net/public/robot/|misterhouse.net/public/robot/]].
+* Uses the rrd program to generate [[http://w3.misterhouse.net:8090/ia5/outside/weather_index.shtml|weather graphs]].
+* Support for [[http://www.xapautomation.org/|xAP]] and [[http://www.xplproject.org.uk/|xPL]] home automation protocols.
