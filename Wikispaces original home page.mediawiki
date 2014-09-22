@@ -18,7 +18,6 @@ Top links: [[http://misterhouse.net/|MisterHouse Project Home Page (on SourceFor
 * [[Example Uses|Example Installations]] - Here are some examples of current uses.
 * [[Graphical Elements, buttons, etc...|Graphical Elements]] - a WIP respository for graphical elements, buttons, pictures, etc...
 * [[Esoteric Info]] - Other useful external project references that we may want to use
-* [[Subversion|Subversion Access]]- Deprecated
 
 ----
 
