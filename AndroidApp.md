@@ -5,9 +5,11 @@ I have checked in the source code into a new sourceforge project. The code is ch
 svn checkout svn://svn.code.sf.net/p/misterhouse-app/code/trunk Misterhouse-app
 ```
 Make sure then when you do the checkout in Eclipse, you select to define it to be an Android Project.
+
 # Misterhouse Configuration
 * If you want speak and play events to be pushed to the Android, you need to defined server_android_port=XXXX (default 4444) in your mh.private.ini file. Whatever port number you choose must match the corresponding port number in the Android Host configuration settings. The android host configuration page defaults to 4444.
 * You need to enable the android_server.pl module found in code/common.
+
 # Download
 You can fetch the early Beta release of the Misterhouse Android app here: www.duda.tzo.com/~jduda/Misterhouse-app.apk
 * The app uses object information provided by the xml_server interface (server/sub?android_xml)
