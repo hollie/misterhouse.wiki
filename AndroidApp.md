@@ -16,16 +16,19 @@ You can fetch the early Beta release of the Misterhouse Android app here: www.du
 * The app is a very simple list activity.
 * It doesn't have much style or eye candy at this time.
 * The minimum Android platform requirements are Android Version 2.2 (Froyo) SDK Release 8.
+
 # Quick Notes
 * After configuring the Host, you won't see anything happen until you select one of the "Browse" entries on the main menu.
 * Be advised that adding entries to 'password_allow' may represent a security risk.
 * Don't forget to enable the android_server.pl code under 'common code activation' in the MH web interface.
+
 # Known Issues
 * Audio (pushed Speak and Play Events) doesn't work for API 2.2 (Froyo)
 * Connecting using SSL doesn't work for API 2.2 (Froyo) with an unauthenticated web server certificate
 * SSH Tunneling of Misterhouse Port (for Service doing Speak and Play Events) doesn't work with numerical IP addresses. I does however work for domain names (very strange).
 * The application doesn't work properly when used in Horizontal mode. For some reason, the changing of List Displays fails to work in Horizontal Mode. (**FIXED in Version 1.0.4**)
 * Versions before 1.2.0 don't support password authentication using the password_file defined in mh.ini (**FIXED in Version 1.2.0**)
+
 # Future
 * Display Speak events using a Pop Up message.
 * Add support for Cut/Paste in addition to Copy/Paste
@@ -33,6 +36,7 @@ You can fetch the early Beta release of the Misterhouse Android app here: www.du
 * Add support for Volume Control (geared towards Tablets)
 * More consideration for Security.
 * Improve performance of sending XML data over WAN/LAN
+
 # Service Notes
 The Service is the communication interface between Misterhouse and the Android App, which uses a separate socket connection on the port identified as Misterhouse Port in the Menu->Host configuration. The Service allows for Speak and Play events to be delivered from Misterhouse asynchronously to all of your Android Applications.
 * The service interface between Misterhouse and Android API 2.2 and 2.2.1 (Froyo) is not working properly. The Android application is having problems playing audio with this API level. I'm working on trying to resolve this situation. I can confirm that Speak and Play events work properly with API 2.3 (Gingerbread). I have tested this configuration on the emulator.
@@ -41,6 +45,7 @@ The Service is the communication interface between Misterhouse and the Android A
 * Note that the Service may consume additional battery power in phone environments.
 * The Service supports Speak and Play events, CALLERID Notifications and General Notifications (see methods in android_server.pl)
 * If you want to receive Speak/Play events while the Android is in sleep mode, you need to enable WIFI in sleep. See Android Settings -> WIFI -> Advanced -> Keep WIFI On During Sleep
+
 # Basic Usage 
 * Nothing will happen until you select one of the "Browse" entries on the main page!!
 * Each list entry is either an Group or an Object.
@@ -52,6 +57,7 @@ The Service is the communication interface between Misterhouse and the Android A
 * Voice_Cmd Objects can be activated.
 * Each Group or Item has a context menu. Hold the item in the list for a couple of seconds to get the context menu.
 * The Context Menu allows you to manipulate Groups and Items.
+
 # Main Screen
 * The first screen is the Main Group and will display five items; Favorites, Browse_Items, Browse_Groups, Browse_Objects, and Browse_Categories.
 * Favorites is an empty group. It cannot be deleted. You can fill Favorites with Objects or other Groups.
@@ -60,8 +66,10 @@ The Service is the communication interface between Misterhouse and the Android A
 * All of the Browse listing should be familiar as they mimic they same Browse listing available on the Web interface.
 * New groups can be created using the Add Group option in any Context Menu.
 * You can add Items or Groups to Groups using the Copy, Cut, and Paste features in Context Menus.
+
 # Notifications 
 * The application supports two styles of Notifications; Generic and CALLERID. Please refer to android_server.pl, methods android_notification and android_callerid respectively.
+
 # Configuration 
 When running the app for the first time, you'll need to configure a Host. The Host is you're Misterhouse server.
 You'll be directed immediately to the Host configuration, which can also be found in Menu->Hosts.
