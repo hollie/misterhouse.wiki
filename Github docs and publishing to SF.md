@@ -1,30 +1,30 @@
 The process described here is the most time consuming of all the documentation classes in MisterHouse. This is an unfortunate result of 1) wanting to provide the documentation locally in the user's installation and 2) wanting to make sure updates are reviewed by the developers to ensure the primary user documentation remains stable. Ideally this documentation would not be updated very often. It might be good to consider moving sections that become a pain to keep updated to other documentation classes (i.e. user wiki pages, dev wiki pages, etc.)
 
-=Make the Correction= 
+# Make the Correction 
 The MisterHouse user documentation is stored in .pod and .html files in the source tree docs directory. The process to changes to these documentation files is the same as for any other source code change. See [fix me] for a description of how to submit code changes.
 
-=Update The Web Site= 
+# Update The Web Site  
 The web site is currently http://misterhouse.sourceforge.net. This site can only be updated by individuals that have been given specific permissions to update the .html files.
 * Update local Git repository
-[[code]]
+```
 cd { where your MH git clone lives }
 git checkout master
 git pull origin (or upstream)
-[[code]]
+```
 * Generate the HTML from .pod where needed
-[[code]]
+```
 cd docs
 ../bin/update_docs (ignore the complaint about html_alias_docs)
-[[code]]
+```
 * Use SCP to copy the files to html.sourceforge.net
-[[code]]
+```
 scp *.html *.css *.gif lib/*.html \
 {yourusername}@web.sourceforge.net:/home/project-web/misterhouse/htdocs
-[[code]]
+```
 
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">I use windows winscp and drag-n-drop; the above will work on linux or windows with a scp package installed.</span>
+I use windows winscp and drag-n-drop; the above will work on linux or windows with a scp package installed.
 
-=Update the Github wiki= 
+# Update the Github wiki 
 
 TBD
 
