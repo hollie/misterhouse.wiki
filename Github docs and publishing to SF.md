@@ -28,19 +28,35 @@ I use windows winscp and drag-n-drop; the above will work on linux or windows wi
 
 TBD
 
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">I suspect you can use something similar to push the files to the Github wiki: This is only conceptual but should get the idea across:</span>
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">Update your local Github clone</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">cd {where your MH git clone lives}</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">git checkout master</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">git pull origin (or upstream)</span>
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">Update your local Github clone</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">cd {where ever you Github wiki clone lives}</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">git checkout master</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">git pull origin (or upstream)</span>
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">Copy the user docs from the main repo to the Github wiki</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">cd {where ever you Github wiki clone lives}</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">cp -r {where your MH git clone lives}\docs\*.pod .</span>
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">Push the Github wiki files that were copied over from the main repo</span>
-<span style="color: #1f497d; font-family: 'Courier New'; font-size: 13.3333px;">git push origin</span>
+I suspect you can use something similar to push the files to the Github wiki: This is only conceptual but should get the idea across:
 
-<span style="color: #1f497d; font-family: 'Arial','sans-serif'; font-size: 13.3333px;">Note that only the “user” documentation should be maintained in this way. i.e. the documentation that is distributed with MH for local access. Ideally, once it is caught up, that documentation will not change all that often. The current wiki content, other developer how-tos, etc. should not be pulled into this process. Those should (IMO) remain on a wiki of some kind with lots of free reign for the users.</span>
+Update your local Github source code clone
+
+```
+cd {where your MH git clone lives}
+git checkout master
+git pull origin (or upstream)
+```
+
+Update your local Github wiki clone
+
+```
+cd {where ever you Github wiki clone lives}
+git checkout master
+git pull origin (or upstream)
+```
+
+Copy the user docs from the main repo to the Github wiki (suggestion: let's put this in a separate subfolder 'userdocs'?)
+
+```
+cd {where ever you Github wiki clone lives}
+cp -r {where your MH git clone lives}\docs\*.pod userdocs
+```
+
+Push the Github wiki files that were copied over from the main repo
+
+```
+git push origin
+```
+
+Note that only the “user” documentation should be maintained in this way. i.e. the documentation that is distributed with MH for local access. Ideally, once it is caught up, that documentation will not change all that often. The current wiki content, other developer how-tos, etc. should not be pulled into this process. Those should (IMO) remain on a wiki of some kind with lots of free reign for the users (i.e. the github wiki as it is now).
