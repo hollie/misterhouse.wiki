@@ -1,13 +1,14 @@
-=**Misterhouse on the BeagleBone Black**= 
-==**Introduction**== 
-<span style="line-height: 1.5;">This page describes how to get Misterhouse running on a BeagleBone Black with the standard Debian build. The BeagleBone Black is another Single Board Computer, in many ways, similar to the Raspberry Pi, it has less video capability, but a more powerful chip (reputed to be twice as powerful as the Pi), it certainly feels more powerful for non-video operations, for example the chromium browser is perfectly usable, whereas the browsers on the pi really struggle. On the other hand if you are building an XBMC device you are probably better off with the Pi. On my Misterhouse installation, CPU usage is about half what it is on the Pi. At the time of writing the BeagleBone Black is retailing at about £50 in the UK. To this you will probably need to add a USB hub (it only has one USB socket), SD card(s), Power Supply, USB-Serial adaptor, and a USB Sound card.</span>
+# Misterhouse on the BeagleBone Black
 
-<span style="line-height: 1.5;">This page starts by getting everything running on a micro SD card then describes the steps needed to make it work off an NFS file system. </span>
+## Introduction 
+This page describes how to get Misterhouse running on a BeagleBone Black with the standard Debian build. The BeagleBone Black is another Single Board Computer, in many ways, similar to the Raspberry Pi, it has less video capability, but a more powerful chip (reputed to be twice as powerful as the Pi), it certainly feels more powerful for non-video operations, for example the chromium browser is perfectly usable, whereas the browsers on the pi really struggle. On the other hand if you are building an XBMC device you are probably better off with the Pi. On my Misterhouse installation, CPU usage is about half what it is on the Pi. At the time of writing the BeagleBone Black is retailing at about £50 in the UK. To this you will probably need to add a USB hub (it only has one USB socket), SD card(s), Power Supply, USB-Serial adaptor, and a USB Sound card.
+
+This page starts by getting everything running on a micro SD card then describes the steps needed to make it work off an NFS file system.
 
 <span style="line-height: 1.5;">Items marked in </span><span style="color: #f70b0b; line-height: 1.5;">red</span><span style="line-height: 1.5;"> below need to be done as root, so you need to do </span><span style="color: #0000ff; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">sudo -s</span><span style="line-height: 1.5;"> first, whereas those in </span><span style="color: #030df4; line-height: 1.5;">blue</span><span style="line-height: 1.5;"> can be done as the default debian user.</span>
 This is a work in progress being updated as I solve problems with the build, please be patient.
 
-==Flashing the image onto an SD Card== 
+## Flashing the image onto an SD Card
 The internal flash drive in the BeagleBone is very small and there is hardly any room to install anything else, especially if you are going to create a lot of log files like Misterhouse does, so its best to get a 4 Gby micro SD card and flash an image onto it and boot from the SD card as described [[@http://beagleboard.org/getting-started#update|here]].
 
 Firstly I created a Debian eMMC flasher image to update the on-board flash, then I repeated the process to create a standard SD based Debian image.
@@ -16,13 +17,13 @@ NOTE: After updating the on-board flash image, the SD based image should boot au
 Things WILL GO WRONG during your install so its a good idea to take an image backup of your micro SD card at regular intervals using the Windows Disk Imager or whatever else you used to create your micro SD card.
 NOTE: remember to press the READ key when making a backup.
 
-==Change the passwords== 
+## Change the passwords 
 The default password from the images above for the debian user is temppwd, and the root password is blank, use <span style="color: #f70606; font-family: 'Courier New',Courier,monospace;">passwd</span> to change them.
 
-==Extending the Disk image on your SD card== 
+## Extending the Disk image on your SD card
 The standard Debian image is only 2 Gby so you need to extend it to get access to the rest of the space on your card as described [[@http://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD|here]].
 
-<span style="font-size: 1.3em; line-height: 1.5;">**Changing to Static IP address**</span>
+## Changing to Static IP address
 By default the BeagleBone uses DHCP and briefly flashes the IP address on the screen during boot. Here is how to change it to use a static address with wired Ethernet so you can easily use services like the web server and ssh to connect to your BeagleBone, I've not tried to use a USB WiFi card.
 
 Start by editing <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/network/interfaces</span> as root;
@@ -41,16 +42,16 @@ and add this line.
 
 Reboot and test the network; <span style="color: #0000ff;">ifconfig -a</span> will show your network parameters.
 
-=Disable default services= 
+## Disable default services
 By default the Beaglebone will start apache and a DHCP server. To disable these run the following;
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d apache2 disable</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d udhcpd disable</span>
 
-==Update all debian packages== 
+## Update all debian packages
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get update</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get upgrade</span>
 
-==Audio output== 
+## Audio output
 The BeagleBone does not have an analogue audio out, by default it only uses the HDMI to the TV for audio, so to connect an amp or headphones you will need to get a USB sound card. here are the steps you need to do to get this working. I've not attempted to get audio input working.
 Install the audio packages that are needed
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get install alsa-base alsa-utils flite</span>
@@ -88,7 +89,8 @@ Remove the comment from the line after where it says<span style="color: #ff0000;
 
 <span style="line-height: 1.5;">Reboot and repeat the tests above</span>
 NOTE: I initially used a £ 2.30 card from ebay and the sound quality was awful. I've just bought a more expensive Creative one and it is really good.
-==Set locale and time== 
+
+## Set locale and time
 Edit <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/locale.gen</span> and un-comment the locale you need and comment out the US one if you don't live there. I live in the UK so its en_GB.UTF8.
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/locale.gen</span>
 Then run
@@ -106,7 +108,7 @@ and add;
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">rm /etc/localtime</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">ln -s /usr/share/zoneinfo/Europe/London /etc/localtime</span>
 
-==<span style="color: #050505; font-family: Arial,Helvetica,sans-serif;">Install additional packages for Misterhouse</span>== 
+## Install additional packages for Misterhouse
 <span style="color: #050505; font-family: Arial,Helvetica,sans-serif;">Misterhouse needs a number of packages to be installed, I've added a few more that I find useful (like locate).</span>
 If you use a database you will have to install that too at this time (I don't so I've not tested that at all).
 
@@ -114,7 +116,7 @@ If you use a database you will have to install that too at this time (I don't so
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> apt-get install tk-dev ntp libgd-graph-perl libio-compress-perl</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> apt-get install libgd-gd2-perl locate </span>
 
-==<span style="color: #020202; font-family: Arial,Helvetica,sans-serif;">Install required perl modules</span>== 
+## Install required perl modules
 A normal install of Tk fails during the tests, so you have to <span style="color: #ff0000;">force install</span> it. It seems to work, but I've not tested it extensively as I don't use Tk, if you don't either I would suggest you skip installing the 2 Tk modules and set tk=0 in you mh.ini file.
 
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">perl -MCPAN -e shell</span>
@@ -132,7 +134,7 @@ A normal install of Tk fails during the tests, so you have to <span style="color
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">install Email::Send::Gmail</span> (if you want to use a gmail server to send mail)
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">exit</span>
 
-==Get Misterhouse== 
+## Get Misterhouse 
 This is how to get the latest code as of July 2014. I use the following directory structure;
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/...</span> (My code, data etc.)
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh/...</span> (The Misterhouse distribution).
@@ -152,7 +154,7 @@ There is a SerialPort.pm in the Misterhouse distribution that does not work on B
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cd /home/debian/mh/mh/lib/site/Device</span>
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> mv SerialPort.pm SerialPort.pm.old</span>
 
-==Check .ini parameters and start testing== 
+## Check .ini parameters and start testing
 
 My mh.ini is <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh.ggb.ini</span> in the following examples.
 
@@ -183,7 +185,7 @@ The following will then start Misterhouse.
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> ./mhl</span>
 If that works, you are ready to set up the environment to run it automatically when the system boots and customising it to your home.
 
-==Automatic startup== 
+## Automatic startup
 Create a script to start mh as follows;
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">sudo -s</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">mkdir /opt/misterhouse</span>
@@ -255,9 +257,10 @@ Test this with <span style="color: #ff0000; font-family: 'Courier New',Courier,m
 Next make this run at startup with the following command;
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d mh defaults</span>
 
-==Make life easier with some aliases and cosmetics== 
+## Make life easier with some aliases and cosmetics
+
 Please note that you may need to adapt these to your file locations.
-===First aliases=== 
+### First aliases 
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">nano /home/debian/.bash_aliases</span>
 
 I find the following useful;
@@ -267,11 +270,12 @@ I find the following useful;
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias mhstop='sudo /etc/init.d/mh stop'</span>
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias taillog='tail -f /home/debian/mh/GGBdata/logs/print.log'</span>
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias tel='telnet localhost 1234'</span>
-===Now cosmetics=== 
+
+### Now cosmetics
 My installation had <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/Desktop</span> owned by root so I could not add items to the desktop by right clicking on them from the task bar, simple fix is;
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chown debian /home/debian/Desktop</span>
 
-==Watchdogs== 
+## Watchdogs
 
 I have 2 watchdogs, one to restart Misterhouse in case it crashes and the system one to reboot the whole machine.
 The Misterhouse watchdog is implemented by having a routine that writes to <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/GGBdata/watchdog</span> every minute.
@@ -292,7 +296,7 @@ This crontab script is also run every minute to check if the file has been updat
 For instructions on how to use the Beaglebone internal watchdog see [[http://beaglebone.cameon.net/home/watchdog-timer|this link]].
 I'm planning to use the same script as above to write to <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/dev/watchdog</span> at least once per minute, if this write does not occur, the device should reboot. NOTE: I've implemented this but note yet tested it.
 
-==Move to NFS file system== 
+## Move to NFS file system=]
 <span style="line-height: 1.5;">The aim here is to still boot from the SD card, but to mount the root file system from an NFS server so all subsequent disk IO is on the server thus we have flexibility to make backups and don't wear out the SD card, it also should be a bit quicker. There are several comments on the web about how to do this, but many rely on non-standard distributions and are often incompatible with the current release I'm indebted to these contributors for help in getting this to run. The method below is based on the standard distribution available from the BeagleBoard web site. </span>
 
 First set up a NFS shared drive, how to do this varies depends on the device you are going to use. I use a Synology NAS and its very straightforward through its web interface, there are plenty of pages on the web for other platforms.
