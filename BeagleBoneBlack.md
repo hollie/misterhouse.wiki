@@ -9,7 +9,7 @@ This page starts by getting everything running on a micro SD card then describes
 This is a work in progress being updated as I solve problems with the build, please be patient.
 
 ## Flashing the image onto an SD Card
-The internal flash drive in the BeagleBone is very small and there is hardly any room to install anything else, especially if you are going to create a lot of log files like Misterhouse does, so its best to get a 4 Gby micro SD card and flash an image onto it and boot from the SD card as described [[@http://beagleboard.org/getting-started#update|here]].
+The internal flash drive in the BeagleBone is very small and there is hardly any room to install anything else, especially if you are going to create a lot of log files like Misterhouse does, so its best to get a 4 Gby micro SD card and flash an image onto it and boot from the SD card as described [here](http://beagleboard.org/getting-started#update).
 
 Firstly I created a Debian eMMC flasher image to update the on-board flash, then I repeated the process to create a standard SD based Debian image.
 NOTE: After updating the on-board flash image, the SD based image should boot automatically without holding the boot button as in the instructions.
@@ -19,30 +19,38 @@ NOTE: remember to press the READ key when making a backup.
 
 ## Change the passwords 
 The default password from the images above for the debian user is temppwd, and the root password is blank, use 
+
     passwd
+
 to change them.
 
 ## Extending the Disk image on your SD card
-The standard Debian image is only 2 Gby so you need to extend it to get access to the rest of the space on your card as described [[@http://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD|here]].
+The standard Debian image is only 2 Gby so you need to extend it to get access to the rest of the space on your card as described [here](http://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD).
 
 ## Changing to Static IP address
 By default the BeagleBone uses DHCP and briefly flashes the IP address on the screen during boot. Here is how to change it to use a static address with wired Ethernet so you can easily use services like the web server and ssh to connect to your BeagleBone, I've not tried to use a USB WiFi card.
 
-Start by editing <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/network/interfaces</span> as root;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/network/interfaces</span>
+Start by editing `/etc/network/interfaces` as root:
+
+    nano /etc/network/interfaces
+
 Then add your address, netmask and gateway below the eth0 interface - remember to un-comment it first - it should look something like this;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">iface eth0 inet static</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> address 192.168.10.47</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> netmask 255.255.255.0</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> gateway 192.168.10.1</span>
+
+```
+iface eth0 inet static
+address 192.168.10.47
+netmask 255.255.255.0
+gateway 192.168.10.1
+```
 
 NOTE: If you are using wired Ethernet with a fixed IP address you should comment out the USB0 interface as it seems to interfere with eth0 on startup.
-Next edit <span style="font-family: 'Courier New',Courier,monospace;">resolv.conf</span> to add the address of your nameserver, which is often the same as your gateway e.g.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">nano /etc/resolv.conf</span>
-and add this line.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nameserver 192.168.10.1</span>
 
-Reboot and test the network; <span style="color: #0000ff;">ifconfig -a</span> will show your network parameters.
+Next edit `resolv.conf` to add the address of your nameserver, which is often the same as your gateway e.g.
+`nano /etc/resolv.conf`and add this line:
+
+    nameserver 192.168.10.1
+
+Reboot and test the network. `ifconfig -a` will show your network parameters.
 
 ## Disable default services
 By default the Beaglebone will start apache and a DHCP server. To disable these run the following;
