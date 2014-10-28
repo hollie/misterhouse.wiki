@@ -18,7 +18,9 @@ Things WILL GO WRONG during your install so its a good idea to take an image bac
 NOTE: remember to press the READ key when making a backup.
 
 ## Change the passwords 
-The default password from the images above for the debian user is temppwd, and the root password is blank, use <span style="color: #f70606; font-family: 'Courier New',Courier,monospace;">passwd</span> to change them.
+The default password from the images above for the debian user is temppwd, and the root password is blank, use 
+    passwd
+to change them.
 
 ## Extending the Disk image on your SD card
 The standard Debian image is only 2 Gby so you need to extend it to get access to the rest of the space on your card as described [[@http://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD|here]].
