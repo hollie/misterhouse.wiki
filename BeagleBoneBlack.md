@@ -9,12 +9,13 @@ At the time of writing the BeagleBone Black is retailing at about £50 in the UK
 
 This page starts by getting everything running on a micro SD card then describes the steps needed to make it work off an NFS file system.
 
-Items marked in <span style="color: #f70b0b">red</span> below need to be done as root, so you need to do 
+Items marked in <span style="color: red">red</span> below need to be done as root, so you need to do 
 
 ```
 sudo -s
 ```
-first, whereas those in </span><span style="color: #030df4; line-height: 1.5;">blue</span><span style="line-height: 1.5;"> can be done as the default debian user.</span>
+first, whereas those in <span style="color: blue">blue</span> can be done as the default debian user.</span>
+
 This is a work in progress being updated as I solve problems with the build, please be patient.
 
 ## Flashing the image onto an SD Card
