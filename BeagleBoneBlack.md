@@ -9,16 +9,12 @@ At the time of writing the BeagleBone Black is retailing at about £50 in the UK
 
 This page starts by getting everything running on a micro SD card then describes the steps needed to make it work off an NFS file system.
 
-Items marked in <span style="color:red">red</span> below need to be done as root, so you need to do 
-
+Some of the commands need to be done as root, so you need to do the following before running them, the remainder can be done as the default debian user
 ```
-//<span style="color:red">
 sudo -s
-//</span>
 ```
-first, whereas those in <span style="color: blue">blue</span> can be done as the default debian user.</span>
 
-This is a work in progress being updated as I solve problems with the build, please be patient.
+This is a work in progress document being updated as I solve problems with the build, please be patient.
 
 ## Flashing the image onto an SD Card
 The internal flash drive in the BeagleBone is very small and there is hardly any room to install anything else, especially if you are going to create a lot of log files like Misterhouse does, so its best to get a 4 Gby micro SD card and flash an image onto it and boot from the SD card as described [here](http://beagleboard.org/getting-started#update).
@@ -31,10 +27,10 @@ NOTE: remember to press the READ key when making a backup.
 
 ## Change the passwords 
 The default password from the images above for the debian user is temppwd, and the root password is blank, use 
-
-    passwd
-
-to change them.
+```
+passwd
+```
+as root to change them.
 
 ## Extending the Disk image on your SD card
 The standard Debian image is only 2 Gby so you need to extend it to get access to the rest of the space on your card as described [here](http://elinux.org/Beagleboard:Expanding_File_System_Partition_On_A_microSD).
