@@ -39,9 +39,9 @@ The standard Debian image is only 2 Gby so you need to extend it to get access t
 By default the BeagleBone uses DHCP and briefly flashes the IP address on the screen during boot. Here is how to change it to use a static address with wired Ethernet so you can easily use services like the web server and ssh to connect to your BeagleBone, I've not tried to use a USB WiFi card.
 
 Start by editing `/etc/network/interfaces` as root:
-
-    nano /etc/network/interfaces
-
+```
+nano /etc/network/interfaces
+```
 Then add your address, netmask and gateway below the eth0 interface - remember to un-comment it first - it should look something like this;
 
 ```
@@ -53,17 +53,27 @@ gateway 192.168.10.1
 
 NOTE: If you are using wired Ethernet with a fixed IP address you should comment out the USB0 interface as it seems to interfere with eth0 on startup.
 
-Next edit `resolv.conf` to add the address of your nameserver, which is often the same as your gateway e.g.
-`nano /etc/resolv.conf`and add this line:
+Next edit `resolv.conf` as root to add the address of your nameserver, which is often the same as your gateway e.g.
+```
+nano /etc/resolv.conf
+``` 
+and add this line:
+```
+nameserver 192.168.10.1
+```
+to point to your Name server (the router in this case).
 
-    nameserver 192.168.10.1
-
-Reboot and test the network. `ifconfig -a` will show your network parameters.
+Reboot and test the network. 
+```ifconfig -a
+```
+will show your network parameters.
 
 ## Disable default services
 By default the Beaglebone will start apache and a DHCP server. To disable these run the following;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d apache2 disable</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d udhcpd disable</span>
+```
+update-rc.d apache2 disable
+update-rc.d udhcpd disable
+```
 
 ## Update all debian packages
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get update</span>
