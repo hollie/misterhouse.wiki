@@ -12,7 +12,7 @@ This page starts by getting everything running on a micro SD card then describes
 Items marked in <span style="color:red">red</span> below need to be done as root, so you need to do 
 
 ```
-sudo -s
+<span style="color:red">sudo -s</span>
 ```
 first, whereas those in <span style="color: blue">blue</span> can be done as the default debian user.</span>
 
