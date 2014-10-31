@@ -218,14 +218,7 @@ exit
 
 ## Get Misterhouse 
 This is how to get the latest code as of July 2014. I use the following directory structure;
-```
-/home/debian/mh/...
-```
-is Misterhouse home and
-```
-/home/debian/mh/mh/...
-```
-is for the Misterhouse distribution.
+/home/debian/mh/... is Misterhouse home and /home/debian/mh/mh/... is for the Misterhouse distribution.
 
 Here is how I set this up
 ```
@@ -237,9 +230,7 @@ unzip -aU v3.1
 ```
 
 I then rename the home directory of this to mh as follows so the root directory of Misterhouse becomes 
-```
 /home/debian/mh/mh.
-```
 
 ```
 cd /home/debian/mh
