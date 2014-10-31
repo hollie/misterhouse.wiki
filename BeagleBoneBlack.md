@@ -450,13 +450,13 @@ This takes AGES, it is much quicker if you can mount your micro SD card on the s
 
 Next edit the fstab on your NFS disk
 ```
-nano /mnt/fstab/etc/fstab</span>
+nano /mnt/fstab/etc/fstab
 ```
 And add the new root partition and comment out the old one.
 ```
 nfs defaults 0 0
 #/dev/mmcblk0p2 / ext4 noatime,errors=remount-ro 0 1
-
+```
 Next backup your uEnv.txt file
 ```
 cp /boot/uboot/uEnv.txt /boot/uboot/uEnv_SDBoot.txt
@@ -483,7 +483,7 @@ Comment out the line that starts mmcargs as follows;
 
 add a new netargs line - note all on one line, not broken as here
 ```
-netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostname}:${nfsdevice}</span>
+netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostname}:${nfsdevice}
 ```
 and finally replace the uenvcmd with this;
 ```
