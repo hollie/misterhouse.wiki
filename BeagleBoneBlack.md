@@ -360,7 +360,7 @@ Change permissions to make it executable.
 ```
 chmod +x /etc/init.d/mh
 ```
-Test this with <
+Test this with 
 ```
 /etc/init.d/mh start
 ```
@@ -387,7 +387,7 @@ alias mhstart='sudo /etc/init.d/mh start'
 alias mhrestart='sudo /etc/init.d/mh restart'
 alias mhstop='sudo /etc/init.d/mh stop'
 alias taillog='tail -f /home/debian/mh/GGBdata/logs/print.log'
-alias tel='telnet localhost 1234'</span>
+alias tel='telnet localhost 1234'
 ```
 
 ### Now cosmetics
