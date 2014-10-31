@@ -38,7 +38,7 @@ The standard Debian image is only 2 Gby so you need to extend it to get access t
 ## Changing to Static IP address
 By default the BeagleBone uses DHCP and briefly flashes the IP address on the screen during boot. Here is how to change it to use a static address with wired Ethernet so you can easily use services like the web server and ssh to connect to your BeagleBone, I've not tried to use a USB WiFi card.
 
-Start by editing `/etc/network/interfaces` as root:
+Start by editing /etc/network/interfaces as root:
 ```
 nano /etc/network/interfaces
 ```
@@ -53,7 +53,7 @@ gateway 192.168.10.1
 
 NOTE: If you are using wired Ethernet with a fixed IP address you should comment out the USB0 interface as it seems to interfere with eth0 on startup.
 
-Next edit `resolv.conf` as root to add the address of your nameserver, which is often the same as your gateway e.g.
+Next edit resolv.conf as root to add the address of your nameserver, which is often the same as your gateway e.g.
 ```
 nano /etc/resolv.conf
 ``` 
@@ -61,10 +61,11 @@ and add this line:
 ```
 nameserver 192.168.10.1
 ```
-to point to your Name server (the router in this case).
+to point to your Name server (the gateway in this case).
 
 Reboot and test the network. 
-```ifconfig -a
+```
+ifconfig -a
 ```
 will show your network parameters.
 
@@ -76,29 +77,47 @@ update-rc.d udhcpd disable
 ```
 
 ## Update all debian packages
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get update</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get upgrade</span>
+Update the packages as root as follows;
+```
+apt-get update
+apt-get upgrade
+```
 
 ## Audio output
-The BeagleBone does not have an analogue audio out, by default it only uses the HDMI to the TV for audio, so to connect an amp or headphones you will need to get a USB sound card. here are the steps you need to do to get this working. I've not attempted to get audio input working.
-Install the audio packages that are needed
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get install alsa-base alsa-utils flite</span>
+The BeagleBone does not have an analogue audio out, by default it only uses the HDMI to the TV for audio, so to connect an amp or headphones you will need to get a USB sound card. here are the steps you need to do to get this working. 
 
-<span style="line-height: 1.5;">Insert the USB card, reboot, then check that the BeagleBone can see the USB Sound Card;</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">aplay -L</span>
+I've not attempted to get audio input working.
+
+Install the audio packages that are needed as root
+```
+apt-get install alsa-base alsa-utils flite
+```
+
+Insert the USB card, reboot, then check that the BeagleBone can see the USB Sound Card;
+
+```
+aplay -L
+```
 
 You should see something that contains;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">..... </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">default:CARD=Device</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> USB PnP Sound Device, </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> USB Audio Default Audio Device </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">.....</span>
+```
+.....
+default:CARD=Device
+ USB PnP Sound Device, 
+ USB Audio Default Audio Device
+>.....
+```
 
 Next do a speaker test with the following;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">speaker-test -D default:Device</span>
+```
+speaker-test -D default:Device
+```
 
-You should hear white noise from a headset or speakers connected to the USB sound card, be sure to replace the value after -D with a device from the output of your own<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> aplay -L</span> results. Check the volume with the following command: NOTE the BeagleBone will probably set your USB to Audio Card 1;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">alsamixer -c 1</span>
+You should hear white noise from a headset or speakers connected to the USB sound card, be sure to replace the value after -D with a device from the output of your own aplay -L results. 
+Check the volume with the following command: NOTE the BeagleBone will probably set your USB to Audio Card 1;
+```
+alsamixer -c 1
+```
 
 Note the 1 refers to the Audio card number and by default flite looks for card 0 so next you need to configure alsa to look for card 1 as follows;
 <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">nano /home/debian/.asoundrc</span>
