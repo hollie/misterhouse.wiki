@@ -1,11 +1,20 @@
 # Misterhouse on the BeagleBone Black
 
 ## Introduction 
-This page describes how to get Misterhouse running on a BeagleBone Black with the standard Debian build. The BeagleBone Black is another Single Board Computer, in many ways, similar to the Raspberry Pi, it has less video capability, but a more powerful chip (reputed to be twice as powerful as the Pi), it certainly feels more powerful for non-video operations, for example the chromium browser is perfectly usable, whereas the browsers on the pi really struggle. On the other hand if you are building an XBMC device you are probably better off with the Pi. On my Misterhouse installation, CPU usage is about half what it is on the Pi. At the time of writing the BeagleBone Black is retailing at about £50 in the UK. To this you will probably need to add a USB hub (it only has one USB socket), SD card(s), Power Supply, USB-Serial adaptor, and a USB Sound card.
+This page describes how to get Misterhouse running on a BeagleBone Black with the standard Debian build. 
+
+The BeagleBone Black is another Single Board Computer, in many ways, similar to the Raspberry Pi, it has less video capability, but a more powerful chip (reputed to be twice as powerful as the Pi), it certainly feels more powerful for non-video operations, for example the chromium browser is perfectly usable, whereas the browsers on the pi really struggle. On the other hand if you are building an XBMC device you are probably better off with the Pi. On my Misterhouse installation, CPU usage is about half what it is on the Pi. 
+
+At the time of writing the BeagleBone Black is retailing at about £50 in the UK. To this you will probably need to add a USB hub (it only has one USB socket), SD card(s), Power Supply, USB-Serial adaptor, and a USB Sound card.
 
 This page starts by getting everything running on a micro SD card then describes the steps needed to make it work off an NFS file system.
 
-<span style="line-height: 1.5;">Items marked in </span><span style="color: #f70b0b; line-height: 1.5;">red</span><span style="line-height: 1.5;"> below need to be done as root, so you need to do </span><span style="color: #0000ff; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">sudo -s</span><span style="line-height: 1.5;"> first, whereas those in </span><span style="color: #030df4; line-height: 1.5;">blue</span><span style="line-height: 1.5;"> can be done as the default debian user.</span>
+Items marked in <span style="color: #f70b0b">red</span> below need to be done as root, so you need to do 
+
+'''
+sudo -s
+'''
+first, whereas those in </span><span style="color: #030df4; line-height: 1.5;">blue</span><span style="line-height: 1.5;"> can be done as the default debian user.</span>
 This is a work in progress being updated as I solve problems with the build, please be patient.
 
 ## Flashing the image onto an SD Card
