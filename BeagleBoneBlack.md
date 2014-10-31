@@ -201,83 +201,123 @@ install Term::ReadKey
 install Time::HiRes
 install Audio::Mixer
 force install GD
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Text::LevenshteinXS</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Device::SerialPort</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install DBI</span> (if you want to interface to a database server)
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">install DBD::mysql</span> (if you want to interface with a mysql server)
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">install Email::Send::Gmail</span> (if you want to use a gmail server to send mail)
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">exit</span>
+install Text::LevenshteinXS
+install Device::SerialPort</span>
+```
+The following are optional depending on if you want to interface to a database server and a gmail client
+```
+install DBI
+install DBD::mysql
+install Email::Send::Gmail
+```
+then exit MCPAN
+```
+exit
+```
 
 ## Get Misterhouse 
 This is how to get the latest code as of July 2014. I use the following directory structure;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/...</span> (My code, data etc.)
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh/...</span> (The Misterhouse distribution).
+```
+/home/debian/mh/...
+```
+is Misterhouse home and
+```
+/home/debian/mh/mh/...
+```
+is for the Misterhouse distribution.
+
 Here is how I set this up
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cd /home/debian</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> mkdir mh</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> cd mh</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> wget https://api.github.com/repos/hollie/misterhouse/zipball/v3.1</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> unzip -aU v3.1</span>
+```
+cd /home/debian
+mkdir mh
+cd mh
+wget https://api.github.com/repos/hollie/misterhouse/zipball/v3.1
+unzip -aU v3.1
+```
 
-I then rename the home directory of this to mh as follows so the root directory of Misterhouse becomes <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh.</span>
+I then rename the home directory of this to mh as follows so the root directory of Misterhouse becomes 
+```
+/home/debian/mh/mh.
+```
 
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cd /home/debian/mh</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> mv hollie-misterhouse-v3.1-0-g24b71a5 mh</span>
-
+```
+cd /home/debian/mh
+mv hollie-misterhouse-v3.1-0-g24b71a5 mh
+```
+Note the file name above may change with new releases of Misterhouse.
+ 
 There is a SerialPort.pm in the Misterhouse distribution that does not work on Beaglebone Black, so you need to rename it as follows so that perl uses the correct one you installed above;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cd /home/debian/mh/mh/lib/site/Device</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> mv SerialPort.pm SerialPort.pm.old</span>
+```
+cd /home/debian/mh/mh/lib/site/Device
+```
+mv SerialPort.pm SerialPort.pm.old
+```
 
 ## Check .ini parameters and start testing
 
-My mh.ini is <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh.ggb.ini</span> in the following examples.
+My mh.ini is in
+```
+/home/debian/mh/mh.ggb.ini
+```
+in the following examples.
 
-Check that you have the following in your mh.ini file.
+Check that you have something like the following in your mh.ini file.
+```
+# Misterhouse ini file saved in mh.ggb.ini
+# CM11 port
+cm11_port=/dev/ttyUSB0
+x10_errata=1
+# The default Apache install opens on the same port as mh, I disable
+# apache, but for testing I also change the http port in mh.ggb.ini
+http_port = 8077
+# Set up flite for TTV
+voice_text = flite
+voice_text_flite = /usr/bin/flite
+voice_text = flite
+voice_names = male=>male1, mike=>male1, sam=>male2, elder_male => male3, mary=> female
+# and the sound player
+sound_program=aplay
+```
 
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># Misterhouse ini file saved in mh.ggb.ini</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># CM11 port</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cm11_port=/dev/ttyUSB0</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> x10_errata=1</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># The default Apache install opens on the same port as mh, I disable</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># apache, but for testing I also change the http port in mh.ggb.ini</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">http_port = 8077</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># Set up flite for TTV</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">voice_text = flite</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> voice_text_flite = /usr/bin/flite</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> voice_text = flite</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> voice_names = male=>male1, mike=>male1, sam=>male2, elder_male => male3, mary=> female</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># and the sound player</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">sound_program=aplay</span>
-
-<span style="line-height: 1.5;">Next you need to set up the .ini environment variable e.g.</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">export mh_parms=/home/debian/mh/mh.ggb.ini</span>
+Next you need to set up the .ini environment variable e.g.
+```
+export mh_parms=/home/debian/mh/mh.ggb.ini
+```
 Now you are ready to test Misterhouse.
-If you don't set up the environment variable to point to your own mh.ini file it may fail if you also did not disable Apache because of the conflict on the port number.
+
+If you don't set up the environment variable to point to your own mh.ini file it may fail if you also did not disable Apache because of the conflict on the port number described above.
 
 The following will then start Misterhouse.
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">cd /home/debian/mh/mh/bin</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> ./mhl</span>
+```
+cd /home/debian/mh/mh/bin
+./mhl
+```
+
 If that works, you are ready to set up the environment to run it automatically when the system boots and customising it to your home.
 
 ## Automatic startup
 Create a script to start mh as follows;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">sudo -s</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">mkdir /opt/misterhouse</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chown debian /opt/misterhouse</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">exit</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">nano /opt/misterhouse/mh.sh</span>
+```
+sudo -s
+mkdir /opt/misterhouse
+chown debian /opt/misterhouse
+exit
+nano /opt/misterhouse/mh.sh
+```
 This should contain;
-
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">#!/bin/sh </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># this is the script that starts misterhouse on startup, it lives in /opt/misterhouse </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># make sure the next line points to YOUR .ini file, not mine </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">export mh_parms=/home/debian/mh/mh.ggb.ini </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># The next line starts mh </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/mh/bin/mh > /opt/misterhouse/mh.log 2>&1 &</span>
-
+```
+#!/bin/sh 
+# this is the script that starts misterhouse on startup, it lives in /opt/misterhouse 
+# make sure the next line points to YOUR .ini file, not mine 
+export mh_parms=/home/debian/mh/mh.ggb.ini 
+# The next line starts mh 
+/home/debian/mh/mh/bin/mh > /opt/misterhouse/mh.log 2>&1 &
+```
 
 This should be made executable;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">chmod +x /opt/misterhouse/mh.sh</span>
+```
+chmod +x /opt/misterhouse/mh.sh</span>
+```
 Now create the start/stop script.
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/init.d/mh</span>
 
