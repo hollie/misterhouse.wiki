@@ -105,7 +105,7 @@ You should see something that contains;
 default:CARD=Device
  USB PnP Sound Device, 
  USB Audio Default Audio Device
->.....
+.....
 ```
 
 Next do a speaker test with the following;
@@ -120,60 +120,87 @@ alsamixer -c 1
 ```
 
 Note the 1 refers to the Audio card number and by default flite looks for card 0 so next you need to configure alsa to look for card 1 as follows;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">nano /home/debian/.asoundrc</span>
-<span style="line-height: 1.5;">Create a file that contains;</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">defaults.pcm.card 1</span>
+```
+nano /home/debian/.asoundrc
+```
+and create a file that contains;
+```
+defaults.pcm.card 1
+```>
 
 Now you can test flite and aplay;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">flite -t "hello world"</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">aplay /home/debian/mh/mh/sounds/sound_beep1.wav</span>
+```
+flite -t "hello world"
+aplay /home/debian/mh/mh/sounds/sound_beep1.wav
+```
 
 If this does not work (and mine does) try with HDMI disabled, this of course means that you can only access your BeagleBone via ssh from then on.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /boot/uboot/uEnv.txt</span>
-Remove the comment from the line after where it says<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> ##Disable HDMI</span> so it looks like this
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">##Disable HDMI </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMIN</span>
+```
+nano /boot/uboot/uEnv.txt
+```
+Remove the comment from the line after where it says
+``` ##Disable HDMI
+```
+so it looks like this
+```
+##Disable HDMI 
+cape_disable=capemgr.disable_partno=BB-BONELT-HDMI,BB-BONELT-HDMIN
+```
 
-<span style="line-height: 1.5;">Reboot and repeat the tests above</span>
+Reboot and repeat the tests above
+
 NOTE: I initially used a £ 2.30 card from ebay and the sound quality was awful. I've just bought a more expensive Creative one and it is really good.
 
 ## Set locale and time
-Edit <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/locale.gen</span> and un-comment the locale you need and comment out the US one if you don't live there. I live in the UK so its en_GB.UTF8.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/locale.gen</span>
+Edit /etc/locale.gen and un-comment the locale you need and comment out the US one if you don't live there. 
+
+I live in the UK so its en_GB.UTF8.
+```
+nano /etc/locale.gen
+```
 Then run
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/usr/sbin/locale-gen</span>
+```
+/usr/sbin/locale-gen
+```
 
-See [[@http://derekmolloy.ie/automatically-setting-the-beaglebone-black-time-using-ntp/|this link]] regarding setting the time. In the UK I do the following;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/ntp.conf</span>
+See [[@http://derekmolloy.ie/automatically-setting-the-beaglebone-black-time-using-ntp/|this link]] regarding setting the time. 
+In the UK I do the following;
+```
+nano /etc/ntp.conf
+```
 and add;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">server 0.uk.pool.ntp.org</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">server 1.uk.pool.ntp.org</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">server 2.uk.pool.ntp.org</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">server 3.uk.pool.ntp.org</span>
-
-<span class="crayon-p" style="font-family: inherit; font-size: inherit;">Now link your localtime file - the next lines show how to do it for me in London</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">rm /etc/localtime</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">ln -s /usr/share/zoneinfo/Europe/London /etc/localtime</span>
+```
+server 0.uk.pool.ntp.org
+server 1.uk.pool.ntp.org
+server 2.uk.pool.ntp.org
+server 3.uk.pool.ntp.org
+```
+Now link your localtime file - the next lines show how to do it for me in London
+```
+rm /etc/localtime
+ln -s /usr/share/zoneinfo/Europe/London /etc/localtime
+```
 
 ## Install additional packages for Misterhouse
-<span style="color: #050505; font-family: Arial,Helvetica,sans-serif;">Misterhouse needs a number of packages to be installed, I've added a few more that I find useful (like locate).</span>
+Misterhouse needs a number of packages to be installed, I've added a few more that I find useful (like locate).
 If you use a database you will have to install that too at this time (I don't so I've not tested that at all).
-
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get install unzip telnet libgd2-xpm-dev libdb-dev</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> apt-get install tk-dev ntp libgd-graph-perl libio-compress-perl</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> apt-get install libgd-gd2-perl locate </span>
+```
+apt-get install unzip telnet libgd2-xpm-dev libdb-dev
+apt-get install tk-dev ntp libgd-graph-perl libio-compress-perl
+apt-get install libgd-gd2-perl locate 
+```
 
 ## Install required perl modules
-A normal install of Tk fails during the tests, so you have to <span style="color: #ff0000;">force install</span> it. It seems to work, but I've not tested it extensively as I don't use Tk, if you don't either I would suggest you skip installing the 2 Tk modules and set tk=0 in you mh.ini file.
-
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">perl -MCPAN -e shell</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">force install Tk</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Tk::JPEG</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install DB_File</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Term::ReadKey</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Time::HiRes</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Audio::Mixer</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> force install GD</span>
+A normal install of Tk fails during the tests, so you have to force install it. It seems to work, but I've not tested it extensively as I don't use Tk, if you don't either I would suggest you skip installing the 2 Tk modules and set tk=0 in you mh.ini file.
+```
+perl -MCPAN -e shell
+force install Tk
+install Tk::JPEG
+install DB_File
+install Term::ReadKey
+install Time::HiRes
+install Audio::Mixer
+force install GD
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Text::LevenshteinXS</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install Device::SerialPort</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> install DBI</span> (if you want to interface to a database server)
