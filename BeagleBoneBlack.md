@@ -307,7 +307,7 @@ export mh_parms=/home/debian/mh/mh.ggb.ini
 
 This should be made executable;
 ```
-chmod +x /opt/misterhouse/mh.sh</span>
+chmod +x /opt/misterhouse/mh.sh
 ```
 Now create the start/stop script.
 ```
