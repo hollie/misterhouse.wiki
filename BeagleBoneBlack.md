@@ -139,7 +139,8 @@ If this does not work (and mine does) try with HDMI disabled, this of course mea
 nano /boot/uboot/uEnv.txt
 ```
 Remove the comment from the line after where it says
-``` ##Disable HDMI
+``` 
+##Disable HDMI
 ```
 so it looks like this
 ```
@@ -364,109 +365,141 @@ case "$1" in
    exit 1 ;; 
 esac 
 exit 0
-
+```
 Change permissions to make it executable.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chmod +x /etc/init.d/mh</span>
-
-Test this with <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/init.d/mh start</span> and <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">/etc/init.d/mh stop</span>
+```
+chmod +x /etc/init.d/mh
+```
+Test this with <
+```
+/etc/init.d/mh start
+```
+and 
+```
+/etc/init.d/mh stop
+```
 
 Next make this run at startup with the following command;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">update-rc.d mh defaults</span>
-
+```
+update-rc.d mh defaults
+```
 ## Make life easier with some aliases and cosmetics
 
 Please note that you may need to adapt these to your file locations.
 ### First aliases 
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">nano /home/debian/.bash_aliases</span>
-
+```
+nano /home/debian/.bash_aliases
+```
 I find the following useful;
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">alias mh=/opt/misterhouse/mh</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias mhstart='sudo /etc/init.d/mh start'</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias mhrestart='sudo /etc/init.d/mh restart'</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias mhstop='sudo /etc/init.d/mh stop'</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias taillog='tail -f /home/debian/mh/GGBdata/logs/print.log'</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> alias tel='telnet localhost 1234'</span>
+```
+alias mh=/opt/misterhouse/mh
+alias mhstart='sudo /etc/init.d/mh start'
+alias mhrestart='sudo /etc/init.d/mh restart'
+alias mhstop='sudo /etc/init.d/mh stop'
+alias taillog='tail -f /home/debian/mh/GGBdata/logs/print.log'
+alias tel='telnet localhost 1234'</span>
+```
 
 ### Now cosmetics
-My installation had <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/Desktop</span> owned by root so I could not add items to the desktop by right clicking on them from the task bar, simple fix is;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chown debian /home/debian/Desktop</span>
+My installation had </home/debian/Desktop owned by root so I could not add items to the desktop by right clicking on them from the task bar, simple fix is;
+```
+chown debian /home/debian/Desktop
+```
 
 ## Watchdogs
 
 I have 2 watchdogs, one to restart Misterhouse in case it crashes and the system one to reboot the whole machine.
-The Misterhouse watchdog is implemented by having a routine that writes to <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/home/debian/mh/GGBdata/watchdog</span> every minute.
-This crontab script is also run every minute to check if the file has been updated within the last 3 minutes, if not it restarts Misterhouse.
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">#!/bin/sh </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># script run by crontab every minute </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">WATCHDOGFILE=/home/debian/mh/GGBdata/watchdog </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"># if WATCHDOGFILE hasn't been touched in 180 seconds, restart MisterHouse </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">MAXDIFFERENCE=180 </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">watchdog=`stat --format=%Y $WATCHDOGFILE`; </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">now=`date +%s`;</span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> difference=$(( $now - $watchdog)) </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">if [ $difference -gt $MAXDIFFERENCE ]; then </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> echo "Misterhouse needs restart" </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;"> /etc/init.d/mh restart </span>
-<span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">fi</span>
-
+The Misterhouse watchdog is implemented by having a routine that writes to /home/debian/mh/GGBdata/watchdog every minute.
+The following crontab script is also run every minute to check if the file has been updated within the last 3 minutes, if not it restarts Misterhouse.
+```
+#!/bin/sh 
+# script run by crontab every minute 
+WATCHDOGFILE=/home/debian/mh/GGBdata/watchdog 
+# if WATCHDOGFILE hasn't been touched in 180 seconds, restart MisterHouse 
+MAXDIFFERENCE=180 
+watchdog=`stat --format=%Y $WATCHDOGFILE`; 
+now=`date +%s`;
+difference=$(( $now - $watchdog)) 
+if [ $difference -gt $MAXDIFFERENCE ]; then 
+  echo "Misterhouse needs restart" 
+  /etc/init.d/mh restart 
+fi
+```
 For instructions on how to use the Beaglebone internal watchdog see [[http://beaglebone.cameon.net/home/watchdog-timer|this link]].
-I'm planning to use the same script as above to write to <span style="color: #0000ff; font-family: 'Courier New',Courier,monospace;">/dev/watchdog</span> at least once per minute, if this write does not occur, the device should reboot. NOTE: I've implemented this but note yet tested it.
+I'm planning to use the same script as above to write to /dev/watchdog at least once per minute, if this write does not occur, the device should reboot. NOTE: I've implemented this but note yet tested it.
 
-## Move to NFS file system=]
-<span style="line-height: 1.5;">The aim here is to still boot from the SD card, but to mount the root file system from an NFS server so all subsequent disk IO is on the server thus we have flexibility to make backups and don't wear out the SD card, it also should be a bit quicker. There are several comments on the web about how to do this, but many rely on non-standard distributions and are often incompatible with the current release I'm indebted to these contributors for help in getting this to run. The method below is based on the standard distribution available from the BeagleBoard web site. </span>
+## Move to NFS file system
+The aim here is to still boot from the SD card, but to mount the root file system from an NFS server so all subsequent disk IO is on the server thus we have flexibility to make backups and don't wear out the SD card, it also should be a bit quicker. There are several comments on the web about how to do this, but many rely on non-standard distributions and are often incompatible with the current release I'm indebted to these contributors for help in getting this to run. The method below is based on the standard distribution available from the BeagleBoard web site. 
 
 First set up a NFS shared drive, how to do this varies depends on the device you are going to use. I use a Synology NAS and its very straightforward through its web interface, there are plenty of pages on the web for other platforms.
 
 The IP address of my NFS server is 192.68.10.35 and the share on it is located at /home/bone. The fixed IP address of my BeagleBone is 192.168.10.47.
 
 Next install the packages on your Beaglebone to NFS mount your drive and do a test mount.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">apt-get install nfs-common portmap</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">mkdir /mnt/nfs</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chmod 777 /mnt/nfs</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">mount -o nfsvers=3 192.168.10.35:/home/bone /mnt/nfs</span>
-
+```
+apt-get install nfs-common portmap
+mkdir /mnt/nfs
+chmod 777 /mnt/nfs
+mount -o nfsvers=3 192.168.10.35:/home/bone /mnt/nfs
+```
 Clean up after cpan as it creates lots of temporary files that you don't need any more.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">rm -rf /root/.cpan/build/*</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">rm -rf /root/.cpan/sources/authors/id</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">rm -rf /root/.cpan/cpan_sqlite_log</span>
+```
+rm -rf /root/.cpan/build/*
+rm -rf /root/.cpan/sources/authors/id
+rm -rf /root/.cpan/cpan_sqlite_log
+```
 
 If you haven't done so before, now is a really important time to make an image backup of your SD card, as things are very likely to go wrong.
 
-<span style="line-height: 1.5;">Now copy over everything to the NFS disk - a bit overkill I know, but you should have plenty of space on your hard drive.</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">cp -axv /. /mnt/nfs/.</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">cp -axv /dev/. /mnt/nfs/dev/.</span>
-This takes AGES, it is much quicker if you can mount your micro SD card on the same machine as the NFS share and copy the contents of the <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">rootfs</span> folder from there as root rather than over the network.
+Now copy over everything to the NFS disk - a bit overkill I know, but you should have plenty of space on your hard drive.
+```
+cp -axv /. /mnt/nfs/.
+cp -axv /dev/. /mnt/nfs/dev/.
+```
+This takes AGES, it is much quicker if you can mount your micro SD card on the same machine as the NFS share and copy the contents of the rootfs folder from there as root rather than over the network.
 
 Next edit the fstab on your NFS disk
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /mnt/fstab/etc/fstab</span>
+```
+nano /mnt/fstab/etc/fstab</span>
+```
 And add the new root partition and comment out the old one.
-<span style="color: #ff0000; font-family: 'courier new',monospace;">/dev/nfs / nfs defaults 0 0</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; line-height: 1.5;">#/dev/mmcblk0p2 / ext4 noatime,errors=remount-ro 0 1</span>
+```
+nfs defaults 0 0
+#/dev/mmcblk0p2 / ext4 noatime,errors=remount-ro 0 1
 
 Next backup your uEnv.txt file
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">cp /boot/uboot/uEnv.txt /boot/uboot/uEnv_SDBoot.txt</span>
+```
+cp /boot/uboot/uEnv.txt /boot/uboot/uEnv_SDBoot.txt
+```
 Then edit it;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /boot/uboot/uEnv.txt</span>
-<span style="color: #222222; font-family: Arial,Helvetica,sans-serif; line-height: 1.5;">Add the following lines - changed to match your configuration</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">serverip=192.168.10.35</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">ipaddr=192.168.10.47</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">hostname=MH_bbb</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">netmask=255.255.255.0</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">gateway=192.168.10.1</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">nfsdevice=eth0:off</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">nfsopts=vers=3</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">rootpath=/home/bone</span>
+```
+nano /boot/uboot/uEnv.txt
+```
+Add the following lines - changed to match your configuration
+```
+serverip=192.168.10.35
+ipaddr=192.168.10.47
+hostname=MH_bbb
+netmask=255.255.255.0
+gateway=192.168.10.1
+nfsdevice=eth0:off
+nfsopts=vers=3
+rootpath=/home/bone
+```
+Comment out the line that starts mmcargs as follows;
+```
+#mmcargs=setenv bootargs
+```
 
-<span style="color: #222222; display: block; font-family: Arial,Helvetica,sans-serif; vertical-align: baseline;">comment out the line that starts mmcargs as follows;</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">#mmcargs=setenv bootargs</span>
-
-<span style="color: #222222; display: block; font-family: Arial,Helvetica,sans-serif; vertical-align: baseline;">add a new netargs line - note all on one line, not broken as here</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 10px;">netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostname}:${nfsdevice}</span>
-
-<span style="color: #222222; display: block; font-family: Arial,Helvetica,sans-serif; vertical-align: baseline;">and finally replace the uenvcmd with this;</span>
-<span style="color: #ff0000; font-family: 'courier new',monospace; line-height: 1.5;">uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_size} ${fdtaddr}</span>
-
-<span style="line-height: 1.5;">My uEnv.txt looks like this;</span>
+add a new netargs line - note all on one line, not broken as here
+```
+netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostname}:${nfsdevice}</span>
+```
+and finally replace the uenvcmd with this;
+```
+uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_size} ${fdtaddr}
+```
+My uEnv.txt looks like this;
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">##Enable systemd</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">systemd=quiet init=/lib/systemd/systemd</span>
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">##note: the eMMC flasher script relies on the next line</span>
