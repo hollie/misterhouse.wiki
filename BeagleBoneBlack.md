@@ -250,7 +250,6 @@ Note the file name above may change with new releases of Misterhouse.
 There is a SerialPort.pm in the Misterhouse distribution that does not work on Beaglebone Black, so you need to rename it as follows so that perl uses the correct one you installed above;
 ```
 cd /home/debian/mh/mh/lib/site/Device
-```
 mv SerialPort.pm SerialPort.pm.old
 ```
 
@@ -500,38 +499,48 @@ and finally replace the uenvcmd with this;
 uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_size} ${fdtaddr}
 ```
 My uEnv.txt looks like this;
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">##Enable systemd</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">systemd=quiet init=/lib/systemd/systemd</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">##note: the eMMC flasher script relies on the next line</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">mmcroot=/dev/mmcblk0p2 ro</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">mmcrootfstype=ext4 rootwait fixrtc</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">##These are needed to be compliant with Angstrom's 2013.06.20 u-boot.</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">console=ttyO0,115200n8</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">kernel_file=zImage</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">initrd_file=initrd.img</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">loadaddr=0x82000000</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">initrd_addr=0x88080000</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">fdtaddr=0x88000000</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">initrd_high=0xffffffff</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">fdt_high=0xffffffff</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">## nfs paramters - edit to match your network and nfs location</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">serverip=192.168.10.35</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">ipaddr=192.168.10.47</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">hostname=MH_bbb</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">netmask=255.255.255.0</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">gateway=192.168.10.1</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">nfsdevice=eth0:off</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">nfsopts=vers=3</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">rootpath=/home/bone</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">loadkernel=load mmc ${mmcdev}:${mmcpart} ${loadaddr} ${kernel_file}</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">loadinitrd=load mmc ${mmcdev}:${mmcpart} ${initrd_addr} ${initrd_file}; setenv initrd_size ${filesize}</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">loadfdt=load mmc ${mmcdev}:${mmcpart} ${fdtaddr} /dtbs/${fdtfile}</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">loadfiles=run loadkernel; run loadinitrd; run loadfdt</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">#mmcargs=setenv bootargs console=tty0 console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=${mmcroot} rootfstype=${mmcrootfstype} ${systemd}</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode} root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostname}:${nfsdevice}</span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace; font-size: 80%;">uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_size} ${fdtaddr}</span>
-
+```
+##Enable systemd
+systemd=quiet init=/lib/systemd/systemd
+##note: the eMMC flasher script relies on the next line
+mmcroot=/dev/mmcblk0p2 ro
+mmcrootfstype=ext4 rootwait fixrtc
+##These are needed to be compliant with Angstrom's 2013.06.20 u-boot.
+console=ttyO0,115200n8
+kernel_file=zImage
+initrd_file=initrd.img
+loadaddr=0x82000000
+initrd_addr=0x88080000
+fdtaddr=0x88000000
+initrd_high=0xffffffff
+fdt_high=0xffffffff
+## nfs paramters - edit to match your network and nfs location
+serverip=192.168.100.35
+ipaddr=192.168.100.57
+hostname=MH_bbb
+netmask=255.255.255.0
+gateway=192.168.100.1
+nfsdevice=eth0:off
+nfsopts=vers=3
+rootpath=/volume1/beagleboot
+loadkernel=load mmc ${mmcdev}:${mmcpart} ${loadaddr} ${kernel_file}
+loadinitrd=load mmc ${mmcdev}:${mmcpart} ${initrd_addr} ${initrd_file}; setenv initrd_size ${filesize}
+loadfdt=load mmc ${mmcdev}:${mmcpart} ${fdtaddr} /dtbs/${fdtfile}
+loadfiles=run loadkernel; run loadinitrd; run loadfdt
+#mmcargs=setenv bootargs console=tty0 console=${console} ${optargs} ${cape_disable} ${cape_enable} ${k
+ms_force_mode} root=${mmcroot} rootfstype=${mmcrootfstype} ${systemd}
+netargs=setenv bootargs console=${console} ${optargs} ${cape_disable} ${cape_enable} ${kms_force_mode}
+ root=/dev/nfs nfsroot=${serverip}:${rootpath} ip=${ipaddr}:${serverip}:${gateway}:${netmask}:${hostna
+me}:${nfsdevice}
+uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_size} ${fdtaddr}
+```
 Now you can reboot and it will load from the hard disk.
-Test by doing a <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">df</span> and see the extra disk space.
+Test by doing a 
+```
+df
+```
+and see the extra disk space.
+
 I found debugging this much easier with a serial console as described [[@http://dave.cheney.net/2013/09/22/two-point-five-ways-to-access-the-serial-console-on-your-beaglebone-black|here]]. NOTE: Do not connect the red wire and the black wire should be nearest the power/ethernet sockets with my cable.
-NOTE: You can then just use a small 2G micro sd card with this uEnv.txt for booting as everything else will be on the NFS server.
+
+NOTE: You can then just use a small 2G micro SD card with this uEnv.txt for booting as everything else will be on the NFS server.
