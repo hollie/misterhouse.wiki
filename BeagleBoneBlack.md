@@ -126,7 +126,7 @@ nano /home/debian/.asoundrc
 and create a file that contains;
 ```
 defaults.pcm.card 1
-```>
+```
 
 Now you can test flite and aplay;
 ```
@@ -319,49 +319,51 @@ This should be made executable;
 chmod +x /opt/misterhouse/mh.sh</span>
 ```
 Now create the start/stop script.
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">nano /etc/init.d/mh</span>
+```
+nano /etc/init.d/mh
+```
 
 This should contain;
-
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">#! /bin/sh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">### BEGIN INIT INFO </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Provides: mh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Required-Start: $syslog </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Required-Stop: $syslog </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Default-Start: 2 3 4 5 </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Default-Stop: 0 1 6 </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Short-Description: mh server </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Description: </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Starts and stops misterhouse snd lives in /etc/init.d/mh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">### END INIT INFO </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Misterhouse automatically generates a PID file here: </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># you may need to change this location </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">PID=/home/debian/mh/GGBdata/mh.pid </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Use this command to start the proxy </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># this just calls the other script that does the real work </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">DAEMON=/opt/misterhouse/mh.sh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># routines to start and stop Misterhouse </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Start mh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">start(){ </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> echo "Starting Misterhouse" </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> /sbin/start-stop-daemon --start --background --quiet --chuid debian --exec $DAEMON echo "" </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">} </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># Stop mh </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">stop(){ </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> echo "Stopping Misterhouse" </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> /sbin/start-stop-daemon --stop --quiet --pidfile $PID </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">} </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"># deal with the command line variables </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">case "$1" in </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> start) start ;; </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> stop) stop ;; </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> restart) stop sleep 5 start ;; </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> *) </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> # invalid command, so display the usage options. </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> echo "Usage: /etc/init.d/mh {start|stop|restart}" </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;"> exit 1 ;; </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">esac </span>
-<span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">exit 0</span>
+```
+#! /bin/sh 
+### BEGIN INIT INFO 
+# Provides: mh 
+# Required-Start: $syslog 
+# Required-Stop: $syslog 
+# Default-Start: 2 3 4 5 
+# Default-Stop: 0 1 6 
+# Short-Description: mh server 
+# Description: 
+# Starts and stops misterhouse snd lives in /etc/init.d/mh 
+### END INIT INFO 
+# Misterhouse automatically generates a PID file here: 
+# you may need to change this location 
+PID=/home/debian/mh/GGBdata/mh.pid 
+# Use this command to start the proxy 
+# this just calls the other script that does the real work 
+DAEMON=/opt/misterhouse/mh.sh 
+# routines to start and stop Misterhouse 
+# Start mh 
+start(){ 
+ echo "Starting Misterhouse" 
+ /sbin/start-stop-daemon --start --background --quiet --chuid debian --exec $DAEMON echo "" 
+} 
+# Stop mh 
+stop(){ 
+ echo "Stopping Misterhouse" 
+ /sbin/start-stop-daemon --stop --quiet --pidfile $PID 
+} 
+# deal with the command line variables 
+case "$1" in 
+ start) start ;; 
+ stop) stop ;; 
+ restart) stop sleep 5 start ;; 
+ *) 
+ # invalid command, so display the usage options.
+   echo "Usage: /etc/init.d/mh {start|stop|restart}" 
+   exit 1 ;; 
+esac 
+exit 0
 
 Change permissions to make it executable.
 <span style="color: #ff0000; font-family: 'Courier New',Courier,monospace;">chmod +x /etc/init.d/mh</span>
