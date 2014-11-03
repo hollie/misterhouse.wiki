@@ -11,8 +11,10 @@ This page starts by getting everything running on a micro SD card then describes
 
 Some of the commands need to be done as root, so you need to do the following before running them, the remainder can be done as the default debian user
 ```
-sudo -s
+$ sudo -s
 ```
+
+Commands that need to be run as root are preceded by a # instead of a $.
 
 This is a work in progress document being updated as I solve problems with the build, please be patient.
 
@@ -28,7 +30,7 @@ NOTE: remember to press the READ key when making a backup.
 ## Change the passwords 
 The default password from the images above for the debian user is temppwd, and the root password is blank, use 
 ```
-passwd
+# passwd
 ```
 as root to change them.
 
@@ -40,7 +42,7 @@ By default the BeagleBone uses DHCP and briefly flashes the IP address on the sc
 
 Start by editing /etc/network/interfaces as root:
 ```
-nano /etc/network/interfaces
+# nano /etc/network/interfaces
 ```
 Then add your address, netmask and gateway below the eth0 interface - remember to un-comment it first - it should look something like this;
 
@@ -55,7 +57,7 @@ NOTE: If you are using wired Ethernet with a fixed IP address you should comment
 
 Next edit resolv.conf as root to add the address of your nameserver, which is often the same as your gateway e.g.
 ```
-nano /etc/resolv.conf
+# nano /etc/resolv.conf
 ``` 
 and add this line:
 ```
@@ -65,22 +67,22 @@ to point to your Name server (the gateway in this case).
 
 Reboot and test the network. 
 ```
-ifconfig -a
+$ ifconfig -a
 ```
 will show your network parameters.
 
 ## Disable default services
 By default the Beaglebone will start apache and a DHCP server. To disable these run the following;
 ```
-update-rc.d apache2 disable
-update-rc.d udhcpd disable
+# update-rc.d apache2 disable
+# update-rc.d udhcpd disable
 ```
 
 ## Update all debian packages
 Update the packages as root as follows;
 ```
-apt-get update
-apt-get upgrade
+# apt-get update
+# apt-get upgrade
 ```
 
 ## Audio output
@@ -90,13 +92,13 @@ I've not attempted to get audio input working.
 
 Install the audio packages that are needed as root
 ```
-apt-get install alsa-base alsa-utils flite
+# apt-get install alsa-base alsa-utils flite
 ```
 
 Insert the USB card, reboot, then check that the BeagleBone can see the USB Sound Card;
 
 ```
-aplay -L
+$ aplay -L
 ```
 
 You should see something that contains;
@@ -110,18 +112,18 @@ default:CARD=Device
 
 Next do a speaker test with the following;
 ```
-speaker-test -D default:Device
+$ speaker-test -D default:Device
 ```
 
 You should hear white noise from a headset or speakers connected to the USB sound card, be sure to replace the value after -D with a device from the output of your own aplay -L results. 
 Check the volume with the following command: NOTE the BeagleBone will probably set your USB to Audio Card 1;
 ```
-alsamixer -c 1
+$ alsamixer -c 1
 ```
 
 Note the 1 refers to the Audio card number and by default flite looks for card 0 so next you need to configure alsa to look for card 1 as follows;
 ```
-nano /home/debian/.asoundrc
+$ nano /home/debian/.asoundrc
 ```
 and create a file that contains;
 ```
@@ -130,13 +132,13 @@ defaults.pcm.card 1
 
 Now you can test flite and aplay;
 ```
-flite -t "hello world"
-aplay /home/debian/mh/mh/sounds/sound_beep1.wav
+$ flite -t "hello world"
+$ aplay /home/debian/mh/mh/sounds/sound_beep1.wav
 ```
 
 If this does not work (and mine does) try with HDMI disabled, this of course means that you can only access your BeagleBone via ssh from then on.
 ```
-nano /boot/uboot/uEnv.txt
+$ nano /boot/uboot/uEnv.txt
 ```
 Remove the comment from the line after where it says
 ``` 
@@ -157,17 +159,17 @@ Edit /etc/locale.gen and un-comment the locale you need and comment out the US o
 
 I live in the UK so its en_GB.UTF8.
 ```
-nano /etc/locale.gen
+# nano /etc/locale.gen
 ```
 Then run
 ```
-/usr/sbin/locale-gen
+# /usr/sbin/locale-gen
 ```
 
 See [[@http://derekmolloy.ie/automatically-setting-the-beaglebone-black-time-using-ntp/|this link]] regarding setting the time. 
 In the UK I do the following;
 ```
-nano /etc/ntp.conf
+# nano /etc/ntp.conf
 ```
 and add;
 ```
@@ -178,23 +180,23 @@ server 3.uk.pool.ntp.org
 ```
 Now link your localtime file - the next lines show how to do it for me in London
 ```
-rm /etc/localtime
-ln -s /usr/share/zoneinfo/Europe/London /etc/localtime
+# rm /etc/localtime
+# ln -s /usr/share/zoneinfo/Europe/London /etc/localtime
 ```
 
 ## Install additional packages for Misterhouse
 Misterhouse needs a number of packages to be installed, I've added a few more that I find useful (like locate).
 If you use a database you will have to install that too at this time (I don't so I've not tested that at all).
 ```
-apt-get install unzip telnet libgd2-xpm-dev libdb-dev
-apt-get install tk-dev ntp libgd-graph-perl libio-compress-perl
-apt-get install libgd-gd2-perl locate 
+# apt-get install unzip telnet libgd2-xpm-dev libdb-dev
+# apt-get install tk-dev ntp libgd-graph-perl libio-compress-perl
+# apt-get install libgd-gd2-perl locate 
 ```
 
 ## Install required perl modules
 A normal install of Tk fails during the tests, so you have to force install it. It seems to work, but I've not tested it extensively as I don't use Tk, if you don't either I would suggest you skip installing the 2 Tk modules and set tk=0 in you mh.ini file.
 ```
-perl -MCPAN -e shell
+# perl -MCPAN -e shell
 force install Tk
 install Tk::JPEG
 install DB_File
@@ -222,26 +224,26 @@ This is how to get the latest code as of July 2014. I use the following director
 
 Here is how I set this up
 ```
-cd /home/debian
-mkdir mh
-cd mh
-wget https://api.github.com/repos/hollie/misterhouse/zipball/v3.1
-unzip -aU v3.1
+$ cd /home/debian
+$ mkdir mh
+$ cd mh
+$ wget https://api.github.com/repos/hollie/misterhouse/zipball/v3.1
+$ unzip -aU v3.1
 ```
 
 I then rename the home directory of this to mh as follows so the root directory of Misterhouse becomes 
 /home/debian/mh/mh.
 
 ```
-cd /home/debian/mh
-mv hollie-misterhouse-v3.1-0-g24b71a5 mh
+$ cd /home/debian/mh
+$ mv hollie-misterhouse-v3.1-0-g24b71a5 mh
 ```
 Note the file name above may change with new releases of Misterhouse.
  
 There is a SerialPort.pm in the Misterhouse distribution that does not work on Beaglebone Black, so you need to rename it as follows so that perl uses the correct one you installed above;
 ```
-cd /home/debian/mh/mh/lib/site/Device
-mv SerialPort.pm SerialPort.pm.old
+$ cd /home/debian/mh/mh/lib/site/Device
+$ mv SerialPort.pm SerialPort.pm.old
 ```
 
 ## Check .ini parameters and start testing
@@ -272,7 +274,7 @@ sound_program=aplay
 
 Next you need to set up the .ini environment variable e.g.
 ```
-export mh_parms=/home/debian/mh/mh.ggb.ini
+$ export mh_parms=/home/debian/mh/mh.ggb.ini
 ```
 Now you are ready to test Misterhouse.
 
@@ -280,8 +282,8 @@ If you don't set up the environment variable to point to your own mh.ini file it
 
 The following will then start Misterhouse.
 ```
-cd /home/debian/mh/mh/bin
-./mhl
+$ cd /home/debian/mh/mh/bin
+$ ./mhl
 ```
 
 If that works, you are ready to set up the environment to run it automatically when the system boots and customising it to your home.
@@ -289,11 +291,11 @@ If that works, you are ready to set up the environment to run it automatically w
 ## Automatic startup
 Create a script to start mh as follows;
 ```
-sudo -s
-mkdir /opt/misterhouse
-chown debian /opt/misterhouse
-exit
-nano /opt/misterhouse/mh.sh
+$ sudo -s
+# mkdir /opt/misterhouse
+# chown debian /opt/misterhouse
+# exit
+$ nano /opt/misterhouse/mh.sh
 ```
 This should contain;
 ```
@@ -307,11 +309,11 @@ export mh_parms=/home/debian/mh/mh.ggb.ini
 
 This should be made executable;
 ```
-chmod +x /opt/misterhouse/mh.sh
+$ chmod +x /opt/misterhouse/mh.sh
 ```
 Now create the start/stop script.
 ```
-nano /etc/init.d/mh
+# nano /etc/init.d/mh
 ```
 
 This should contain;
@@ -358,27 +360,27 @@ exit 0
 ```
 Change permissions to make it executable.
 ```
-chmod +x /etc/init.d/mh
+# chmod +x /etc/init.d/mh
 ```
 Test this with 
 ```
-/etc/init.d/mh start
+$ /etc/init.d/mh start
 ```
 and 
 ```
-/etc/init.d/mh stop
+$ /etc/init.d/mh stop
 ```
 
 Next make this run at startup with the following command;
 ```
-update-rc.d mh defaults
+# update-rc.d mh defaults
 ```
 ## Make life easier with some aliases and cosmetics
 
 Please note that you may need to adapt these to your file locations.
 ### First aliases 
 ```
-nano /home/debian/.bash_aliases
+$ nano /home/debian/.bash_aliases
 ```
 I find the following useful;
 ```
@@ -393,7 +395,7 @@ alias tel='telnet localhost 1234'
 ### Now cosmetics
 My installation had </home/debian/Desktop owned by root so I could not add items to the desktop by right clicking on them from the task bar, simple fix is;
 ```
-chown debian /home/debian/Desktop
+# chown debian /home/debian/Desktop
 ```
 
 ## Watchdogs
@@ -427,30 +429,30 @@ The IP address of my NFS server is 192.68.10.35 and the share on it is located a
 
 Next install the packages on your Beaglebone to NFS mount your drive and do a test mount.
 ```
-apt-get install nfs-common portmap
-mkdir /mnt/nfs
-chmod 777 /mnt/nfs
-mount -o nfsvers=3 192.168.10.35:/home/bone /mnt/nfs
+# apt-get install nfs-common portmap
+# mkdir /mnt/nfs
+# chmod 777 /mnt/nfs
+# mount -o nfsvers=3 192.168.10.35:/home/bone /mnt/nfs
 ```
 Clean up after cpan as it creates lots of temporary files that you don't need any more.
 ```
-rm -rf /root/.cpan/build/*
-rm -rf /root/.cpan/sources/authors/id
-rm -rf /root/.cpan/cpan_sqlite_log
+# rm -rf /root/.cpan/build/*
+# rm -rf /root/.cpan/sources/authors/id
+# rm -rf /root/.cpan/cpan_sqlite_log
 ```
 
 If you haven't done so before, now is a really important time to make an image backup of your SD card, as things are very likely to go wrong.
 
 Now copy over everything to the NFS disk - a bit overkill I know, but you should have plenty of space on your hard drive.
 ```
-cp -axv /. /mnt/nfs/.
-cp -axv /dev/. /mnt/nfs/dev/.
+# cp -axv /. /mnt/nfs/.
+# cp -axv /dev/. /mnt/nfs/dev/.
 ```
 This takes AGES, it is much quicker if you can mount your micro SD card on the same machine as the NFS share and copy the contents of the rootfs folder from there as root rather than over the network.
 
 Next edit the fstab on your NFS disk
 ```
-nano /mnt/fstab/etc/fstab
+# nano /mnt/fstab/etc/fstab
 ```
 And add the new root partition and comment out the old one.
 ```
@@ -459,11 +461,11 @@ nfs defaults 0 0
 ```
 Next backup your uEnv.txt file
 ```
-cp /boot/uboot/uEnv.txt /boot/uboot/uEnv_SDBoot.txt
+# cp /boot/uboot/uEnv.txt /boot/uboot/uEnv_SDBoot.txt
 ```
 Then edit it;
 ```
-nano /boot/uboot/uEnv.txt
+# nano /boot/uboot/uEnv.txt
 ```
 Add the following lines - changed to match your configuration
 ```
@@ -528,7 +530,7 @@ uenvcmd=run loadfiles; run netargs; bootz ${loadaddr} ${initrd_addr}:${initrd_si
 Now you can reboot and it will load from the hard disk.
 Test by doing a 
 ```
-df
+$ df
 ```
 and see the extra disk space.
 
