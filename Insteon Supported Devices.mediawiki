@@ -17,7 +17,7 @@ The following attempts to be a list of Insteon devices which are known to work w
 |-
 | ControlLinc || 2430 || '''No''' ||   || Old device. Likely will never see support<br/>[http://article.gmane.org/gmane.comp.misc.misterhouse.user/23933 (see this post)]
 |-
-| RemoteLinc || 2440 || Yes || INSTEON_REMOTELINC || [http://misterhouse.sourceforge.net/lib/Insteon/Controller.html RemoteLinc Class]
+| RemoteLinc || 2440 || Yes || INSTEON_REMOTELINC || [http://misterhouse.sourceforge.net/lib/Insteon/Controller.html RemoteLinc Class] [[Insteon RF Only Devices|InsteonRFOnly]]
 |-
 | IOLinc || 2450 || Yes || INSTEON_IOLINC || [http://misterhouse.sourceforge.net/lib/Insteon/IOLinc.html IO_Linc Class]
 |-
@@ -46,13 +46,13 @@ The following attempts to be a list of Insteon devices which are known to work w
 |-
 | KeypadLinc Relay || 2486S<br/>2487S (Dual-Band) || Yes || INSTEON_KEYPADLINCRELAY || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__keypadlincrelay KeyPadLincRelay Class]
 |-
-| Motion Sensor<br/>aka MotionLinc || 2842-222<br/>2420M (deprecated) || Yes || INSTEON_MOTIONSENSOR || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__motionsensor MotionSensor Class]
+| Motion Sensor<br/>aka MotionLinc || 2842-222<br/>2420M (deprecated) || Yes || INSTEON_MOTIONSENSOR || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__motionsensor MotionSensor Class] [[Insteon RF Only Devices|InsteonRFOnly]]
 |-
-| Thermostat || 2441TH || Yes || INSTEON_THERMOSTAT || [http://misterhouse.sourceforge.net/lib/Insteon/Thermostat.html Insteon_Thermostat Class] <br/>Note: Not a 'deaf' Device
+| Thermostat || 2441TH || Yes || INSTEON_THERMOSTAT || [http://misterhouse.sourceforge.net/lib/Insteon/Thermostat.html Insteon_Thermostat Class] <br/>Note: Not a 'deaf' Device [[Insteon RF Only Devices|InsteonRFOnly]]
 |-
 | EZFlora<br/>aka EZRain || EZFloraIV1 || Yes || INSTEON_IRRIGATION || [http://misterhouse.sourceforge.net/lib/Insteon/Irrigation.html#insteon__irrigation Insteon_Irrigation Class]
 |-
-| TriggerLinc || 2843-222<br/>2421 (deprecated) || Yes || INSTEON_TRIGGERLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__triggerlinc Insteon_TriggerLinc Class]
+| TriggerLinc || 2843-222<br/>2421 (deprecated) || Yes || INSTEON_TRIGGERLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__triggerlinc Insteon_TriggerLinc Class] [[Insteon RF Only Devices|InsteonRFOnly]]
 |-
 | FanLinc || 2475F || Yes || INSTEON_FANLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__fanlinc Insteon_FanLinc Class]
 |-
