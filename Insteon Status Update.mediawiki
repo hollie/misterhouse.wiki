@@ -1,4 +1,4 @@
-**NOTE**: This page contains a suggestion from Marc Merlin for instances in which MH is not properly receiving status updates all of the time. The Insteon code has been significantly improved since Marc created this code. It is believed that a process like this is not currently necessary. Keep in mind Marc's warnings below, adding unnecessary traffic to your insteon network can cause MH to miss messages that it cannot hear. Additional traffic can also cause more messages to be corrupted. Use caution when enabling something like this.
+*NOTE: This page contains a suggestion from Marc Merlin for instances in which MH is not properly receiving status updates all of the time. The Insteon code has been significantly improved since Marc created this code. It is believed that a process like this is not currently necessary. Keep in mind Marc's warnings below, adding unnecessary traffic to your insteon network can cause MH to miss messages that it cannot hear. Additional traffic can also cause more messages to be corrupted. Use caution when enabling something like this.
 
 
 Even if you properly link your switches so that mh gets status updates, under some circumstances, mh can lose track of device status, like:
@@ -9,7 +9,7 @@ Even if you properly link your switches so that mh gets status updates, under so
 * if some status messages got lost or some other error happened
 
 To work around this, you can have mh sync with reality from time to time by putting this so called voice command into your misterhouse/code directory (it's just a command you can run from other places later):
-[[code format="perl"]]
+<pre format="perl">
 my $v_state;
 $v_rescan = new Voice_Cmd 'AllDevices [Scan,Status]';
 
@@ -37,12 +37,11 @@ if ($v_state = said $v_rescan)
     }
   }
 }
+</pre>
 
-
-[[code]]
-and add something like the following to data/triggers.current while MH is **not** running (please be advised that scanning your house will make the bus busy, especially the more devices you have, and could interfere with normal operation. Every 15mn may be to aggressive for you).
+and add something like the following to data/triggers.current while MH is '''not''' running (please be advised that scanning your house will make the bus busy, especially the more devices you have, and could interfere with normal operation. Every 15mn may be to aggressive for you).
 These go in data/triggers.current or can be added via the web through http://server:8080/bin/triggers.pl
-[[code]]
+<pre>
 name=Rescan Insteon type=NoExpire triggered=1237165200
 time_cron '0,15,30,45 * * * *'
 run_voice_cmd 'AllDevices Scan';
@@ -50,4 +49,4 @@ run_voice_cmd 'AllDevices Scan';
 name=Result Insteon type=NoExpire triggered=1237165200
 time_cron '2,17,32,47 * * * *'
 run_voice_cmd 'AllDevices Status';
-[[code]]
+</pre>
