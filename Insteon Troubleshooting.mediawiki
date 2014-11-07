@@ -109,7 +109,7 @@ If you do not see a link entry that you expect, try running the "scan links" fun
 
 If you experience a device failure (hopefully, this never happens) and you need to permanently remove a device from service, use the PLM "delete orphan links" function. You may also attempt to unlink a device unless the linked device has actually failed, then manual unlinking will not work.
 
-Please read [[Insteon Devices - Quirks and Hints#gettinghelp|Getting Help in the Insteon Devices - Quirks and Hints]]
+Please read [[Insteon Devices - Quirks and Hints#Getting_Help|Getting Help in the Insteon Devices - Quirks and Hints]]
 
 =Other Insteon Pages= 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="10"]]
