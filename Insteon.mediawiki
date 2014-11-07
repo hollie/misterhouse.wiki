@@ -10,12 +10,12 @@ Further discussions about the details of the Insteon protocol can be found on th
 
 Besides MisterHouse ("MH"), there are a few options for Insteon support on windows but most are paid applications. For Linux or other nixes, MH contains the most complete implementation of the Insteon protocol and support for its hardware that we know about. In other words, this would be a fine page for "Linux home automation with Insteon."
 
-These pages provide the basic outline for how to get started with MisterHouse and Insteon. They are user created and maintained. So if you see something wrong or you solve a problem not discussed here, **please contribute to the wiki.**
+These pages provide the basic outline for how to get started with MisterHouse and Insteon. They are user created and maintained. So if you see something wrong or you solve a problem not discussed here, ''please contribute to the wiki.''
 
-''<span style="line-height: 1.5;">Most of the initial Insteon support documentation on these pages was written by Marc Merlin, so if you see a reference to the first person, it is likely referring to Marc.</span>''
+''Most of the initial Insteon support documentation on these pages was written by Marc Merlin, so if you see a reference to the first person, it is likely referring to Marc.''
 
 =Other Insteon Pages=
-<span style="line-height: 1.5;">Other Insteon specific pages include:</span>
+Other Insteon specific pages include:
 * [[Insteon Devices - Quirks and Hints|Insteon Devices Quirks and Hints]] - Instructions for configuring specific devices
 * [[Insteon Linking and Scenes]] (this page also contains basics on that below)
 * [[Insteon Compared]]</span> - A comparison to other home automation protocols
@@ -29,17 +29,17 @@ These pages provide the basic outline for how to get started with MisterHouse an
 The collection of Insteon related pages generally assume that you have already installed MH. For a detailed discussion of the requirements of MisterHouse or for instructions on how to install MisterHouse, please see the following pages: [[configuration|Installation / Configuration]] and [http://misterhouse.sourceforge.net/install.html Installation Instructions].
 
 =Getting Started with Insteon= 
-<span style="line-height: 1.5;">In short, to start using Insteon with MH you will need to:</span>
+In short, to start using Insteon with MH you will need to:
 # Obtain an Insteon PLM and Insteon devices you want to control
 # Install the Insteon devices - See [[Insteon Installing Devices]]
 # Download and install MH - See [[configuration|Installation / Configuration]] and [http://misterhouse.sourceforge.net/install.html Installation Instructions]
 # Configure MH for your setup - See [[Insteon Configuration]], [[configuration|Installation / Configuration]] and [http://misterhouse.sourceforge.net/install.html Installation Instructions]
-# Add your Insteon devices to MH - See [[misterhouse/Insteon Configuration|Insteon Configuration]].
+# Add your Insteon devices to MH - See [[Insteon Configuration]].
 # Link your devices to MH - See [[Insteon Link to Interface]]
 # Define Links and Scenes - See [[Insteon Linking and Scenes|Insteon Links and Scenes]]
 
 ==Required Insteon Devices== 
-The only required item is a Power Link Modem ("PLM"). The PLM is the device that enables your computer to speak to the Insteon network. The similar sounding and less expensive Powerlinc Controller ("PLC") is **NOT COMPATIBLE** with MH and cannot be used by MH to control Insteon devices. See [[InsteonPLM|Insteon PLM]] for a more detailed discussion of the PLM.
+The only required item is a Power Link Modem ("PLM"). The PLM is the device that enables your computer to speak to the Insteon network. The similar sounding and less expensive Powerlinc Controller ("PLC") is '''NOT COMPATIBLE''' with MH and cannot be used by MH to control Insteon devices. See [[InsteonPLM|Insteon PLM]] for a more detailed discussion of the PLM.
 
 ==Supported Insteon Devices== 
 
