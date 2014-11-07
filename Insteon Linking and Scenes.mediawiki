@@ -2,7 +2,7 @@ Before we provide instructions on how to create links/scenes, it is beneficial i
 
 Scenes are a central feature of home automation. They allow multiple actions to happen when triggered by a single event. For example, a scene can be configured to turn off or dim all of the lights in a specific room or an entire floor.
 
-Scene control is a central feature of MH. Programming scenes manually as described above in [[Insteon Installing Devices#Programming%20Insteon%20Devices%20Without%20Misterhouse|Programming Insteon Devices Without MisterHouse]] is a tedious task. Keeping track of what devices are programmed as a part of these scenes can be maddening.
+Scene control is a central feature of MH. Programming scenes manually as described above in [[Insteon Installing Devices#programming-insteon-devices-without-misterhouse|Programming Insteon Devices Without MisterHouse]] is a tedious task. Keeping track of what devices are programmed as a part of these scenes can be maddening.
 
 =What is a Link/Scene= 
 A '''link''' defines a 1:1 relationship between a controller and a responder. This link can include specific parameters that apply to this pairing such as on-level and ramp-rate if supported by the responder.
