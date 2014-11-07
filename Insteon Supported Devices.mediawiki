@@ -1,72 +1,67 @@
-=<span style="font-size: 1.1em; line-height: 1.5;">Supported Devices</span>= 
+=Supported Devices= 
 
 The following attempts to be a list of Insteon devices which are known to work with MisterHouse.
 
 <span style="color: #ff0808;">Note </span>it is simply not possible to keep this table complete and up-to-date. Devices similar to the ones listed below likely work as well. If in doubt, before purchasing a specific product please see the [[DiscussionForums]]. Generally, you can use the SwitchLinc definition and class to enable basic on/off functionality for a new device.
 
-|| **Name** || **Model #** || **Support** || **Definition** || **Documentation** ||
-|| PL**M** - PowerLinc **Modem** || 2412S
-2412U
-2413S (Dual-Band)
-2413U (Dual-Band) || Yes || INSTEON_PLM || <span style="line-height: 1.5;">[[InsteonPLM]]</span> ||
-|| Insteon Hub || 2242-222 || Yes || INSTEON_PLM || [[InsteonPLM]] ||
-|| Portable USB Adapter || 2448A7 || Yes || INSTEON_PLM || [[InsteonPLM]]
-[[Insteon RF Only Devices|InsteonRFOnly]] ||
-|| PL**C** - PowerLinc **Controller** || 2414S
-2414U || **No** ||   || Will never be supported. ||
-|| ControlLinc || 2430 || **No** ||   || Old device. Likely will never see support [[http://article.gmane.org/gmane.comp.misc.misterhouse.user/23933|(see this post)]] ||
-|| RemoteLinc || 2440 || Yes || INSTEON_REMOTELINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Controller.html|RemoteLinc Class]]
-[[misterhouse/Insteon RF Only Devices|InsteonRFOnly]] ||
-|| IOLinc || 2450 || Yes || INSTEON_IOLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/IOLinc.html|IO_Linc Class]] ||
-|| EZIO || EZIOxXx || Limited || Maybe with INSTEON_IOLINC || See
-[[@http://misterhouse.sourceforge.net/lib/Insteon/IOLinc.html|IO_Linc Class]] ||
-|| LampLinc || 2456D3
-2456D2
-2856D2 || Yes || INSTEON_LAMPLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__lamplinc|LampLinc Class]] ||
-|| BulbLinc
-aka Insteon LED Bulb
-aka Insteon LED Bulb for
-Recessed Lights, Floodlights || <span style="font-family: Arial,Helvetica,sans-serif;">2672-222 (9W)</span>
-
-<span style="font-family: Arial,Helvetica,sans-serif;">2674-222 (12W)</span> || Yes || INSTEON_BULBLINC || BulbLinc Class ||
-|| ApplianceLinc || 2456S3 || Yes || INSTEON_APPLIANCELINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__appliancelinc|ApplianceLinc Class]] ||
-|| SwitchLinc
-ToggleLinc || <span style="line-height: 1.5;">2476DH</span>
-2477DH (Dual-Band)
-2876D
-<span style="font-family: Arial,Helvetica,sans-serif;">2466D</span> || Yes || INSTEON_SWITCHLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc|SwitchLinc Class]] ||
-|| SwitchLinc Relay
-ToggleLinc Relay || 2476D
-2477D (Dual-Band)
-2466S || Yes || INSTEON_SWITCHLINCRELAY || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlincrelay|SwitchLincRelay Class]] ||
-|| In-LineLinc || 2475D || Yes || Use INSTEON_SWITCHLINC || <span style="line-height: 1.5;">[[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc|SwitchLinc Class]]</span> ||
-|| OutletLinc || <span style="font-family: Arial,Helvetica,sans-serif;">2472D (Dual-Band)</span>
-<span style="font-family: Arial,Helvetica,sans-serif;">2473D</span> || Yes || Use INSTEON_SWITCHLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc|SwitchLinc Class]] ||
-|| OutletLinc Relay || <span style="font-family: Arial,Helvetica,sans-serif; line-height: 1.5;">2473S</span> || Yes || Use INSTEON_SWITCHLINCRELAY || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlincrelay|SwitchLincRelay Class]] ||
-|| SocketLinc || 2454D || Yes || Use
-INSTEON_SWITCHLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc|SwitchLinc Class]] ||
-|| KeypadLinc || 2486D
-<span style="font-family: Arial,Helvetica,sans-serif;">2334 (Dual-Band)</span> || Yes || INSTEON_KEYPADLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__keypadlinc|KeyPadLinc Class]] ||
-|| KeypadLinc Relay || <span style="font-family: Arial,Helvetica,sans-serif;">2486S</span>
-<span style="font-family: Arial,Helvetica,sans-serif;">2487S (Dual-Band)</span> || Yes || INSTEON_KEYPADLINCRELAY || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__keypadlincrelay|KeyPadLincRelay Class]] ||
-|| Motion Sensor
-aka MotionLinc || 2842-222
-2420M (deprecated) || Yes || INSTEON_MOTIONSENSOR || [[@http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__motionsensor|MotionSensor Class]]
-[[misterhouse/Insteon RF Only Devices|InsteonRFOnly]] ||
-|| Thermostat || 2441TH || Yes || INSTEON_THERMOSTAT || [[@http://misterhouse.sourceforge.net/lib/Insteon/Thermostat.html|Insteon_Thermostat Class]]
-[[misterhouse/Insteon RF Only Devices|InsteonRFOnly]]
-Note: Not a 'deaf' Device ||
-|| EZFlora
-aka EZRain || EZFloraIV1 || Yes || INSTEON_IRRIGATION || [[@http://misterhouse.sourceforge.net/lib/Insteon/Irrigation.html#insteon__irrigation|Insteon_Irrigation Class]] ||
-|| TriggerLinc || 2843-222
-2421 (deprecated) || Yes || INSTEON_TRIGGERLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__triggerlinc|Insteon_TriggerLinc Class]]
-[[misterhouse/Insteon RF Only Devices|InsteonRFOnly]] ||
-|| FanLinc || <span style="font-family: Arial,Helvetica,sans-serif; line-height: 1.5;">2475F</span> || Yes || INSTEON_FANLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__fanlinc|Insteon_FanLinc Class]] ||
-|| MicroSwitch || <span style="font-family: Arial,Helvetica,sans-serif;">2442-222 (Dimmer)</span>
-<span style="font-family: Arial,Helvetica,sans-serif;">2443-222 (On/Off)</span>
-<span style="font-family: Arial,Helvetica,sans-serif;">2444-222 (Open/Close)</span> || Yes || INSTEON_MICROSWITCH || [[@http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__microswitch|MicroLinc Class]] ||
-|| SynchroLinc || 2423A5 || Yes || INSTEON_SYNCHROLINC || [[@http://misterhouse.sourceforge.net/lib/Insteon/Energy.html#insteon__synchrolinc|Insteon_SynchroLinc Class]] ||
-|| iMeter || <span style="font-family: Arial,Helvetica,sans-serif;">2423A1</span> || Yes || INSTEON_IMETER || <span style="line-height: 1.5;">[[@http://misterhouse.sourceforge.net/lib/Insteon/Energy.html#insteon__imeter|Insteon_iMeter Class]]</span> ||
-=<span style="font-size: 1.1em; line-height: 1.5;">Other Insteon Pages</span>= 
+{|
+! Name !! Model # !! Support !! Definition !! Documentation
+|-
+| PL'''M''' - PowerLinc '''Modem''' || 2412S<br/>2412U<br/>2413S (Dual-Band)<br/>2413U (Dual-Band) || Yes || INSTEON_PLM || [[InsteonPLM]]
+|-
+| Insteon Hub || 2242-222 || Yes || INSTEON_PLM || [[InsteonPLM]]
+|-
+| Portable USB Adapter || 2448A7 || Yes || INSTEON_PLM || [[InsteonPLM]] [[Insteon RF Only Devices|InsteonRFOnly]]
+|-
+| PL'''C''' - PowerLinc '''Controller''' || 2414S<br/>2414U || '''No''' ||   || Will never be supported.
+|-
+| ControlLinc || 2430 || '''No''' ||   || Old device. Likely will never see support<br/>[http://article.gmane.org/gmane.comp.misc.misterhouse.user/23933 (see this post)]
+|-
+| RemoteLinc || 2440 || Yes || INSTEON_REMOTELINC || [http://misterhouse.sourceforge.net/lib/Insteon/Controller.html RemoteLinc Class]
+|-
+| IOLinc || 2450 || Yes || INSTEON_IOLINC || [http://misterhouse.sourceforge.net/lib/Insteon/IOLinc.html IO_Linc Class]
+|-
+| EZIO || EZIOxXx || Limited || Maybe with INSTEON_IOLINC || See
+[http://misterhouse.sourceforge.net/lib/Insteon/IOLinc.html IO_Linc Class]
+|-
+| LampLinc || 2456D3<br/>2456D2<br/>2856D2 || Yes || INSTEON_LAMPLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__lamplinc LampLinc Class]
+|-
+| BulbLinc<br/>aka Insteon LED Bulb<br/>aka Insteon LED Bulb for Recessed Lights, Floodlights || 2672-222 (9W)<br/>2674-222 (12W) || Yes || INSTEON_BULBLINC || BulbLinc Class
+|-
+| ApplianceLinc || 2456S3 || Yes || INSTEON_APPLIANCELINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__appliancelinc ApplianceLinc Class]
+|-
+| SwitchLinc<br/>ToggleLinc || 2476DH<br/>2477DH (Dual-Band)<br/>2876D<br/>2466D || Yes || INSTEON_SWITCHLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc SwitchLinc Class]
+|-
+| SwitchLinc Relay<br/>ToggleLinc Relay || 2476D<br/>2477D (Dual-Band)<br/>2466S || Yes || INSTEON_SWITCHLINCRELAY || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlincrelay SwitchLincRelay Class]
+|-
+| In-LineLinc || 2475D || Yes || Use INSTEON_SWITCHLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc SwitchLinc Class]
+|-
+| OutletLinc || 2472D (Dual-Band)<br/>2473D || Yes || Use INSTEON_SWITCHLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc SwitchLinc Class]
+|-
+| OutletLinc Relay || 2473S || Yes || Use INSTEON_SWITCHLINCRELAY || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlincrelay SwitchLincRelay Class]
+|-
+| SocketLinc || 2454D || Yes || Use INSTEON_SWITCHLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__switchlinc SwitchLinc Class]
+|-
+| KeypadLinc || 2486D<br/>2334 (Dual-Band) || Yes || INSTEON_KEYPADLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__keypadlinc KeyPadLinc Class]
+|-
+| KeypadLinc Relay || 2486S<br/>2487S (Dual-Band) || Yes || INSTEON_KEYPADLINCRELAY || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__keypadlincrelay KeyPadLincRelay Class]
+|-
+| Motion Sensor<br/>aka MotionLinc || 2842-222<br/>2420M (deprecated) || Yes || INSTEON_MOTIONSENSOR || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__motionsensor MotionSensor Class]
+|-
+| Thermostat || 2441TH || Yes || INSTEON_THERMOSTAT || [http://misterhouse.sourceforge.net/lib/Insteon/Thermostat.html Insteon_Thermostat Class] <br/>Note: Not a 'deaf' Device
+|-
+| EZFlora<br/>aka EZRain || EZFloraIV1 || Yes || INSTEON_IRRIGATION || [http://misterhouse.sourceforge.net/lib/Insteon/Irrigation.html#insteon__irrigation Insteon_Irrigation Class]
+|-
+| TriggerLinc || 2843-222<br/>2421 (deprecated) || Yes || INSTEON_TRIGGERLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Security.html#insteon__triggerlinc Insteon_TriggerLinc Class]
+|-
+| FanLinc || 2475F || Yes || INSTEON_FANLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__fanlinc Insteon_FanLinc Class]
+|-
+| MicroSwitch || 2442-222 (Dimmer)<br/>2443-222 (On/Off)<br/>2444-222 (Open/Close) || Yes || INSTEON_MICROSWITCH || [http://misterhouse.sourceforge.net/lib/Insteon/Lighting.html#insteon__microswitch MicroLinc Class]
+|-
+| SynchroLinc || 2423A5 || Yes || INSTEON_SYNCHROLINC || [http://misterhouse.sourceforge.net/lib/Insteon/Energy.html#insteon__synchrolinc Insteon_SynchroLinc Class]
+|-
+| iMeter || 2423A1 || Yes || INSTEON_IMETER || [http://misterhouse.sourceforge.net/lib/Insteon/Energy.html#insteon__imeter Insteon_iMeter Class]
+|}
+=Other Insteon Pages=
 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="10"]]
