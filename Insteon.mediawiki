@@ -12,7 +12,7 @@ Besides MisterHouse ("MH"), there are a few options for Insteon support on windo
 
 These pages provide the basic outline for how to get started with MisterHouse and Insteon. They are user created and maintained. So if you see something wrong or you solve a problem not discussed here, **please contribute to the wiki.**
 
-//<span style="line-height: 1.5;">Most of the initial Insteon support documentation on these pages was written by Marc Merlin, so if you see a reference to the first person, it is likely referring to Marc.</span>//
+''<span style="line-height: 1.5;">Most of the initial Insteon support documentation on these pages was written by Marc Merlin, so if you see a reference to the first person, it is likely referring to Marc.</span>''
 
 =Other Insteon Pages=
 <span style="line-height: 1.5;">Other Insteon specific pages include:</span>
