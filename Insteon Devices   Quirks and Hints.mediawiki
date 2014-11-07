@@ -1,13 +1,9 @@
-[[toc]]
-----
-**<span style="color: red; font-family: Arial,sans-serif; font-size: 9.5pt;">NOTES</span>**
+*<span style="color: red; font-family: Arial,sans-serif; font-size: 9.5pt;">NOTES</span>
 
-**This page has not been editted in quite some time and contains some significantly out of date information. If you are new to Misterhouse and Insteon please stick to the rather detailed [[misterhouse/Insteon|Insteon]] page for the time being. It has been significantly revised to make it more accurate**
+*This page has not been editted in quite some time and contains some significantly out of date information. If you are new to Misterhouse and Insteon please stick to the rather detailed [[Insteon]] page for the time being. It has been significantly revised to make it more accurate
 ----
 
-[[#gettinghelp]]
-
-=<span style="font-size: 1.1em;">Other Insteon Pages</span>= 
+=Other Insteon Pages= 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="10"]]
 =Getting Help= 
 
@@ -22,26 +18,25 @@ There exist many opportunities for encountering problems as insteon devices are 
 # a description of any manual linking or any other linking operations that you have performed
 # the output of "log link table" for the PLM as well as all applicable devices
 
-[[#keypadlinc]]
-=KeypadLinc= 
-===Using PLM Scenes with KPLs=== 
-<span style="line-height: 1.5;">KeypadLinc (KPL) buttons cannot themselves be directly controlled. That is you can't do the following*:</span>
-[[code]]
+=KeypadLinc=
+==Using PLM Scenes with KPLs==
+KeypadLinc (KPL) buttons cannot themselves be directly controlled. That is you can't do the following*:
+<pre>
 # Insteon.mht
 INSTEON_KEYPADLINC, 01.02.03:01, kpl_button_A, All_Lights #
 
 # User Code
 kpl_button_A->set(ON);
+</pre>
 
-[[code]]
 If you try and do this, MisterHouse will throw an error.
 
 ----
 *If you really want to do this, it can be done using the "surrogate" feature discussed below, which requires a few extra steps of preparation.
 ----
 
-<span style="line-height: 1.5;">However, a KPL button can be added to a scene. If a member of a scene, the KPL button will turn on and off when the scene is controlled. So for example, you can create a scene called "myscene" that when turned on, will turn on both a light and the button light on the KPL. To do that you would put the following entries in your insteon.mht file:</span>
-[[code]]
+However, a KPL button can be added to a scene. If a member of a scene, the KPL button will turn on and off when the scene is controlled. So for example, you can create a scene called "myscene" that when turned on, will turn on both a light and the button light on the KPL. To do that you would put the following entries in your insteon.mht file:
+<pre>
 # Define the KPL Button
 INSTEON_KEYPADLINC, 01.02.03:02, kpl_button_A, All_Lights  #
 
@@ -62,9 +57,9 @@ SCENE_MEMBER, light, kpl_button_A, 100%, 2s
 
 # Add the KPL button as a member of the light
 SCENE_MEMBER, kpl_button_B, light
+</pre>
 
-[[code]]
-Now, if you turn myscene on, such as "$myscene->set(ON);" both the light and the KPL button will turn on. <span style="line-height: 1.5;">You can associate more than one keypadlinc button to a given scene, either from the same or multiple keypadlincs. If the scene includes more than one KeypadLinc button or light, all of the KeypadLinc buttons are properly set via the scene or any KeypadLinc button or local light controller if they are all included in the scene.</span>
+Now, if you turn myscene on, such as "$myscene->set(ON);" both the light and the KPL button will turn on. You can associate more than one keypadlinc button to a given scene, either from the same or multiple keypadlincs. If the scene includes more than one KeypadLinc button or light, all of the KeypadLinc buttons are properly set via the scene or any KeypadLinc button or local light controller if they are all included in the scene.
 
 You then just have to remember to use 'myscene' instead of 'light' everywhere in your MH code and via the web interface, or else you are just controlling the individual device directly and not the scene. (One way to clean up the web interface is to name the kitchen light something like 'kitchen_device', name the scene what you would normally name the light, such as 'kitchen', and put the 'kitchen_device' in the group 'hidden' so it does not appear in the web interface. Then only the full scene 'kitchen' will appear in the web interface.)
 
@@ -72,12 +67,12 @@ Similarly, if you manually press the KPL button B, the light will turn on. Also,
 
 One problem with this basic scene definition is that if you use the KPL button or activate the light at the controller itself, then the MH scene will not reflect that change due to a limitation in MH. For a solution to that, see the next section.
 
-===Tying Local Control of a Light to PLM Scenes=== 
+==Tying Local Control of a Light to PLM Scenes==
 When a light is controlled locally, MH does not update the state of any scenes it may be in because most scenes contain more that just one light and MH does not do the analysis to determine when the simple solution below can be automatically triggered. If you do have a simple scene and want to ensure the MH scene state stays properly in sync with local changes, you can tie your light to a function to update the scene when local control is triggered. Beginning with the simple configuration directly above, the following code in program.pl will do the necessary tie to keep the device and scene in sync for local control.
 
 (Note that this is not the solution you want if you want more fine-grained control of the KPL button state, such as turning on a KPL button when any one of several lights in the scene are locally controlled; for that, see the 'surrogate' support below.)
 
-[[code]]
+<pre>
 # When an 'event' happens to $lamp, call the tied function with the arguments shown; in
 # this case, supply the light that changed and the scene that should be sync'd with it.
 $light->tie_event('sync_kpl_lights($light, $myscene)'); # noloop
@@ -102,14 +97,14 @@ sub sync_kpl_lights
         $kpl_scene->set_with_timer('', 1, $ref_light->state);
     }
 }
-[[code]]
+</pre>
 Now, anytime light's state changes, the PLM scene is also updated.
 
-===Controlling KPL Buttons Directly using 'surrogate'=== 
-As noted above. You cannot directly control the state of a KPL button; for example, you //cannot// do $kpl_button_B->set(ON) with a basic definition like above. And controlling the KPL directly using it's address will only control the light wired to it (i.e. on button A).
+==Controlling KPL Buttons Directly using 'surrogate'==
+As noted above. You cannot directly control the state of a KPL button; for example, you ''cannot'' do $kpl_button_B->set(ON) with a basic definition like above. And controlling the KPL directly using it's address will only control the light wired to it (i.e. on button A).
 
-However, if you really want to do this, MH can create a surrogate scene allowing you to control the KPL button's light. To do this setup the following<span style="line-height: 1.5;">:</span>
-[[code]]
+However, if you really want to do this, MH can create a surrogate scene allowing you to control the KPL button's light. To do this setup the following:
+<pre>
 # Initial Definition of the KPL and its Button
 INSTEON_KEYPADLINC, 01.02.03, kpl, All_Lights # the main KPL
 INSTEON_KEYPADLINC, 01.02.03:02, kpl_A, All_Buttons # KPL button A; note the :02
@@ -122,18 +117,18 @@ INSTEON_ICONTROLLER, 88, surrogate_button_A, hidden
 # Use the special surrogate flag to tell MH to use this scene
 # to control the light behind the button
 SCENE_MEMBER, kpl_A, surrogate_button_a, surrogate
-[[code]]
+</pre>
 Note the special use of the keyword "surrogate" that replaces the on-level in the SCENE_MEMBER definition. It is important that **only one surrogate** exist and be paired for **each individual keypadlinc button.** Now, you can do things like the following from within MH to directly control the LED:
-[[code]]
+<pre>
 $kpl_A->set(ON);
-[[code]]
-Note that we //appear// to be directly controlling the button, but in fact it is MH's internal knowledge of a what a surrogate scene is used for that enables this. This method is the only way you're able to directly set a KPL button's state with an MH command.
+</pre>
+Note that we ''appear'' to be directly controlling the button, but in fact it is MH's internal knowledge of a what a surrogate scene is used for that enables this. This method is the only way you're able to directly set a KPL button's state with an MH command.
 
-<span style="font-size: 1.066em; line-height: 1.5;">Adding Multiple KPL Buttons to a Single Surrogate</span>
+==Adding Multiple KPL Buttons to a Single Surrogate==
 Note that if you have 4 eight-button KPLs, it may sound like you need to create 28 scenes just to access all the buttons, but in real life you are unlikely to need the ability to control each KPL's buttons separately because they'll all reflect the same state, so you'll typically only need as many surrogate scenes as you have items you are trying to reflect in the state of the KPL buttons.
 
 For example, if you use 4 buttons on each KPL device to indicate the state of 4 things within MH, you only need 4 surrogate scenes (each of which includes all 4 KPLs) and NOT 16 scenes. Each surrogate scene would include a button from each of the KPL devices, and controlling that single surrogate from within MH would affect all 4 KPLs. For example:
-[[code]]
+<pre>
 #Define the KPL Buttons
 INSTEON_KEYPADLINC, 11.11.11:02, kpl_1_button_A, All_Lights
 INSTEON_KEYPADLINC, 22.22.22:02, kpl_2_button_A, All_Lights
@@ -148,12 +143,12 @@ SCENE_MEMBER, kpl_1_button_A, surrogate_button_A, surrogate
 SCENE_MEMBER, kpl_2_button_A, surrogate_button_A, surrogate
 SCENE_MEMBER, kpl_3_button_A, surrogate_button_A, surrogate
 SCENE_MEMBER, kpl_4_button_A, surrogate_button_A, surrogate
-[[code]]
+</pre>
 So, given the scene defined here, calling $surrogate_button_B->set(ON) will turn on button B on all four KPLs. Similarly, calling $kpl_1_button_A->set(ON) will cause the buttons on all 4 devices to turn on.
 
-===Creating a Scene with a Light and Multiple KPLs=== 
-If you have several KPLs linked to a device, keeping all the LEDs in sync can cause the scene creation to be a bit tedious; you have to list //every// relationship between //every// device (it's bigger than n^2, as each additional KPLs linked doubles the number of SCENE_MEMBER links you need). For example, here is a scene with 1 real light, controlled by a KPL (wired to it, so controlled by button A) and 3 auxiliary KPLs with different buttons on each controlling the same 'kitchen' light. Compare the example above with one light and one KPL (which has 1 device+1 KPL = 2^2 = 4 SCENE_MEMBER links) to this one (which has 1 device +3 KPLs = 2^4 = 16 SCENE_MEMBER links).
-[[code]]
+==Creating a Scene with a Light and Multiple KPLs==
+If you have several KPLs linked to a device, keeping all the LEDs in sync can cause the scene creation to be a bit tedious; you have to list ''every'' relationship between ''every'' device (it's bigger than n^2, as each additional KPLs linked doubles the number of SCENE_MEMBER links you need). For example, here is a scene with 1 real light, controlled by a KPL (wired to it, so controlled by button A) and 3 auxiliary KPLs with different buttons on each controlling the same 'kitchen' light. Compare the example above with one light and one KPL (which has 1 device+1 KPL = 2^2 = 4 SCENE_MEMBER links) to this one (which has 1 device +3 KPLs = 2^4 = 16 SCENE_MEMBER links).
+<pre>
 # KPL #1's main button
 IPLL,    0E.09.12:01,    kitchen_kpl,      All_Lights,          PLM   # button A, note the :01
 
@@ -200,12 +195,11 @@ SCENE_MEMBER, dining_kpl_B,   lvr_kpl_D
 #   $kitchen_kpl->tie_event('sync_kpl_lights($kitchen_kpl, $kitchen)'); # noloop
 #
 # (remember to include the sync_kpl_lights() function from above in your program.pl!)
+</pre>
 
-[[code]]
-
-===**Controlling the Intensity of the Backlighting**=== 
+==Controlling the Intensity of the Backlighting==
 The backlighting of a KeypadLinc (KPL) can be adjusted to one of: high, low or off. In addition, it is possible to programmatically set the 8 vs 6 button mode. The syntax for doing this in program.pl is:
-[[code]]
+<pre>
 $my_kpl_1->update_flags($flags);
 
 # where $flags should be set to:
@@ -217,12 +211,12 @@ $my_kpl_1->update_flags($flags);
 # '08' - 6 button; backlighting dim
 # '04' - 6 button; backlighting off
 # '00' - 6 button; backlighting normal
-[[code]]
+</pre>
 
 =Setting Local Properties= 
 
 A dimmable device has a local onlevel and ramprate that is used if local control occurs or non-linked (scene) control is initiated via the PLM. These may be set manually via the device or via code as shown below.
-[[code]]
+<pre>
 $some_light->local_onlevel('50%');
 $some_light->local_ramprate(2);
 
@@ -231,8 +225,7 @@ $some_light->local_ramprate(2);
 $some_light->update_local_properties();
 
 # make sure that these commands are only invoked via some voice command or similar menu capability
-
-[[code]]
+</pre>
 
 If you are doing this to a dimmable KeypadLinc, then the changes should be immediate. If you are applying the changes to a LampLinc or SwitchLinc, then you'll have to apply a power reset. For a LampLinc, remove from power or throw the circuit breaker for up to 10 seconds. For a SwitchLinc, throw the circuit breaker or "gap" the switch (pull out the reset switch and then barely push back in--being careful not to do a factory reset) for up to 10 seconds. I've not tried on an InlincLinc; presumably, you'd have to throw the breaker.
 
@@ -240,7 +233,7 @@ If you are doing this to a dimmable KeypadLinc, then the changes should be immed
 
 The fact that you are reading this suggests that you have interest in automating some aspect of your Insteon devices, and that most often includes lighting. But, problems with automation occur when a human expects some form of override over the automation. For example, let's suppose you press a switch that controls a light to make it turn on. What you don't expect is for the light to turn off 5 seconds later due to some automation. So, the first hint involves knowing if the light is locally controlled:
 
-[[code]]
+<pre>
 if ($bathroom_light->state_now)
 {
   if (ref $bathroom_light->get_set_by && $bathroom_light->get_set_by eq $bathroom_light)
@@ -248,13 +241,13 @@ if ($bathroom_light->state_now)
     # mask automation because the bathroom light was locally controlled
   }
 }
-[[code]]
+</pre>
 
 Let's walk through this. The check for state_now detects some state update on the light (it may be different or the same). The next checks refer to get_set_by. The first check ensures that it was an object (and not some bit of user code) and the subsequent one determines if the object that set bathroom_light was itself. If you are wondering how fast this detection occurs--the answer is usually less than one second (i.e., virtually instantaneous) as status is not polled but rather intercepted from the light. This is really quite useful as the Insteon code always propagates the controller of some light (responder) via the get_set_by method. If you have more than one way of controlling a light (perhaps more than one controller is linked), then you can perform similar checks against each of the controllers (and, optionally, individual buttons).
 
 Now, suppose that you are using Light_Items--the abstraction of lighting as part of the Occupancy, Motion, Presence (OMP) set of "smart" objects. It is now possible to use the "manual" method to setup timers to determine how long to assume "masked" automation as a result of local control. Let's revisit the above with some slight changes (focusing now on bathroom_light_item vice bathroom_light):
 
-[[code]]
+<pre>
 if ($bathroom_light_item->state_now)
 {
   if (ref $bathroom_light_item->get_set_by && $bathroom_light_item->get_set_by eq $bathroom_light)
@@ -262,6 +255,6 @@ if ($bathroom_light_item->state_now)
     $bathroom_light_item->manual($bathroom_light,'1200:auto',15);
   }
 }
-[[code]]
+</pre>
 
 The manual method is actually doing a lot of sophisticated functioning in one compact statement. The first argument, $bathroom_light, is needed for state tracking so that any continued change to bathroom_light can be reflected in the state of $bathroom_light_item. The next two arguments specify the on and off timers. So, if the light is turned off, then the timer is set to 1200 seconds (20 minutes); otherwise, it is set to 15 seconds. The "auto" qualifier means that the light item will track the automation state the entire time that it is in manual mode and revert to that state on completion of the timer. That is, the light light items keeps track of what the state would have been if it were in full automation mode and then sets the state of the light item on expiration of the timer.
