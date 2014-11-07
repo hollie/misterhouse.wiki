@@ -1,6 +1,6 @@
-<span style="background-color: #ffffff;">The following is a sample insteon.mht file from Marc Merlin. This file has long served as the primary example for new users.</span>
+The following is a sample insteon.mht file from Marc Merlin. This file has long served as the primary example for new users.
 
-[[code]]
+<pre>
 Format = A
 # -*- mode: perl-mode; -*-
 #
@@ -110,4 +110,4 @@ SCENE_MEMBER, lvr_lamp, rlink_blk1_4, 100%, 2s
 SCENE_MEMBER, fmr_mast, rlink_blk1_5, 100%, 2s
 SCENE_MEMBER, fmr_slav, rlink_blk1_5, 100%, 2s
 SCENE_MEMBER, fmr_outside, rlink_blk1_6, 100%, 2s
-[[code]]
+</pre>
