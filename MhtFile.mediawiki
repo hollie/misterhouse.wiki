@@ -1,5 +1,5 @@
 =MisterHouse How to: MHT File= 
-[[toc]]
+
 Do you create X10_Item or X10_Appliance objects in various places? Do you find it difficult to remember what X10 codes are being used and where? Wouldn't you like to have all of these types of things in one easy-to-read location? This is exactly why the MHT (MisterHouse Table) file was created. In addition to being consolidated, this file also makes the task of initializing such objects easier. All you do is add the item in the proper format, and MisterHouse will take care of all of the proper code generation automatically.
 
 The file format is very simple. The first line should start with the text 'Format = A'. This line allows for future changes to the format of the file. Each item is then listed, one per line, following a simple format. See the list of types and their formats at the bottom of this document. When MisterHouse starts or reloads its code, this file is parsed and the appropriate code is automatically generated, which is then used by MisterHouse as if you had written it yourself. The file you should create is named 'items.mht'. The file that MisterHouse auto generates is called 'items.mhp'. You should never hand edit the MHP file - always make your changes to the MHT file.
@@ -11,7 +11,7 @@ You can add comments to the file, just use a '#' as the first character on the l
 If you use the text 'HIDDEN' in the group name, the item will be set as hidden. This will prevent it from showing up on the Tk and web menus.
 
 As an example, here is a shortened version of my MHT file:
-[[code]]
+<pre>
 Format = A
 
 # noloop=start
@@ -32,10 +32,10 @@ X10I, D1, Formal_Living_Lights, Lights|Downstairs|Formal_Living_Room
 # noloop=stop
 # Voice Commands
 VOICE, Humidifier, Humidifier
-[[code]]
+</pre>
 The above MHT entries would result in the following auto-generated MH code, located in the MHP file:
 
-[[code format="perl"]]
+<pre format="perl">
 # noloop=start
 # A Appliances
 $Humidifier = new X10_Appliance('A2', );
@@ -71,140 +71,140 @@ if ($v_Humidifier_state = said $v_Humidifier) {
   set $Humidifier $v_Humidifier_state;
   speak "Turning Humidifier $v_Humidifier_state";
 }
-[[code]]
+</pre>
 
 ===# noloop=start and #noloop=stop Tags=== 
-MisterHouse is pretty much one great big loop which runs house-keeping and user code over and over and over again. Some things are best done once and not repeated in main loop. So a //<span style="color: #0000ff;"># noloop=start</span>// and //<span style="color: #0000ff;"># noloop=stop</span>// was added to MisterHouse. Any code that only needs to be run once is handle between these two tags. Any code outside this loop will be run in the main loop.
+MisterHouse is pretty much one great big loop which runs house-keeping and user code over and over and over again. Some things are best done once and not repeated in main loop. So a ''<span style="color: #0000ff;"># noloop=start</span>'' and ''<span style="color: #0000ff;"># noloop=stop</span>'' was added to MisterHouse. Any code that only needs to be run once is handle between these two tags. Any code outside this loop will be run in the main loop.
 
-In the MHT file, almost everything belongs between these two tags. That is except the VOICE tag. When the Perl code is generated from the MHT file the generated Voice code needs to be in the main loop. It is there for recommended to add VOICE commands at the end of the MHT file after the closing //<span style="color: #0000ff;"># noloop=stop</span>// tag.
+In the MHT file, almost everything belongs between these two tags. That is except the VOICE tag. When the Perl code is generated from the MHT file the generated Voice code needs to be in the main loop. It is there for recommended to add VOICE commands at the end of the MHT file after the closing ''<span style="color: #0000ff;"># noloop=stop</span>'' tag.
 
-Also note that the //<span style="color: #0000ff;"># noloop=start</span>// and //<span style="color: #0000ff;"># noloop=stop</span>// tags are a matching pair. If one or the other is missing then the gnashing of teeth will begin as MisterHouse doesn't run as expected.
+Also note that the ''<span style="color: #0000ff;"># noloop=start</span>'' and ''<span style="color: #0000ff;"># noloop=stop</span>'' tags are a matching pair. If one or the other is missing then the gnashing of teeth will begin as MisterHouse doesn't run as expected.
 
 ==MHT File Basic Entry Format== 
 In general, all entry types begin with a line type identifier which is followed by various parameters such as Address, Name, Grouplist, and/or Other.
-* **Address**: This is the first parameter used in the object's "new" method.
-* **Name**: This is what the object is to be named.
-* **Grouplist**: This is one or more groups that this object is to be included in. Multiple groups should be separated by the "|" character.
-* **Other:** This is an optional field typically used as the second parameter in the object's "new" method.
-[[code format="perl"]]
+* '''Address''': This is the first parameter used in the object's "new" method.
+* '''Name''': This is what the object is to be named.
+* '''Grouplist''': This is one or more groups that this object is to be included in. Multiple groups should be separated by the "|" character.
+* '''Other''': This is an optional field typically used as the second parameter in the object's "new" method.
+<pre format="perl">
 TYPE, Address, Name, GroupList, Other
-[[code]]
+</pre>
 ==List of MHT Types== 
-Below is a list of some of the various available types. There are many other types defined in **./lib/read_table_A.pl**
-**Note for developers:** Each type you add or modify should be listed here with a link to a page with the configuration details of your item
-* **AudiotronPlayer**
+Below is a list of some of the various available types. There are many other types defined in '''./lib/read_table_A.pl'''
+'''Note for developers:''' Each type you add or modify should be listed here with a link to a page with the configuration details of your item
+* '''AudiotronPlayer'''
 ** AUDIOTRON, Address, Name, Grouplist
-* **CODE** - allows you to add one line of Perl code from the MHT file. This can be useful when you want to change an objects attributes. Use this tag with caution, it is not meant to replace user code files.
-[[code]]
+* '''CODE''' - allows you to add one line of Perl code from the MHT file. This can be useful when you want to change an objects attributes. Use this tag with caution, it is not meant to replace user code files.
+<pre>
 #
 X10I, M11, HutchLights, M|LivingRoom(0;3), PLM
 # The following attributes are used in conjunction with Floorplan_svg.pl
 CODE, $HutchLights->set_fp_icons(on => 'fp-hutch-on.png', off => 'fp-hutch-off.png');
 CODE, $HutchLights->{fp_icon_w} = 20;  # px
 CODE, $HutchLights->{fp_icon_h} = 100; # px
-[[code]]
+</pre>
 See [[Floor Plan]] for details on what the above means.
-* **Compool_Item** - serial interface for the COMPOOL LX3xxx and a model 3830 controller (pool and SPA controller - see [[http://carlstrom.com/pool/compool/|this site]]for details.)
+* '''Compool_Item''' - serial interface for the COMPOOL LX3xxx and a model 3830 controller (pool and SPA controller - see [http://carlstrom.com/pool/compool/ this site] for details.)
 ** COMPOOL, Address, Name, Grouplist
 ** The address can optionally include a comparison operator ("<", ">", or "=") followed by a limit number.
-* **Generic_Item**
+* '''Generic_Item'''
 ** GENERIC, Name, Grouplist
-* **iButton**
+* '''iButton'''
 ** IBUTTON, Address, Name, Other
-* **Insteon PLM**
+* '''Insteon PLM'''
 ** INSTEON_PLM, PLM,
 ** This line defines the INSTEON_PLM device as "PLM" for use in other switch/device definitions
-* **Insteon SwitchLinc/KeypadLinc devices**
+* '''Insteon SwitchLinc/KeypadLinc devices'''
 ** IPLL, Address, Name, Groups, PLM device
-* **Insteon ApplianceLinc/LampLinc devices**
+* '''Insteon ApplianceLinc/LampLinc devices'''
 ** IPLD, Address, Name, Groups, PLM device
-* **Insteon Thermostat devices**
+* '''Insteon Thermostat devices'''
 ** IPLT, Address, Name, Groups, Object, other
-* **Insteon Irrigation devices**
+* '''Insteon Irrigation devices'''
 ** INSTEON_IRRIGATION, Address, Name, Groups, Object, Other
-* **Mp3Player**
+* '''Mp3Player'''
 ** MP3PLAYER, Address, Name, Grouplist
-* **RCS_Item**
+* '''RCS_Item'''
 ** X10T, Address, Name, Grouplist
-* **Serial_Item**
+* '''Serial_Item'''
 ** SERIAL, Address, Name, Grouplist, Other
-* **StargateDigitalInput**
+* '''StargateDigitalInput'''
 ** STARGATEDIN, Address, Name, Grouplist, Other
-* **StargateFlag**
+* '''StargateFlag'''
 ** STARGATEFLAG, Address, Name, Grouplist, Other
-* **StargateLCDKeypad**
+* '''StargateLCDKeypad'''
 ** SG485LCD, Address, Name, Grouplist, Other
-* **StargateRCSThermostat**
+* '''StargateRCSThermostat'''
 ** SG485RCSTHRM, Address, Name, Grouplist, Other
-* **StargateRelay**
+* '''StargateRelay'''
 ** STARGATERELAY, Address, Name, Grouplist, Other
-* **StargateTelephone**
+* '''StargateTelephone'''
 ** STARGATEPHONE, Address, Name, Grouplist, Other
-* **StargateThermostat**
+* '''StargateThermostat'''
 ** STARGATETHERM, Address, Name, Grouplist, Other
-* **StargateVariable**
+* '''StargateVariable'''
 ** STARGATEVAR, Address, Name, Grouplist, Other
-* **Voice_Cmd**
+* '''Voice_Cmd'''
 ** VOICE, Name, Other
-* **Weather_Item**
+* '''Weather_Item'''
 ** WEATHER, Address, Name, Grouplist
-* **X106BUTTON**
+* '''X106BUTTON'''
 ** x
-* **X10_Appliance**
+* '''X10_Appliance'''
 ** X10A, Address, Name, Grouplist, Other
-* **X10 Appliance Link**
+* '''X10 Appliance Link'''
 ** X10AL, Address, Name, Grouplist, Other
-* **X10_Garage_Door**
+* '''X10_Garage_Door'''
 ** X10G, Address, Name, Grouplist, Other
-* **X10_Item**
+* '''X10_Item'''
 ** X10I, Address, Name, Grouplist, Other
-* **X10KL**
+* '''X10KL'''
 ** x
-* **X10LL**
+* '''X10LL'''
 ** x
-* **X10 Motion Sensor**
+* '''X10 Motion Sensor'''
 ** X10MS, Address, Name, Grouplist, Other
 ** (If no name specified in Other field, it defaults to the object name)
-* **X10_Ote Thermostat**
+* '''X10_Ote Thermostat'''
 ** X10O, Address, Name, Grouplist, Other
-* **X10RL**
+* '''X10RL'''
 ** x
-* **X10_SCENE**
+* '''X10_SCENE'''
 ** x
-* **X10_SCENE_MEMBER**
+* '''X10_SCENE_MEMBER'''
 ** x
-* **X10 Sprinkler Irrigation Controller**
+* '''X10 Sprinkler Irrigation Controller'''
 ** X10S, Address, Name, Grouplist
-* **X10_Switchlinc**
+* '''X10_Switchlinc'''
 ** X10SL, Address, Name, Grouplist, Other
-* **X10T**(see the RCS device above)
+* '''X10T'''see the RCS device above)
 ** x
-* **X10TR**
+* '''X10TR'''
 ** x
-* **Xantech_Zone**
+* '''Xantech_Zone'''
 ** XANTECH, Address, Name, Grouplist, Other
 
 ==Reverse Engineering MHT Support== 
 The MHT file is parsed by ./lib/read_table_A.pl
 To understand how a specific type is implemented, start by opening ./lib/read_table_A.pl and studying the code used to parse the MHT options. There are two steps in parsing. The first parse is at the top of the file where the type is retrieved. The remaining comma separated items remain split into @item_info
-[[code format="perl"]]
+<pre format="perl">
 my(@item_info) = split(',\s*', $record);
 my $type = uc shift @item_info;
-[[code]]
+</pre>
 Next locate the type in read_table_A.pl. Each item has unique logic used to create an instance definition for the item. Most if not all items datafille $object and $grouplist although looking at the code I see that some of the items have broken logic for group list so be carful; the logic in the example below is the correct way to quote the remaining parameters. In the item specific code you will see how the various fields in the MHT file are used to create the perl object.
-[[code format="perl"]]
+<pre format="perl">
     elsif($type eq "X10A") {
         ($address, $name, $grouplist, @other) = @item_info;
         $other = join ', ', (map {"'$_'"} @other); # Quote data
         $object = "X10_Appliance('$address', $other)";
     }
-[[code]]
+</pre>
 If you look at the bottom of the file, you will see how $object and $group list are used to make the code stubs that create instances of the item's perl object.
 
 Lastly, you will need to search for the object definition. These definitions can be nearly anywhere but by convention should be in the lib directory. In the example above the "require" line is very likely the location of the object definition. Otherwise it is also customary for item object definitions to be in a file named for the object (i.e. SERIAL creates an instance of Serial_Item() which is defined in ./lib/Serial_Item.pm) As a last resort you can always search the MH code for the definition using egrep:
-[[code]]
+<pre>
 mh@deb:/usr/local/misterhouse/mh$ egrep -r "package +X10_Appliance" *
 lib/X10_Items.pm:package X10_Appliance;
 lib/X10_Items.pm:package X10_Appliancelinc;
-[[code]]
+</pre>
 The object definition is where you should look to see how the "other" parameters are used.
