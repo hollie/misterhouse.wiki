@@ -9,13 +9,14 @@ A '''link''' defines a 1:1 relationship between a controller and a responder. Th
 
 The following depicts a very simple link where device A is the controller and Device C is the responder. In this instance, when Device A is turned on, it sends a command to Device C causing Device C to turn on. In this case, Device B is simply acting as a repeater, re-broadcasting the message but not acting on it.
 
-[[image:Insteon Controller.JPG width="303" height="90" align="center" link="@file:Insteon Controller.JPG"]]
+[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Controller.JPG|303x90px|center|link=images/Insteon Controller.JPG|Insteon Controller]]
 
 Every Insteon device has a record of all of the Controller/Responder relationships that affect that device. Controllers know which Responders they are linked to, and Responders know which Controllers they are linked to.
 
 A '''scene''' is nothing more than collection of links from a Controller to multiple Responders. For example in the following diagram, Device 1 controls devices 2, 3, & 4:
 
-[[image:Insteon Scene.JPG width="258" height="399" align="center" link="@file:Insteon Scene.JPG"]]
+[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Scene.JPG|258x399px|center|link=images/Insteon Scene.JPG|Insteon Scene]]
+
 We would call this the "Device 1 Scene." A Responder can be the member of numerous scenes, so Responder 4 may also be turned on by the Device 5 Scene.
 
 *The Terms Links and Scenes are Interchangeable
