@@ -17,8 +17,9 @@ All Insteon devices (except [[Insteon RF Only Devices|Deaf Devices]]) act as rep
 
 The following graphic depicts how Dual-Band devices or Access Points can be used to bridge both the RF/Powerline signals as well as bridging the electrical phases:
 
-<span style="display: block; text-align: center;">[[image:Insteon Signals.JPG width="540" height="582" link="file:Insteon Signals.JPG"]]
+<span style="display: block; text-align: center;" width="540px" height="582px">[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Signals.JPG|540x582px|link=images/Insteon Signals.JPG|Insteon Signals]]
 </span>
+
 By strategically placing these Dual Band or Access Point Devices around your house, you can ensure that both the RF and Powerline signals are properly joined together. For example, if you only have a handful of Dual Band devices, you generally want to spread them around (1 per room, area or floor of the house) so that they can pickup the RF signals from as many places in your house as possible. At the same time, if you have stationary RF only devices (motion sensors, thermostats,...) you likely want to put a Dual Band or Access Point near this device to ensure that it is properly able to communicate with everything else.
 
 ==Bridging - Multiphase Electrical Service== 
@@ -31,7 +32,7 @@ X10 devices had this problem as well, and they used 240v bridging devices that h
 
 Luckily, Dual-Band devices make this much simpler. If Dual band devices are places on different phases, the RF signalling that they use, can be used to bridge the two distinct phases. As a result, in planning out the location of your Dual Band devices, you may want to consider which circuits and phases you need to communicate with. You may want to make sure that you have an ample number of Dual Band devices on both Odd and Even circuits. The following graphic shows how Powerline-Only devices on two different phases are able to communicate with each other by relying on Dual-Band devices:
 
-<span style="display: block; text-align: center;">[[image:Insteon Phases.JPG width="542" height="582" link="@file:Insteon Phases.JPG"]]
+<span style="display: block; text-align: center;">[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Phases.JPG|542x582px|link=images/Insteon Phases.JPG|Insteon Phases]]
 </span>
 I believe that Access Points have a mechanism for determining the phase of a circuit, or at least determining if two Access Points are in the same or different phases. See the user manual for Access Points for a better description of this.
 
