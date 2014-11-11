@@ -2,7 +2,7 @@ Adding an Insteon device to MisterHouse is two step process. First, MisterHouse 
 
 Marc's insteon.mht file has long served as the primary example for new users, see [[Marcs insteon.mht - The Historical Example|Marc's insteon.mht file]]. See a list of other [[User contributed insteon.mht|user contributed insteon.mht files]].
 
-You may also find a list of Insteon device definitions in [[Insteon Devices - Quirks and Hints|Insteon Devices]].
+You may also find a list of Insteon device definitions in [[Insteon Supported Devices]] and [[Insteon Devices - Quirks and Hints]].
 
 =Defining the Device in MisterHouse=
 Defining a device is relatively simple, but getting this right is fundamental to correctly linking devices using MH. You want to define your devices in the same MHT file you created for the [[InsteonPLM|PLM]]. You also want to make sure that the PLM definition is above any other Insteon device definitions.
@@ -11,7 +11,7 @@ The format for specifying an Insteon devices is:
 <pre>
 <<DEVICE_TYPE>>, <<Address>>, <<Name>>, <<Groups>> #Comments
 </pre>
-Each item is separated by a comma. People generally use tabs to try and keep the file easy to read. You can find a list of Device_Types on the [[Insteon Devices - Quirks and Hints|Insteon Devices]] page. The address is the 6 digit hexadecimal number you wrote down while installing the physical device with the addition of periods between each group of two numbers. The name is anything you want it to be, likely something descriptive of the device's location and load that it controls. A group is a logical collection of devices, such as Living_Room.
+Each item is separated by a comma. People generally use tabs to try and keep the file easy to read. You can find a list of Device_Types on the [[Insteon Supported Devices]] page. The address is the 6 digit hexadecimal number you wrote down while installing the physical device with the addition of periods between each group of two numbers. The name is anything you want it to be, likely something descriptive of the device's location and load that it controls. A group is a logical collection of devices, such as Living_Room.
 
 You ''cannot include dashes'' in either the name or group use underscores instead. More than one group may be specified by separating them with a pipe | character.
 
