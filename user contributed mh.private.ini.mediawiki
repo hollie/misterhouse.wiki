@@ -1,3 +1,7 @@
-The following is an automatically generated list of user contributed mh.private.ini files. You can add your file by creating a new wiki page and tagging that page with the **mh.private.ini** tag. The name of the page you create should be descriptive because it is the only thing that appears on this page. Long names are encouraged.
+The following is an automatically generated list of user contributed mh.private.ini files. You can add your file by creating a new wiki page and tagging that page with the '''mh.private.ini''' tag. The name of the page you create should be descriptive because it is the only thing that appears on this page. Long names are encouraged.
 
+[[Kevins-mh.private.ini-File-with-Insteon,-Few-Comments]]<br/>
+[[Marcs-mh.private.ini-File-with-Basic-Insteon-Settings]]
+
+'''NOTE: This doesn't auto-update anymore because GitHub doesn't seem to handle tags'''
 [[include component="pageList" hideInternal="true" tag="mh.private.ini" limit="1000" ]]
