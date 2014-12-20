@@ -23,7 +23,7 @@ The only '''required''' Insteon definition in an mht file is as follows:
 INSTEON_PLM,   PLM
 </pre>
 
-Don't forget that .mht files must start out with the format line, <pre>Format = A</pre>
+Don't forget that .mht files must start out with the format line, 'Format = A'
 
 =Start up MisterHouse for the First Time= 
 
