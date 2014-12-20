@@ -29,6 +29,6 @@ Don't forget that .mht files must start out with the format line, 'Format = A'
 
 Before spending any time adding devices to MisterHouse, you want to make sure that the most basic form of MisterHouse can run.
 
-By now, you'll want to make sure insteon debugging is enabled in mh.private.ini, run ''tail -f /var/local/src/misterhouse/data/logs/print.log'' or equivalent, restart mh, and watch the logs to make sure you are not getting any errors.
+By now, you'll want to make sure insteon debugging is enabled in mh.private.ini, run ''tail -f /var/local/src/misterhouse/local/data/logs/print.log'' or equivalent, restart mh, and watch the logs to make sure you are not getting any errors.
 
 If all of this goes well, you next want to start [[Insteon Link to Interface|defining the Insteon devices and linking them to the interface]].
