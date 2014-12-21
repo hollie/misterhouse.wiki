@@ -39,7 +39,7 @@ Note the use of ":03" to indicate that this is the A button of a 6 button Keypad
 
 =Restart or Start MisterHouse=
 
-Once all of your devices have been defined, fire up MisterHouse and see if you have any errors. __It is important to note, that any time you make changes to an MHT file, you need to restart MisterHouse in order for the changes to take effect.__
+Once all of your devices have been defined, fire up MisterHouse and see if you have any errors. ''It is important to note, that any time you make changes to an MHT file, you need to restart MisterHouse in order for the changes to take effect.''
 
 Once restarted, you should check to make sure all of the devices you defined appear in MisterHouse. You can do this by going to the web interface "MrHouse Home -> Browse Categories -> Insteon" and look for the devices you defined. If you don't see a device, go and check if it is properly defined in the MHT file.
 
