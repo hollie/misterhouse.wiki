@@ -45,7 +45,7 @@ Additionally, if MisterHouse knows of the existence of a Scene, it will update i
 ==Virtual PLM Buttons== 
 Generally, a device only has as many Scenes as it has buttons. A SwitchLinc has one scene, that can be turned on/off from the paddle. A RemoteLinc or KeyPadLinc has 1,4,6, or 8 scenes depending on how many buttons it is configured with. Each button controls its own scene.
 
-The PLM is unique. it has no physical Scene buttons, but it has 253 software defined Scene buttons. Each one of these 253 Software buttons can be linked to a Scene. These scenes are activated using the MisterHouse interface.
+The PLM is unique. It has no physical Scene buttons, but it has 253 software defined Scene buttons. Each one of these 253 Software buttons can be linked to a Scene. These scenes are activated using the MisterHouse interface.
 
 To use one of these software buttons as a scene controller, you must first define the button in MisterHouse. The syntax for defining a virtual PLM button is shown below. The CtlNum is the Insteon PLM controller number in a hexadecimal number. This number must be unique for each scene name and in the range 02-FE. The other virtual buttons are reserved for special PLM functions.
 <pre>
@@ -59,7 +59,7 @@ The syntax for Insteon scenes requires a unique SCENE_MEMBER entry for every res
 SCENE_MEMBER,     living_accent_light, accent_scene,        100%, 0.5s
 </pre>
 
-The normal convention is that these definitions are grouped together by controller, although this is not required. The only requirement is that __this definition must appear in the mht file **after** the controller and responder are defined.__
+The normal convention is that these definitions are grouped together by controller, although this is not required. The only requirement is that ''this definition must appear in the mht file **after** the controller and responder are defined.''
 
 ===Example One=== 
 
