@@ -38,7 +38,7 @@ We discussed the process of manually creating links at the end of the [[Insteon 
 
 One of the most powerful features of MisterHouse is its ability to create and manage links/scenes for Insteon devices. For example, I have a single button near my garage door that I can press to turn off the 30+ Insteon lights in my house. To manually create this Scene, I would have to walk around my house programming 30+ devices. Instead, as will be shown below, I can simply make 30 entries in my MHT file and MisterHouse will take care of this process for me.
 
-Additionally, if MisterHouse knows of the existence of a Scene, it will update the internal state of all responders appropriately if the controller changes. Otherwise, MisterHouse will not know that a responder has been turned on by a controller, and the state of the responder as reported by MisterHouse will be wrong. Finally, MisterHouse will see manually created links as "orphans" and will attempt to delete them if they are not defined in MisterHouse.
+Additionally, if MisterHouse knows of the existence of a Scene, it will update its internal state of all responders appropriately if the controller changes. Otherwise, MisterHouse will not know that a responder has been turned on by a controller, and the state of the responder as reported by MisterHouse will be wrong. Finally, MisterHouse will see manually created links as "orphans" and will attempt to delete them if they are not defined in MisterHouse.
 
 *<span style="color: #ff0000;">Remember</span> before we can work with a device at all, we need to first perform the link to interface step as described on the [[Insteon Link to Interface|Insteon Link to Interface page]].
 
