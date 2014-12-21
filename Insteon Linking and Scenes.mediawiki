@@ -158,7 +158,7 @@ Once a Scene has been defined in MisterHouse, you need to tell MisterHouse to wr
 
 # Restart MisterHouse or run the "Reload Code" Voice Command - This will cause MisterHouse to read the MHT file.
 # Run the PLM voice command "Scan Changed Device Link Tables" - This will cause MisterHouse to check the serial number for the link table on each device. If the serial number has changed since the last time MisterHouse scanned the device, MisterHouse will scan the device again. See [[Insteon Link Table Management|Link Table Management]] for a detailed description. This will hopefully only take a few moments to complete.
-# Run the PLM voice command "(AUDIT) Sync All Links" - This will cause MisterHouse to print out all of the links that it is going to add to your devices. Review this list, if everything looks in order proceed to the next step, if anything looks wrong, you need to check your setup.
+# Run the PLM voice command "AUDIT - Sync All Links" - This will cause MisterHouse to print out all of the links that it is going to add to your devices. Review this list, if everything looks in order proceed to the next step, if anything looks wrong, you need to check your setup.
 # Run the PLM voice command "Sync All Links" - This will cause MisterHouse to write the links it identified in the previous step.
 
 While the process may look involved, it shouldn't take too long to perform.
