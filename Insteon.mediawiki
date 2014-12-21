@@ -16,16 +16,6 @@ These pages provide the basic outline for how to get started with MisterHouse an
 
 ''Most of the initial Insteon support documentation on these pages was written by Marc Merlin, so if you see a reference to the first person, it is likely referring to Marc.''
 
-=Other Insteon Pages=
-Other Insteon specific pages include:
-* [[Insteon Devices - Quirks and Hints|Insteon Devices Quirks and Hints]] - Instructions for configuring specific devices
-* [[Insteon Linking and Scenes]] (this page also contains basics on that below)
-* [[Insteon Compared]]</span> - A comparison to other home automation protocols
-* [[misterhouse/Insteon Controllers|Insteon Controllers]] - A comparison of MH to other Insteon controllers
-* [[Insteon Troubleshooting]] - Contains some troubleshooting techniques and sources for help.
-* [[Insteon Supported Devices]] - A list of Insteon devices supported by MH
-* [[Insteon for X10|Insteon for the X10 User]] - Discusses switching from X10 and mixed Insteon and X10 networks
-
 =Getting Started with MisterHouse= 
 
 The collection of Insteon related pages generally assume that you have already installed MH. For a detailed discussion of the requirements of MisterHouse or for instructions on how to install MisterHouse, please see the following pages: [[configuration|Installation / Configuration]] and [http://misterhouse.sourceforge.net/install.html Installation Instructions].
@@ -46,6 +36,16 @@ The only required item is a Power Link Modem ("PLM"). The PLM is the device that
 ==Supported Insteon Devices== 
 
 See [[Insteon Supported Devices]] for a list of Insteon devices which are supported by MH and the related documentation for each device.
+
+=Other Insteon Pages=
+Other Insteon specific pages include:
+* [[Insteon Devices - Quirks and Hints|Insteon Devices Quirks and Hints]] - Instructions for configuring specific devices
+* [[Insteon Linking and Scenes]] (this page also contains basics on that below)
+* [[Insteon Compared]]</span> - A comparison to other home automation protocols
+* [[misterhouse/Insteon Controllers|Insteon Controllers]] - A comparison of MH to other Insteon controllers
+* [[Insteon Troubleshooting]] - Contains some troubleshooting techniques and sources for help.
+* [[Insteon Supported Devices]] - A list of Insteon devices supported by MH
+* [[Insteon for X10|Insteon for the X10 User]] - Discusses switching from X10 and mixed Insteon and X10 networks
 
 =Other Pages Tagged Insteon= 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="100"]]
