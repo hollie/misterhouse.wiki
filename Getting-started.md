@@ -57,7 +57,7 @@ If all goes well, you should be able to navigate to the web interface on http://
 
 # Where to go from here
 
-After playing around with the basic install, you can start [adding your own devices](http://misterhouse.wikispaces.com).
+After playing around with the basic install, you can start [adding your own devices](http://misterhouse.wikispaces.com) (this link needs updating!).
 
 # If things go wrong
 
