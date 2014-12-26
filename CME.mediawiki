@@ -5,8 +5,10 @@ I've been working with Mr. House since 2002. I'm not a programmer by trade but I
 Things that I'm using Mr. House for and GUI modifications:
 
 -Water the lawn using the rain8 (Great product) based on what the temperature was the day before, so if it was 60, it waters for 5 minutes. If it was 90, then water for 10 minutes. I get this data from get_weather, saving me adding moisture sensors. It works well. If rain is detected, then it skips the water cycle for 1 day.
+
 -Monitor all my doors, IM'n me at work if people come to the door.
 (Mr House use to close the garage door if left open after 8PM, but when my wife came home one night I was out and the garage was opening and closing, Mr. House was demoted to door monitor only.) We really should have a log of conceivably great ideas that have gone awry
+
 -Simplified and redesigned the front page for only what I've found useful on a daily basis.
 The graphics (Below) are a second generation attempt for a Art Deco look to Mr. House. As an animator, I get all fussy about nice looking GUIs
 [[image:Easton_House.01.JPG width="611" height="458"]]
