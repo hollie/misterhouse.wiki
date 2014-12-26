@@ -1,10 +1,15 @@
 Here are some examples of how misterhouse is used:
 
 [[Thorsten's HA Webinterface|Thorsten's Home-Automation]]
+
 [[Tom]]
+
 [[CME]]
+
 [[Timo|Timo's Flash GUI]]
+
 [[http://www.mysmarthomeblog.com|My Smart Home Blog]]
+
 [[@http://www.splok.org|splok.org]] (Website about home automation that uses Mister House.)
 
 Also look at the [[http://misterhouse.sourceforge.net/examples.html|Examples]] link on the Misterhouse project page.
