@@ -4,7 +4,7 @@ Welcome to the wiki of **MisterHouse**, a Perl-based home automation software th
 
 | Setup guide                               | Developers                | Technical documentation       |
 |:-----------------------------------------:|:-------------------------:|:-----------------------------:|
-| ![](images/setup.png)                     | ![](images/developer.png) | ![](images/technical_doc.png) |
+| ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/setup.png) | ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/developer.png) | ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/technical_doc.png) |
 | [[Getting started]] and [[Configuration]] | [[Contributing]]          | [[Developer Documentation]]   |
 
 
