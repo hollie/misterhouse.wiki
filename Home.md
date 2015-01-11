@@ -1,6 +1,12 @@
-# Welcome to the MisterHouse wiki!
+Welcome to the wiki of **MisterHouse**, a Perl-based home automation software that contains support for all kinds of  devices. As it uses Perl at its core, it allows you to write powerful rules to let devices react on sensors, timed events, web content and much more.
 
-MisterHouse is a Perl-based home automation software that contains support for lots of devices. It allows you to write powerful rules to let devices react on sensors, timed events, web content and much more.
+# Quick navigation
+
+| Setup guide                               | Developers                | Technical documentation       |
+|:-----------------------------------------:|:-------------------------:|:-----------------------------:|
+| ![](images/setup.png)                     | ![](images/developer.png) | ![](images/technical_doc.png) |
+| [[Getting started]] and [[Configuration]] | [[Contributing]]          | [[Developer Documentation]]   |
+
 
 This wiki contains information on configuring and using MisterHouse. Topics include:
 
