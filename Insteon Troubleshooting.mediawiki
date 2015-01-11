@@ -1,5 +1,4 @@
-[[toc]]
-The following is an unorganized list of some problems and solutions that commonly occur. **Please feel free to add additional problem/solution statements.**
+The following is an unorganized list of some problems and solutions that commonly occur. ''Please feel free to add additional problem/solution statements.''
 =UnAcknowledged Messages= 
 
 Many Insteon devices, but specifically Motion Sensors, RemoteLincs and KeypadLincs, will signal when a message was not Acknowledged. As you recall, the Insteon protocol includes an Acknowledgment message that is sent by responders back to the original controller. If this acknowledgement message is not received if may signal that either the responder didn't hear the message or the acknowledgment from the responder was lost along the way.
@@ -7,7 +6,7 @@ Many Insteon devices, but specifically Motion Sensors, RemoteLincs and KeypadLin
 When no acknowledgement is received, the device will signal this error by blinking rapidly for a few seconds shortly after issuing the command. If this is happening to you, check the following:
 
 # If this is an RF Only device, is there an Access Point or Dual Band device nearby?
-# If this is an RF Only device, is there some RF interference? <span style="line-height: 1.5;">See [[Insteon RF Only Devices|Insteon RFOnly]] devices for a discussion of this.</span>
+# If this is an RF Only device, is there some RF interference? See [[Insteon RF Only Devices|Insteon RFOnly]] devices for a discussion of this.
 # Is the controller or responder device on a different electrical phase than all of your other devices? See [[Insteon RF Only Devices|Insteon RFOnly]] devices for a discussion of what this means.
 # Does the device have a controller link to an incorrect device? You can check by scanning the link table of the device and running an audit of delete orphans.
 # Do you have some form of powerline interference occurring? See Insteon and Filters below.
@@ -26,7 +25,7 @@ Now, from within MH go to 'MrHouse Home -> Browse Categories -> Insteon' and fin
 
 You may need to click 'refresh print log' a few times (depending on the number of links that exist on this device, this could take seconds to a minute or two), but after the scan completes you should see something like the following:
 
-[[code]]
+<pre>
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] [0x0FF8] rspndr(01) record to $PLM (16): onlevel=100% and ramp=0.1s (d3:00)
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] [0x0FF0] contlr(01) record to $PLM, (d1:03, d2:00, d3:00)
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] [0x0FE8] rspndr(01) record to $PLM (17): onlevel=100% and ramp=0.1s (d3:00)
@@ -35,7 +34,7 @@ You may need to click 'refresh print log' a few times (depending on the number o
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] [0x0FD0] is empty
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] [0x0FC8] is empty
 23/04/2014 12:58:33  [Insteon::AllLinkDatabase] Link table for $f_al_bath_lt_ma health: good
-[[code]]
+</pre>
 
 In this example, the device ID of my Unknown Device is AA.BB.CC. You can see that a responder link is reported in the 4th line down, that has this device ID. In your case, you are looking for a rspndr record to a device that lacks a variable name. If you have multiple records which lack a variable name, well then you have to either try and figure out the right one by testing each of the device IDs, or clean up your installation so you don't have these "orpahaned links."
 
@@ -43,36 +42,36 @@ Once you get the Unknown Device ID, you can remove the link we created either by
 
 =How to Perform a Factory Reset= 
 
-<span style="background-color: #ffffff;">Generally, a factory reset is done by disabling power to the device, by unplugging it, removing the battery, or pulling the air gap for 10 seconds. Then simultaneously __restoring power__ to the device and __depressing the set button__ **at the same time**, __holding the set button in for 10 seconds__. Release the set button, and your device should power on. The intricacies of performing a factory reset on each type of device may vary, but the details are always spelled out in the instruction manual for the device. Insteon maintains a decent [[@http://www.insteon.com/support.html|Repository of Insteon Product Manuals]].</span>
+<span style="background-color: #ffffff;">Generally, a factory reset is done by disabling power to the device, by unplugging it, removing the battery, or pulling the air gap for 10 seconds. Then simultaneously __restoring power__ to the device and __depressing the set button__ **at the same time**, __holding the set button in for 10 seconds__. Release the set button, and your device should power on. The intricacies of performing a factory reset on each type of device may vary, but the details are always spelled out in the instruction manual for the device. Insteon maintains a decent [http://www.insteon.com/support.html Repository of Insteon Product Manuals].</span>
 
 =Debugging= 
-If you have 2 PLMs, you can use the second one to monitor the traffic, using 'Smartenit Utility Suite' from [[http://www.simplehomenet.com/support.asp?page_id=supDownloads|SimpleHomeNet Utility Suite]]
-[[http://www.simplehomenet.com/Downloads/SHN_Utility_Suite.zip|SHN_Utility_Suite.zip]]
+If you have 2 PLMs, you can use the second one to monitor the traffic, using 'Smartenit Utility Suite' from [http://www.simplehomenet.com/support.asp?page_id=supDownloads SimpleHomeNet Utility Suite]
+[http://www.simplehomenet.com/Downloads/SHN_Utility_Suite.zip SHN_Utility_Suite.zip]
 
-===<span style="font-size: 1.1em; line-height: 1.5;">PLMTerminal.pl</span>=== 
+==PLMTerminal.pl== 
 
-<span style="font-size: 1.1em; line-height: 1.5;">Add notes re use of Michael's script.</span>
+Add notes re use of Michael's script.
 
-==**Insteon and filters**== 
+==Insteon and filters== 
 
-If you use insteon, you should expect to deploy filters if you have high tech equipment plugged into your house's electrical system.
+If you use Insteon, you should expect to deploy filters if you have high tech equipment plugged into your house's electrical system.
 
 In my house, it was specifically:
 # UPSes / Surge protectors
 # Plasma TV
-but you want to see the list in [[https://docs.google.com/viewer?url=http://www.smarthome.com/manuals/1626web.pdf|this pdf]] and you should at least put a filter in the PC you run mh on so that it doesn't mess with the signals going to and from the PLM that is likely plugged into the same circuit.
+but you want to see the list in [http://www.smarthome.com/manuals/1626web.pdf this pdf] and you should at least put a filter in the PC you run mh on so that it doesn't mess with the signals going to and from the PLM that is likely plugged into the same circuit.
 
-If you are affected, you'll want one of these: [[http://www.smarthome.com/1626-10/FilterLinc-10-Amp-Plug-In-X10-Noise-Filter/p.aspx|Smarthome 10 Amp filter]] or [[http://www.smarthome.com/1626/FilterLinc-Plug-In-X10-Noise-Filter/p.aspx|Smarthome 5 Amp filter]]
+If you are affected, you'll want one of these: [http://www.smarthome.com/1626-10/FilterLinc-10-Amp-Plug-In-X10-Noise-Filter/p.aspx Smarthome 10 Amp filter] or [http://www.smarthome.com/1626/FilterLinc-Plug-In-X10-Noise-Filter/p.aspx Smarthome 5 Amp filter]
 
 When mh starts, with insteon debugging on, you'll see:
-[[code]]
+<pre>
 [Insteon_Device] received status request report for $mbr_lamp1 with on-level: 0%, hops left: 2
-[[code]]
+</pre>
 A good way to check if you have signal propagation issues is to check for "hops left" smaller than 2. Ideally you should have all of them be 2. The more 1s and 0s you get, the more signal loss/noise you're likely to have. In my house, I went from several 1s and 0s to all 2s by putting 2 filters in the right place.
 Also, If you ever notice that you get half a second or a second delay between hitting a switch and the paired switch or lamplinc/appliancelinc responding, this is because Insteon had to retransmit a unacked command. If that happens while you had no other insteon traffic, you are very likely having signal loss, forcing the retransmits, and need to install one or more filters on that line (i.e. one of the devices that get turned off when you turn off the breaker serving the device you were trying to control).
 You will also find some hints in the [[X10 Signal Suckers]] page (although Insteon is more resistant to them as X10 is, so not everything applies to Insteon).
 
-If there is one piece of advise you listen to after setting at least 2 [[http://www.smarthome.com/2443/Access-Point-INSTEON-Wireless-Phase-Coupler/p.aspx|Insteon Access Points]] to bridge your phases (I personally got 4 as part of 2 starter kits for better resending and reach), is that with Insteon, it is almost certain that you will need filters to prevent a few high tech devices from sucking up the DC signaling Insteon reaches from the line, making some devices hard to control otherwise, even with Insteon sending the command up to 3 times. To be more clear, **if you deploy Insteon, you are almost guaranteed to need 2 to 4 filters** (see section below, and [[https://docs.google.com/viewer?url=http://www.smarthome.com/manuals/1626web.pdf|read this pdf]]) **just like you absolutely want an X10 phase coupler if you use X10** (preferably an active amplifier like [[http://www.smarthome.com/4826B/SignaLinc-3-Pin-Plug-in-Coupler-Repeater/p.aspx|this 3 prong]] or [[http://www.smarthome.com/4826A/SignaLinc-4-Pin-Plug-in-Coupler-Repeater/p.aspx|this 4 prong]]). For starters, put your computer running mh behind a filter so that it doesn't mess with the PLM plugged into the same line :)
+If there is one piece of advise you listen to after setting at least 2 [http://www.smarthome.com/2443/Access-Point-INSTEON-Wireless-Phase-Coupler/p.aspx Insteon Access Points] to bridge your phases (I personally got 4 as part of 2 starter kits for better resending and reach), is that with Insteon, it is almost certain that you will need filters to prevent a few high tech devices from sucking up the DC signaling Insteon reaches from the line, making some devices hard to control otherwise, even with Insteon sending the command up to 3 times. To be more clear, ''if you deploy Insteon, you are almost guaranteed to need 2 to 4 filters'' (see section below, and [http://www.smarthome.com/manuals/1626web.pdf read this pdf]) **just like you absolutely want an X10 phase coupler if you use X10** (preferably an active amplifier like [http://www.smarthome.com/4826B/SignaLinc-3-Pin-Plug-in-Coupler-Repeater/p.aspx this 3 prong] or [http://www.smarthome.com/4826A/SignaLinc-4-Pin-Plug-in-Coupler-Repeater/p.aspx this 4 prong]). For starters, put your computer running mh behind a filter so that it doesn't mess with the PLM plugged into the same line :)
 
 =Troubleshooting - Links and Scenes= 
 
@@ -82,7 +81,7 @@ Second, a "slight rant"... if you use a ramp rate in a scene to control a device
 
 It is helpful to understand that links are managed within both the controller's and responder's device memory. The insteon_item_commands module contains functions that allow the PLM's and devices' memory to be scanned and logged. Because scanning can take a notable time to complete, it is suggested that you use the "log links" function first. The following is an example from a KeypadLinc:
 
-[[code]]
+<pre>
 12/20/07 04:19:07 PM [Insteon_Device] $recessed_lights adlb [0x0FA0] controller(02) record to
 $family_room_pedestal_light
 12/20/07 04:19:07 PM [Insteon_Device] $recessed_lights adlb [0x0FD8] controller(05) record to $plm
@@ -103,14 +102,14 @@ $family_room_track_light
 12/20/07 04:19:07 PM [Insteon_Device] $recessed_lights adlb [0x0FB8] controller(04) record to
 $kitchen_swag_light
 12/20/07 04:19:07 PM [Insteon_Device] $recessed_lights adlb [0x0FE8] controller(03) record to $plm
-[[code]]
+</pre>
 Note that the all of the buttons map as controllers to the plm. In addition, the device is also a responder to a couple of plm-controlled scenes (groups 82 and 83). Also, note that it is possible to set an on-level to 0% so that setting a scene/link to ON can actually result in a device dimming to a final state of off.
 
 If you do not see a link entry that you expect, try running the "scan links" function and then looking at the log again. You will also need to review the links defined in the PLM to be certain that it contains the reciprocal pairing defined for device links.
 
 If you experience a device failure (hopefully, this never happens) and you need to permanently remove a device from service, use the PLM "delete orphan links" function. You may also attempt to unlink a device unless the linked device has actually failed, then manual unlinking will not work.
 
-Please read [[Insteon Devices - Quirks and Hints#gettinghelp|Getting Help in the Insteon Devices - Quirks and Hints]]
+Please read [[Insteon Devices - Quirks and Hints#Getting_Help|Getting Help in the Insteon Devices - Quirks and Hints]]
 
-=<span style="font-size: 1.1em;">Other Insteon Pages</span>= 
+=Other Insteon Pages= 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="10"]]

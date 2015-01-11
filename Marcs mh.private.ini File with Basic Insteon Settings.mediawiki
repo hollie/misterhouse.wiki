@@ -1,5 +1,5 @@
-<span style="font-size: 13px; line-height: 1.5;">The following is a sample mh.private.ini file from Marc Merlin, that includes basic Insteon parameters:</span>
-[[code]]
+The following is a sample mh.private.ini file from Marc Merlin, that includes basic Insteon parameters:
+<pre>
 # Copy mh.ini overrides into here. See the top of mh.ini on how
 # you can move this file to your own directory to make mh upgrades easier
 
@@ -83,4 +83,4 @@ server_telnet_port=
 server_mhsend_port=
 xap_disable=1
 xpl_disable=1
-[[code]]
+</pre>

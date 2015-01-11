@@ -1,4 +1,3 @@
-[[toc]]
 Insteon devices create a "mesh" network, which means that each Insteon device repeats every message that it hears, even messages that are not sent by or to that device. (With the exception of Deaf devices, see [[Insteon RF Only Devices|RF Only Devices]]) As a result, the more Insteon devices you have, the stronger your network will be. The mesh network design also means that if devices are having a hard time communicating with each other, you may need to add a device in between them that is capable of repeating messages.
 
 The Insteon protocol can use two communication methods:
@@ -14,17 +13,18 @@ Dual-band devices are undoubtedly better than their single band counterparts, ho
 
 ==Bridging - Signal Type== 
 
-All Insteon devices (except [[Insteon RF Only Devices|Deaf Devices]]) act as repeaters on the mesh network, they repeat messages that they hear until the hop count is exhausted. Dual band devices repeat messages that they hear on **both** the RF and Powerline. This means that Dual-band devices bridge or join the two signal networks together. Purpose built Access-Points provide the same benefit, these devices sole purpose is to listen for messages on one signal and rebroadcast them on both signals, they do nothing else.
+All Insteon devices (except [[Insteon RF Only Devices|Deaf Devices]]) act as repeaters on the mesh network, they repeat messages that they hear until the hop count is exhausted. Dual band devices repeat messages that they hear on ''both'' the RF and Powerline. This means that Dual-band devices bridge or join the two signal networks together. Purpose built Access-Points provide the same benefit, these devices sole purpose is to listen for messages on one signal and rebroadcast them on both signals, they do nothing else.
 
 The following graphic depicts how Dual-Band devices or Access Points can be used to bridge both the RF/Powerline signals as well as bridging the electrical phases:
 
-<span style="display: block; text-align: center;">[[image:Insteon Signals.JPG width="540" height="582" link="file:Insteon Signals.JPG"]]
+<span style="display: block; text-align: center;" width="540px" height="582px">[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Signals.JPG|540x582px|link=images/Insteon Signals.JPG|Insteon Signals]]
 </span>
+
 By strategically placing these Dual Band or Access Point Devices around your house, you can ensure that both the RF and Powerline signals are properly joined together. For example, if you only have a handful of Dual Band devices, you generally want to spread them around (1 per room, area or floor of the house) so that they can pickup the RF signals from as many places in your house as possible. At the same time, if you have stationary RF only devices (motion sensors, thermostats,...) you likely want to put a Dual Band or Access Point near this device to ensure that it is properly able to communicate with everything else.
 
 ==Bridging - Multiphase Electrical Service== 
 
-Almost all homes built in the last 30 years?? (longer/shorter) in the U.S. have multiphase service coming into the the home. If you have any 240 volt appliances (dryers, ovens, heaters) you almost certainly have multiphase service. Wikipedia has a good article for explaining what this is [[@http://en.wikipedia.org/wiki/Three-phase_electric_power|Three Phase Electrical Service]].
+Almost all homes built in the last 30 years?? (longer/shorter) in the U.S. have multiphase service coming into the the home. If you have any 240 volt appliances (dryers, ovens, heaters) you almost certainly have multiphase service. Wikipedia has a good article for explaining what this is [http://en.wikipedia.org/wiki/Three-phase_electric_power Three Phase Electrical Service].
 
 Insteon Powerline signals are generally unable to jump from one phase to another. In most homes I have seen, the phases alternate on the circuit breaker, so odd numbered circuits are on phase A while even numbered circuits are on phase B. This means, that without help, a Powerline only device on Circuit 1 is unlikely to be able to communicate with a Powerline only device on Circuit 2.
 
@@ -32,10 +32,10 @@ X10 devices had this problem as well, and they used 240v bridging devices that h
 
 Luckily, Dual-Band devices make this much simpler. If Dual band devices are places on different phases, the RF signalling that they use, can be used to bridge the two distinct phases. As a result, in planning out the location of your Dual Band devices, you may want to consider which circuits and phases you need to communicate with. You may want to make sure that you have an ample number of Dual Band devices on both Odd and Even circuits. The following graphic shows how Powerline-Only devices on two different phases are able to communicate with each other by relying on Dual-Band devices:
 
-<span style="display: block; text-align: center;">[[image:Insteon Phases.JPG width="542" height="582" link="@file:Insteon Phases.JPG"]]
+<span style="display: block; text-align: center;">[[https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/Insteon%20Phases.JPG|542x582px|link=images/Insteon Phases.JPG|Insteon Phases]]
 </span>
 I believe that Access Points have a mechanism for determining the phase of a circuit, or at least determining if two Access Points are in the same or different phases. See the user manual for Access Points for a better description of this.
 
-=<span style="font-size: 1.1em;">Other Insteon Pages</span>= 
+=Other Insteon Pages=
 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="20"]]

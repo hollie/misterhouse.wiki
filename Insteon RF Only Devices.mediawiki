@@ -1,4 +1,3 @@
-[[toc]]
 It is important to place RF only devices near a Dual-band device or Access-Point, so that their RF only signals can be copied onto the Powerline network as soon as possible.
 
 =RF Only Devices are Generally Deaf= 
@@ -33,24 +32,24 @@ Since, RF Only devices communicate solely over RF, communication with the device
 
 Be sure to look for the rapidly blinking light that will signal communication problems. See [[Insteon Troubleshooting]] "UnAcknowledged Messages" for specific solutions.
 
-==<span style="background-color: #ffffff; line-height: 1.5;">Duplicate Messages</span>== 
+==Duplicate Messages== 
 
 For whatever reason, possibly because RF only devices force a hop count of 3, MisterHouse will often receive multiple duplicate messages from RF only devices. For example, when you walk in front of a Motion Sensor, MisterHouse may receive three ON commands in less than a second. You may see a warning about these duplicate messages. Generally you don't need to worry, MisterHouse will gracefully handle these messages.
 
 ==RF Interference== 
 
-The Insteon RF protocol uses the 900 Mhz spectrum. Unfortunately, this spectrum is **heavily** used by other products as well. Luckily, the Insteon messages are comparatively short and can often be received without problem even in RF noisy environments. However, if you are having issues using an RF only device and/or you are receiving a lot of [[Insteon Troubleshooting#Unacknowledged%20Messages|UnAcknowledged Messages]], you may want to look around your house and maybe your neighbors house (with their permission of course) for the following:
+The Insteon RF protocol uses the 900 Mhz spectrum. Unfortunately, this spectrum is '''heavily''' used by other products as well. Luckily, the Insteon messages are comparatively short and can often be received without problem even in RF noisy environments. However, if you are having issues using an RF only device and/or you are receiving a lot of [[Insteon Troubleshooting#unacknowledged-messages|UnAcknowledged Messages]], you may want to look around your house and maybe your neighbors house (with their permission of course) for the following:
 
-# Baby monitors (horrible offenders)
-# Cordless phones
-# Remote door bells
-# Intercoms
-# Remote Control Toys
-# Other remote home automation products
-# Some old wireless netoworking
-# Walkie Talkies
-# Amateur radio and television devices
+* Baby monitors (horrible offenders)
+* Cordless phones
+* Remote door bells
+* Intercoms
+* Remote Control Toys
+* Other remote home automation products
+* Some old wireless networking
+* Walkie Talkies
+* Amateur radio and television devices
 
-=<span style="font-size: 1.1em;">Other Insteon Pages</span>= 
+=Other Insteon Pages= 
 
 [[include component="pageList" hideInternal="true" tag="insteon" limit="10"]]

@@ -12,4 +12,6 @@ This wiki contains information on configuring and using MisterHouse. Topics incl
 
 * [[Wikispaces-original-home-page]]
 
+* [[Example Code]]
+
 * [[Changelog]]

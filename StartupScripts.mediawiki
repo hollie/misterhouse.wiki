@@ -6,14 +6,14 @@ Working as root on the mh box edit the festival start-up script:
 
 Find the line "exit 0" near the top of the file and comment it out:
 ----
-[[code format="bash"]]
+```bash
 # Comment out the next line to start a Festival server at boot time.
 #exit 0
 # NOTE: Not just anybody can connect to your server; the list of allowed
 # hostnames is a regexp. Check /usr/share/festival/festival.scm for more
 # helpful comments; add your settings to /etc/festival.scm.
 #
-[[code]]
+```
 ----
 
 Start the festival server:
@@ -29,7 +29,7 @@ Working as root on the mh box, open an empty file:
 
 In it place the following text:
 ----
-[[code format="bash"]]
+```bash
 #/etc/init.d/mh
 # Starts and stops misterhouse
 
@@ -72,7 +72,7 @@ restart)
 ;;
 esac
 exit 0
-[[code]]
+```
 ----
 
 Save and close the file and make it executable:
@@ -93,7 +93,7 @@ Change users to 'mh'
 
 Copy-paste the following text into this file:
 ----
-[[code format="bash"]]
+```bash
 #!/bin/sh
 
 # This is the script used to start misterhouse. It is called at boot by /etc/init.d/mh
@@ -105,8 +105,7 @@ cp -f /opt/misterhouse/data/mh.log /opt/misterhouse/data/mh.old.log
 
 # Start misterhouse
 /opt/misterhouse/mh/bin/mh > /opt/misterhouse/data/mh.log 2>&1 &
-
-[[code]]
+```
 ----
 
 

@@ -3,7 +3,7 @@ There is a new trend to move the developers documentation to the GitHub Wiki.  O
 
 =Topics for Developers=
 * [[GitHub Access|Github account]] - Info on using GitHub for contributing code
-* [[https://github.com/hollie/misterhouse/wiki/Maintaining-MisterHouse-Documentation|Maintaining MisterHouse Documentation]] - Overview of the various MH documentation and how it is maintained
+* [[Maintaining-MisterHouse-Documentation|Maintaining MisterHouse Documentation]] - Overview of the various MH documentation and how it is maintained
 
  
 

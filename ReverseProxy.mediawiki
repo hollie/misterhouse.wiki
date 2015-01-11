@@ -67,3 +67,44 @@ RewriteRule     ^/(.*)$ /$1/    [R]
         PerlAddVar ProxyHTMLURLMap    "http://localhost:8080    /misterhouse"
 </Location>
 [[code]]
+
+== Update for Apache 2.4 ==
+
+As jerod discovered, there are some changes with Apache 2.4 that need to be made for the reverse proxy to work.
+
+The reason why the ProxyHTMLURLMap directive doesn't work in 2.4 is because when /mod_proxy_html/ was incorporated into Apache 2.4, the default settings were changed and the documentation doesn't make this very clear.  You now have to manually specify every HTML tag that you want ProxyHTMLURLMap to act on.  Therefore, add the following config:
+
+               ProxyHTMLLinks  a               href
+               ProxyHTMLLinks  area            href
+               ProxyHTMLLinks  link            href
+               ProxyHTMLLinks  img             src longdesc usemap
+               ProxyHTMLLinks  object          classid codebase data usemap
+               ProxyHTMLLinks  q               cite
+               ProxyHTMLLinks  blockquote      cite
+               ProxyHTMLLinks  ins             cite
+               ProxyHTMLLinks  del             cite
+               ProxyHTMLLinks  form            action
+               ProxyHTMLLinks  input           src usemap
+               ProxyHTMLLinks  head            profile
+               ProxyHTMLLinks  base            href
+               ProxyHTMLLinks  script          src for
+               ProxyHTMLLinks  iframe          src
+               ProxyHTMLLinks  frame           src
+               ProxyHTMLEvents onclick ondblclick onmousedown onmouseup \
+                 onmouseover onmousemove onmouseout onkeypress \
+                 onkeydown onkeyup onfocus onblur onload \
+                 onunload onsubmit onreset onselect onchange
+
+While you can do this in your /sitename.conf/ file along with the rest of your site's config., I think a cleaner solution would be to make a new file at /etc/apache2/conf-available/proxy-html.conf and then activate it with
+
+$sudo ln -s /etc/apache2/conf-available/proxy-html.conf /etc/apache2/conf-enabled/proxy-html.conf*
+
+Now that that is done, use the following config. in your enabled site file:
+
+               ProxyRequests off
+               ProxyHTMLEnable On
+               ProxyPass /mh/ http://ip:port/
+               ProxyPassReverse /mh/ http://ip:port/
+               ProxyHTMLURLMap / /mh/
+
+Make sure that you have proxy_http.load, proxy_html.load, and xml2enc.load all symbolically linked in your /etc/apache2/mods-enabled directory from the mods-available directory.

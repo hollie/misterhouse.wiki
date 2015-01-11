@@ -57,7 +57,7 @@ If all goes well, you should be able to navigate to the web interface on http://
 
 # Where to go from here
 
-After playing around with the basic install, you can start [adding your own devices](http://misterhouse.wikispaces.com).
+After playing around with the basic install, you can start [adding your own devices](http://misterhouse.wikispaces.com) (this link needs updating!).
 
 # If things go wrong
 
@@ -65,6 +65,6 @@ This article is a short overview of how to get MisterHouse up and running. If yo
 
 # <a name="References"></a>References to other documentation
 
-[Quickstart guide of Marc Merlin](http://misterhouse.wikispaces.com/Insteon#Insteon%20Specific%20Info-Quick%20mh%20setup%20guide%20for%20the%20beginner).
+[Quickstart guide of Marc Merlin](https://web.archive.org/web/20130128093415/http://misterhouse.wikispaces.com/Insteon).
 
 [Install instructions sourceforge](http://misterhouse.sourceforge.net/install.html#coding_your_own_events)

@@ -1,5 +1,3 @@
-
-[[toc]]
 The PowerLinc Modem (PLM) is the device which enables MisterHouse to communicate with the Insteon network.
 
 =PLC vs PLM= 
@@ -14,9 +12,9 @@ The PLM is traditionally offered in an Serial (denoted by S in the model name) o
 
 Recently, support was added to MisterHouse that enables it to work with "networked PLMs." To date, this includes the Insteon Hub (2242-222), but any other Insteon device which exposes raw access to the Insteon interface over a telnet-like port will likely work. This feature was only recently added, so there may be some bugs. Of note, using the web interface on the Insteon Hub itself to control devices will cause the state of the device to become out-of-sync in MisterHouse.
 
-=<span style="line-height: 1.5;">Configuration</span>= 
+=Configuration=
 
-A PLM of some sort is required for MisterHouse to work with Insteon devices. Detailed code documentation for the [[@http://misterhouse.sourceforge.net/lib/Insteon_PLM.html|Insteon_PLM Class]].
+A PLM of some sort is required for MisterHouse to work with Insteon devices. Detailed code documentation for the [http://misterhouse.sourceforge.net/lib/Insteon_PLM.html Insteon_PLM Class].
 
 The following are the required settings:
 
@@ -26,13 +24,13 @@ The PLM needs to be configured in two places within MisterHouse.
 
 ===1. mh.private.ini (Directly Connected Devices - USB or Serial)=== 
 
-[[code]]
+<pre>
 Insteon_PLM_serial_port=/dev/ttyS4
-[[code]]
+</pre>
 
-===1. mh.private.ini (Network Interfaces)=== 
+===2. mh.private.ini (Network Interfaces)=== 
 
-[[code]]
+<pre>
 Insteon_PLM_use_TCP=1
 Insteon_PLM_TCP_host=<ip.address.of.device>
 Insteon_PLM_TCP_port=9761
@@ -42,18 +40,18 @@ Insteon_PLM_TCP_port=9761
 # to commands. The following setting will force a half a
 # second delay between each command sent to the device.
 Insteon_PLM_xmit_delay=.5
-[[code]]
+</pre>
 
-===2. mht file (all variants)=== 
+===3. mht file (all variants)=== 
 
-[[code]]
+<pre>
 INSTEON_PLM,   PLM
-[[code]]
+</pre>
 
-==<span style="line-height: 1.5;">Linux Specifics</span>== 
+==Linux Specifics==
 
-<span style="line-height: 1.5;">Under Linux, at least the 2413U model uses the "USB FTDI Single Port Serial" driver, which then makes it accessible via a /dev/ttyUSBxx device, just as the 'S' model is accessible via a /dev/ttySxx device. On recent linux kernels, a unique, consistent, persistent path to the PLM can be found in the /dev/serial/by-id folder. In my case, my device is known as /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A501LCKJ-if00-port0. The /dev/ttyXXXXX paths, may change depending on the order in which the devices were connected to your machine. The long path never changes and is therefore much more reliable as a definition in your ini file.</span>
+Under Linux, at least the 2413U model uses the "USB FTDI Single Port Serial" driver, which then makes it accessible via a /dev/ttyUSBxx device, just as the 'S' model is accessible via a /dev/ttySxx device. On recent linux kernels, a unique, consistent, persistent path to the PLM can be found in the /dev/serial/by-id folder. In my case, my device is known as /dev/serial/by-id/usb-FTDI_FT232R_USB_UART_A501LCKJ-if00-port0. The /dev/ttyXXXXX paths, may change depending on the order in which the devices were connected to your machine. The long path never changes and is therefore much more reliable as a definition in your ini file.
 
-==<span style="line-height: 1.5;">Multiple PLMs</span>== 
+==Multiple PLMs== 
 
-<span style="line-height: 1.5;">It is possible for MisterHouse to be configured to use multiple PLMs. However, to my knowledge, this functionality has never been used nor tested. You likely want to seek help on the [[DiscussionForums|DiscussionForum ]]if you plan to do this.</span>
+It is possible for MisterHouse to be configured to use multiple PLMs. However, to my knowledge, this functionality has never been used nor tested. You likely want to seek help on the [[DiscussionForums]] if you plan to do this.

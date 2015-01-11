@@ -1,4 +1,4 @@
-<span style="line-height: 1.5;">When controlling Insteon devices via Insteon controllers, you have at least two options:</span>
+When controlling Insteon devices via Insteon controllers, you have at least two options:
 
 # Utilize Scene programming creating a direct link between the Insteon device button (controller) and the Insteon device(s) to be controlled (responders) -- allowing MH to simply monitor the device states (described on the [[Insteon Linking and Scenes|Linking and Scene Page]]); OR
 # Force MisterHouse to behave as an intermediary controller between the controlling device (e.g., button) and controlled device (e.g., light).
@@ -9,7 +9,7 @@ The second option is needed when the control required is more complicated than s
 
 =Example= 
 Strategy (2) (force MH to behave as an intermediary controller) relies on traditional MH "glue logic" to relate the input from some controller (e.g., button) to some device to be controlled. For example:
-[[code]]
+<pre>
 if ($hall_kpl_a->state_now) {
    if ($hall_kpl_a->state eq ON) {
       $living_accent_light->set(ON);
@@ -18,10 +18,10 @@ if ($hall_kpl_a->state_now) {
       $living_accent_light->set(OFF);
    }
 }
-[[code]]
+</pre>
 or, alternatively:
-[[code]]
+<pre>
 # be explicit with each state as some states should not be tied
 $hall_kpl_a->tie_items($living_accent_light, ON);
 $hall_kpl_a->tie_items($living_accent_light, OFF);
-[[code]]
+</pre>
