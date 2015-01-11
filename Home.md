@@ -7,17 +7,11 @@ Welcome to the wiki of **MisterHouse**, a Perl-based home automation software th
 | ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/setup.png) | ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/developer.png) | ![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/technical_doc.png) |
 | [[Getting started]], [[Configuration]] and [[Example Code]] | [[Contributing]], [[Project Governance]] | [[Developer Documentation]]   |
 
+At some point in 2014, it was decided to move all MisterHouse documentation from wikispaces to this github wiki.
+The content of the original wikispace wiki is imported [here](Wikispaces-original-home-page). Over time, the content should be linked from the other wiki pages and updated.
 
-This wiki contains information on configuring and using MisterHouse. Topics include:
+# Releases
 
-* [[Getting started]]
-* [[Configuration]]
-* [[Contributing]]
-* [[Developer Documentation]]
-* [[Project Governance]]
+The latest stable release is [v3.1](https://github.com/hollie/misterhouse/releases/tag/v3.1). 
+The [[Changelog]] shows what features haven't made it from the [development release](https://github.com/hollie/misterhouse/archive/master.zip) into stable.
 
-* [[Wikispaces-original-home-page]]
-
-* [[Example Code]]
-
-* [[Changelog]]
