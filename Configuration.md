@@ -15,7 +15,7 @@ e.g. configuring the ability to send and receive email
 Feature configuration
 ---------------------
 
-e.g. setting up the iPhone interface
+* Advanced [RRD graph configuration](http://www.dan.bemowski.info/index.php?page=adding-hvac-overleys-to-misterhouse) for HVAC overlay
 
 Web interface
 --------------
