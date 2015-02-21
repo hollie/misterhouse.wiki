@@ -11,7 +11,7 @@ Make sure then when you do the checkout in Eclipse, you select to define it to b
 * You need to enable the android_server.pl module found in code/common.
 
 # Download
-You can fetch the early Beta release of the Misterhouse Android app here: www.duda.tzo.com/~jduda/Misterhouse-app.apk
+You can fetch the early Beta release of the Misterhouse Android app here: https://duda.tzo.com/~jduda/Misterhouse-app.apk
 * The app uses object information provided by the xml_server interface (server/sub?android_xml)
 * The app is a very simple list activity.
 * It doesn't have much style or eye candy at this time.
