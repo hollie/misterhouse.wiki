@@ -9,10 +9,11 @@
 * Enhancement [#477](https://github.com/hollie/misterhouse/pull/477) - Added Strawberry Perl support.
 * New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * New feature [#471](https://github.com/hollie/misterhouse/pull/471) - Added IOlink door sensor object
+* Example code [#468](https://github.com/hollie/misterhouse/pull/468) - Smoke detector example code
 * Bugfix [#420](https://github.com/hollie/misterhouse/issues/420) - Version check now works correctly on all platforms.
 * Bugfix [#475](https://github.com/hollie/misterhouse/issues/475) - Restart MisterHouse Voicecommand does not work
 * Bugfix [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
-* Bugfox [#481](https://github.com/hollie/misterhouse/pull/481) - Fixes for web floorplan view
+* Bugfix [#481](https://github.com/hollie/misterhouse/pull/481) - Fixes for web floorplan view
 
 
 
