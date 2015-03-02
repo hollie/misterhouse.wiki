@@ -7,6 +7,7 @@
 * Enhancement [#422](https://github.com/hollie/misterhouse/pull/422) - Add support for the Pushbullet notification service.
 * Enhancement [#470](https://github.com/hollie/misterhouse/pull/470) - Add support for the Raspberry PI zwave board
 * Enhancement [#477](https://github.com/hollie/misterhouse/pull/477) - Added Strawberry Perl support.
+* New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * Bugfix [#420](https://github.com/hollie/misterhouse/issues/420) - Version check now works correctly on all platforms.
 * Bugfix [#475](https://github.com/hollie/misterhouse/issues/475) - Restart MisterHouse Voicecommand does not work
 * Bugfix [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
