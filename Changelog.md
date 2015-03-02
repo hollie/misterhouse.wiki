@@ -6,9 +6,11 @@
 * Enhancement [#403](https://github.com/hollie/misterhouse/pull/403) - Add support for parallel port digital IO.
 * Enhancement [#422](https://github.com/hollie/misterhouse/pull/422) - Add support for the Pushbullet notification service.
 * Enhancement [#470](https://github.com/hollie/misterhouse/pull/470) - Add support for the Raspberry PI zwave board
+* Enhancement [#477](https://github.com/hollie/misterhouse/pull/477) - Added Strawberry Perl support.
 * Bugfix [#420](https://github.com/hollie/misterhouse/issues/420) - Version check now works correctly on all platforms.
 * Bugfix [#475](https://github.com/hollie/misterhouse/issues/475) - Restart MisterHouse Voicecommand does not work
-* Bugfox [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
+* Bugfix [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
+
 
 ### Version 3.1 - Released 3/31/2014
 
