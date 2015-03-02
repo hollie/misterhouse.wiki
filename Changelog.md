@@ -10,6 +10,8 @@
 * Bugfix [#420](https://github.com/hollie/misterhouse/issues/420) - Version check now works correctly on all platforms.
 * Bugfix [#475](https://github.com/hollie/misterhouse/issues/475) - Restart MisterHouse Voicecommand does not work
 * Bugfix [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
+* Bugfox [#481](https://github.com/hollie/misterhouse/pull/481) - Fixes for web floorplan view
+
 
 
 ### Version 3.1 - Released 3/31/2014
