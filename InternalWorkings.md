@@ -1,29 +1,26 @@
-=Internal Workings= 
+# Internal Workings
 
-[[toc]]
-==High-Level Overview== 
+An overview of the internal workings of MisterHouse.
+
+## High-Level Overview
 
 Misterhouse runs by leveraging two sources of code. The first are standard Perl libraries that provide both object-oriented (OO) and non-OO functionality.
 
-The second source of code are the code modules found in {{mh/code/common}} and typically one other place, a user's private code directory. The main mh/bin/mh executable reads in the currently selected user files ({{&::read_user_code}}) and parses them one at a time. If a line is believed to be involved in initialization or declare global variables, it is treated specially and removed from the code file, else the code is added to the current loop code.
+The second source of code are the code modules found in `mh/code/common` and typically one other place, a user's private code directory. The main mh/bin/mh executable reads in the currently selected user files (`&::read_user_code`) and parses them one at a time. If a line is believed to be involved in initialization or declare global variables, it is treated specially and removed from the code file, else the code is added to the current loop code.
 
-If there are no errors found within the code modules, then misterhouse will {{eval}}uate the code loop several times per second. The parameters {{sleep_time}} and {{sleep_count}} control how often the loop code is {{eval}}uated by added delays into the loop code itself.
-
-
-Thus the high level bin/mh (MisterHouse executable) pseudocode/logic would look like this (//to be confirmed//):
+If there are no errors found within the code modules, then misterhouse will `eval`uate the code loop several times per second. The parameters `sleep_time` and `sleep_count` control how often the loop code is `eval`uated by added delays into the loop code itself.
 
 
-> parse the **//selected//** user files, //**treat initializations and declarations**//, add other code to the **//loop code//**
-> set the timers
-> do
->> wait until the {{sleep_time}} timer expires
->> execute the **//loop code//**
->> reset the {{sleep_time}} timer
-> forever
+Thus the high level bin/mh (MisterHouse executable) pseudocode/logic would look like this:
 
-(processes in bold/italic will be detailed later on)
+* parse the selected user files, treat initializations and declarations, add other code to the loop code
+* set the timers
+* do
+ * wait until the `sleep_time` timer expires
+ * execute the loop code
+ * reset the `sleep_time` timer
 
-==Reading Selected User Files== 
+## Reading Selected User Files
 
 Question 1.14 ("//how does mh read and use the user code in code_dir//") from the MisterHouse FAQ, says:
 
