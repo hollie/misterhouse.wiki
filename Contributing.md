@@ -107,10 +107,10 @@ Just send a request to the MisterHouse mailing list with the reason why you'd li
 
 a.k.a. contributing code.
 
-So, git is a different beast compared to SVN. The reasoning behind going for git were already listed. This section shows you step-by-step how to contribute code. The long version is [here](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git).
+So, git is a different beast compared to SVN. The reasoning behind going for git were already listed. This section shows you step-by-step how to contribute code. The long version is [here](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git) and there are also [generic docs from github](https://help.github.com/articles/fork-a-repo/).
 
 * Create your account on github.comand log in.
-* Through the web interface, fork the MisterHouse repository from here
+* Through the web interface, fork the MisterHouse repository. (In the top-right corner of the page, click Fork).
 * Now you have your own fork that you can use to work on. Clone it to your working machine: `git clone git@github.com:<your_account_on_github>/misterhouse.git`.
 * For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: `git checkout -b master origin/master`.
 * You now have a copy of the master branch of your fork on your computer. Prepare it to start implementing changes by creating a branch to work in. It is considered bad practice in git to directly work on the master branch because this complicates the exchange of the code you added or changed. Suppose you make a change and somebody else want to continue working on it. If the change is made in a branch that person can pull your changes into his/her repo and contribute to your work. If you made various changes to your master branch then it is hard to determine what changes need to be pulled in to help you further. Making the branch to work on is easy `git branch feature_xyz` followed by `git checkout feature xyz`.
