@@ -1,5 +1,10 @@
 # List of example code provided by users
 
+## Interfaces
+
+* AndroidApp : control MisterHouse from your Android device through a native Android application
+* [Remote voice commands](http://misterhouse.blogspot.be/2014/10/voice-control-with-smart-watch.html) from Android or wearables
+
 ## Network devices
 
 * [[Samsung Smart TV control]]
