@@ -2,7 +2,7 @@
 
 ## Interfaces
 
-* AndroidApp : control MisterHouse from your Android device through a native Android application
+* [AndroidApp] : control MisterHouse from your Android device through a native Android application
 * [Remote voice commands](http://misterhouse.blogspot.be/2014/10/voice-control-with-smart-watch.html) from Android or wearables
 
 ## Network devices
