@@ -1,8 +1,9 @@
 To enable IA7, put the following in your MH.ini
 
-`ia7_enable=all|mobile
-  mobile - if using an iPhone or android, open the IA7 interface by default.
-  all - enable mobile and if the browser is 'modern' then by default go to IA7`
+`ia7_enable=all|mobile  
+  mobile - if using an iPhone or android, open the IA7 interface by default.  
+  all - enable mobile and if the browser is 'modern' then by default go to IA7  
+`
 
 copy the data/collections.json and put it in your local data directory.
 collections.json should be somewhat self explanatory, with two exceptions
