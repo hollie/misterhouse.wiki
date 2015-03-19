@@ -1,11 +1,14 @@
-To enable IA7, put the following in your MH.ini
+To view the IA7 interface, just browse to http://<ip>/IA7/
+
+To enable IA7 as a default, put the following in your MH.ini
 
 `ia7_enable=all|mobile`
 
-` mobile - if using an iPhone or android, open the IA7 interface by default.  `   
+` mobile - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some `   
 ` all - enable mobile and if the browser is 'modern' then by default go to IA7. `
 
-copy the data/collections.json and put it in your local data directory.
+If you want to customize the interface, then it would be best to make your own copy of the collections.json file found in the data/web/ folder. Copy this file to your local data/web directory.
+
 collections.json should be somewhat self explanatory, with two exceptions
      "mode" : "advanced",   This hides elements from the general display. To view, click the upper right gear, and select 'advanced' mode. 'Simple' mode hides them again
      500:  This collection ID is used to populate the buttons in the gear display. Useful to consolidate all the settings.
