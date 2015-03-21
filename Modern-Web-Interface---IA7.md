@@ -7,7 +7,7 @@ To enable IA7 as a default, put the following in your MH.ini
 ` mobile - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some `   
 ` all - enable mobile and if the browser is 'modern' then by default go to IA7. `
 
-If you want to customize the interface, then it would be best to make your own copy of the collections.json file found in the data/web/ folder. Copy this file to your local data/web directory.
+If you want to customize the interface, then it would be best to make your own copy of the collections.json file found in the ```data/web/``` folder of the MisterHouse installation directory. Copy this file to your local ```data/web``` directory.
 
 collections.json should be somewhat self explanatory, with two exceptions
      "mode" : "advanced",   This hides elements from the general display. To view, click the upper right gear, and select 'advanced' mode. 'Simple' mode hides them again
