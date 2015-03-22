@@ -20,4 +20,5 @@ Feature configuration
 Web interface
 --------------
 * Modify the existing ia5 web interface with [custom content](ia5 web interface customization).
+* Enable the [modern IA7 web interface](Modern Web Interface IA7).
 * Install the [GD graphics library on OS X](installing the GD library on OS X) to enable automatic button generation.
