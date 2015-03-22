@@ -10,6 +10,7 @@ e.g. configuring xPL devices in MisterHouse
 Service access configuration
 ----------------------------
 
+* Install the native [Android control app](AndroidApp).
 * Setup [authentication to the main web interface](Web interface authentication).
 
 Feature configuration
