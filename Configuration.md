@@ -10,7 +10,7 @@ e.g. configuring xPL devices in MisterHouse
 Service access configuration
 ----------------------------
 
-e.g. configuring the ability to send and receive email
+* Setup [authentication to the main web interface](Web interface authentication).
 
 Feature configuration
 ---------------------
