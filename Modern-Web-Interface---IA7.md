@@ -15,6 +15,7 @@ To enable IA7 as a default, put the following in your MH.ini
 - dynamically updating print and speak logs
 - buttons change color and state dynamically and in real time
 - If you want to set an object to one of the less common states, press the gear button on the states modal dialog box. All the possible states will be displayed.
+- MH is now a webapp on an iPad! create a shortcut on the home screen, and if MH/IA7 is launched from that location it should start full screen.
 
 # Customization
 
