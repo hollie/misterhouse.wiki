@@ -26,5 +26,6 @@ If you want to customize the interface, then you need to cop the ```collections.
 The file ```collections.json``` should be somewhat self explanatory, with two exceptions
 * "mode" : "advanced",   This hides elements from the general display. To view, click the upper right gear, and select 'advanced' mode. 'Simple' mode hides them again
 * 500:  This collection ID is used to populate the buttons in the gear display. Useful to consolidate all the settings.
+* 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to.
 
 To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
