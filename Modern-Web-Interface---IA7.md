@@ -19,7 +19,7 @@ To enable IA7 as a default, put the following in your MH.ini
 
 # Customization
 
-The IA7 interface uses the file ```collections.son``` to determine the structure of the web pages.
+The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
 
 If you want to customize the interface, then you need to cop the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory. This way you don't loose your custom interface when updating MisterHouse to a new version in the future.
 
