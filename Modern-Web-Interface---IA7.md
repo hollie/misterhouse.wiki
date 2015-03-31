@@ -21,10 +21,17 @@ To enable IA7 as a default, put the following in your MH.ini
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
 
-If you want to customize the interface, then you need to cop the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory. This way you don't loose your custom interface when updating MisterHouse to a new version in the future.
+If you want to customize the interface, then you need to copy the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory. This way you don't loose your custom interface when updating MisterHouse to a new version in the future.
 
-The file ```collections.json``` should be somewhat self explanatory, with two exceptions
+The file ```collections.json``` should be somewhat self explanatory;
+* "name" : "text",   This is the text that is displayed on the button
+* "icon" : "fa-<icon>" or "wi-<icon>",  fa = font-awesome, can be found here. http://fortawesome.github.io/Font-Awesome/icons/  wi = weather-icons, can be found here. http://erikflowers.github.io/weather-icons/
 * "mode" : "advanced",   This hides elements from the general display. To view, click the upper right gear, and select 'advanced' mode. 'Simple' mode hides them again
+* "link" / "external" / "iframe" : link = an ia7 page, external = redirects the browser to an external page, iframe = attempts to load the external content in a frame with ia7 navigation
+
+Each entity needs its own ID number. pretty much all of them could be reused / repurposed, with the following exceptions:
+
+* 0 : This is the root
 * 500:  This collection ID is used to populate the buttons in the gear display. Useful to consolidate all the settings.
 * 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to.
 
