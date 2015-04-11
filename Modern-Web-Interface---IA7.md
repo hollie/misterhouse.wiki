@@ -21,6 +21,8 @@ To enable IA7 as a default, put the following in your MH.ini
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
 
+## Interface
+
 If you want to customize the interface, then you need to copy the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory. This way you don't loose your custom interface when updating MisterHouse to a new version in the future.
 
 The file ```collections.json``` should be somewhat self explanatory;
@@ -36,3 +38,63 @@ Each entity needs its own ID number. pretty much all of them could be reused / r
 * 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to.
 
 To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
+
+## Responsive data tables
+
+You can create dynamically updating tables with the example code below.
+
+```
+if ($Startup or $Reload) {
+	&json_table_create("hvac_temps");
+    my @hvac_headers =  ("Room","Idle","State","Temp","Humid","Alert Low","Low","High","Alert High");
+	for my $i (0 .. $#hvac_headers) {
+		&json_table_put_header("hvac_temps",$i,$hvac_headers[$i]);
+	}
+}
+
+if ($New_Second) {
+  my $index = 0;
+  for my $temp_item (list $Temp_Sensors) {
+	
+	my $room_name = $temp_item->{object_name};
+	$room_name =~ s/\$//g;
+	$room_name =~ s/temp_//g;
+	&json_table_put_data("hvac_temps",$index,0,$room_name);
+	
+    my $idleduration = $temp_item->get_idle_time;
+    my $idleminutes = sprintf("%d",($idleduration % (60* 60)) / 60);
+    my $idleseconds = ($idleduration % (60*60)) % 60;
+    my $timeidle = $idleseconds . " seconds" if defined($idleduration);
+    $timeidle = $idleminutes . " minutes" if $idleminutes;
+    $timeidle = "(unknown)" unless $timeidle;
+    $timeidle = "(error)" if ($idleduration > 300);
+    &json_table_put_data("hvac_temps",$index,1,$timeidle);
+
+	my $temp_state = state $temp_item;
+    &json_table_put_data("hvac_temps",$index,2,$temp_state);
+    
+    my $temp_deg = $temp_item->measurement;
+    &json_table_put_data("hvac_temps",$index,3,$temp_state);
+    
+	my $humid_state = &get_object_by_name("\$humid_$room_name");
+	my $humid_data = "";
+	$humid_data = $humid_state->measurement . " %"	if ($humid_state->{object_name});
+    &json_table_put_data("hvac_temps",$index,4,$humid_data);
+
+	my $temp_alert_low = $temp_item->token('alert_low');
+    &json_table_put_data("hvac_temps",$index,5,$temp_alert_low);
+
+	my $temp_low = $temp_item->token('normal_low');
+    &json_table_put_data("hvac_temps",$index,6,$temp_low);
+
+	my $temp_high = $temp_item->token('normal_high');
+    &json_table_put_data("hvac_temps",$index,7,$temp_high);
+
+	my $temp_alert_high = $temp_item->token('alert_high');
+    &json_table_put_data("hvac_temps",$index,8,$temp_alert_high);
+
+    &json_table_push("hvac_temps");
+    $index++;
+  }
+}
+```
