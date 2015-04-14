@@ -1,5 +1,9 @@
 # List of example code provided by users
 
+## HowTo
+
+* [[Running a voice command from user code]]
+
 ## Interfaces
 
 * [Native Android App](AndroidApp) : control MisterHouse from your Android device through a native Android application
