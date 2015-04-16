@@ -1,5 +1,5 @@
 
-If you have not already read this document [[http://www.maxim-ic.com/appnotes.cfm/appnote_number/148|__http://www.maxim-ic.com/appnotes.cfm/appnote_number/148__]]
+If you have not already read this document http://www.maxim-ic.com/appnotes.cfm/appnote_number/148
 
 Guidelines for Reliable 1-Wire Networks;
 - Introduction
