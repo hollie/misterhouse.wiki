@@ -2,20 +2,25 @@
 
 Get the master branch from hollie/misterhouse.git, start MisterHouse and navigate to ```http://<ip>/IA7/```
 
-# Make IA7 the default web interface
+For v4, IA7 will be the default, use a local mh.ini setting to override.
+
+# Change IA7 as the default web interface
 
 To enable IA7 as a default, put the following in your MH.ini
 
-`ia7_enable=all|mobile`
+`ia7_enable=all|mobile|none`
 
 ` mobile - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some `   
 ` all - enable mobile and if the browser is 'modern' then by default go to IA7. `
+` none - disable the IA7 as default. It can still be accessed via the direct URL.
 
 # Features
 - dynamically updating print and speak logs
 - buttons change color and state dynamically and in real time
 - If you want to set an object to one of the less common states, press the gear button on the states modal dialog box. All the possible states will be displayed.
 - MH is now a webapp on an iPad! create a shortcut on the home screen, and if MH/IA7 is launched from that location it should start full screen.
+- Responsive Dynamic Tables! display information in real-time, with the interface shrinking automatically for mobile devices.
+- Real-time floorpans! Still a bit in progress, and different from IA5 floorplan. Needs a picture (png) for your floorplan, and dynamically show the status of lights, motion sensors, and doors. Image and location scale with the window, so it seems to work on the mobile devices as well.
 
 # Customization
 
@@ -41,7 +46,7 @@ To create 'mixed content' look at sample.shtml in the MisterHouse directory. Fut
 
 ## Responsive data tables
 
-You can create dynamically updating tables with the example code below.
+You can create dynamically updating tables with the example code below. To see the table: http://<MHIP>/ia7/#path=/display_table?hvac_temps
 
 ```
 if ($Startup or $Reload) {
@@ -98,3 +103,11 @@ if ($New_Second) {
   }
 }
 ```
+
+## Floorplan
+
+Still a WIP, general usage
+* Add all the relevant objects to a specific group (say Floor1)
+* Add a fp_location property to the _item_. In order for this to scale, it needs to be a percentage location, so $object->fp_location(10,20) means draw this object at 10% down from the top of the image, and 20% from the left side of the image
+* IA7 Floorplan supports multiple icons per object, (ie a switch can control multiple lights), additional icons can be created by adding more coordinates (i.e. $object->fp_location(10,20,10,30,10,40) will draw 3 icons
+* each icon is controllable, so clicking or touching it will bring up the object modal screen.
