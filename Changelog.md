@@ -1,6 +1,7 @@
 ***
 
 ### Upcoming in next release
+* Enhancement - Brand new dynamic web interface IA7 is now the default web interface.
 * Enhancement [#388](https://github.com/hollie/misterhouse/issues/388) - Completely rewritten PLM data parser.  This should be better at correctly parsing data.
 * Enhancement [#458](https://github.com/hollie/misterhouse/issues/458) - Moved weather-related parameters in the ini file to a specific subsection.
 * Enhancement [#392](https://github.com/hollie/misterhouse/issues/392) - Add support for Insteon Microswitches.
