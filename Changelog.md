@@ -8,6 +8,7 @@
 * Enhancement [#422](https://github.com/hollie/misterhouse/pull/422) - Add support for the Pushbullet notification service.
 * Enhancement [#470](https://github.com/hollie/misterhouse/pull/470) - Add support for the Raspberry PI zwave board
 * Enhancement [#477](https://github.com/hollie/misterhouse/pull/477) - Added Strawberry Perl support.
+* Enhancement [#509](https://github.com/hollie/misterhouse/pull/509) - Better handling of different mail addresses and unicode
 * New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * New feature [#471](https://github.com/hollie/misterhouse/pull/471) - Added IOlink door sensor object
 * Example code [#468](https://github.com/hollie/misterhouse/pull/468) - Smoke detector example code
