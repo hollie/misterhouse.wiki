@@ -7,9 +7,6 @@ Send notifications to KODI (formerly XMBC)
 =Usage= 
 Add the following to your mh.ini
 
-xbmc_notify_address=<Web address or FQDN of your XBMC installation>
-xbmc_notify_port=<Web port of your XBMC installation (Defaults to 8080 if unset)>
-
 kodi_notify_address=<Web address or FQDN of your KODI installation>    ( <IP of KODI server>:<port> )  Specify multiple addresses with ,
 kodi_timeout=5000                        ( amount of time to display message on screen -- in milliseconds )
 kodi_title=MisterHouse                   ( Title of notification box )
