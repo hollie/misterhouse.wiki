@@ -70,3 +70,11 @@ Repeat for other commands. I know a proper Perl programmer will compress this in
 
 ## Input
 If we want to receive data as well we have to prepare MisterHouse for it. In fact we will already be getting error messages in MisterHouse because the Weeder board sends a power up message that MisterHouse doesn’t understand. The Weeder also echoes back the commands sent to it, but MisterHouse does not raise an error on that data because it recognizes it has been defined. That is the clue to how to define input data, - define it the same way the output data was defined and it will be in the system, just don’t try sending it or the Weeder board might get confused.
+
+# Code examples in the repository
+
+Various users have contributed weeder-related code over time that you can use as a reference:
+ * https://github.com/hollie/misterhouse/blob/master/lib/Weeder_Light.pm
+ * https://github.com/hollie/misterhouse/blob/master/code/public/weeder_david.pl
+ * https://github.com/hollie/misterhouse/blob/master/code/public/weeder_doorbell.pl
+ * https://github.com/hollie/misterhouse/blob/master/code/public/garage_door_code.pl
