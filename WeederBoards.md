@@ -42,9 +42,11 @@ $LEDoutput -> add (‘ALM’ ‘LED_M_on’);  # no data has been sent yet
 No data has been sent yet, this is not initialisation of the Weeder board, it is MisterHouse preparation. A way of thinking of this is that we have set up a table called $LEDoutput and associated it with the serial port weeder. In this table are a list of names like LED_N_on and next to them a list of data like ALN so that we can refer to the table and the name and get a specific data entry. The table name and the names in it can be made more meaningful, but the data is of course special to the application.
 
 We should now be able to use instructions like:
-[[code format="perl"]]
+
+```
 set $LEDoutput ‘LED_N_on’;
-[[code]]
+```
+
 I guess this checks all the entries under $LEDoutput to find LED_N_on then gets the data defined to belong to this name and sends it to the port given in the first definition line. This could be used as part of a program as it is but to have it as part of the TK command inputs or voice commands we need some more preparation.
 
 To do this we set up some voice commands :
