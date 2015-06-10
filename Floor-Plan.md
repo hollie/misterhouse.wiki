@@ -76,7 +76,7 @@ Note the lines that begin with **#**, those are comments and they are ignored by
 
 The next recommendation is to add your **GROUPS**. These are the rooms of your home's floor plan. I've made up a floor plan for a Cape Cod (close enough for government work ... ;-) which looks like this:
 
-[[image:MH-floorplan.png align="center" caption="The Cape Cod floor plan"]]
+![The Cape Cod floor plan](MH-floorplan.png)
 
 The MHT entries look like this:
 
