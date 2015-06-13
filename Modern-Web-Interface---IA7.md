@@ -46,9 +46,9 @@ To create 'mixed content' look at sample.shtml in the MisterHouse directory. Fut
 
 ## Responsive data tables
 
-You can create dynamically updating tables with the example code below. To see the table: http://<MHIP>/ia7/#path=/display_table?hvac_temps
+You can create dynamically updating tables with the example code below. To see the table: ```http://<MHIP>/ia7/#path=/display_table?hvac_temps```
 
-```
+```perl
 if ($Startup or $Reload) {
 	&json_table_create("hvac_temps");
     my @hvac_headers =  ("Room","Idle","State","Temp","Humid","Alert Low","Low","High","Alert High");
