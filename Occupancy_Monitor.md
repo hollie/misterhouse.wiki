@@ -1,43 +1,50 @@
-==Description==
-Counts the number of people in a network of motion sensors and, with the use of (Presence_Items), can keep track of the occupancy state of each room.
+# Description
+Counts the number of people in a network of motion sensors and, with the use of Presence_Items, can keep track of the occupancy state of each room.
 
-==Usage==
-The old method of calling {{set_fp_nodes()}} on each sensor object has been deprecated. For the time being, as long as you call {{set_fp_nodes()}} on the object BEFORE you {{add()}} it to the occupancy monitor, the nodes will be properly transferred.
+# Usage
 
-In addition, where in the past you added the actual sensors to the occupancy monitor, now you only add the {{Door_Item}} and {{Motion_Item}} objects.
+The old method of calling ```set_fp_nodes()``` on each sensor object has been deprecated. For the time being, as long as you call ```set_fp_nodes()``` on the object BEFORE you ```add()``` it to the occupancy monitor, the nodes will be properly transferred.
+
+In addition, where in the past you added the actual sensors to the occupancy monitor, now you only add the ```Door_Item``` and ```Motion_Item``` objects.
 
 Please switch to the new method ASAP.
 
-OLD METHOD:
+## Deprecated method
+
 In a .mht file
-[[code format="perl"]]
+
+```
 X10MS, B13, x10_example_motion_detector, , MS13
 MOTION, x10_example_motion_detector, example_motion_detector
 OCCUPANCY, om
 PRESENCE, x10_example_motion_detector, om, presence_example_room
-[[code]]
+```
 In a .pl file:
-[[code format="perl"]]
+
+```
 $x10_example_motion_detector->set_fp_nodes(1, 2, 3);
 $om->add($x10_example_motion_detector);
-[[code]]
+```
 
-NEW METHOD:
+## Recommended method
+
 In a .mht file:
-[[code format="perl"]]
+
+```
 X10MS, B13, x10_example_motion_detector, , MS13
 MOTION, x10_example_motion_detector, example_motion_detector
 OCCUPANCY, om
 PRESENCE, example_motion_detector, om, presence_example_room
-[[code]]
+```
+
 In a .pl file:
-[[code format="perl"]]
+```
 $om->set_edges($example_motion_detector, 1, 2, 3);
-[[code]]
+```
 
 The differences here are:
-# In the new method, {{x10_example_motion_detector}} is only used to create the {{example_motion_detector}} object. After that it is not used in any occupancy code. This means you'll have to change all the entries for PRESENCE objects in your .mht files to refer to the Motion_Item and not the original sensor.
-# {{set_edges()}} is called on the occupancy monitor and the **Motion_Item** is passed in as the first argument. This is done instead of calling {{set_fp_nodes()}} on the original sensor.
+ * In the new method, ```x10_example_motion_detector``` is only used to create the {{example_motion_detector}} object. After that it is not used in any occupancy code. This means you'll have to change all the entries for PRESENCE objects in your .mht files to refer to the Motion_Item and not the original sensor.
+ * {{set_edges()}} is called on the occupancy monitor and the **Motion_Item** is passed in as the first argument. This is done instead of calling {{set_fp_nodes()}} on the original sensor.
 
 Note that calling {{add()}} is no longer necessary if you call {{set_edges()}}, but won't hurt anything.
 
