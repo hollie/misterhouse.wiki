@@ -1,5 +1,5 @@
 ==Description==
-Counts the number of people in a network of motion sensors and, with the use of {{Presence_Items}}, can keep track of the occupancy state of each room.
+Counts the number of people in a network of motion sensors and, with the use of (Presence_Items), can keep track of the occupancy state of each room.
 
 ==Usage==
 The old method of calling {{set_fp_nodes()}} on each sensor object has been deprecated. For the time being, as long as you call {{set_fp_nodes()}} on the object BEFORE you {{add()}} it to the occupancy monitor, the nodes will be properly transferred.
