@@ -40,7 +40,7 @@ Each entity needs its own ID number. pretty much all of them could be reused / r
 
 * 0 : This is the root
 * 500:  This collection ID is used to populate the buttons in the gear display. Useful to consolidate all the settings.
-* 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to.
+* 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to. [Example code](https://gist.github.com/hollie/1a852fa6d1c17cdb3ac6).
 
 To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
 
