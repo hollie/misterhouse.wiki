@@ -10,9 +10,9 @@ To enable IA7 as a default, put the following in your MH.ini
 
 `ia7_enable=all|mobile|none`
 
-` mobile - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some `   
-` all - enable mobile and if the browser is 'modern' then by default go to IA7. `
-` none - disable the IA7 as default. It can still be accessed via the direct URL.
+ * `mobile` - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some
+ * `all` - enable mobile and if the browser is 'modern' then by default go to IA7.
+ * `none` - disable the IA7 as default. It can still be accessed via the direct URL.
 
 # Features
 - dynamically updating print and speak logs
