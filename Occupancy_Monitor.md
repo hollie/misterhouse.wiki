@@ -13,7 +13,7 @@ Please switch to the new method ASAP.
 
 In a .mht file
 
-```
+```perl
 X10MS, B13, x10_example_motion_detector, , MS13
 MOTION, x10_example_motion_detector, example_motion_detector
 OCCUPANCY, om
@@ -21,7 +21,7 @@ PRESENCE, x10_example_motion_detector, om, presence_example_room
 ```
 In a .pl file:
 
-```
+```perl
 $x10_example_motion_detector->set_fp_nodes(1, 2, 3);
 $om->add($x10_example_motion_detector);
 ```
@@ -30,7 +30,7 @@ $om->add($x10_example_motion_detector);
 
 In a .mht file:
 
-```
+```perl
 X10MS, B13, x10_example_motion_detector, , MS13
 MOTION, x10_example_motion_detector, example_motion_detector
 OCCUPANCY, om
@@ -38,7 +38,7 @@ PRESENCE, example_motion_detector, om, presence_example_room
 ```
 
 In a .pl file:
-```
+```perl
 $om->set_edges($example_motion_detector, 1, 2, 3);
 ```
 
@@ -50,14 +50,14 @@ Note that calling ```add()``` is no longer necessary if you call ```set_edges()`
 
 
 Example initialization:
-```
+```perl
 use Occupancy_Monitor;
 $om = new Occupancy_Monitor();
 ```
 
 Draw up a diagram of house rooms and number the connected rooms passageways add the sensors and their connections in the example as follows. So, if you have a motion detector in a hallway connected to two rooms, it would have two edges, one each for the boundry between the hallway and each room.
 
-```
+```perl
 $om->set_edges($garage_motion, 1);
 $om->set_edges($garage_hall_motion, 1, 2);
 $om->set_edges($basement_motion, 2);
@@ -73,7 +73,7 @@ $om->set_edges($master_bedroom, 9, 11);
 ```
 You can have more than one motion detector and/or door in the same room, just be sure to set the same edges on each detector.
 
-```
+```perl
 $garage_door_switch->tie_items($om,'off','reset');
 $utility_door_switch->tie_items($om,'off','reset');
 $patio_door_switch->tie_items($om,'off','reset');
@@ -111,13 +111,13 @@ Each unique set of edges creates one room. If multiple objects have the same edg
 
 Hallway attaches to all three rooms
 
-```
+```perl
 $om->set_edges($motion_hallway, 1, 2, 3);
 ```
 
 Each room attaches to the hallway
 
-```
+```perl
 $om->set_edges($motion_room1, 1);
 $om->set_edges($motion_room2, 2);
 $om->set_edges($motion_room3, 3);
@@ -125,7 +125,7 @@ $om->set_edges($motion_room3, 3);
 
 Now, doors can be confusing, because they *are* the edge. In this simple example, if you had a door sensor on each of the three doors, you would just do:
 
-```
+```perl
 $om->set_edges($door_room1, 1);
 $om->set_edges($door_room2, 2);
 $om->set_edges($door_room3, 3);
@@ -133,7 +133,7 @@ $om->set_edges($door_room3, 3);
 
 I had a difficult sitution where I had two doors with sensors which were the two boundries of one room. If the room had a motion sensor, then it would work like this:
 
-```
+```perl
 $om->set_edges($motion_detector, 1, 2);
 $om->set_edges($door1, 1);
 $om->set_edges($door2, 2);
@@ -141,14 +141,14 @@ $om->set_edges($door2, 2);
 
 But in my case I did not have a motion detector, which means that edges 1 and 2 would never be associated with eachother... which would cause problems. So, my rule is, when a room does not have a motion detector at all, but has one or more door sensors, act like the door sensor is *in*
 
-```
+```perl
 $om->set_edges($door1, 1, 2);
 $om->set_edges($door2, 1, 2);
 ```
 
 In fact, you really should consider all doors to be IN one room or the other. You can still associate the door with the light items for each room, which is usually what you want to do. So, let's say that we are back to three rooms connected in a row. Each room has a motion detector. There is a door sensor on both doors. You would start with the motion detectors (where $motion2 is the middle room):
 
-```
+```perl
 $om->set_edges($motion1, 1);
 $om->set_edges($motion2, 1, 2);
 $om->set_edges($motion3, 2);
@@ -156,14 +156,14 @@ $om->set_edges($motion3, 2);
 
 Now, you could "place" both door sensors in the middle room:
 
-```
+```perl
 $om->set_edges($door1, 1, 2);
 $om->set_edges($door2, 1, 2);
 ```
 
 Or, you could "place" them in each end room:
 
-```
+```perl
 $om->set_edges($door1, 1);
 $om->set_edges($door2, 2);
 ```
@@ -172,7 +172,7 @@ Or you could put one in the middle room and one in an end room. What you should 
 
 Let's do one more door example. We have two rooms, each with a motion detector, and a door in between them. So, we only have one edge:
 
-```
+```perl
 $om->set_edges($door, 1);
 $om->set_edges($motion_room_1, 1);
 $om->set_edges($motion_room_2, 1);
@@ -180,7 +180,7 @@ $om->set_edges($motion_room_2, 1);
 
 Now, what is wrong here? Remember, if more than one object has the same edge list then they are considered to be the same room. So this edge listing gives us one room only. So, we need to make up at least one fake edge:
 
-```
+```perl
 $om->set_edges($door, 1);
 $om->set_edges($motion_room_1, 1);
 $om->set_edges($motion_room_2, 1, 100);
@@ -188,7 +188,7 @@ $om->set_edges($motion_room_2, 1, 100);
 
 Now there are two rooms and the door is "in" room #1. This is great if room #1 has the poorest motion detector coverage. If room #2 has poorer coverage, put the door "in" room #2:
 
-```
+```perl
 $om->set_edges($door, 1, 100);
 $om->set_edges($motion_room_1, 1);
 $om->set_edges($motion_room_2, 1, 100);
@@ -204,7 +204,7 @@ First of all, you may want to experiment with a new feature where the occupancy 
 
 To enable the counting of people in each room:
 
-```
+```perl
 $om->room_counts(1);
 ```
 
@@ -218,7 +218,7 @@ So, I added an optional "ignore time" for each detector. I only recommend using 
 
 Here is what I do for all of my Hawkeyes:
 
-```
+```perl
 $om->ignore_time($x10_motion_hallway, 2);
 ```
 
@@ -230,7 +230,7 @@ This is another feature I added to handle my doors that so quickly send changes 
 
 So, what this allows for is, if a sensor detects activity, and there is nobody in the immediately surrounding rooms, then it will turn to these extra rooms to check for people. If it finds somebody in one of these rooms it will move them to the new location. You turn this on by doing this:
 
-```
+```perl
 $om->set_extra_rooms($master_bed_door_sensor,
 $sensor_master_bath, $sensor_hall_bedrooms);
 ```
@@ -259,7 +259,7 @@ So, I have certain motion detectors that watch the entire room and regularly pic
 
 You enable this only for the motion detectors you want largely to be ignored by the system:
 
-```
+```perl
 $om->maintain_presence($family_room_motion_maintain, 300);
 ```
 
@@ -269,7 +269,7 @@ In this case, if the room was vacated within the previous 300 seconds then the s
 
 Another function added because of my animals. In this case, you can set a sensor (probably a ```Motion_Item```) that can only cause the room to become occupied if it is able to take occupancy from a surrounding room (or any extra rooms specified). This means that occupancy can never pop up in this room. In my case, I have a small bathroom with a motion detector on the ceiling looking straight down. We normally keep the door cracked shut, but the cats get in sometimes and create motion. Since there is only one connecting room to the bathroom, presence will only show up there if presence was already in the connecting room.
 
-```
+```perl
 $om->no_new_presence($hall_bath_motion_detector);
 ```
 
@@ -283,7 +283,7 @@ Well, this method works pretty well, but I like to use every bit of information 
 
 The format of the call is:
 
-```
+```perl
 $om->door_restriction($door_object, 1, 10);
 ```
 
@@ -301,7 +301,7 @@ In my home automation setup, I usually know how many people are in the house fro
 
 So, if you set a maximum here, if too many people are present in the house, then the "stalest" presence will be removed. Remember, if you are not using room counts (which I don't currently), this will actually just limit the number of unique rooms containing people.
 
-```
+```perl
 $om->max_occupancy(3);
 ```
 
@@ -317,7 +317,7 @@ The idea is that the system will try to keep occupancy at the expected occupancy
 
 To reset the expected occupancy, just set it again. This will put it back to the value specified and reset any timers related to it. What I do is do such a reset whenever my front door is opened which is how our guests always come into or leave the house.
 
-```
+```perl
 $om->expected_occupancy(2, 300);
 ```
 
@@ -325,7 +325,7 @@ This resets the expected occupancy to 2 people and allows it to increase wheneve
 
 To turn off the expected occupancy, set it to ```-1```:
 
-```
+```perl
 $om->expected_occupancy(-1);
 ```
 
@@ -339,7 +339,7 @@ So, I added the ability to require more than one motion detector to detect motio
 
 Here is an example that should hopefully make things more clear:
 
-```
+```perl
 $om->set_edges($om_motion_kitchen1, 11, 13, 16);
 $om->set_edges($om_motion_kitchen2, 11, 13, 16);
 $om->set_edges($om_motion_kitchen3, 11, 13, 16);
@@ -373,7 +373,7 @@ But, if you are using room counts (or the bounce-prevention code described next)
 
 The first argument is one of the sensors in the room, and the second argument is the expiration time, in seconds. Be sure that you have called ```set_edges()``` on the sensor before calling this.
 
-```
+```perl
 $om->presence_move_time($sensor, 600);
 ```
 
@@ -387,7 +387,7 @@ This option pretty much only makes sense to me when you are NOT using room count
 
 In my house, the ktichen and family room are adjoining and if one person is in each room, the occupancy will keep bouncing back and forth as motion detectors are triggered. This is fine if you have a significantly lengthy delay before the lights turn off, but in my case I have lights or ceiling fans that may turn on only after a room has been continuously occupied for a certain amount of time. In my case, then, I would like both rooms to be able to be occupied at the same time. So, what you can do is this:
 
-```
+```perl
 $om->prevent_bounces($sensor_room1, $sensor_root2, 60, 2);
 ```
 
@@ -403,7 +403,7 @@ I have a couple of doorways in my house with motion detectors on each side. As I
 
 So, I use the ```ignore_time()``` function to prevent this problem from occurring. By using this feature, the belated motion signal from detector 1 will be ignored because the room containing detector 1 just went vacant let's say 1 second before the signal was received (room 1 went vacant when detector 2 sent its motion signal). This will properly leave my presence in room 2.
 
-```
+```perl
 $om->ignore_time($motion_detector_1, 4);
 $om->ignore_time($motion_detector_2, 4);
 ```
@@ -418,7 +418,7 @@ But the fix above doesn't fully solve the problem on its own. Since I started ou
 
 So, we can add another setting in addition to the ```ignore_time()``` calls in the previous scenario. We can specify that if motion 2 sees motion (in room 2) but there is nobody in any adjoining rooms (i.e. room 1), then if somebody is in the hallway they should automatically moved THROUGH room 1 and into room 2. The moving through the room is important because presence is indeed briefly established in room 1 which makes the ignore time properly ignore the belated motion signal from motion 1.
 
-```
+```perl
 $om->set_extra_rooms($motion_detector_2, $motion_detector_hallway);
 ```
 
@@ -430,7 +430,7 @@ I have four outside doors on my house. I treat the garage itself as a room of my
 
 I use the following user code to handle any occupancy issues related to any movement outside the house.
 
-```
+```perl
 # First, handle movement in and out of the front door and garage
 if (state_now $om_door_front eq 'open') {
 	# Front door was opened, remove presence from living room, counting
