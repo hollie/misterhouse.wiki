@@ -83,12 +83,10 @@ $om->tie_event('info_monitor($state, $object)');
 
 sub info_monitor
 {
-my ($p_state, $p_setby) = @_;
-if ($p_state
-=~ /^min/ or $p_state=
-~ /^last/){
-print_log "Current People count: $p_state";
-}
+   my ($p_state, $p_setby) = @_;
+   if ($p_state =~ /^min/ or $p_state=~ /^last/){
+      print_log "Current People count: $p_state";
+   }
 }
 ```
 
