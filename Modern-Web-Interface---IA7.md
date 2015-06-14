@@ -28,7 +28,7 @@ The IA7 interface uses the file ```collections.json``` to determine the structur
 
 ## Interface
 
-If you want to customize the interface, then you need to copy the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory (see [here](wiki/Getting-started#recommended-way-to-install-misterhouse) on how to set this up). This way you don't loose your custom interface when updating MisterHouse to a new version in the future. Note that if you want to store your configuration file somewhere else, you can create a symlink to the file under ```local/data/web```.
+If you want to customize the interface, then you need to copy the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory (see [here](/Getting-started#recommended-way-to-install-misterhouse) on how to set this up). This way you don't loose your custom interface when updating MisterHouse to a new version in the future. Note that if you want to store your configuration file somewhere else, you can create a symlink to the file under ```local/data/web```.
 
 The file ```collections.json``` should be somewhat self explanatory;
 * "name" : "text",   This is the text that is displayed on the button
