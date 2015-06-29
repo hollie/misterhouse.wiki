@@ -9,6 +9,9 @@ Alexa turn off my kitchen lights
 She simply responds with "OK" and since it's handled locally, it is fast.  In most cases, my lights are on/off before she finishes saying OK
 
 
+You need to include the URL for the on/off commands.. the URL could be a Perl script to kick off more than a simple lights on/off command
+
+
 https://github.com/armzilla/amazon-echo-ha-bridge
 
 the requires Java 8
