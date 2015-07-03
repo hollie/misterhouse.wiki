@@ -22,14 +22,18 @@ You can have multiple verbosity levels by using: "**debug=Cool_Item:9**" (Verbos
 
 In your "Cool_Item.pm"-code, the test for this debug flag can be done as follows:
 
-(Some code that should only be executed during debugging ) 
 ```perl
-if $main::Debug{cool_item};
+if $main::Debug{cool_item} {
+	# Execute this only when debugging is enabled
+};
 ```
 
 Please note the "cool_item" is always automatically converted to lowercase.
 
-**$main::Debug{cool_item}** will contain the verbosity level, so you can test if your code is it is higher than a certain threshhold.
+```perl 
+$main::Debug{cool_item}
+```
+will contain the verbosity level, so you can test if your code is it is higher than a certain threshhold.
 
 ## Message Logging 
 
