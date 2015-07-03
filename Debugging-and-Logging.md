@@ -1,4 +1,4 @@
-=Debugging= 
+# Debugging 
 
 When writing a module, it might be a good idea to provide a "debug"-functionality in order to troubleshoot problems that you or other people might experience.
 Debugging normally increases the verbosity of output for a specific module.
