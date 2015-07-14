@@ -20,11 +20,12 @@ To enable IA7 as a default, put the following in your MH.ini
 - If you want to set an object to one of the less common states, press the gear button on the states modal dialog box. All the possible states will be displayed.
 - MH is now a webapp on an iPad! create a shortcut on the home screen, and if MH/IA7 is launched from that location it should start full screen.
 - Responsive Dynamic Tables! display information in real-time, with the interface shrinking automatically for mobile devices.
-- Real-time floorpans! Still a bit in progress, and different from IA5 floorplan. Needs a picture (png) for your floorplan, and dynamically show the status of lights, motion sensors, and doors. Image and location scale with the window, so it seems to work on the mobile devices as well.
+- Real-time floorplans! Still a bit in progress, and different from IA5 floorplan. Needs a picture (png) for your floorplan, and dynamically show the status of lights, motion sensors, and doors. Image and location scale with the window, so it seems to work on the mobile devices as well.
 
 # Customization
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
+There is a local config file to change some of the defaults. See this page for details. https://github.com/hollie/misterhouse/wiki/IA7-config-settings-%28ia7_config.json%29-file
 
 ## Interface
 
