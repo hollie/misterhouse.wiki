@@ -1,6 +1,6 @@
 With Version 1.0.600 IA7 there is support for settings at a per object level. Currently the following configuration settings are available. NOTE: the file needs to be formatted correctly. Missing a bracket or comma will result in an incorrect configuration. Fortunately, MH will log if the file is incorrect.
 
-{ 
+`{ 
   "prefs" : {
      "header_button" : "yes",            // Display the 'checking' button on the master header
      "state_log_show" : "yes",           // Display an object state log on the state modal dialog box
@@ -15,6 +15,5 @@ With Version 1.0.600 IA7 there is support for settings at a per object level. Cu
   	  "example_object" : {
   	  	  "disable_current_state" : "no"  // Allow the current state to be selected on the object
   	  }
-  }
-  	  	
-}
+  }  	
+}`
