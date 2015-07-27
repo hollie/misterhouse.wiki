@@ -25,7 +25,7 @@ To enable IA7 as a default, put the following in your MH.ini
 # Customization
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
-There is a local config file to change some of the defaults. See this page for details. https://github.com/hollie/misterhouse/wiki/IA7-config-settings-%28ia7_config.json%29-file
+There is a local config file to change some of the defaults. See [this page](wiki/IA7-config-settings-%28ia7_config.json%29-file) for details.
 
 ## Interface
 
