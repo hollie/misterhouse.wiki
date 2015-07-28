@@ -25,7 +25,7 @@ To enable IA7 as a default, put the following in your MH.ini
 # Customization
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
-There is also a config file ```ia7_config.json``` to change [settings and behavior](wiki/IA7-config-settings-%28ia7_config.json%29-file). For both files there is an example file to start from located under /data/web in the MisterHouse folder.
+There is also a config file ```ia7_config.json``` to change [settings and behavior](wiki/IA7-config-settings). For both files there is an example file to start from located under /data/web in the MisterHouse folder.
 
 The search path for those files is, in descending order of priority:
  * Path declared in ```$ia7_data_dir``` in mh.private.ini
@@ -53,7 +53,7 @@ To create 'mixed content' look at sample.shtml in the MisterHouse directory. Fut
 
 ## Web page behavior and general configuration
 
-See [settings and behavior](wiki/IA7-config-settings-%28ia7_config.json%29-file).
+See [settings and behavior](wiki/IA7-config-settings).
 
 ## Responsive data tables
 
