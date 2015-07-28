@@ -53,7 +53,7 @@ To create 'mixed content' look at sample.shtml in the MisterHouse directory. Fut
 
 ## Web page behavior and general configuration
 
-See [settings and behavior](wiki/IA7-config-settings-file).
+See [settings and behavior](IA7-config-settings-file).
 
 ## Responsive data tables
 
