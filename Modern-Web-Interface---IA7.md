@@ -25,11 +25,17 @@ To enable IA7 as a default, put the following in your MH.ini
 # Customization
 
 The IA7 interface uses the file ```collections.json``` to determine the structure of the web pages.
-There is a local config file to change some of the defaults. See [this page](wiki/IA7-config-settings-%28ia7_config.json%29-file) for details.
+There is also a config file ```ia7_config.json``` to change [settings and behavior](wiki/IA7-config-settings-%28ia7_config.json%29-file). For both files there is an example file to start from located under /data/web in the MisterHouse folder.
 
-## Interface
+The search path for those files is, in descending order of priority:
+ * Path declared in ```$ia7_data_dir``` in mh.private.ini
+ * Path declared in ```$data_dir/web``` in mh.private.ini
+ * /data/web
 
-If you want to customize the interface, then you need to copy the ```collections.json``` file found in the ```data/web/``` folder of the MisterHouse installation directory to your local ```data/web``` directory (see [here](Getting-started#recommended-way-to-install-misterhouse) on how to set this up). This way you don't loose your custom interface when updating MisterHouse to a new version in the future. Note that if you want to store your configuration file somewhere else, you can create a symlink to the file under ```local/data/web```.
+It is recommended to make a local copy of the files with your changes. This way you don't loose your custom interface when updating MisterHouse to a new version in the future. See [here](Getting-started#recommended-way-to-install-misterhouse) on how to set this up. 
+
+
+## Web page structure
 
 The file ```collections.json``` should be somewhat self explanatory;
 * "name" : "text",   This is the text that is displayed on the button
@@ -44,6 +50,10 @@ Each entity needs its own ID number. pretty much all of them could be reused / r
 * 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to. [Example code](https://gist.github.com/hollie/1a852fa6d1c17cdb3ac6).
 
 To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
+
+## Web page behavior and general configuration
+
+See [settings and behavior](wiki/IA7-config-settings-%28ia7_config.json%29-file).
 
 ## Responsive data tables
 
