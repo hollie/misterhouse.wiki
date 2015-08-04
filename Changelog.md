@@ -12,6 +12,7 @@
 * Enhancement [#507](https://github.com/hollie/misterhouse/pull/507) - Razberry v2.0.0 support.
 * Enhancement [#509](https://github.com/hollie/misterhouse/pull/509) - Better handling of different mail addresses and unicode
 * Enhancement [#492](https://github.com/hollie/misterhouse/pull/492) - Improved dimming support for Philips Hue lights
+* Enhancement [#510](../../pull/510) - Added https support in case you're running after a proxy
 * New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * New feature [#471](https://github.com/hollie/misterhouse/pull/471) - Added IOlink door sensor object
 * New feature [#508](https://github.com/hollie/misterhouse/pull/508) - Added Venstar T5900 support
