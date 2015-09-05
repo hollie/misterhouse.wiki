@@ -23,8 +23,7 @@
 * Bugfix [#486](https://github.com/hollie/misterhouse/pull/486) - RRD sensor name bugfix.
 * Bugfix [#481](https://github.com/hollie/misterhouse/pull/481) - Fixes for web floorplan view
 * Bugfix [#487](https://github.com/hollie/misterhouse/pull/487) - DST fix in IMAP processing.
-
-
+* Bugfox [#542](../../issues/542) - Fix pollen info script fetch after Claritin ended their data service.
 
 ### Version 3.1 - Released 3/31/2014
 
