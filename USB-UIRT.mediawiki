@@ -9,6 +9,10 @@ To enable the USB_UIRT module, add these entries to your .ini file:
 usb_uirt_module=USB_UIRT
 
 usb_uirt_port=/dev/ttyUSB1 # optional, defaults to /dev/ttyUSB0, option not used on Windows
+
+usb_uirt_tx_timeout=X #defaults to 500 ticks. Increase if long codes are being cut off. For example the PS3 'Long PS' command works with 5000 ticks
+usb_uirt_rx_timeout=X #defaults to 600 ticks. Can increase is long codes aren't getting recognized.
+
 [[code]]
 Windows is supported using the uuirt.DLL driver. If you are on Windows, download it from [[http://www.usbuirt.com/getstart.htm|Jon Rees' USBUIRT website]] and put it in \windows\system32.
 
@@ -102,3 +106,7 @@ Then restart misterhouse.
 H. Plato reports that to get udev working on his Fedora Core 5 system, he used this entry in /etc/udev/rules.d/usb-uirt.rules:
 
 KERNEL=="ttyUSB*", SYSFS{product}=="USB-UIRT", SYMLINK+="usb-uirt"
+
+This works for raspbian:
+
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="f850", ATTRS{product}=="USB-UIRT", SYMLINK+="usb-uirt", MODE="0666"
