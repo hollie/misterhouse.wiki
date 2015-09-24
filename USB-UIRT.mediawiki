@@ -11,6 +11,7 @@ usb_uirt_module=USB_UIRT
 usb_uirt_port=/dev/ttyUSB1 # optional, defaults to /dev/ttyUSB0, option not used on Windows
 
 usb_uirt_tx_timeout=X #defaults to 500 ticks. Increase if long codes are being cut off. For example the PS3 'Long PS' command works with 5000 ticks
+
 usb_uirt_rx_timeout=X #defaults to 600 ticks. Can increase is long codes aren't getting recognized.
 
 [[code]]
