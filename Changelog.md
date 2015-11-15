@@ -17,10 +17,13 @@
 * Enhancement [#546](../pull/546) - Updated USB_UIRT to work with longer codes.
 * Enhancement [#526](../pull/526) - Added ssl_ca_path to jabber connection.
 * Enhancement [#536](../pull/536) - Add support for enabling/disabling the status LEDs on the Insteon
+* Enhancement [#505](../pull/505) - Improved the multiplexing of operations for PIO, SENSE, and LATCH for OWFS::Switch
 * New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * New feature [#471](https://github.com/hollie/misterhouse/pull/471) - Added IOlink door sensor object
 * New feature [#508](https://github.com/hollie/misterhouse/pull/508) - Added Venstar T5900 support
 * New feature [#511](https://github.com/hollie/misterhouse/pull/511) - Added OpenSprinkler support
+* New feature [#529](../pull/529) - Added plcbus support.
+* New feature [#488](../pull/488) - MQTT support.
 * Example code [#468](https://github.com/hollie/misterhouse/pull/468) - Smoke detector example code
 * Bugfix [#420](https://github.com/hollie/misterhouse/issues/420) - Version check now works correctly on all platforms.
 * Bugfix [#475](https://github.com/hollie/misterhouse/issues/475) - Restart MisterHouse Voicecommand does not work
