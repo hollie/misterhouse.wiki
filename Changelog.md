@@ -16,6 +16,7 @@
 * Enhancement [#552](../pull/552) - Added in humidity and heating in Nest support. Note: requires an update of the client permissions. See the pull request.
 * Enhancement [#546](../pull/546) - Updated USB_UIRT to work with longer codes.
 * Enhancement [#526](../pull/526) - Added ssl_ca_path to jabber connection.
+* Enhancement [#536](../pull/536) - Add support for enabling/disabling the status LEDs on the Insteon
 * New feature [#469](https://github.com/hollie/misterhouse/pull/469) - Added squeezebox CLI support
 * New feature [#471](https://github.com/hollie/misterhouse/pull/471) - Added IOlink door sensor object
 * New feature [#508](https://github.com/hollie/misterhouse/pull/508) - Added Venstar T5900 support
