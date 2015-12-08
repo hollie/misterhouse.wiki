@@ -51,6 +51,8 @@ Each entity needs its own ID number. pretty much all of them could be reused / r
 
 To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
 
+After making a change to collections.json you will need to click Refresh (it is not sufficient just to navigate to a new location within ia7).
+
 ## Web page behavior and general configuration
 
 See [settings and behavior](IA7-config-settings-file).
