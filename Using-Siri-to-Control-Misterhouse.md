@@ -15,13 +15,13 @@ From here you will want to install a homebridge-legacy-plugins repository. But i
 
 First find your 'node-modules' directory by issuing the command:  
 
-$ locate node_modules  
+$ locate /homebridge/  
 
-and look for something like:  
+and look for a directory listing something like:  
 
 /usr/local/lib/node_modules/homebridge/  
 
-then issue these commands (adjust to your nod_modules location)  
+then issue these commands (adjusted to your nod_modules location)  
 
 $ cd /usr/local/lib/node_modules/
 $ git clone https://github.com/hplato/homebridge-legacy-plugins.git
