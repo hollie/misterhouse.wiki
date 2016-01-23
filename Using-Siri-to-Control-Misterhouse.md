@@ -27,5 +27,18 @@ $ cd /usr/local/lib/node_modules/
 
 $ git clone https://github.com/hplato/homebridge-legacy-plugins.git
 
+By issuing the following command:  
+
+$ ls /usr/local/lib/node_modules/  
+
+you should see a directory listing something like this:  
+
+homebridge  homebridge-legacy-plugins  npm  npm-check-updates  request
+
+where the 'homebridge' and 'homebridge-legacy-plugins' directories are under your 'node_modules' directory.
+
 Step 3.  
 Once you have Homebridge up and running and the hplato homebridge-legacy-plugins repository installed the next step is to provide a configuration file that tells Homebridge about your Misterhouse objects.
+
+First you need the [Misterhouse code](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl) that will create a config.json file for Homebridge. You can find that [here](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl).  
+
