@@ -17,7 +17,7 @@ Feature configuration
 ---------------------
 
 * Advanced [RRD graph configuration](http://www.dan.bemowski.info/index.php?page=adding-hvac-overleys-to-misterhouse) for HVAC overlay
-* Use [Siri to send command to Misterhouse](https://github.com/hollie/misterhouse/wiki/Using-Siri-to-Control-Misterhouse)
+* Use [Siri to send commands to Misterhouse](https://github.com/hollie/misterhouse/wiki/Using-Siri-to-Control-Misterhouse)
 
 Web interface
 --------------
