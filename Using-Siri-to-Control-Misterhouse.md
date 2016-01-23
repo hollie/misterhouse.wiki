@@ -23,7 +23,8 @@ and look for a directory listing something like:
 
 then issue these commands (adjusted to your nod_modules location)  
 
-$ cd /usr/local/lib/node_modules/
+$ cd /usr/local/lib/node_modules/  
+
 $ git clone https://github.com/hplato/homebridge-legacy-plugins.git
 
 Step 3.  
