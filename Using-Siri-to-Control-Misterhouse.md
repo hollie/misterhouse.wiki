@@ -4,7 +4,7 @@ Thanks to some excellent work by one of our esteemed Misterhouse contributors hp
 
 It's accomplished by using a lightweight nodeJS server aptly named [Homebridge](https://www.npmjs.com/package/homebridge) that presents itself over the network as a controllable 'accessory' to the [Homekit](https://www.apple.com/ios/homekit/) feature on your iOS device. To get this working in Linux follow these steps:
 
-Step 1.  
+**_Step 1._**  
 Follow the installation instructions for the Homebridge server [here](https://www.npmjs.com/package/homebridge) until you get to where typing 'homebridge' at the command prompt gives you:
 
 $ homebridge  
