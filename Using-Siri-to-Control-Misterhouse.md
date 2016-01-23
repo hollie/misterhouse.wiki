@@ -49,39 +49,41 @@ From the Home menu in Misterhouse, click 'Mr. House', 'Set up MrHouse', 'User Co
 Step 4.  
 Now edit your items.mht file to add the groups that the 'homebridge_gen_config.pl' script will look for to create your config.json.  
 
-The groups you will add are as follows:
+The groups you will add are as follows:  
 
-HB__LIGHT for lights
-HB__SWITCH for relays (or lights with no dimmers)
-HB__BLIND
-HB__LOCK
-HB__GARAGEDOOR
+HB__LIGHT for lights  
+HB__SWITCH for relays (or lights with no dimmers)  
+HB__BLIND  
+HB__LOCK  
+HB__GARAGEDOOR  
 HB__FAN  
 
-For example:  
-INSTEON_SWITCHLINC,   22.62.48,    Front_Door_Light, Outside|HB__SWITCH
-INSTEON_SWITCHLINC,   12.24.08,        TV_Light, Family_Room|HB__LIGHT
+Items.mht examples:  
+INSTEON_SWITCHLINC,   22.62.48,    Front_Door_Light, Outside|HB__SWITCH  
+INSTEON_SWITCHLINC,   12.24.08,        TV_Light, Family_Room|HB__LIGHT  
 SERIAL, BCD500, blinds, Family_Room|HB__BLINDS, up, weeder  
 
-#Movie Scenes
-INSTEON_ICONTROLLER, 6, Movie_Lights, Family_Room|HB__SWITCH
-SCENE_MEMBER, Center_Light, Movie_Lights, 0%, 5s
-SCENE_MEMBER, Window_Light, Movie_Lights, 0%, 5s
-SCENE_MEMBER, TV_Light, Movie_Lights, 50%, 10s
-SCENE_MEMBER, Fireplace_Light, Movie_Lights, 0%, 5s
-SCENE_MEMBER, Wall_Light, Movie_Lights, 0%, 5s
+#Movie Scenes  
+INSTEON_ICONTROLLER, 6, Movie_Lights, Family_Room|HB__SWITCH  
+SCENE_MEMBER, Center_Light, Movie_Lights, 0%, 5s  
+SCENE_MEMBER, Window_Light, Movie_Lights, 0%, 5s  
+SCENE_MEMBER, TV_Light, Movie_Lights, 50%, 10s  
+SCENE_MEMBER, Fireplace_Light, Movie_Lights, 0%, 5s  
+SCENE_MEMBER, Wall_Light, Movie_Lights, 0%, 5s  
 
 Step 5.  
-The next step is to run the homebridge_gen_config.pl script from 'Menus' in Misterhouse. This will place a file into your local data directory called homebridge_config.json. In my case, the new file is /opt/mh/local/data/homebridge_config.json.  
+The next step is to run the homebridge_gen_config.pl script from 'Menus' in Misterhouse. This will create and place a file into your local data directory called homebridge_config.json. In my case, the new file is /opt/mh/local/data/homebridge_config.json.  
 
 Step 6.  
-Finally, I need to copy the new config file to where Homebridge can see and use it. In my case, the command is:  
+Finally, copy the new config file to where Homebridge can see and use it. In my case, the command was:  
 
 $ cp /opt/mh/local/data/homebridge_config.json  /root/.homebridge/config.json
 
-Start Homebridge and you should be good to go. If all is well you should be able to issue command to Siri like:  
+Start Homebridge and you should be good to go.  
+
+I use an app called [MyTouchHome](https://itunes.apple.com/us/app/mytouchhome/id965142360?mt=8) to organize the new Misterhouse accessories into zones and rooms.
+
+If all is well you should be able to issue commands to Siri such as:  
 
 "Siri Turn the TV Light on"  
-
-As a final note I use a program called [MyTouchHome](https://itunes.apple.com/us/app/mytouchhome/id965142360?mt=8) to organize accessories into zones and rooms.
- 
+"Siri open the blinds in the Family Room", etc.
