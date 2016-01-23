@@ -10,7 +10,7 @@ Follow the installation instructions for the Homebridge server [here](https://ww
 $ homebridge  
 No plugins found. See the README for information on installing plugins.
 
-Step 2.  
+_**Step 2.**_  
 From here you will want to install a homebridge-legacy-plugins repository. But instead of installing the repository using npm, install [hplato's homebridge-legacy-plugins repository](https://github.com/hplato/misterhouse.git).  
 
 First find your 'node-modules' directory by issuing the command:  
@@ -37,7 +37,7 @@ homebridge  homebridge-legacy-plugins  npm  npm-check-updates  request
 
 where the 'homebridge' and 'homebridge-legacy-plugins' directories are under your 'node_modules' directory.
 
-Step 3.  
+_**Step 3.**_  
 Once you have Homebridge up and running and the hplato homebridge-legacy-plugins repository installed the next step is to provide a configuration file that tells Homebridge about your Misterhouse objects.
 
 First you need the [Misterhouse code](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl) that will create a config.json file for Homebridge. You can find that [here](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl).  
@@ -46,7 +46,7 @@ Go to your local code directory for Misterhouse. In my case that's /opt/mh/local
 
 From the Home menu in Misterhouse, click 'Mr. House', 'Set up MrHouse', 'User Code Activation' and look for the homebridge_gen_config.pl and make sure it is activated. Click on the link for 'EDIT Config parms' and adjust the ini parms if required.  
 
-Step 4.  
+_**Step 4.**_  
 Now edit your items.mht file to add the groups that the 'homebridge_gen_config.pl' script will look for to create your config.json.  
 
 The groups you will add are as follows:  
@@ -63,7 +63,6 @@ INSTEON_SWITCHLINC,   22.62.48,    Front_Door_Light, Outside|HB__SWITCH
 INSTEON_SWITCHLINC,   12.24.08,        TV_Light, Family_Room|HB__LIGHT  
 SERIAL, BCD500, blinds, Family_Room|HB__BLINDS, up, weeder  
 
-#Movie Scenes  
 INSTEON_ICONTROLLER, 6, Movie_Lights, Family_Room|HB__SWITCH  
 SCENE_MEMBER, Center_Light, Movie_Lights, 0%, 5s  
 SCENE_MEMBER, Window_Light, Movie_Lights, 0%, 5s  
@@ -71,10 +70,10 @@ SCENE_MEMBER, TV_Light, Movie_Lights, 50%, 10s
 SCENE_MEMBER, Fireplace_Light, Movie_Lights, 0%, 5s  
 SCENE_MEMBER, Wall_Light, Movie_Lights, 0%, 5s  
 
-Step 5.  
+_**Step 5.**_  
 The next step is to run the homebridge_gen_config.pl script from 'Menus' in Misterhouse. This will create and place a file into your local data directory called homebridge_config.json. In my case, the new file is /opt/mh/local/data/homebridge_config.json.  
 
-Step 6.  
+_**Step 6. **_ 
 Finally, copy the new config file to where Homebridge can see and use it. In my case, the command was:  
 
 $ cp /opt/mh/local/data/homebridge_config.json  /root/.homebridge/config.json
