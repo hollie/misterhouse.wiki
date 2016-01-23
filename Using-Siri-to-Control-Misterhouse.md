@@ -42,7 +42,7 @@ Once you have Homebridge up and running and the hplato homebridge-legacy-plugins
 
 First you need the [Misterhouse code](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl) that will create a config.json file for Homebridge. You can find that [here](https://github.com/hplato/misterhouse/blob/homebridge/code/common/homebridge_gen_config.pl).  
 
-Go to your local code directory for Misterhouse. In my case that's /opt/mh/local/code and using your favorite text editor create a file called 'homebridge_gen_config.pl'. Paste the code copied earlier into the file and save it.
+Go to your local code directory for Misterhouse. In my case that's /opt/mh/local/code and using your favorite text editor create a file called 'homebridge_gen_config.pl'. Paste the code found above into the file and save it.
 
 From the Home menu in Misterhouse, click 'Mr. House', 'Set up MrHouse', 'User Code Activation' and look for the homebridge_gen_config.pl and make sure it is activated. Click on the link for 'EDIT Config parms' and adjust the ini parms if required.  
 
