@@ -73,7 +73,8 @@ SCENE_MEMBER, Wall_Light, Movie_Lights, 0%, 5s
 _**Step 5.**_  
 The next step is to run the homebridge_gen_config.pl script from 'Menus' in Misterhouse. This will create and place a file into your local data directory called homebridge_config.json. In my case, the new file is /opt/mh/local/data/homebridge_config.json.  
 
-_**Step 6. **_ 
+_**Step 6.**_  
+
 Finally, copy the new config file to where Homebridge can see and use it. In my case, the command was:  
 
 $ cp /opt/mh/local/data/homebridge_config.json  /root/.homebridge/config.json
