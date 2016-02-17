@@ -4,7 +4,7 @@
 
 Placeholder for new features in the next release.
 
-### Version 4.0 - Release 20160217
+### Version 4.0 - Released 20160217
 
 * Enhancement - Brand new dynamic web interface IA7 is now the default web interface.
 * Enhancement [#388](https://github.com/hollie/misterhouse/issues/388) - Completely rewritten PLM data parser.  This should be better at correctly parsing data.
