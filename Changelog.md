@@ -4,6 +4,11 @@
 
 Placeholder for new features in the next release.
 
+### Version 4.1 - Released 20160221
+
+This is a minor update to release v4.0. It contains all user contributions that were provided after testing the beta for v4.0 plus the perltidy cleanup of the repo.
+There should be no functional changes compared to v4.0, this release only makes deployment easier and has some fixes to problems noticed with v4.0.
+
 ### Version 4.0 - Released 20160217
 
 * Enhancement - Brand new dynamic web interface IA7 is now the default web interface.
