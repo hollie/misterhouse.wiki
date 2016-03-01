@@ -7,7 +7,7 @@ The following attempts to be a list of Insteon devices which are known to work w
 {|
 ! Name !! Model # !! Support !! Definition !! Documentation
 |-
-| PL'''M''' - PowerLinc '''Modem''' || 2412S<br/>2412U<br/>2412UH</br>2413S (Dual-Band)<br/>2413U (Dual-Band) || Yes || INSTEON_PLM || [[InsteonPLM]]
+| PL'''M''' - PowerLinc '''Modem''' || 2412S<br/>2412U<br/>2412UH<br/>2413S (Dual-Band)<br/>2413U (Dual-Band) || Yes || INSTEON_PLM || [[InsteonPLM]]
 |-
 | Insteon Hub || 2242-222 || Yes || INSTEON_PLM || [[InsteonPLM]]
 |-
