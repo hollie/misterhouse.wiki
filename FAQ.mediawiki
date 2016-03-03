@@ -7,7 +7,7 @@ We may move it to this wikispace page some day.
 ** [[http://misterhouse.sourceforge.net/faq.html#1_2__how_can_i_make_it_run_faster_and_use_less_memory|1.2: How can I make it run faster and use less memory?]]
 ** [[http://misterhouse.sourceforge.net/faq.html#1_3__how_can_i_easily_upgrade_to_the_latest_version_of_mh|1.3: How can I easily upgrade to the latest version of mh?]]
 ** [[http://misterhouse.sourceforge.net/faq.html#1_4__how_does_mh_ini_work|1.4: How does mh.ini work?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_5__can_i_run_run_mh_in_a__fast_debug_mode_|1.5: Can I run run mh in a 'fast debug mode'?]]
+** [[http://misterhouse.sourceforge.net/faq.html#1_5__can_i_run_run_mh_in_a__fast_debug_mode_|1.5: Can I run run mh in a 'fast debug mode'?]] 
 ** [[http://misterhouse.sourceforge.net/faq.html#1_6__how_are_the_x10_and_serial_items_implemented__indpendent_of_the_platform|1.6: How are the X10 and Serial Items implemented, indpendent of the platform?]]
 ** [[http://misterhouse.sourceforge.net/faq.html#1_7__mh_seems_way_too_complicated__how_can_i_run_something_simple|1.7: mh seems way too complicated. How can I run something simple?]]
 ** [[http://misterhouse.sourceforge.net/faq.html#1_8__is_there_a_way_i_can_have_direct_x10_control_with_a_simple_perl_script|1.8: Is there a way I can have direct X10 control with a simple perl script?]]
@@ -353,7 +353,7 @@ if (state_now $doorbell) {
 play 'doorbell' if get_tickcount - $doorbell_time > 250;
 $doorbell_time = get_tickcount;
 }
-If you are on unix without Time::HiRes, you can use $LoopCount and count number of passes through the loop code.
+If you are on unix without Time::HiRes, you can use $Loop_Count and count number of passes through the loop code.
 
 ==[[#2_15__what_is_the_format_of_misterhouse_x10_codes]]==
 At a low level MH sends and receives X10 data in character strings (called Serial Items) that start with the letter X. It is usually easier to create an X10 Item (or similar) for each X10 device you have and manipulate those instead of using X10 strings. Most of the functionality descibed here is available in various items in easy to use states.
