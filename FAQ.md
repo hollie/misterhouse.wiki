@@ -1,136 +1,144 @@
-The MisterHouse FAQ can be found here: http://misterhouse.sourceforge.net/faq.html
+  * [misterhouse operational questions](#misterhouse-operational-questions)
+    * [what oses can it run on](#what-oses-can-it-run-on)
+    * [how can i make it run faster and use less memory](#how-can-i-make-it-run-faster-and-use-less-memory)
+    * [how can i easily upgrade to the latest version of mh](#how-can-i-easily-upgrade-to-the-latest-version-of-mh)
+    * [how does mh.ini work](#how-does-mhini-work)
+    * [How can i Run mh in a 'fast debug mode'](#how-can-i-run-mh-in-a-fast-debug-mode)
+    * [How are the X10 and Serial Items implemented, indpendent of the platform?](#how-are-the-x10-and-serial-items-implemented-indpendent-of-the-platform)
+    * [mh seems way too complicated. How can I run something simple?](#mh-seems-way-too-complicated-how-can-i-run-something-simple)
+    * [is there a way i can have direct x10 control with a simple perl script](#is-there-a-way-i-can-have-direct-x10-control-with-a-simple-perl-script)
+    * [can i send mh commands from other programs](#can-i-send-mh-commands-from-other-programs)
+    * [how can i debug a problem](#how-can-i-debug-a-problem)
+    * [how can i debug time event problem](#how-can-i-debug-time-event-problem)
+    * [what are the advantages disadvantages to running the compiled versions of mh](#what-are-the-advantages-disadvantages-to-running-the-compiled-versions-of-mh)
+    * [how does mh read and use the user code in code dir](#how-does-mh-read-and-use-the-user-code-in-code-dir)
+    * [how can i control mh from a nonmh web server like apache](#how-can-i-control-mh-from-a-nonmh-web-server-like-apache)
+    * [is there a frontend tool for defining editing mh items events](#is-there-a-frontend-tool-for-defining-editing-mh-items-events)
+    * [how can i use family radios with misterhouse](#how-can-i-use-family-radios-with-misterhouse)
+    * [is there a way to tell if mh is shutdown correctly or not](#is-there-a-way-to-tell-if-mh-is-shutdown-correctly-or-not)
+    * [how can i use an internet appliance with misterhouse](#how-can-i-use-an-internet-appliance-with-misterhouse)
+    * [where is perl program code located](#where-is-perl-program-code-located)
+  * [misterhouse coding questions](#misterhouse-coding-questions)
+    * [how do i debug syntax errors in my code](#how-do-i-debug-syntax-errors-in-my-code)
+    * [How should I code events that should occur only at infrequently, or only at startup](#how-should-i-code-events-that-should-occur-only-at-infrequently-or-only-at-startup)
+    * [how should i structure my perl code](#how-should-i-structure-my-perl-code)
+    * [can i create global variables that can be shared between code members](#can-i-create-global-variables-that-can-be-shared-between-code-members)
+    * [how can i move code out of the loop code](#how-can-i-move-code-out-of-the-loop-code)
+    * [how can i add my own subroutines](#how-can-i-add-my-own-subroutines)
+    * [what other special global variables are there](#what-other-special-global-variables-are-there)
+    * [can i use mh to control other windows](#can-i-use-mh-to-control-other-windows)
+    * [what data is saved when mh is exited and restarted](#what-data-is-saved-when-mh-is-exited-and-restarted)
+    * [how can i turn a bunch of lights on/off all at once](#how-can-i-turn-a-bunch-of-lights-onoff-all-at-once)
+    * [how do i get mh to stop telling the time each minute](#how-do-i-get-mh-to-stop-telling-the-time-each-minute)
+    * [can do i send mh comands via email](#can-do-i-send-mh-comands-via-email)
+    * [how can i control command categories](#how-can-i-control-command-categories)
+    * [how can i measure time between two nearly spaced events](#how-can-i-measure-time-between-two-nearly-spaced-events)
+    * [what is the format of misterhouse x10 codes](#what-is-the-format-of-misterhouse-x10-codes)
+    * [how are states set for each pass though the user code loop](#how-are-states-set-for-each-pass-though-the-user-code-loop)
+    * [common perl and mh coding errors](#common-perl-and-mh-coding-errors)
+  * [linux specific questions](#linux-specific-questions)
+    * [dev dsp](#dev-dsp)
+    * [how can i set the default volume level for festival](#how-can-i-set-the-default-volume-level-for-festival)
+    * [how do i add a multiport serial card in linux](#how-do-i-add-a-multiport-serial-card-in-linux)
+    * [how do i get mister house to start up automatically when my linux box boots](#how-do-i-get-mister-house-to-start-up-automatically-when-my-linux-box-boots)
+    * [how do get linux to play more than one sound at the same time](#how-do-get-linux-to-play-more-than-one-sound-at-the-same-time)
+  * [windows specific questions](#windows-specific-questions)
+    * [mh seems to cause some windows to hang](#mh-seems-to-cause-some-windows-to-hang)
+    * [how do i set setup networking between windows boxes](#how-do-i-set-setup-networking-between-windows-boxes)
+  * [perl questions](#perl-questions)
+    * [whats the best way to learn perl](#whats-the-best-way-to-learn-perl)
+    * [what are good editors to use with perl](#what-are-good-editors-to-use-with-perl)
+    * [When are you supposed to use '=&gt;' as opposed to '-&gt;' ?](#when-are-you-supposed-to-use--as-opposed-to---)
+  * [misc questions](#misc-questions)
+    * [misterhouse timeline](#misterhouse-timeline)
+    * [who is that bruce guy anyway](#who-is-that-bruce-guy-anyway)
+    * [why open source](#why-open-source)
+    * [misc home automation links](#misc-home-automation-links)
+    * [how do i contribute additions or updates to the mh code](#how-do-i-contribute-additions-or-updates-to-the-mh-code)
+    * [what is x10](#what-is-x10)
+    * [what do i need to use the ibuttons](#what-do-i-need-to-use-the-ibuttons)
+    * [what sort of hardware do you have in your house](#what-sort-of-hardware-do-you-have-in-your-house)
+  * [setup questions](#setup-questions)
+    * [password management](#password-management)
+    * [customizing the tv guide](#customizing-the-tv-guide)
+    * [how can i point misterhouse to a custom web interface](#how-can-i-point-misterhouse-to-a-custom-web-interface)
 
-We may move it to this wikispace page some day.
+TOC reated by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
 
-* [[http://misterhouse.sourceforge.net/faq.html#1__misterhouse_operational_questions|1: MisterHouse operational questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_1__what_oses_can_it_run_on|1.1: What OSes can it run on?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_2__how_can_i_make_it_run_faster_and_use_less_memory|1.2: How can I make it run faster and use less memory?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_3__how_can_i_easily_upgrade_to_the_latest_version_of_mh|1.3: How can I easily upgrade to the latest version of mh?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_4__how_does_mh_ini_work|1.4: How does mh.ini work?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_5__can_i_run_run_mh_in_a__fast_debug_mode_|1.5: Can I run run mh in a 'fast debug mode'?]] 
-** [[http://misterhouse.sourceforge.net/faq.html#1_6__how_are_the_x10_and_serial_items_implemented__indpendent_of_the_platform|1.6: How are the X10 and Serial Items implemented, indpendent of the platform?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_7__mh_seems_way_too_complicated__how_can_i_run_something_simple|1.7: mh seems way too complicated. How can I run something simple?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_8__is_there_a_way_i_can_have_direct_x10_control_with_a_simple_perl_script|1.8: Is there a way I can have direct X10 control with a simple perl script?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_9__can_i_send_mh_commands_from_other_programs|1.9: Can I send mh commands from other programs?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_11__how_can_i_debug_a_problem|1.11: How can I debug a problem?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_12__how_can_i_debug_time_event_problem|1.12: How can I debug time event problem?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_13__what_are_the_advantages_disadvantages_to_running_the_compiled_versions_of_mh|1.13: What are the advantages/disadvantages to running the compiled versions of mh?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_14__how_does_mh_read_and_use_the_user_code_in_code_dir|1.14: How does mh read and use the user code in code_dir]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_15_how_can_i_control_mh_from_a_nonmh_web_server_like_apache|1.15 How can I control mh from a non-mh web server like Apache?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_16_is_there_a_frontend_tool_for_defining_editing_mh_items_events|1.16 Is there a front-end tool for defining/editing mh items/events?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_17__how_can_i_use_family_radios_with_misterhouse|1.17: How can I use Family Radios with MisterHouse?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_18__is_there_a_way_to_tell_if_mh_is_shutdown_correctly_or_not|1.18: Is there a way to tell if MH is shutdown correctly or not?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_19__how_can_i_use_an_internet_appliance_with_misterhouse|1.19: How can I use an Internet Appliance with MisterHouse?]]
-** [[http://misterhouse.sourceforge.net/faq.html#1_20__where_is_perl_program_code_located|1.20: Where is perl program code located?]]
-* [[http://misterhouse.sourceforge.net/faq.html#2__misterhouse_coding_questions|2: MisterHouse coding questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_1__how_do_i_debug_syntax_errors_in_my_code|2.1: How do I debug syntax errors in my code?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_2__how_should_i_code_events_that_should_occur_only_at_infrequently__or|2.2: How should I code events that should occur only at infrequently, or]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_3__how_should_i_structure_my_perl_code|2.3: How should I structure my Perl code?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_4__can_i_create_global_variables_that_can_be_shared_between_code_members|2.4: Can I create global variables that can be shared between code members?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_5__how_can_i_move_code_out_of_the_loop_code|2.5: How can I move code out of the loop code?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_6__how_can_i_add_my_own_subroutines|2.6: How can I add my own subroutines?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_7__what_other_special_global_variables_are_there|2.7: What other special global variables are there?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_8__can_i_use_mh_to_control_other_windows|2.8: Can I use mh to control other windows]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_9__what_data_is_saved_when_mh_is_exited_and_restarted|2.9: What data is saved when mh is exited and restarted?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_10__how_can_i_turn_a_bunch_of_lights_on_off_all_at_once|2.10: How can I turn a bunch of lights on/off all at once?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_11__how_do_i_get_mh_to_stop_telling_the_time_each_minute|2.11: How do I get mh to stop telling the time each minute?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_12__can_do_i_send_mh_comands_via_email|2.12: Can do I send mh comands via email?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_13__how_can_i_control_command_categories|2.13: How can I control Command Categories]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_14__how_can_i_measure_time_between_two_nearly_spaced_events|2.14: How can I measure time between two nearly spaced events?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_15__what_is_the_format_of_misterhouse_x10_codes|2.15: What is the format of MisterHouse X10 codes?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_16__how_are_states_set_for_each_pass_though_the_user_code_loop|2.16: How are states set for each pass though the user code loop?]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_17__common_perl_and_mh_coding_errors|2.17: Common Perl and mh coding errors]]
-** [[http://misterhouse.sourceforge.net/faq.html#2_18__what_s_the_difference_between__on____on__and_on|2.18: What's the difference between 'on', 'ON' and ON?]]
-* [[http://misterhouse.sourceforge.net/faq.html#3__linux_specific_questions|3: Linux specific questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#3_1__when_i_run_viavoice_and_festival_at_the_same_time_i_get_can_t_open_output_file___dev_dsp_|3.1: When I run Viavoice and festival at the same time I get ``Can't open output file '/dev/dsp''']]
-** [[http://misterhouse.sourceforge.net/faq.html#3_2_how_can_i_set_the_default_volume_level_for_festival|3.2 How can I set the default volume level for Festival?]]
-** [[http://misterhouse.sourceforge.net/faq.html#3_3_how_do_i_add_a_multiport_serial_card_in_linux|3.3 How do I add a multi-port serial card in linux?]]
-** [[http://misterhouse.sourceforge.net/faq.html#3_4__how_do_i_get_mister_house_to_start_up_automatically_when_my_linux_box_boots|3.4: How do I get Mister House to start up automatically when my linux box boots]]
-** [[http://misterhouse.sourceforge.net/faq.html#3_4__how_do_get_linux_to_play_more_than_one_sound_at_the_same_time|3.4: How do get Linux to play more than one sound at the same time]]
-* [[http://misterhouse.sourceforge.net/faq.html#4__windows_specific_questions|4: Windows specific questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#4_1__mh_seems_to_cause_some_windows_to_hang|4.1: mh seems to cause some windows to hang]]
-** [[http://misterhouse.sourceforge.net/faq.html#4_2__how_do_i_set_setup_networking_between_windows_boxes|4.2: How do I set setup networking between Windows boxes]]
-** [[http://misterhouse.sourceforge.net/faq.html#4_3_how_do_i_run_mh_when_not_logged_in_to_win2k_or_xp|4.3 How do I run MH when not logged in to Win2K or XP?]]
-* [[http://misterhouse.sourceforge.net/faq.html#5__perl_questions|5: Perl questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#5_1__whats_the_best_way_to_learn_perl|5.1: Whats the best way to learn perl?]]
-** [[http://misterhouse.sourceforge.net/faq.html#5_2_what_are_good_editors_to_use_with_perl|5.2 What are good editors to use with perl?]]
-** [[http://misterhouse.sourceforge.net/faq.html#5_3_when_are_you_supposed_to_use______as_opposed_to_____|5.3 When are you supposed to use '=>' as opposed to '->' ?]]
-* [[http://misterhouse.sourceforge.net/faq.html#6__misc_questions|6: Misc questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_1__misterhouse_timeline|6.1: Misterhouse Timeline]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_2__who_is_that_bruce_guy_anyway|6.2: Who is that Bruce guy anyway?]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_3__why_open_source|6.3: Why open source?]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_4__misc_home_automation_links|6.4: Misc Home Automation links]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_5__how_do_i_contribute_additions_or_updates_to_the_mh_code|6.5: How do I contribute additions or updates to the mh code?]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_6_what_is_x10|6.6 What is X10?]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_7_what_do_i_need_to_use_the_ibuttons|6.7 What do I need to use the iButtons?]]
-** [[http://misterhouse.sourceforge.net/faq.html#6_8_what_sort_of_hardware_do_you_have_in_your_house|6.8 What sort of hardware do you have in your house?]]
-* [[http://misterhouse.sourceforge.net/faq.html#7_0__setup_questions|7.0: Setup Questions]]
-** [[http://misterhouse.sourceforge.net/faq.html#7_1__password_management|7.1: Password Management]]
-** [[http://misterhouse.sourceforge.net/faq.html#7_2__customizing_the_tv_guide|7.2: Customizing the TV guide]]
-** [[http://misterhouse.sourceforge.net/faq.html#7_3__how_can_i_point_misterhouse_to_a_custom_web_interface|7.3: How can I point MisterHouse to a custom web interface?]]
-----
+The original MisterHouse FAQ can be found here: http://misterhouse.sourceforge.net/faq.html
 
-----
-=[[#1__misterhouse_operational_questions]]=
+***
 
-==[[#1_1__what_oses_can_it_run_on]]==
+# misterhouse operational questions
+
+## what oses can it run on
 It has been tested on Windows 95, 98, NT 4.0, and 2K. On Unix, it has been run on Linux, AIX, and Sun.
 In theory, any OS that runs perl should be able to run mh. In practice, some platforms will likely have strange Serial Interfaces (e.g. Mac?), so the Serial IO related function would take some work.
 
-==[[#1_2__how_can_i_make_it_run_faster_and_use_less_memory]]==
+## how can i make it run faster and use less memory
 On my Celron 400 Mhz computer running Windows 98, using 60 code files with 6000 lines of code, mh takes 10% the cpu, running at 9 passes per second and using about 30 MB of memory.
 If you are happy with the Web interface and don't need the Tk interface, turn it off by editing the Tk mh.ini parm or run:
-mh -tk 0
+
+    mh -tk 0
+
 If you want the tk window, but don't use the Command/Items/Group pull down menus, try:
-mh -tk_comands 0 -tk_items 0 -tk_groups 0
+
+    mh -tk_comands 0 -tk_items 0 -tk_groups 0
+
 You can turn off the tk 'eye' that bounces back and forth by deleting the tk_eye.pl code file.
 You can speed up / slow down mh, using more/less cpu, by mh.ini sleep_time parm.
 Here are some memory stats:
-Linux
-10 Meg   <- mh -tk 0 mh_control.pl (run just one code file)
-12 Meg   <- mh -tk 0               (run all the default code)
-17 Meg   <- mh                     (run all the default code with tk gui on)
 
-Windows
-18 Meg   <- mh -tk 0 mh_control.pl (run just one code file)
-20 Meg   <- mh -tk 0               (run all the default code)
-27 Meg   <- mh                     (run all the default code with tk gui on)
+    Linux
+    10 Meg   <- mh -tk 0 mh_control.pl (run just one code file)
+    12 Meg   <- mh -tk 0               (run all the default code)
+    17 Meg   <- mh                     (run all the default code with tk gui on)
 
-==[[#1_3__how_can_i_easily_upgrade_to_the_latest_version_of_mh]]==
+    Windows
+    18 Meg   <- mh -tk 0 mh_control.pl (run just one code file)
+    20 Meg   <- mh -tk 0               (run all the default code)
+    27 Meg   <- mh                     (run all the default code with tk gui on)
+
+## how can i easily upgrade to the latest version of mh
 Point your mh.ini code_dir, data_dir, and html_dir parms to somplace other than your mh path. Then you should be able to rename your old mh directory and unzip the new one in its place without loosing anything. Also keep your mh.private.ini somewhere else (see next question).
 
-==[[#1_4__how_does_mh_ini_work]]==
+## how does mh.ini work
 All the entries in mh.ini are read on mh Startup and on a Reload. They are stored in the %config_parms array. So, for example, if you added:
-myparm1=a b c
+
+    myparm1=a b c
+
 Then, mh would set $config_parms{myparm1} = 'a b c';
 These parms also defined what are legal startup values, so if you want to try a different value, instead of editing your mh.ini, you can run:
+
 mh -myparm1 'd e f'
+
 Rather then edit the default mh.ini file, the best approach is to copy just the parms you want to change to your own .ini file (e.g. mh.private.ini), then set the environmental variable mh_parms to point where you keep that file (see the header of mh/bin/mh.ini for more detail).
 While the %config_parms array IS refreshed on a mh Reload, some parms are only used on mh startup (e.g. http_port), so will only be reloaded when you re-start mh.
 
-==[[#1_5__can_i_run_run_mh_in_a__fast_debug_mode_]]==
+## How can i Run mh in a 'fast debug mode'
 Funny you should ask :) Check out the time_start, time_stop, and time_increment parms in the mh.ini file. Here are some examples:
-mh -time_start 0 -time_stop 24 -tk 0 -voice_text 0
-mh -time_start "6 AM" -time_stop "11 PM"  -time_increment 1
-mh -time_start "5/14 7:10" -time_stop "5/15 10 PM" -time_increment 300
 
-==[[#1_6__how_are_the_x10_and_serial_items_implemented__indpendent_of_the_platform]]==
+    mh -time_start 0 -time_stop 24 -tk 0 -voice_text 0
+    mh -time_start "6 AM" -time_stop "11 PM"  -time_increment 1
+    mh -time_start "5/14 7:10" -time_stop "5/15 10 PM" -time_increment 300
+
+## How are the X10 and Serial Items implemented, indpendent of the platform?
 This answer is authored by Bill Birthisel, author of the SerialPort and CommPort modules.
-The user works with an X10_Item which reflects physical hardware and the state of that hardware. The user ``loop'' code deals with the state and conditions which alter it. This code is independent of OS and specific to mh.
-X10_Items talk to Serial_Items which implement a software protocol required by the model and type of the actual hardware. The Serial_Items can use protocol translator modules such as CM11.pm, HomeBase.pm, and CM17.pm. But the output is platform-independent serial commands to the next layer. The protocol translator modules are publicly available outside mh and may be used by code other than Serial_Items. These modules will eventually be on CPAN. The code is still independent of OS. Other Serial_Item types, including ``generic'' read/write ports, also exist.
+The user works with an X10_Item which reflects physical hardware and the state of that hardware. The user ``loop`` code deals with the state and conditions which alter it. This code is independent of OS and specific to mh.
+X10_Items talk to Serial_Items which implement a software protocol required by the model and type of the actual hardware. The Serial_Items can use protocol translator modules such as CM11.pm, HomeBase.pm, and CM17.pm. But the output is platform-independent serial commands to the next layer. The protocol translator modules are publicly available outside mh and may be used by code other than Serial_Items. These modules will eventually be on CPAN. The code is still independent of OS. Other Serial_Item types, including ``generic`` read/write ports, also exist.
 Win32::SerialPort.pm and Device::SerialPort.pm are CPAN modules which actually implement the serial command interface. Device::SerialPort is a clone of its Win32 cousin. These modules handle high-level OS issues including device names, configuration files, and validation of port settings.
 Each also calls a CPAN module to handle low-level interfacing to the OS and the serial driver: Win32API::CommPort.pm or POSIX.pm (you guessed correctly ;-)
 
-==[[#1_7__mh_seems_way_too_complicated__how_can_i_run_something_simple]]==
+## mh seems way too complicated. How can I run something simple?
 Copy mh\code\test\test_x10.pl into your own code dir (e.g. c:\mh_code). Then run:
 mh -code_dir c:\mh_code
 You can then use [[http://localhost:8080/|http://localhost:8080]] for control. This will also run all the code in mh/code/common. To run JUST a specific code member(s), specify it on the command line. For example:
 mh test_x10.pl
 
-==[[#1_8__is_there_a_way_i_can_have_direct_x10_control_with_a_simple_perl_script]]==
+## is there a way i can have direct x10 control with a simple perl script
 If all you want to do is control X10 devices with a cron job or from your own cgi scripts, running mh is probably overkill. You can send X10 commands using either the ActiveHome interface (CM11, available from http://www.x10.com/automation/x10_ck11a_d.htm ) or the cheaper Firecracker interface (CM17, available from http://www.x10.com/automation/firecracker_d.htm ) using the modules and documentation found in mh/lib/site/ControlX10 or download them from CPAN. Examples can be found in mh/lib/site/test_cm11.pl and test_cm17.pl.
 
-==[[#1_9__can_i_send_mh_commands_from_other_programs]]==
+## can i send mh commands from other programs
 You can send mh commands (Voice_Cmd text strings) from other programs in many ways:
 - Write commands to the file specified in the mh.ini xcmd_file parm. By default this is mh/house_cmd.txt. See mh/bin/house and mh/bin/house.bat for examples.
 - Use mh/bin/mhsend to send commands via sockets (can be over the internet). If you have run mh/bin/set_password, the mhsend -password parm is required. Some examples:
@@ -141,51 +149,50 @@ Where ip.A is computer A's ip address (or name if you have a HOST file setup to 
 http://192.168.1.10:8080/RUN;last_response?turn_living_room_light_on
 - If you are runing IM client (if running code file internet_im.pl) like AOL AIM, MSN, or Jabber, you can any voice command to MisterHouse if you give Misterhouse its own account to logon with.
 
-==[[#1_11__how_can_i_debug_a_problem]]==
+## how can i debug a problem
 Lots of debug errata can be controled with the mh -debug switch. Most of this code is probably meaningful only if you dig into the source code, so most people probably will not use it unless you are generating debug to send to the author. To create a log file with debug in it, run:
 mh -log debug.log -debug xyz
 Where xyz can be any of the following:
-x10
-serial
-socket
-startup
-homebase
-misc
-http
-port_name of socket port
+- x10
+- serial
+- socket
+- startup
+- homebase
+- misc
+- http
+- port_name of socket port
+
 You can also stack debug flags, using ; as a separator. fro example:
 mh -debug "serial;x10"
 
-==[[#1_12__how_can_i_debug_time_event_problem]]==
+## how can i debug time event problem
 One way is to create a code member that contains just the event you are trying to debug, then run mh on just that one member. For example, create a member called \temp\test_time.pl with this code:
-print "min=$Minute\n" if $New_Minute;
-print "hour=$Hour\n"  if $New_Hour;
-print "debug1 it is now $Time_Now\n" if time_now "11:59 PM";
-print "debug2 it is now $Time_Now\n" if time_now "23:59";
-print "debug3 it is now $Time_Now\n" if time_now "12:00 AM";
-print "debug4 it is now $Time_Now\n" if time_now "00:00";
+
+    print "min=$Minute\n"                if $New_Minute;
+    print "hour=$Hour\n"                 if $New_Hour;
+    print "debug1 it is now $Time_Now\n" if time_now "11:59 PM";
+    print "debug2 it is now $Time_Now\n" if time_now "23:59";
+    print "debug3 it is now $Time_Now\n" if time_now "12:00 AM";
+    print "debug4 it is now $Time_Now\n" if time_now "00:00";
+
 Then run mh using these parameters:
-mh -code_dir \temp -tk 0 -time_start '12/15 11:58 pm' -time_start '12/16 12:01 am'
+
+    mh -code_dir \temp -tk 0 -time_start '12/15 11:58 pm' -time_start '12/16 12:01 am'
+
 Note, you can run this test mh quickly without stoping your normal mh.
 
-==[[#1_13__what_are_the_advantages_disadvantages_to_running_the_compiled_versions_of_mh]]==
+## what are the advantages disadvantages to running the compiled versions of mh
 Advantages:
 *
->
-*
->
 Disadvantages:
 *
->
-*
->
 The memory and cpu used, once mh is started, is the same.
 
-==[[#1_14__how_does_mh_read_and_use_the_user_code_in_code_dir]]==
+## how does mh read and use the user code in code dir
 Each time mh is started or a Reload is done, mh will re-read all the .pl code members in the code_dir directory (this is a mh.ini parm) and the file data_dir/mh_temp.user_code is created. All of the objects and global variables (see FAQ question 2.4), are put at top of this file, and everything else is put in seperate subroutines, one for each file read. A &loop_code subroutine is also created (at the very bottom of mh_temp.user_code), that calls each member subroutine.
 After creating this file, mh runs the perl eval function on its contents. This re-creates all the objects, global variables, and code_dir member subroutines. Then mh goes back into its normal loop where it queries various input data (e.g. serial, tcp/ip, voice, time), updates objects and variables, evals the &loop_code code (it does an eval, rather then execute it directly, so we can trap errors and not kill mh), sleeps for a bit, then repeats.
 
-==[[#1_15_how_can_i_control_mh_from_a_nonmh_web_server_like_apache]]==
+## how can i control mh from a nonmh web server like apache
 You can think of the built in mh web server as 2 parts:
 - The part that auto-generates web pages that reflect your items and commands.
 
@@ -194,15 +201,15 @@ You don't really have to use the first part. Some mh users custom generate their
 There is more (probably not so easy to read) documentation on how to do this under 'Customizing the Web Interface' in mh/docs/mh.html
 You can also use something like mh/code/common/mhsend_server.pl and then read/write to sockets directly from non-mh web server cgi scripts. Or have the web server script simply call mh/bin/mhsend to run mh commands.
 
-==[[#1_16_is_there_a_frontend_tool_for_defining_editing_mh_items_events]]==
+## is there a frontend tool for defining editing mh items events
 Not yet, but you can now define items/events in a table-like format. This should allow us to enable a gui or web based front end tools for editing.
 Currently we have defined just one format defined, creativly named A, but other formats (e.g. XML) should be easy to implement.
 To use, create one or more *.mht (mh table) files in your code directory, specifying the table format with Format=A at the top of the table. Then mh will process (on starup and reload) each record with mh/lib/read_table_A.pl, to create *.mhp (mh processed) files, which are then processed with all your other mh *.pl code files.
 Examples are in mh/code/bruce/*.mht and mh/code/test/*.mht. If you want to create another table format, all you need to do is create a mh/lib/read_table_xyz.pl member, then set Format=xyz.
 
-==[[#1_17__how_can_i_use_family_radios_with_misterhouse]]==
+## how can i use family radios with misterhouse
 There is seperate FAQ on the FRS topic in [[http://misterhouse.sourceforge.net/faq_frs.html|mh/docs/faq_frs.html]]
-==[[#1_18__is_there_a_way_to_tell_if_mh_is_shutdown_correctly_or_not]]==
+## is there a way to tell if mh is shutdown correctly or not
 On windows, mh/bin/mh.bat checks errorlevel and on linux, mh/bin/mhl finds the return code via $?. Both of these shells will restart mh unless they detect a normal exit (rc=1).
 This code in mh/code/common/mh_control.pl will detect an abnormal restart:
 if ($Startup and $Save{mh_exit} ne 'normal') {
@@ -213,12 +220,12 @@ if (state_now $Power_Supply eq 'Restored') {
 speak 'You should have bought a ups';
 }
 
-==[[#1_19__how_can_i_use_an_internet_appliance_with_misterhouse]]==
+## how can i use an internet appliance with misterhouse
 There is seperate FAQ on varous Internet Appliances in [[http://misterhouse.sourceforge.net/faq_ia.html|mh/docs/faq_ia.html]]
-==[[#1_20__where_is_perl_program_code_located]]==
+## where is perl program code located
 From Harald Koch on 2/2002.
 There are (at least) three different locations for scripts:
-/mh/bin - standalone programs (such as get_weather, get_tv_grid); they are called from the main MH process via ``run'' or a Process_Item; they do not get any environment or variables from the main MH program, and typically return results to MH by writing output files which MH later reads.
+/mh/bin - standalone programs (such as get_weather, get_tv_grid); they are called from the main MH process via ``run`` or a Process_Item; they do not get any environment or variables from the main MH program, and typically return results to MH by writing output files which MH later reads.
 MH typically looks for external programs here, and also programs
 here typically assume they're being run from this directory; they
 try to find files in ../lib, for example.
@@ -226,10 +233,9 @@ $config_parms{code_dir} - scripts in this directory are (after some parsing) loa
 $config_parms{html_dir} - scripts in this directory are run by the HTTP server, and are expected to return blobs of HTML. They too run inside the MH process, and can access all variables, subroutines, etc.
 Each script directory has a different purpose, and programs in one are generally not terribly useful in another. My weather processing, for example, has scripts in all three places; mh/bin/get_weather_ca is the standalone that fetches/parses HTML, code/weather_ec.pl is the script that creates and processes voice commands and timer events, and then I have scripts in /web/weather/ that format the HTML for display.
 
-----
-=[[#2__misterhouse_coding_questions]]=
+# misterhouse coding questions
 
-==[[#2_1__how_do_i_debug_syntax_errors_in_my_code]]==
+## how do i debug syntax errors in my code
 If there are syntax errors in your code, most of them will be caught on startup or reload. The error, and (hopefully) relevant code member and/or line number, will show up in your console, and if running Tk, in a Tk window on reload.
 When you go to write new code, first start mh with old code that works, then edit or copy in your new code and do a mh Reload. Fixing errors with code Reloads is much quicker than trying to fix them on mh startup. You can add/delete the .pl suffix on code members between reloads to enable/disable them.
 Some errors (e.g. too few/many {} around code) will point to a misleading line number. In these cases, if you can not find the file with the error, you can try a new option: mh -error_by_file 1 . This will try loading one file at a time untill the error is found, but it runs pretty slow and may not work with members that have # noloop directives.
@@ -237,24 +243,25 @@ Some errors will only show up after mh triggers events. The first time this happ
 All of these on-the-fly errors are logged in the file mh_temp.error_log in your code directory. This is useful if you are not running tk and the error has scrolled out of your console window.
 You can enable the perl diagnostics module (same as perl -w) to get additional warnings on potential coding errors. Either use mh -diagnostics 1 or set diagnostics=1 in your mh.ini. This takes about 1 meg more of memory and causes mh to run about 10% slower, but the messages it displays often point to valid problems. To simplify coding, the 'uninitialized value' warnings disabled in the user code processing.
 
-==[[#2_2__how_should_i_code_events_that_should_occur_only_at_infrequently__or_only_at_startup]]==
+## How should I code events that should occur only at infrequently, or only at startup
 You can use the $Startup or $Reload variables for events that should only occur when mh is Started, or when code is Reloaded. Note that $Reload is also true when $Startup is true.
 To run events infrequently, you can use the modulus operator (%), $New_Second/Hour/Day/Month/Year variables, or the Time_Now/Time_Cron functions to control events.
 The $New_xxx variables are 1 (true) for each pass that the xxx variable gets incremented, and 0 for all other passes. For example, $New_Hour is true for one pass when $Hour changes from one hour to another.
 Here are some examples:
-print_log "Only at startup" if $Startup;
 
-print_log "Every 5 minutes" if $New_Minute and !($Minute % 5);
+    print_log "Only at startup" if $Startup;
+    
+    print_log "Every 5 minutes" if $New_Minute and !($Minute % 5);
+    
+    print_log "At 10:05 pm" if time_now '10:05 PM';
+    
+    print_log "Every weekday at 2:15 am" time_cron '2 15 * * 1-5';
 
-print_log "At 10:05 pm" if time_now '10:05 PM';
-
-print_log "Every weekday at 2:15 am" time_cron '2 15 * * 1-5';
-
-==[[#2_3__how_should_i_structure_my_perl_code]]==
+## how should i structure my perl code
 Pretty much anyway you want! You may want to put object definitions all in one member (e.g. mh/code/Bruce/items.pl) so you can easily change device codes, or you may want to define the objects in the file members you use them in.
 If the same object is defined in multiple members, it will still work ok, although some object types (e.g. Voice_Item) will warn about duplicate names.
 
-==[[#2_4__can_i_create_global_variables_that_can_be_shared_between_code_members]]==
+## can i create global variables that can be shared between code members
 Yep. All objects definitions (e.g. $light = new X10_Item('C5')) are always shared. They are pulled out of the member loop by mh.
 All other variable declarations must be made using with 'my' or 'use vars':
 my ($my_var1, $my_var2);
@@ -265,168 +272,185 @@ If you code a 'my' or 'use var' record that starts in column 1, mh will pull the
 If the 'my' or 'use var' record does not start in column 1, the variable declaration is left in with the rest of the member code and is local to that member.
 If you want to use the variable with any mh/web/*.pl script when creating mh web pages, you must use 'use vars', as 'my' variables can not be shared with the server.
 
-==[[#2_5__how_can_i_move_code_out_of_the_loop_code]]==
+## how can i move code out of the loop code
 Sometimes you may need to have mh run code out of the loop code. For example, if you want to create a Voice_Cmd object that has states that are read from a file. Since objects are moved out of the loop code by mh, we need to also move any other code used to define that object.
 You can tell mh to do this using '# noloop=start/stop' comments. For example:
-# noloop=start
-my $mp3names;
-while ( my $mp3name = <d:/songs/*.mp3> ) {
-$mp3name =~ s#^.*/##;  # remove path
-$mp3name =~ s#\..*$##; # remove extension
-$mp3names .= "," if $mp3names;
-$mp3names .= $mp3name;
-}
-# noloop=stop
 
-$v_play_music = new Voice_Cmd("Play [$mp3names]");
-if ($state = said $v_play_music) {
-speak "Playing song $state";
-run("winamp d:/songs/$state.mp3")
-}
+    # noloop=start
+    my $mp3names;
+    while ( my $mp3name = <d:/songs/*.mp3> ) {
+        $mp3name =~ s#^.*/##;     # remove path
+        $mp3name =~ s#\..*$##;    # remove extension
+        $mp3names .= "," if $mp3names;
+        $mp3names .= $mp3name;
+    }
 
-==[[#2_6__how_can_i_add_my_own_subroutines]]==
+    # noloop=stop
+
+    $v_play_music = new Voice_Cmd("Play [$mp3names]");
+    if ( $state = said $v_play_music) {
+        speak "Playing song $state";
+        run("winamp d:/songs/$state.mp3");
+    }
+
+## how can i add my own subroutines
 You can add your own subroutines anywhere in any of your code files. These can then be called by that member or any other member. Here is a couple of examples:
-print_log &mysub1(9990, 9);
 
-sub mysub1 {
-my ($a, $b) = @_;
-my $c = $a + $b;
-return "The answer is: $a + $b = $c";
-}
+    print_log &mysub1( 9990, 9 );
 
-$v_bedroom_curtain  = new  Voice_Cmd('[open,close] the bedroom curtains');
-&curtain_on('bedroom', $state) if $state = said $v_bedroom_curtain;
+    sub mysub1 {
+        my ( $a, $b ) = @_;
+        my $c = $a + $b;
+        return "The answer is: $a + $b = $c";
+    }
 
-sub curtain_on {
-my($room, $action) = @_;
-set $curtain_updown  $action;
-eval "set \$curtain_$room ON;";
-}
+    $v_bedroom_curtain = new Voice_Cmd('[open,close] the bedroom curtains');
+    &curtain_on( 'bedroom', $state ) if $state = said $v_bedroom_curtain;
 
-==[[#2_7__what_other_special_global_variables_are_there]]==
+    sub curtain_on {
+        my ( $room, $action ) = @_;
+        set $curtain_updown $action;
+        eval "set \$curtain_$room ON;";
+    }
+
+## what other special global variables are there
 Here are a few:
 $Pgm_Path is the directory that that mh/bin/mh is found in.
 $Pgm_Root is one directory above $Pgm_Path
 $OS_win is true on windows, false otherwise.  $^O will reflect the OS name.
 
-==[[#2_8__can_i_use_mh_to_control_other_windows]]==
+## can i use mh to control other windows
 On Windows (95,98, NT), you can use the SendKeys to send keystrokes to other windows. See mh.html for details.
 If anyone knows of an equivalent function for linux, let me know. Linux is usually clever enough to have command line options, so there is less of a need here.
 
-==[[#2_9__what_data_is_saved_when_mh_is_exited_and_restarted]]==
+## what data is saved when mh is exited and restarted
 The state of all objects (Timer Serial_Item X10_Item X10_Appliance File_Item Generic_Item) and all the $Save variables.
 Every 5 minutes while mh is running, and whenever mh is exited, the state of these variables are saved to your code directory in a member called mh_temp.saved_states. When you start mh, this member is run to restore the states.
 You can make up any members to the $Save array. For example, you can use $Save{sleeping_cat} to track whenever your cat is asleep.
 
-==[[#2_10__how_can_i_turn_a_bunch_of_lights_on_off_all_at_once]]==
+## how can i turn a bunch of lights on/off all at once
 You can turn all the lights on a single house code on/off by specifying just the house code letter. For example:
-$v_bedroom_lights = new Voice_Cmd('Bedroom lights [on,off]');
-$bedroom_lights   = new X10_Item('P');
-set $bedroom_lights $state if $state = said $v_bedroom_lights;
+
+    $v_bedroom_lights = new Voice_Cmd('Bedroom lights [on,off]');
+    $bedroom_lights   = new X10_Item('P');
+    set $bedroom_lights $state if $state = said $v_bedroom_lights;
+
 You can also create a group of X10 items. Here is an example that would turn all lights on/off in several rooms.
-$all_lights_bed    = new X10_Item('P');
-$all_lights_living = new X10_Item('O');
-$all_lights  = new Group($all_lights_bed, $all_lights_living);
 
-$v_lights_all = new  Voice_Cmd('All lights [on,off]');
-set $all_lights $state if $state = said $v_lights_all;
+    $all_lights_bed    = new X10_Item('P');
+    $all_lights_living = new X10_Item('O');
+    $all_lights        = new Group( $all_lights_bed, $all_lights_living );
 
-==[[#2_11__how_do_i_get_mh_to_stop_telling_the_time_each_minute]]==
+    $v_lights_all = new Voice_Cmd('All lights [on,off]');
+    set $all_lights $state if $state = said $v_lights_all;
+
+## how do i get mh to stop telling the time each minute
 Out of the box, mh defaults to running most of the code in the mh/code/common directory and all the code in mh/code/test. Members test_tagline.pl and the hello_speak.pl members are the main sources of the periodic test speech. Once you have played around with the example code, you will want to use http://localhost:8080/bin/code_select.pl menu (avaliable on the web ia5 MrHouse menu 'Select Code' button) and select only the code files you find useful.
 See the FAQ question 'How does mh.ini work' on how to modify the code_dir parm to point to your new code directory.
 
-==[[#2_12__can_do_i_send_mh_comands_via_email]]==
+## can do i send mh comands via email
 Set the mh.ini net_mail_command_code parm to a secret code, and copy mh/code/common/internet_mail.pl into your code directory. Now you can send email with the following string either in the subject or the body of your email:
 command:your command    code:your_code
-The internet_mail.pl code periodicaly runs the get_email process and then scans for the above string. If found, it will send a confirmation email saying either ``command run'', ``command not found'', or ``command not authorized''.
+The internet_mail.pl code periodicaly runs the get_email process and then scans for the above string. If found, it will send a confirmation email saying either ``command run``, ``command not found``, or ``command not authorized``.
 
-==[[#2_13__how_can_i_control_command_categories]]==
+## how can i control command categories
 All Voice_Cmd objects are listed in the Tk Command pull down and Web Category list. These lists are organize by Category, which is specified with a Category=value comment in the user code. For example:
-# Category=Timers
+
+    # Category=Timers
+
 This can be specified multiple times in the same file, with the most recent specification appling to all subsequent Voice_Cmd entries.
 If a file does not have a # Category record, the file name will be used.
 
-==[[#2_14__how_can_i_measure_time_between_two_nearly_spaced_events]]==
+## how can i measure time between two nearly spaced events
 If you are on Windows, or on Unix with the Time::HiRes module installed, a call to get_tickcount will give sub-second resolution (returns milliseconds). For example, to 'debounce' a doorbell button, (i.e. don't trigger it twice within a 250 millisecond time):
-my $doorbell_time;
-if (state_now $doorbell) {
-play 'doorbell' if get_tickcount - $doorbell_time > 250;
-$doorbell_time = get_tickcount;
-}
+
+    my $doorbell_time;
+    if ( state_now $doorbell) {
+        play 'doorbell' if get_tickcount - $doorbell_time > 250;
+        $doorbell_time = get_tickcount;
+    }
+
 If you are on unix without Time::HiRes, you can use $Loop_Count and count number of passes through the loop code.
 
-==[[#2_15__what_is_the_format_of_misterhouse_x10_codes]]==
+## what is the format of misterhouse x10 codes
 At a low level MH sends and receives X10 data in character strings (called Serial Items) that start with the letter X. It is usually easier to create an X10 Item (or similar) for each X10 device you have and manipulate those instead of using X10 strings. Most of the functionality descibed here is available in various items in easy to use states.
 Here is format of Misterhouse X10 strings: X10 strings always begin with an uppercase X (all letters in X10 strings must be uppercase.) The X is followed by one or more token pairs that are either a housecode and unitcode, or a housecode and command.
 A housecode is a letter in the range A through P.
 A unitcode is a number in the range 1 through 16. Unitcodes above 9 can be specified as two digit numbers or their hex equivalent A through G. Okay, there is no such thing as hex G, but X10 unitcodes start at 1, not 0. A note to X10 interface module developers: the Serial_Item module converts unitcodes above 9 to their hex equivalent before passing them to the interface module.
 The following four basic X10 commands are the most common and are supported by all the interface modules. Each command is listed here followed by the corresponding X10 command that is sent or received, plus any notes about its use:
-J    - ON
-K    - OFF
-L    - Brighten
-M    - Dim
+
+    J    - ON
+    K    - OFF
+    L    - Brighten
+    M    - Dim
+
 These commands are less common and are not supported by all the interface modules:
-O                - All Lights ON
-P                - All Units OFF
-STATUS           - accepted by some 2-way X10 devices to request status
-PRESET_DIM1      - these are the original direct dim commands specified but never used by X10
-PRESET_DIM2      - still used by some X10 venders, including PCS, SwitchLinc and RCS
-+#               - increase brightness by # percent, not used for receive
--#               - decrease brightness by # percent, not used for receive
-Serial_Item rounds # to a multiple of 5 before it's passed to the interface module,
-the interface module calculates the number of Bright/Dim commands to send
-by multiplying # by 22/100, since there are 22 standard dim levels
-&P#              - send an extended direct dim command accepted by some X10 devices,
-# is the brightness level in the range 0 through 63
-#%               - same as &P command, but # is a percentage in the range 0 through 100,
-Serial_Item converts this to a &P command before it's passed to the interface module,
-neither &P nor % are currently used for receive
-Z##              - intended for sending and receiving EXTENDED_CODE commands with arbitrary extended
-hex ## bytes appended, but appears only receive is implemented by the CM11 module,
-no other tokens may follow this command
-These commands are rarely used and only supported for completeness by a few interface modules:
-ALL_LIGHTS_OFF   - reported as P on receive
-HAIL_REQUEST
-HAIL_ACK
-EXTENDED_CODE    - see Z above     EXTENDED_DATA
-STATUS_ON
-STATUS_OFF
+
+    O                - All Lights ON
+    P                - All Units OFF
+    STATUS           - accepted by some 2-way X10 devices to request status
+    PRESET_DIM1      - these are the original direct dim commands specified but never used by X10
+    PRESET_DIM2      - still used by some X10 venders, including PCS, SwitchLinc and RCS
+    +#               - increase brightness by # percent, not used for receive
+    -#               - decrease brightness by # percent, not used for receive
+                       Serial_Item rounds # to a multiple of 5 before it's passed to the interface module,
+                       the interface module calculates the number of Bright/Dim commands to send
+                       by multiplying # by 22/100, since there are 22 standard dim levels
+    &P#              - send an extended direct dim command accepted by some X10 devices,
+                       # is the brightness level in the range 0 through 63
+    #%               - same as &P command, but # is a percentage in the range 0 through 100,
+                       Serial_Item converts this to a &P command before it's passed to the interface module,
+                       neither &P nor % are currently used for receive
+    Z##              - intended for sending and receiving EXTENDED_CODE commands with arbitrary extended
+                       hex ## bytes appended, but appears only receive is implemented by the CM11 module,
+                       no other tokens may follow this command
+                       These commands are rarely used and only supported for completeness by a few interface modules:
+    ALL_LIGHTS_OFF   - reported as P on receive
+    HAIL_REQUEST
+    HAIL_ACK
+    EXTENDED_CODE    - see Z above     EXTENDED_DATA
+    STATUS_ON
+    STATUS_OFF
+
 Here are examples of valid X10 strings and what they do:
-XM1MK            - turn off M1
-XC1C2C3CJ        - turn on C1, C2, and C3 simultaneously
-XI6IJIKIJIK      - flash I6 twice
+
+    XM1MK            - turn off M1
+    XC1C2C3CJ        - turn on C1, C2, and C3 simultaneously
+    XI6IJIKIJIK      - flash I6 twice
+
 For more examples, take a look at mh/lib/X10_Items.pm.
 Many of the X10 interface modules expect only a housecode/unitcode pair and a housecode/command pair, like the first example above. This makes it impossible to send more complicated strings like the other examples, and is therefore discouraged. This can't be avoided with interfaces like the CM17 and BX24 that transmit using the X10 wireless protocol, since it combines housecode, unitcode, and command in one transmission.
 
-==[[#2_16__how_are_states_set_for_each_pass_though_the_user_code_loop]]==
+## how are states set for each pass though the user code loop
 From Bill Sobel on 02/2003:
 Misterhouse works on a multipass system where a state becomes 'new' for one (and only) one pass thru the system. The actually timing of the passes varies (based on the machine, the load, the code, etc) but you generally can presume multiple passes will occur per second (I'm getting about 19 per second with fairly light load on a 400mhz laptop). I ran into an early problem where MH didn't handle multiple states being set during one pass (each subsequent state would 'overwrite' the previous one). As an example if my object read from a device and noticed that both the volume and treble setting on my mixer changed, it would generate a volume state and a treble state. The treble state when overwrite the volume state.
 To fix this Bruce introduced a queue of states. So, when a module sets a state, it gets set for the 'next' *available* pass thru the system. In the example above (presuming no other states are outstanding) the volume state would be 'new' during currentpass+1 and the treble state would be 'new' during currentpass+2.
 The reason the 'current' pass is never effected is that you don't always no where you are in the list of code looking at the time you make the change. If your in the 'middle' and set a state, code that already ran during that pass wouldn't have a chance to 'see' it before the pass ended. By making states always start at the beginning of the next pass, we can insure that all modules see a coherent state in the system. When the states becomes valid, if effects the tied_items (that is when they fire) as well as calls to 'state_now'.
 
-==[[#2_17__common_perl_and_mh_coding_errors]]==
+## common perl and mh coding errors
 Clive Freedman sent in some useful tips on common coding errors in [[http://misterhouse.sourceforge.net/faq_damnblast.html|mh/docs/faq_damnblast.html]]
-==[[#2_18__what_s_the_difference_between__on____on__and_on]]==
+
 In MisterHouse, the state of many objects comes down to a question of whether they are on or off. As this is a common situation, it is important to know exactly how to ask whether something is on or off.
 First, it is important to know that case matters. PERL is a case sensitive language, so 'On' does not equal 'on'. Second, by default, everytime that the state of an item is set, mh converts that state to its lowercase equivalent. Hence, setting a light 'ON' actually sets it 'on'. Third, the correct operator to check for string equality is eq, not == or =.
 Now, MisterHouse adds a little twist to the situation. As 'on' and 'off' are common states, MisterHouse defines the PERL constants ON and OFF. N.B. that there are no dollar signs ($) at the beginning of the constants. Whenever MisterHouse code encounters ON and OFF as bare words (not within strings), they are replaced with 'on' and 'off' (both are lowercase). This means:
-if (($state=$myLight->state_now) eq 'ON') # always fails as 'ON' is uppercase
-if (($state=$myLight->state_now) eq 'on') # could be true if light just turned on
-if (($state=$myLight->state_now) eq ON) # could be true as ON is the same as 'on'
+
+    if (($state=$myLight->state_now) eq 'ON') # always fails as 'ON' is uppercase
+    if (($state=$myLight->state_now) eq 'on') # could be true if light just turned on
+    if (($state=$myLight->state_now) eq ON) # could be true as ON is the same as 'on'
 
 ----
-=[[#3__linux_specific_questions]]=
+# linux specific questions
 
-==[[#3_1__when_i_run_viavoice_and_festival_at_the_same_time_i_get_can_t_open_output_file___dev_dsp_]]==
+## dev dsp 
 Answer complements of Brent L Johnson.
-The problem is, festival or another sound program, is locking your dsp device. The sound drivers that come stock in the Linux kernel do not allow more than one program to access the /dev/dsp at one time. If you are using RedHat, you can use ESD to multiplex the soundcard usage. The problem is, not all sound programs are esd aware. Festival and Viavoice do not directly support esd. ESD does have a workaround that _sometimes_ works with non-esd aware programs. Try starting your sound programs, festival and viavoice under esddsp. For example: ``esddsp festival --server &''. I had some success with this route but it doesn't always work because of sampling rates and such.
+The problem is, festival or another sound program, is locking your dsp device. The sound drivers that come stock in the Linux kernel do not allow more than one program to access the /dev/dsp at one time. If you are using RedHat, you can use ESD to multiplex the soundcard usage. The problem is, not all sound programs are esd aware. Festival and Viavoice do not directly support esd. ESD does have a workaround that _sometimes_ works with non-esd aware programs. Try starting your sound programs, festival and viavoice under esddsp. For example: ``esddsp festival --server &``. I had some success with this route but it doesn't always work because of sampling rates and such.
 The best fix would be to replace OSS with ALSA. [[http://www.alsa-project.org./|http://www.alsa-project.org.]] The ALSA drivers directly support multiplexing the dsp devices. The only problem is they currently support fewer cards than the OSS drivers that come with the Linux kernel. Check out the web page and see if your card is supported. If it is, the best avenue would be replacing OSS with ALSA.
 From Dave Lounsberry and Denis Cheong on 10/2001:
 Problem: The speech stutters and then stops half way through, and I end up with 'hung' vv_tts.pl processes that do not complete.
-Solution: You need to use ViaVoice_Outloud 5.0 with ``any'' ALSA driver. ViaVoice Outloud 5.1 does not work with ALSA, but it seems that downgrading to 5.0 fixes it. You can get the it here: http://dittos.yi.org/automation/ViaVoice_Outloud_rtk-5.0-1.0.i386.rpm
+Solution: You need to use ViaVoice_Outloud 5.0 with ``any`` ALSA driver. ViaVoice Outloud 5.1 does not work with ALSA, but it seems that downgrading to 5.0 fixes it. You can get the it here: http://dittos.yi.org/automation/ViaVoice_Outloud_rtk-5.0-1.0.i386.rpm
 The older version ViaVoiceTTS that supports the older ViaVoice Outloud can be foudn at Brad's website: http://www.reednet.org/ViaVoiceTTS/ViaVoiceTTS-0.02.tar.gz
 
-==[[#3_2_how_can_i_set_the_default_volume_level_for_festival]]==
+## how can i set the default volume level for festival
 This might work ... it has not been tested.
 You can globally increase the volume of all waveforms generated by festival by adding the following to your siteinit.scm. Put that in the festival/lib directory, (where all the other .scm files are) probably /usr/lib/festival/lib if you used the standard rpms. Add the following
 (set! default_after_synth_hooks
@@ -442,30 +466,34 @@ Alternatively
 will mutiply the waveform by 4 but this has the problem that it may overflow.
 If you want X% of the maximum without overflow use the first example and lower the 1.0 until you get an acceptable volume
 
-==[[#3_3_how_do_i_add_a_multiport_serial_card_in_linux]]==
+## how do i add a multiport serial card in linux
 From Dave Lounsberry on 1/1/2002
 First make sure you have the device nodes for the extra serial ports. You should have /dev/ttyS[16..23]. If not:
-# cd /dev
-# ./MAKEDEV ttyS16  (repeat for each device)
-Next you need to run setserial to setup the board. The kernel defaults to only two serial ports. Put the following in a file called /etc/rc.serial and make sure it runs each boot.
----- clip here -----------------------------------------------
-#!/bin/sh
-setserial /dev/ttyS16 port 0x180 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS17 port 0x188 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS18 port 0x190 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS19 port 0x198 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS20 port 0x1a0 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS21 port 0x1a8 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS22 port 0x1b0 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS23 port 0x1b8 irq 4 uart 16550A ^fourport
-setserial /dev/ttyS16 set_multiport port1 0x1c0 mask1 0xff match1 0xff
 
-# chown to dbl (runs misterhouse)
-for a in 16 17 18 19 20 21 22 23
-do
-chown dbl.wheel /dev/ttyS${a}
-done
------ clip here ----------------------------------------------
+    # cd /dev
+    # ./MAKEDEV ttyS16  (repeat for each device)
+
+Next you need to run setserial to setup the board. The kernel defaults to only two serial ports. Put the following in a file called /etc/rc.serial and make sure it runs each boot.
+
+    ---- clip here -----------------------------------------------
+    #!/bin/sh
+    setserial /dev/ttyS16 port 0x180 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS17 port 0x188 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS18 port 0x190 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS19 port 0x198 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS20 port 0x1a0 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS21 port 0x1a8 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS22 port 0x1b0 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS23 port 0x1b8 irq 4 uart 16550A ^fourport
+    setserial /dev/ttyS16 set_multiport port1 0x1c0 mask1 0xff match1 0xff
+
+    # chown to dbl (runs misterhouse)
+    for a in 16 17 18 19 20 21 22 23
+    do
+    chown dbl.wheel /dev/ttyS${a}
+    done
+    ----- clip here ----------------------------------------------
+
 Note that I am using irq 4 for my byterunner. Be careful that you don't have one of the built in serial ports on the same IRQ.
 You can probably take out the for loop in the bottom if you are running MH as root.
 Here is a link explaining the settings and jumpers (in more depth). http://www.mail-archive.com/linux-hardware%40senator-bedfellow.mit.edu/msg01897.html
@@ -474,14 +502,20 @@ Here is a followup from Nigel Titley:
 I have found that the linux serial card driver doesn't like the serial card to be on a shared interrupt (I assume your Byterunner is a PCI card and not ISA). I had exactly this problem and worked around it by using the BIOS to move interrupts around until the serial card set itself up on an unshared IRQ. Everything then worked. This does seem to be a Linux issue, and I haven't taken the plunge yet and tried to find out where in the serial port driver the bug exists (I guess I am hoping that someone else will do it).
 Here is some useful serial info from Bob Hughes:
 Here is another way to look at the current serial port settings
-setserial -a /dev/ttySX  where "X" is the port
+
+    setserial -a /dev/ttySX  where "X" is the port
+
 To set the serial port baud rate 9600
-setserial /dev/ttyS0 baud_base 9600
+
+    setserial /dev/ttyS0 baud_base 9600
+
 You can use setserial -G to get a list of current setting and have them in a format that can be fed back into setserial...
-setserial -G /dev/ttyS0
+
+    setserial -G /dev/ttyS0
+
 You can put setserial setting in /etc/rc.local so the port is ready for your interface program once boot up is complete
 
-==[[#3_4__how_do_i_get_mister_house_to_start_up_automatically_when_my_linux_box_boots]]==
+## how do i get mister house to start up automatically when my linux box boots
 Check out various .rc startup scripts in mh/bin/*.rc
 Here is a good tutorial note from Mike Bruno on 4/2002
 OK, here's the quick and dirty on startup scripts.
@@ -489,20 +523,15 @@ OK, here's the quick and dirty on startup scripts.
 Just for reference, there's two methodologies that are used for bringing up Unix systems: BSD and SysV. Mandrake uses SysV. BSD is initially simpler, but the SysV method is more flexible. The names of the methods and their merits should not really concern you at the moment, its just background in case someone jumps out of the woods and asks you.
 I should also mention that there may be some sort of fancy graphical interface into all this. But its much more satisfying to get your hands dirty and roll your own solution.
 The boot scripts are located in /etc/rc.d. If you look in there, you'll find several subdirectories named init.d and rc0.d -> rc6.d. The rc?.d directories correspond directly to the various runlevels that Unix supports. Runlevel is a set of predefined modes that define what the system does. Mandrake has the runlevels defined as
-0: complete machine stop;
 
-1: single-user mode; to be used in the event of major
-problems or system recovery;
+    0: complete machine stop;
+    1: single-user mode; to be used in the event of major problems or system recovery;
+    2: multi-user mode, without networking;
+    3: Multi-user mode, but this time with networking;
+    4: unused;
+    5: like 3, but also launches the graphical login interface;
+    6: restart.
 
-2: multi-user mode, without networking;
-
-3: Multi-user mode, but this time with networking;
-
-4: unused;
-
-5: like 3, but also launches the graphical login interface;
-
-6: restart.
 If your machine comes up and immediately goes into an X-Window interface, then its default runlevel is 5.
 When you say 'reboot' or 'shutdown -r now', what you are really doing is putting the system into runlevel 6.
 When things have gone completely to shreds (typically after hardware failure or severe operator error ;), you want to get the machine into runlevel 1 - there are minimal services running and only one person can be logged in at a time.
@@ -510,136 +539,142 @@ Now, on to the nitty-gritty.
 The init.d subdirectory is where all the startup/shutdown scripts are kept. They are all text files, and you can get a good idea of their format by cracking one open (I'd recommend a short one) and looking at it. You don't need to be an expert in shell programming to get the gist of it.
 These scripts are called with one arguement (more on how that arguement gets supplied later). Virtually all scripts have the start and stop arguement, most have a restart, and then some have all sorts of custom ones. Lets look at a quick example.
 This is an init script for starting up Apache. Most are more cluttered, but not really more complicated.
------------------
-#!/bin/sh
-#
-# Start the Apache web server
-#
 
-case "$1" in
-'start')
-/usr/sbin/apachectl start ;;
-'stop')
-/usr/sbin/apachectl stop ;;
-'restart')
-/usr/sbin/apachectl restart ;;
-*)
-echo "usage $0 start|stop|restart" ;;
-esac
------------------
+    #!/bin/sh
+    #
+    # Start the Apache web server
+    #
+    case "$1" in
+        'start')
+             /usr/sbin/apachectl start ;;
+        'stop')
+            /usr/sbin/apachectl stop ;;
+        'restart')
+            /usr/sbin/apachectl restart ;;
+        *)
+            echo "usage $0 start|stop|restart" ;;
+    esac
+
 Anything after a # is a comment, except for the first line. If that is #!, then the shell starts up the command interpreter specified (in this case another /bin/sh) and sends all the following commands through that. (Don't know how far into Linux you are yet, but suffice it to say that shell scripts are like batch files on steroids).
 Moving down, we get to the first line of code. This is just like a case statement in C, except for the syntax (case block ends with a esac, which, of course, is case backwards). $x are the positional parameters of the program ($0 is the name of the program, $1 is the first arguement, etc.)
 The rest of the script is pretty self-explanatory. This particular one is easy as all the complicated parts are handled by apachectl.
 So that's all well and good, but how and when does it get called? OK, lets go back to the rc0.d -> rc6.d directories. Looking in there, you can see a bunch of files that start with K or S and a number. If you're using a color ls, then you'll notice that they are a different color and there might even be a @ after the name. That's because these are all symlinks to the real files in the init.d directory.
 When the system enters a runlevel, it goes into the appropriate /etc/rc.d/rc?.d directory and begins executing the files in there. If the file begins with a K, then the symlink gets called with a stop (kill) arguement; if it starts with an S the symlink is called with a start arguement.
 So if rc5.d has these links in it
-K15postgresql@  K60atd@      S15netfs@   S60lpd@        S90xfs@
-K20nfs@         K96pcmcia@   S20random@  S60nfs@        S99linuxconf@
-K20rstatd@      S05apmd@     S30syslog@  S66yppasswdd@  S99local@
-K20rusersd@     S10network@  S40crond@   S75keytable@
-K20rwhod@       S11portmap@  S50inet@    S85gpm@
-K30sendmail@    S12ypserv@   S55named@   S85httpd@
-K35smb@         S13ypbind@   S55routed@  S85sound@
+
+    K15postgresql@  K60atd@      S15netfs@   S60lpd@        S90xfs@
+    K20nfs@         K96pcmcia@   S20random@  S60nfs@        S99linuxconf@
+    K20rstatd@      S05apmd@     S30syslog@  S66yppasswdd@  S99local@
+    K20rusersd@     S10network@  S40crond@   S75keytable@
+    K20rwhod@       S11portmap@  S50inet@    S85gpm@
+    K30sendmail@    S12ypserv@   S55named@   S85httpd@
+    K35smb@         S13ypbind@   S55routed@  S85sound@
+
 the system is going to kill off postgress, nfs, rstatd, etc first (in that order). Then its going to start apmd, network, portmap, etc. (in that order).
 OK, so now you have a rough background in how the system starts. So how do you get mh working in it?
 The easiest way is to go into init.d, copy an existing file, and edit that. (Remember, you're root. Type carefully)
 cp httpd mh
 vi mh
 and change the lines so that they look something like this
------------------
-#!/bin/sh
-#
-# Start mh
-#
 
-set mh_parms=/home/house/misterhouse/mh.private.ini
+    #!/bin/sh
+    #
+    # Start mh
+    #
 
-case "$1" in
-'start')
-/home/house/misterhouse/mh/mh & ;;
-'stop')
-killall mh ;;
-'restart')
-killall mh
-sleep 5
-/home/house/misterhouse/mh/mh & ;;
-*)
-echo "usage $0 start|stop|restart" ;;
-esac
------------------
+    set mh_parms=/home/house/misterhouse/mh.private.ini
+
+    case "$1" in
+    'start')
+    /home/house/misterhouse/mh/mh & ;;
+    'stop')
+    killall mh ;;
+    'restart')
+    killall mh
+    sleep 5
+    /home/house/misterhouse/mh/mh & ;;
+    *)
+    echo "usage $0 start|stop|restart" ;;
+    esac
+
 This is very, very sloppy, but you get the idea.
 Before you go further, TEST IT! Just call it by hand from the command line like
-/etc/rc.d/init.d/mh start
 
-/etc/rc.d/init.d/mh stop
+    /etc/rc.d/init.d/mh start
+
+    /etc/rc.d/init.d/mh stop
 etc.
 (you'll need to include the full path as init.d is not in your PATH and neither is the currect directory for root)
 Once you've gotten all the bugs worked out and its working the way you like it, figure out which runlevels you want this to be running in. I'd guess 3 and 5, but its up to you.
 Change into rc3.d. Figure out when you want mh to start compared to all the other programs. I'd guess you'd want to let everything else go first, then light up mh. So we'll give it a number of 99, effectively going last. Make the symlink like this
-ln -s /etc/rc.d/init.d/mh S99mh
+
+    ln -s /etc/rc.d/init.d/mh S99mh
+
 Do the same thing in rc5.d
 Now, you'll also want to have a good clean shutdown. So you'll have to take care of runlevels 0 and 6. Here, you'll want mh to get killed off early in the process, so give it a low number, say 01.
-ln -s /etc/rc.d/init.d/mh K01mh
-You'll also want to do the same in rc1.d
-Another option is to use a package called daemontools, available at
-http://cr.yp.to/daemontools.html
-His take on why you should use it is at
-http://cr.yp.to/daemontools/faq/create.html
-Its essentially inetd with the features it should have.
-When the system comes up, the daemontools program svscan starts and then starts up any programs you've asked it to. Those programs are then monitored and get restarted if they die. The good part here is that you can control any program from the command line without editing files
-svc -h /service/yourdaemon: sends HUP
-svc -t /service/yourdaemon: sends TERM, and
+
+    ln -s /etc/rc.d/init.d/mh K01mh
+
+You'll also want to do the same in rc1.d Another option is to use a package called daemontools, available at http://cr.yp.to/daemontools.html His take on why you should use it is at http://cr.yp.to/daemontools/faq/create.html Its essentially inetd with the features it should have. When the system comes up, the daemontools program svscan starts and then starts up any programs you've asked it to. Those programs are then monitored and get restarted if they die. The good part here is that you can control any program from the command line without editing files
+
+    svc -h /service/yourdaemon: sends HUP
+    svc -t /service/yourdaemon: sends TERM, and
+
 automatically restarts the daemon after it dies
-svc -d /service/yourdaemon: sends TERM, and leaves the service down
-svc -u /service/yourdaemon: brings the service back up
-svc -o /service/yourdaemon: runs the service once
--------------------------
+
+    svc -d /service/yourdaemon: sends TERM, and leaves the service down
+    svc -u /service/yourdaemon: brings the service back up
+    svc -o /service/yourdaemon: runs the service once
+
+--
 The following is from Harald Koch on 04/2002
 I'll offer an alternate method. Neither is really better or worse; it depends on your environment and requirements.
 I have a strong preference for running mission critical software directly from init, instead of from startup scripts; init will automatically restart software that crashes. I do this with misterhouse, SSH, and a database that I run.
 init is controlled from a file called (usually) /etc/inittab. Here's my MH entry from inittab:
 mh:2345:respawn:/home/mhouse/mhinit
-This tells init to run ``/home/mhouse/mhinit'' when the computer is in any multi-user mode (see Mike's message for a definition of runlevels), and to run it again when it exits.
+This tells init to run ``/home/mhouse/mhinit`` when the computer is in any multi-user mode (see Mike's message for a definition of runlevels), and to run it again when it exits.
 And here's my script:
------ /home/mhouse/mhinit -----
-#!/bin/sh
 
-mhhome=/home/mhouse
+    ----- /home/mhouse/mhinit -----
+    #!/bin/sh
 
-cd ${mhhome}
+    mhhome=/home/mhouse
 
-exec >> error_log 2>&1
+    cd ${mhhome}
 
-export PATH=${mhhome}/mh/bin:${mhhome}/bin:$PATH
-export mh_parms=${mhhome}/mh.ini
+    exec >> error_log 2>&1
 
-# rotate logs
-/bin/mv log.3 log.4
-/bin/mv log.2 log.3
-/bin/mv log.1 log.2
-/bin/mv log.0 log.1
-/bin/mv log   log.0
+    export PATH=${mhhome}/mh/bin:${mhhome}/bin:$PATH
+    export mh_parms=${mhhome}/mh.ini
 
-# start
-exec ${mhhome}/mh/bin/mh -log_file ${mhhome}/log
+    # rotate logs
+    /bin/mv log.3 log.4
+    /bin/mv log.2 log.3
+    /bin/mv log.1 log.2
+    /bin/mv log.0 log.1
+    /bin/mv log   log.0
 
------ /home/mhouse/mhinit -----
-This method *does* make it harder to stop MH, because you have to edit /etc/inittab, change the ``respawn'' to ``off'', and then run ``telinit q'' to tell init to re-read the config file.
+    # start
+    exec ${mhhome}/mh/bin/mh -log_file ${mhhome}/log
+
+    ----- /home/mhouse/mhinit -----
+
+This method *does* make it harder to stop MH, because you have to edit /etc/inittab, change the ``respawn`` to ``off``, and then run ``telinit q`` to tell init to re-read the config file.
 On the other hand, it means that MH will restart itself automatically even if it exits due to bad code, which does happen to me occaisionally.
 
-==[[#3_4__how_do_get_linux_to_play_more_than_one_sound_at_the_same_time]]==
+## how do get linux to play more than one sound at the same time
 Posted by Richard Phillips and Sean Walker on 03/2003
-FYI This is a bit of a ``head's up'' for those people who may be trying/struggling to get misterhouse to - for example - play music and also at the same time be able to speak under linux. You may find, for example, that misterhouse is silent whilst playing music and only after stopping (say) xmms your misterhouse server starts speaking all the queued up messages.
+FYI This is a bit of a ``head's up`` for those people who may be trying/struggling to get misterhouse to - for example - play music and also at the same time be able to speak under linux. You may find, for example, that misterhouse is silent whilst playing music and only after stopping (say) xmms your misterhouse server starts speaking all the queued up messages.
 There are a number of different ways to enable your linux server to multiplex sound, and many different theories as to which way is better. Some people prefer to use ALSA because it's not proprietary as opposed to ARTS which is installed by default under many distributions such as Redhat. The trouble with alsa at the moment is it can be a bit fiddly to configure as it is not currently part of the linux kernel used in most distributions (it will be when 2.5 is released). Anyhow, even after successfully getting alsa installed, there can be some issues with getting multiple applications to use the sound card concurrently - this is because not all alsa sound card drivers support multiplexing.
 So.....
 If you want to use alsa, good for you. I won't get involved in which system is better, and of course there are some other commercial alternatives out there that a number of people also use and swear by. Anyhow, I'll just describe what can be done to get things working with arts IF you are using it AND are also having problems.
-1. Install your distribution as you would normally, and ensure that arts is also installed/configured. As previously noted, many distros such as Redhat use arts by default so you won't have to do anything special - everything should be automagically detected. If you open up a terminal session and type ``ps -ef | grep artsd'' you should see a line showing the details of the artsd daemon. 2. Install flite - again depends on distro. With gentoo you can just do an ``emerge flite''. If you don't have a package available for your distro, you can get the source from http://www.speech.cs.cmu.edu/flite/ and try to build it yourself. There are other speech engines you can use of course, but this is probably the easiest to get running so it's what I'll use in this demonstration. 3. From a command prompt type ``flite -t hello -o play'' - you should hear a very bad hello from your computer 4. Fire up an application such as a music player that can use arts. If you use something like xmms, make sure that it is actually using arts (with xmms, go into options/preferences and check that the outplut plugin being used is the ``aRts driver''). Now load up a playlist, put it on repeat, and start playing music. 5. Now try step 3 again - you'll probably find that it appears to hang. Just kill it with a ``ctrl c'' 6. Now try ``artsdsp flite -t hello -o play'' instead - you should hear music AND a bad ``hello''.
-Why is it so? Well, by default flite - and a number of other applications - when trying to create sound directly access the sound device (usually something like /dev/dsp). By using the wrapper ``artsdsp'' before running an application such as flite, any calls to the sound device by the program are trapped and redirected to the arts server - basically it forces the application to ``play nice'' and not grab exclusive use of the sound device.
-So how do I now use flite and misterhouse? Well, you just need to change the line in your ini file that tells misterhouse where flite is located. Go to a command prompt and type ``which artsdsp''. This will let you know exactly where the artsdsp program is located. Do the same for flite (eg ``which flite''). Now change your mh.private.ini file as follows:
+1. Install your distribution as you would normally, and ensure that arts is also installed/configured. As previously noted, many distros such as Redhat use arts by default so you won't have to do anything special - everything should be automagically detected. If you open up a terminal session and type ``ps -ef | grep artsd`` you should see a line showing the details of the artsd daemon. 2. Install flite - again depends on distro. With gentoo you can just do an ``emerge flite``. If you don't have a package available for your distro, you can get the source from http://www.speech.cs.cmu.edu/flite/ and try to build it yourself. There are other speech engines you can use of course, but this is probably the easiest to get running so it's what I'll use in this demonstration. 3. From a command prompt type ``flite -t hello -o play`` - you should hear a very bad hello from your computer 4. Fire up an application such as a music player that can use arts. If you use something like xmms, make sure that it is actually using arts (with xmms, go into options/preferences and check that the outplut plugin being used is the ``aRts driver``). Now load up a playlist, put it on repeat, and start playing music. 5. Now try step 3 again - you'll probably find that it appears to hang. Just kill it with a ``ctrl c`` 6. Now try ``artsdsp flite -t hello -o play`` instead - you should hear music AND a bad ``hello``.
+Why is it so? Well, by default flite - and a number of other applications - when trying to create sound directly access the sound device (usually something like /dev/dsp). By using the wrapper ``artsdsp`` before running an application such as flite, any calls to the sound device by the program are trapped and redirected to the arts server - basically it forces the application to ``play nice`` and not grab exclusive use of the sound device.
+So how do I now use flite and misterhouse? Well, you just need to change the line in your ini file that tells misterhouse where flite is located. Go to a command prompt and type ``which artsdsp``. This will let you know exactly where the artsdsp program is located. Do the same for flite (eg ``which flite``). Now change your mh.private.ini file as follows:
 voice_text = flite voice_text_flite = /usr/kde/3.1/bin/artsdsp /usr/bin/flite
 (Naturally, change the program locations depending on where your programs live).
-Now, restart misterhouse and keep xmms (or whatever) running and playing music. You should now be able to do something like go to the ia5 web interface, select misterhouse, then misterhouse home, then browse mr house, and then click on the ``what is your up time'' and be able to hear mister house talking whilst music is also a happening thing!
-Of course, as noted before you can use the same wrapper for other programs that may not directly support arts - for example if you install festival, you can test it by typing something like ``echo 'Hello from Festival'| artsdsp festival --tts''.
+Now, restart misterhouse and keep xmms (or whatever) running and playing music. You should now be able to do something like go to the ia5 web interface, select misterhouse, then misterhouse home, then browse mr house, and then click on the ``what is your up time`` and be able to hear mister house talking whilst music is also a happening thing!
+Of course, as noted before you can use the same wrapper for other programs that may not directly support arts - for example if you install festival, you can test it by typing something like ``echo 'Hello from Festival'| artsdsp festival --tts``.
 The same also works for using esd as well as artsd. You can use JACK, I'm sure, but I haven't tried it yet. Also, you can configure festival to use any play program directly instead of using the artsdsp or esddsp hacks. Those are hacks and will not work with all programs, just for reference. To configure festival use something like this in your siteinit.scm file (located in the festival root directory):
 (Parameter.set 'Audio_Required_Format 'snd)
 (Parameter.set 'Audio_Command "esdplay -s localhost:5001 $FILE")
@@ -652,21 +687,21 @@ These parameters can be specified in alternative methods as well. We should be a
 By default festival should be asynchronous and you should be able to start playing from the file even before the file if finished writing. At least that is what I gathered out of the doc files. Setting synchronous or asynchronous modes are as easy as (audio_mode sync) or (audio_mode async)
 
 ----
-=[[#4__windows_specific_questions]]=
+# windows specific questions
 
-==[[#4_1__mh_seems_to_cause_some_windows_to_hang]]==
+## mh seems to cause some windows to hang
 If you are experiencing problems with windows not popping up when they should (e.g. control panel or install shield), you will want to install DCOM 1.3, available from here:
 http://www.microsoft.com/com/dcom/dcom98/dcom1_3.asp
 Note, I had run all the 'Windows updates', including the Service Pack 2, but I still had the problem until I installed the above.
 For Windows 95, the update is at:
 http://www.microsoft.com/com/dcom/dcom95/dcom1_3.asp
 
-==[[#4_2__how_do_i_set_setup_networking_between_windows_boxes]]==
+## how do i set setup networking between windows boxes
 You need to have the TCP/IP protocol enabled for your Networking Interface Card (NIC). If you use a modem to reach the internet, you already have TCP/IP enable for the dial up adaptor, but you need to seperately enable it for your NIC card, using the control panel Network icon.
 You can find instuctions on how to do this at: http://win98central.acauth.com/inside98/networking.htm .
 IP addresses that start with 10. (e.g. 10.0.0.1) are reserved for internal lans, so you can use 10.0.0.1, 10.0.0.2, etc.
 
-==[[#4_3_how_do_i_run_mh_when_not_logged_in_to_win2k_or_xp]]==
+how do i run mh when not logged in to win2k or xp
 You can run any program as a service, using a program called srvany.exe, available in the Resource Kit, or from here:
 http://www.electrasoft.com/srvany/srvany.htm
 Here is an example of registry entries after configuring my to run with srvany:
@@ -675,35 +710,40 @@ HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MisterHouse\Parameters Appl
 Rather than call mh as a service, many peopld have Windows do an auto-login and add mh to the startup.
 
 ----
-=[[#5__perl_questions]]=
+# perl questions
 
-==[[#5_1__whats_the_best_way_to_learn_perl]]==
+## whats the best way to learn perl
 Using MisterHouse ;-) Much more fun that trying to code up that report generator at work! Some good books are referenced in mh.html.
 
-==[[#5_2_what_are_good_editors_to_use_with_perl]]==
+## what are good editors to use with perl
 Codeing perl is much easier and less error prone if you use an programing editor that automatically highlights and indents code.
 One very popular and powerful (and free) editor is Emacs: [[http://www.gnu.org/software/emacs/|http://www.gnu.org/software/emacs/.]] A pre-compiled windows version can be found here: http://www.gnu.org/software/emacs/windows/ntemacs.html
-Alan Jackson liks vim: [[http://www.vim.org./|http://www.vim.org.]] ``Does syntax highlighting quite nicely for perl''
-Kieran Ames likes UltraEdit32: [[http://www.ultraedit.com./|http://www.ultraedit.com.]] ``I swear by UltraEdit32 available at It works fully functional for 30 days and then expires. Registration goes for around $30. I'm coding Perl all day long and would die without it! Fairly thin and goes the distance with just about any language you'd want to use.''
-Bill Sobel sent a pointer to J: [[http://www.armedbear.org/|http://www.armedbear.org/.]] ``I was using notepad and switched to 'J' and open source development editor. The author, Peter Graves, is a coworker of mine and all around swell guy. This java based editor already includes Perl syntax highlighting and Peter is pretty quick about fixes/changes.''
-Mark Yocom writes ``I myself have grown fond of PrimalSCRIPT, which handles Perl, Java (and JScript & JavaScript), HTML, ASP, LotusScript, Livewire, Python, SQL, Tcl, REXX, VBScript, and good old fashioned .BAT/.CMD files. In addition to the obligatory syntax coloring, it also has a number of other handy features. It's spendy, but a trial version is available at their website: http://www.sapien.com/PrimalSCRIPT.htm ''
+Alan Jackson liks vim: [[http://www.vim.org./|http://www.vim.org.]] ``Does syntax highlighting quite nicely for perl``
+Kieran Ames likes UltraEdit32: [[http://www.ultraedit.com./|http://www.ultraedit.com.]] ``I swear by UltraEdit32 available at It works fully functional for 30 days and then expires. Registration goes for around $30. I'm coding Perl all day long and would die without it! Fairly thin and goes the distance with just about any language you'd want to use.``
+Bill Sobel sent a pointer to J: [[http://www.armedbear.org/|http://www.armedbear.org/.]] ``I was using notepad and switched to 'J' and open source development editor. The author, Peter Graves, is a coworker of mine and all around swell guy. This java based editor already includes Perl syntax highlighting and Peter is pretty quick about fixes/changes.``
+Mark Yocom writes ``I myself have grown fond of PrimalSCRIPT, which handles Perl, Java (and JScript & JavaScript), HTML, ASP, LotusScript, Livewire, Python, SQL, Tcl, REXX, VBScript, and good old fashioned .BAT/.CMD files. In addition to the obligatory syntax coloring, it also has a number of other handy features. It's spendy, but a trial version is available at their website: http://www.sapien.com/PrimalSCRIPT.htm ``
 Doug likes $20 shareware CodeWhiz: [[http://www.incatec.com/|http://www.incatec.com]] . Colored commands, auto indent, auto remark/unremark, line #s, etc.
 
-==[[#5_3_when_are_you_supposed_to_use______as_opposed_to_____]]==
+## When are you supposed to use '=>' as opposed to '->' ?
 You can use => for a synatically pretty way to seperate entries in a list. When creating a hash, you can pass it a set of key/value pairs via a list, so instead of this:
-%hash = ('key1', 'value1', 'key2', 'value2');
+
+    %hash = ('key1', 'value1', 'key2', 'value2');
+
 You can use => instead of a , to make it look pretty:
-%hash = ('key1' => 'value1', 'key2' => 'value2');
+
+    %hash = ('key1' => 'value1', 'key2' => 'value2');
+
 Now to really confuse you, I'll try to explain how -> is used for dereferencing pointers. All mh objects can be viewed as pointers, and the state of an object is stored in a hash key of {state}, so there are 4 ways to get the current object state:
-$state = state $light;    # Use the state method to get {state}
-$state = $light->state;   # Dereference with -> to get the state method
-$state = $light->{state}; # Dereference with -> to get the state hash
-$state = $$light{state};  # Dereference object with an extra
+
+    $state = state $light;    # Use the state method to get {state}
+    $state = $light->state;   # Dereference with -> to get the state method
+    $state = $light->{state}; # Dereference with -> to get the state hash
+    $state = $$light{state};  # Dereference object with an extra
 
 ----
-=[[#6__misc_questions]]=
+# misc questions
 
-==[[#6_1__misterhouse_timeline]]==
+## misterhouse timeline
 Here is a rough timeline of MisterHouse development:
 - 12/96 Coded a predecessor called House_Menu
 -  8/98 Re-wrote everything, called it MisterHouse
@@ -776,15 +816,15 @@ Here is a rough timeline of MisterHouse development:
 - 03/05 Support for serving multimedia files, cell phone minute monitors, shopping lists.
 - 05/05 Support for distributed xAP speech, bluetooth proximity detection.
 
-==[[#6_2__who_is_that_bruce_guy_anyway]]==
+## who is that bruce guy anyway
 Bruce was the the original author of MisterHouse, but can no longer claim much authorship credit as it is now truly a group effort with many contributors. He has a day job with IBM in Rochester, Minnesota, designing integrated circuits. Lots of stuff of interest only to family and aliens at [[http://brucewinter.net/|http://brucewinter.net]]
 
-==[[#6_3__why_open_source]]==
+## why open source
 Because open source only has 3 syllables, and proprietary has 5.
 That and MisterHouse has developed much faster with the help of a wider user base and help from other coders than it would have if it were proprietary.
 Plus it feels good to give stuff back to the growing open source community.
 
-==[[#6_4__misc_home_automation_links]]==
+## misc home automation links
 Here are some useful/related Home Automation links:
 Dan Hoehnens most excellent collection of HA links:
 [[http://my.ohio.voyager.net/%7Edhoehnen/ha/list.html|http://my.ohio.voyager.net/~dhoehnen/ha/list.html]]
@@ -828,7 +868,7 @@ Jay Archer recommends this free Windows mail server and mult-platform web server
 Nokia sponsered open source site for home entertainment devices.
 http://www.ostdev.net/
 
-==[[#6_5__how_do_i_contribute_additions_or_updates_to_the_mh_code]]==
+## how do i contribute additions or updates to the mh code
 If you want to contribute new code or fixes/updates, you have 3 options:
 #
 >
@@ -850,7 +890,7 @@ cd \sourceforge\mh\lib
 cvs commit http_server.pl
 You don't have to do the CVS thing if you want to make mh changes. Most changes are simply emailed to Bruce. Either way works fine.
 
-==[[#6_6_what_is_x10]]==
+## what is x10
 The people at [[http://www.x10.com/|http://www.x10.com]] sell affordable devices that communicate with each other over normal household power lines. Manuals for many of there devices are listed at http://www.x10.com/support/support_manuals.htm . They have their home automation product slited here: http://www.x10.com/automation/homeautomation_e.htm/#homeautomation
 The most common modules are the Lamp module and the Appliance module. Both sell for around $10-$15. The lamp module has can turn up to 300 watt lamps on, off, and various levels of bright. The appliance module is an on/off relay.
 The 2 most popular X10 PC interfaces are the $50 ActiveHome/CM11 and the $6 Firecracker/CM17.
@@ -893,12 +933,12 @@ http://www.hometoys.com/htinews/apr98/articles/kingery/kingery8.htm
 Noise and Filtering
 http://www.hometoys.com/htinews/jun98/articles/kingery/kingery9.htm
 
-==[[#6_7_what_do_i_need_to_use_the_ibuttons]]==
+## what do i need to use the ibuttons
 Ray Dzek created a how to get started with iButton guide at http://www.solarbugs.com/home/ibutton.htm
 Here is a post from Clay Jackson
-Right now, I've got 3 sensors (DS1822, in the three-lead package, inside an epoxy filled soda straw) at the end of 150' of Radio Shack ``flat'' cable, talking to a DS9097U (the U is CRITICAL) with no problems. On the bench, I had another 2 sensors on the end of a 50' cable (for a total of 5 sensors). When I strung the 50' cable, I must have crimped a lead, because it now meters ``closed'' and when it was plugged into the ``net'', I got no readings.
-I also have an HA5 from Point-Six; that I'm gonna play with soon. The code Bruce did is for the 9097U, so that's why I started there (and, it's cheaper). The 9097U has all the ``passive'' pull-up stuff the data sheets talk about (courtesy of a DS2048 inside the DB9); so I'm hoping it will do the trick. Anyway, I'll keep the list posted as things progress.
-Bottom line - all I needed was Bruce's code, a 9097U from Dallas, the sensors and some Radio Shack ``phone'' cable.
+Right now, I've got 3 sensors (DS1822, in the three-lead package, inside an epoxy filled soda straw) at the end of 150' of Radio Shack ``flat`` cable, talking to a DS9097U (the U is CRITICAL) with no problems. On the bench, I had another 2 sensors on the end of a 50' cable (for a total of 5 sensors). When I strung the 50' cable, I must have crimped a lead, because it now meters ``closed`` and when it was plugged into the ``net``, I got no readings.
+I also have an HA5 from Point-Six; that I'm gonna play with soon. The code Bruce did is for the 9097U, so that's why I started there (and, it's cheaper). The 9097U has all the ``passive`` pull-up stuff the data sheets talk about (courtesy of a DS2048 inside the DB9); so I'm hoping it will do the trick. Anyway, I'll keep the list posted as things progress.
+Bottom line - all I needed was Bruce's code, a 9097U from Dallas, the sensors and some Radio Shack ``phone`` cable.
 One more thing to watch - as best I can tell, Dallas has not standardized their thermal devices with respect to their outputs. For example, the DS1820 and DS1920 both return a 9 bit value that's basically an integer. However, the DS1822 returns a VARIABLE length value (12 bits by default), with a binary point between the 3rd and 4th digits. According to someone else on the list, the ThermoCRON iButton is different yet again.
 Here is another post from Jeff Pagel (06/2002).
 The Dallas '1-wire' bus for the ibutton family is actually 2 wires(there are only 2 connecting points on the devices). 1 for signal and power, the other for ground. They talk about cat-5, which has 8 conductors, a lot because the signal charactoristics of it are very good for the '1-wire' bus, twisted pairs, size of the wire, etc.. Of the 8, you only need to use 2. Theoretically, the other 6 could be used for something else.
@@ -920,12 +960,12 @@ ibutton1           ibutton2             ibutton3
 Host -   ----------------------------------------------------
 From Yannick Moussette (06/2002)
 The DS1820 Temp sensors come in 2 models: iButton and TO-220 (transistor-type casing).
-The Ibutton has a total of 2 connections, ground and signal. It functions in ``parasitic'' mode to draw its power from the signal connections (kinda of like what X10 modules do to piggyback signals on powerlines...).
+The Ibutton has a total of 2 connections, ground and signal. It functions in ``parasitic`` mode to draw its power from the signal connections (kinda of like what X10 modules do to piggyback signals on powerlines...).
 Where things that may confuse you on Dallas's Website site, is the TO-220 format of this same sensor which has 3 leads (connections). 1 for power, 1 for ground and 1 for signal(data). The power lead may be omitted, in which case the sensor will work exactly like its iButton counterpart: Through parasitic powering.
 Here is a link with some detailed electronic info: http://www.maxim-ic.com/1st_pages/tb1.htm
 Kieran Ames has a nice writeup on how he used iButtons to log and plot his pond temperatures: http://ames.homeip.net:81/pages/My_iButtonVenture.htm
 
-==[[#6_8_what_sort_of_hardware_do_you_have_in_your_house]]==
+## what sort of hardware do you have in your house
 This is what is currently (04/2001) in Bruce's house (see mh/docs/mh.* 'List of supported hardware interfaces' for more info):
 - Mh running on a dual 600 PIII Win 2K box great for quick mh debugging :)
 - SB Live Value sound card (supports simultaneous sound sources)
@@ -953,55 +993,60 @@ shoutcast server, games, writing, and work from home
 - MSVoice VR via a Andrea Desktop Array microphone
 
 ----
-=[[#7_0__setup_questions]]=
+# setup questions
 
-==[[#7_1__password_management]]==
+## password management
 To password protect Misterhouse, you can set passwords for different users via set_password. The 'admin' link from the main page is only for logging in once you have setup a password.
 To enable password protection, run mh/bin/set_password command like this:
-set_password -user family -password xyz1
-set_password -user admin  -password xyz2
+
+    set_password -user family -password xyz1
+    set_password -user admin  -password xyz2
 
 Note: only the first 8 characters are used. The admin password is
 required for controling the mh web setup menus (e.g. item and code
 selection menus).(Unix or Windows)
 This will create a file pointed to with the mh.ini password_file parm (e.g. mh/data/.password). To further extend which user can do what see password_allow in mh/data/
 
-==[[#7_2__customizing_the_tv_guide]]==
+## customizing the tv guide
 To set the MisterHouse TV Today so it will display listings relevant to your area and provider Start by finding your tv_provider ID, run this command (located in mh/bin):
 get_tv_grid -zip your_zipcode -get_provider
 Then edit your mh.ini and set the tv_provider_name parm. Listed below are two examples or related parms, one that uses sat_ and one that is tv_. You can copy these tv_* parms as another set of sat_* or cable_* or or whatever_*, then run get_tv_grid multiple times to support multiple sets of tv schedules. For example:
-get_tv_grid -db tv   (-db tv is the default)
-get_tv_grid -db sat
 
-sat_provider = 128772
-sat_provider_name = DirectTV Washington
-sat_name =SAT               @ Used to give a useful label on the web pages
-sat_hours=all                                 @ Which hours to get.  Use all for all hours
-sat_label=SATELLITE         @ Which web link name.  Use none to disable,
-sat_channels_keep=          @ Which channels to keep
-sat_channels_skip=          @ Which channels to skip
-sat_channel_min=0           @ Keep only channels above this number
-sat_channel_max=99999
+    get_tv_grid -db tv   (-db tv is the default)
+    get_tv_grid -db sat
 
-tv_provider_name = Charter Communications - Rochester
-tv_name = TV                @ Used to give a useful label on the web pages
-tv_hours=02,06,10,14,18,22  @ Which hours to get.  Use all for all hours
-tv_label=VCR                @ Which web link name.  Use none to disable,
-tv_channels_keep=           @ Which channels to keep
-tv_channels_skip=           @ Which channels to skip
-tv_channel_min=0            @ Keep only channels above this number
-tv_channel_max=99999        @ Keep only channels below this number
+    sat_provider = 128772
+    sat_provider_name = DirectTV Washington
+    sat_name =SAT               @ Used to give a useful label on the web pages
+    sat_hours=all                                 @ Which hours to get.  Use all for all hours
+    sat_label=SATELLITE         @ Which web link name.  Use none to disable,
+    sat_channels_keep=          @ Which channels to keep
+    sat_channels_skip=          @ Which channels to skip
+    sat_channel_min=0           @ Keep only channels above this number
+    sat_channel_max=99999
+
+    tv_provider_name = Charter Communications - Rochester
+    tv_name = TV                @ Used to give a useful label on the web pages
+    tv_hours=02,06,10,14,18,22  @ Which hours to get.  Use all for all hours
+    tv_label=VCR                @ Which web link name.  Use none to disable,
+    tv_channels_keep=           @ Which channels to keep
+    tv_channels_skip=           @ Which channels to skip
+    tv_channel_min=0            @ Keep only channels above this number
+    tv_channel_max=99999        @ Keep only channels below this number
+
 Use mh/common/tv_grid.pl to do daily call get_tv_grid to update your tv database and web pages. and mh/code/common/tv_info.pl to search and announce shows. If you change your tv_provider, you can use get_tv_grid -reget to refresh the tv/*.html files.
 When I first setup MH it took me three weeks to figure out that my providerID had changed since install (matter of a week) and thats why the tv listings came up broken. So if you have a problem, and you think the syntax in the mh.ini is correct, try re-checking your provider ID.
 
-==[[#7_3__how_can_i_point_misterhouse_to_a_custom_web_interface]]==
+## how can i point misterhouse to a custom web interface
 From David Norwood on 10/2001
 Here's a way to configure Misterhouse so you can have your own custom web interface AND still have access to web pages that are introduced with new releases (like the Audrey pages).
 Let's assume your misterhouse distribution is in /misterhouse/mh and your custom html files are in /misterhouse/web/custom. Set these private.ini parameters:
-html_dir=$Pgm_Root/web
-html_file=/custom/index.html
-html_alias_custom=/custom       /misterhouse/web/custom
-Now your custom web pages will come up by default, but you will still have access to the latest and greatest ``mh4'' and ``ia*'' interfaces. Your pages will not be over-written by new releases. If you need another directory for, say, your audrey interface, just add another html_alias_whatever parameter.
+
+    html_dir=$Pgm_Root/web
+    html_file=/custom/index.html
+    html_alias_custom=/custom/misterhouse/web/custom
+
+Now your custom web pages will come up by default, but you will still have access to the latest and greatest ``mh4`` and ``ia*`` interfaces. Your pages will not be over-written by new releases. If you need another directory for, say, your audrey interface, just add another html_alias_whatever parameter.
 You can now also override just specific pages from an existing web interface. For example, create your own web/ia5 and web/ia5/security directories, then add this mh.ini parm to point to it:
 html_alias2_ia5    = /misterhouse/web/ia5
 For example, you can change the ia5 Security menu to point to different webcams or floorplan images by creating your own web/ia5/security directory with just the files you want to modify.
