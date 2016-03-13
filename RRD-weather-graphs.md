@@ -1,9 +1,9 @@
-=How to create and customize weather graphs= 
+=How to create and customize weather graphs
 
 
 Misterhouse has the ability to generate graphs from any data source that populates the global %Weather hash. This can be data from a weather station, an internet source, or a combination of the two. The following scripts all support the %Weather hash and can be used to generate graphs:
 
- *froggyrita.pl
+ * froggyrita.pl
  * internet_weather.pl
  * internet_weather_noaa.pl
  * weather_aws.pl
