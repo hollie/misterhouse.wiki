@@ -1,3 +1,5 @@
+In order to generate RRD graphs, you first need to [enable the relevant code](RRD-weather-graphs) in MisterHouse.
+
 With Version 1.0.800 IA7 there is support for dynamic graphing of RRDs, Weather Station v2.
 ```
 ia7_rrd_config.json
