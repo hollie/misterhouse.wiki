@@ -3,14 +3,14 @@
 
 Misterhouse has the ability to generate graphs from any data source that populates the global %Weather hash. This can be data from a weather station, an internet source, or a combination of the two. The following scripts all support the %Weather hash and can be used to generate graphs:
 
-froggyrita.pl
-internet_weather.pl
-internet_weather_noaa.pl
-weather_aws.pl
-weather_iB_OWW_client.pl
-weather_iB_OWW_txt_client.pl
-weather_metar.pl
-xAP_weather.pl
+ *froggyrita.pl
+ * internet_weather.pl
+ * internet_weather_noaa.pl
+ * weather_aws.pl
+ * weather_iB_OWW_client.pl
+ * weather_iB_OWW_txt_client.pl
+ * weather_metar.pl
+ * xAP_weather.pl
 
 The weather graphing facility is controlled by the mh/code/common/weather_rrd_update.pl script, which creates and updates the RRD file, and mh/bin/weather_rrd_update_graphs, which is run in the background to actually create the graphs.
 
