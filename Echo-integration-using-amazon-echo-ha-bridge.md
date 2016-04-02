@@ -49,7 +49,8 @@ curl https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/
 (if a direct curl doesn't work, download from the link and transfer to your location)
 
 vi listen.sh
-hohup java -jar amazon-echo-bridge-0.2.1.jar  --upnp.config.address=<synology IP> >> /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log &
+
+nohup java -jar amazon-echo-bridge-0.2.1.jar  --upnp.config.address=<synology IP> >> /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log &
 
 (to specify port, add --server.port=yyyy  ie:   java -jar amazon-echo-bridge-0.1.3.jar --upnp.config.address=<synology IP> --server.port=yyyy)
 
