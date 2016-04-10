@@ -2,7 +2,7 @@
 
 ### Upcoming in next release
 
-Placeholder for new features in the next release.
+* Enhancement [#588](../pull/588) - New DSC module.
 
 ### Version 4.1 - Released 20160221
 
