@@ -3,6 +3,7 @@
 ### Upcoming in next release
 
 * Enhancement [#588](../pull/588) - New DSC module.
+* Enhancement [#587](../pull/587) - New Clipsal CBus support added.
 
 ### Version 4.1 - Released 20160221
 
