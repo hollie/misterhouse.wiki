@@ -4,6 +4,7 @@
 
 * Enhancement [#588](../pull/588) - New DSC module.
 * Enhancement [#587](../pull/587) - New Clipsal CBus support added.
+* Enhancement [#593](../pull/593) - Individual 1 3 phase mode per PLCBUS device 
 * New feature [#589](../pull/589) - Add basic support for ezio8sa.
 * New feature [#592](../pull/592) - raZberry: add support for binary sensors 
 * Bugfix [#591](../pull/591) - Fix http server behind nginx 
