@@ -4,6 +4,7 @@
 
 * Enhancement [#588](../pull/588) - New DSC module.
 * Enhancement [#587](../pull/587) - New Clipsal CBus support added.
+* New feature [#589](../pull/589) - Add basic support for ezio8sa 
 
 ### Version 4.1 - Released 20160221
 
