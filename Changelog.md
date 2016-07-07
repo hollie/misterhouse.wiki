@@ -8,6 +8,7 @@
 * New feature [#589](../pull/589) - Add basic support for ezio8sa.
 * New feature [#592](../pull/592) - raZberry: add support for binary sensors 
 * New feature [#595](../pull/595) - WGL Rain8Net support
+* New feature [#601](../pull/601) - Doorbird support
 * Bugfix [#591](../pull/591) - Fix http server behind nginx 
 
 ### Version 4.1 - Released 20160221
