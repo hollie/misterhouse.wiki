@@ -5,6 +5,7 @@
 * Enhancement [#588](../pull/588) - New DSC module.
 * Enhancement [#587](../pull/587) - New Clipsal CBus support added.
 * Enhancement [#593](../pull/593) - Individual 1 3 phase mode per PLCBUS device 
+* Enhancement [#604](../pull/604) - Added CI tests to check that new pull requests don't break basic MisterHouse functionality. Note: this changes the default exit code to '0' if no errors are present in the code.
 * New feature [#589](../pull/589) - Add basic support for ezio8sa.
 * New feature [#592](../pull/592) - raZberry: add support for binary sensors 
 * New feature [#595](../pull/595) - WGL Rain8Net support
