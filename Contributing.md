@@ -12,7 +12,7 @@ Advantages of the github account compared to the SVN repository include:
 
 # <a id="user_access"></a>Checking out the code from git for installing MisterHouse
 
-Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. If you plan to contribute, please see [below](#developer_access).
+Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. If you plan to contribute, skip this step and see the developing using git section [below](#developer_access).
 
 * Install git
 * Navigate to the folder where you want to clone the code (a folder will be created by the next command)
@@ -86,6 +86,12 @@ Well, in practice, when you already have the repo forked and setup on your compu
     create the pull request
 
 Moreover, and not immediately visible from the steps I described, integrating the change to the master branch is easy and can even be done through the web interface by the people that volunteer to merge back changes proposed by the other developers. A list of people that are able and willing to do so is listed below.
+
+If at some point you want to update your branch to the latest hollie master run:
+
+    $> git pull git://github.com/hollie/misterhouse.git master
+
+Be aware that any uncommitted changes could result in conflicts.
 
 Finally, a general quick overview of basic git usage can be found here:
 
