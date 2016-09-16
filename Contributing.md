@@ -8,7 +8,7 @@ Advantages of the github account compared to the SVN repository include:
 
 * Easy diffs between various versions and branches
 * Invites people to actually contribute code back to the main code tree when they develop some local changes (through pull requests)
-* Inherent availability of tgz files when creating a tag for people that just want to download and use such a version
+* Inherent availability of tgz files when creating a tag for people who just want to download and use such a version
 
 # <a id="user_access"></a>Checking out the code from git for installing MisterHouse
 
@@ -85,7 +85,7 @@ Well, in practice, when you already have the repo forked and setup on your compu
     $> git push origin feature_x
     create the pull request
 
-Moreover, and not immediately visible from the steps I described, integrating the change to the master branch is easy and can even be done through the web interface by the people that volunteer to merge back changes proposed by the other developers. A list of people that are able and willing to do so is listed below.
+Moreover, and not immediately visible from the steps I described, integrating the change to the master branch is easy and can even be done through the web interface by the people who volunteer to merge back changes proposed by the other developers. A list of people who are able and willing to do so is listed below.
 
 If at some point you want to update your branch to the latest hollie master run:
 
