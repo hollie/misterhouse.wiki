@@ -29,10 +29,6 @@ Register a device, bind to some sort of on/off (vera style) url
 -----------
 
 
-
-
-
-
 Here are the steps I used to install the bridge on my Synology
 
 ------------------------------------------------------------------------
@@ -43,31 +39,47 @@ Amazon Echo HA Bridge install on Synology  (it can be run on pretty much anythin
     cd /volume1/@appstore/Amazon_Echo_HA_Bridge/
     curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge-0.2.1.jar
     vi listen.sh
-    nohup java -jar amazon-echo-bridge-0.2.1.jar  --upnp.config.address=<synology IP> >> /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log &
 
-(to specify port, add --server.port=yyyy  ie:   java -jar amazon-echo-bridge-0.1.3.jar --upnp.config.address=<synology IP> --server.port=yyyy)
+insert this
+
+    #!/bin/sh
+    SYNOIP=$(ifconfig eth0|grep -oP "inet addr:\K[0-9.]+")
+    BASEPATH=$(dirname $0)
+    LOGPATH=$BASEPATH/log
+    mkdir -p $LOGPATH
+    LOGFILE="$LOGPATH/amazon_bridge.log"
+    JARFILE="amazon-echo-bridge.jar"
+    JAVA="/volume1/@appstore/Java8/j2sdk-image/bin/java"
+    if [ -f $JARFILE ]; then
+        CMD="nohup $JAVA -jar amazon-echo-bridge.jar --upnp.config.address=$SYNOIP"
+        echo "Executing: $CMD"
+        $CMD >> $LOGFILE &
+    else
+        echo "Amazon Echo JAR file not found. Download from https://github.com/armzilla/amazon-echo-ha-bridge/releases"
+        echo "Rename or link it to '$JARFILE'"
+    fi
+
+(to override default HTTP port 8080, add --server.port=yyyy after the jar)
 
     chmod +x listen.sh
     sh listen.sh
 
-logs are in
-/volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log
-
+logs are in /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log
+Be patient - start takes quite a while.
 
 add/remove devices:
-http://<synology IP>:8080/configurator.html
+http://synology:8080/configurator.html
 
 -----------
-Bridge server:   update the address with your server IP.. i.e.:  http://<synology IP>:8080/api/devices
+Bridge server:   update the address with your server IP i.e.:  http://synology:8080/api/devices
 
 
 Add a new device
 
 Name:  ie: Kitchen
 
-On URL:     http://<Misterhouse IP>/ia5/set?$kitchen_light=on
-Off URL:     http://<Misterhouse IP>/ia5/set?$kitchen_light=off
-
+On URL:     http://synology:8080/ia5/set?$kitchen_light=on
+Off URL:     http://synology:8080/ia5/set?$kitchen_light=off
 
 ---------
 
@@ -83,6 +95,6 @@ or simply say
 
 Now you should be able to control your devices as follows:
 
-Alexa turn on/off <name>
+"Alexa turn on/off \<name>"
 
-Alexa turn on my kitchen light
+"Alexa turn on my kitchen light"
