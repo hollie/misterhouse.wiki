@@ -45,7 +45,7 @@ mkdir
 cd
 /volume1/@appstore/Amazon_Echo_HA_Bridge/
 
-curl https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar
+curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge-0.2.1.jar
 (if a direct curl doesn't work, download from the link and transfer to your location)
 
 vi listen.sh
