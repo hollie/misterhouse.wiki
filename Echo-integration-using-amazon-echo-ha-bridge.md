@@ -39,24 +39,16 @@ Here are the steps I used to install the bridge on my Synology
 
 Amazon Echo HA Bridge install on Synology  (it can be run on pretty much anything.. include Pi's)
 
-mkdir
-/volume1/@appstore/Amazon_Echo_HA_Bridge/
-
-cd
-/volume1/@appstore/Amazon_Echo_HA_Bridge/
-
-curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge-0.2.1.jar
-(if a direct curl doesn't work, download from the link and transfer to your location)
-
-vi listen.sh
-
-nohup java -jar amazon-echo-bridge-0.2.1.jar  --upnp.config.address=<synology IP> >> /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log &
+    mkdir /volume1/@appstore/Amazon_Echo_HA_Bridge/
+    cd /volume1/@appstore/Amazon_Echo_HA_Bridge/
+    curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge-0.2.1.jar
+    vi listen.sh
+    nohup java -jar amazon-echo-bridge-0.2.1.jar  --upnp.config.address=<synology IP> >> /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log &
 
 (to specify port, add --server.port=yyyy  ie:   java -jar amazon-echo-bridge-0.1.3.jar --upnp.config.address=<synology IP> --server.port=yyyy)
 
-chmod +x listen.sh
-
-sh listen.sh
+    chmod +x listen.sh
+    sh listen.sh
 
 logs are in
 /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log
