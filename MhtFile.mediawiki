@@ -94,6 +94,7 @@ Below is a list of some of the various available types. There are many other typ
 '''Note for developers:''' Each type you add or modify should be listed here with a link to a page with the configuration details of your item
 * '''AD2 INTERFACE'''
 ** AD2_INTERFACE, Object Name, AD2-Prefix
+** For interfacing with the AD2 line of products that interface with Ademco/Honeywell alarms.
 * '''AD2 DOOR ITEM'''
 ** AD2_DOOR_ITEM, Object Name, AD2-Prefix, Zone Number, Partition Number, Expander/Relay/Wireless Address
 * '''AD2 MOTION ITEM'''
