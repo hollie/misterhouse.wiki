@@ -92,7 +92,6 @@ TYPE, Address, Name, GroupList, Other
 ==List of MHT Types== 
 Below is a list of some of the various available types. There are many other types defined in '''./lib/read_table_A.pl'''
 '''Note for developers:''' Each type you add or modify should be listed here with a link to a page with the configuration details of your item
-** x
 * '''AD2 INTERFACE'''
 ** AD2_INTERFACE, Object Name, AD2-Prefix
 * '''AD2 DOOR ITEM'''
@@ -112,8 +111,7 @@ Below is a list of some of the various available types. There are many other typ
 * '''ALEXABRIDGE ITEM'''
 ** ALEXABRIDGE_ITEM, Object name, Parent object
 * '''ALEXABRIDGE ADD'''
-** ALEXABRIDGE_ADD, <actual object name>, <name you want Echo/GH to see>, <sub used to change the object state>,
- <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>
+** ALEXABRIDGE_ADD, <actual object name>, <name you want Echo/GH to see>, <sub used to change the object state>, <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>
 * '''AudiotronPlayer'''
 ** AUDIOTRON, Address, Name, Grouplist
 * '''CODE''' - allows you to add one line of Perl code from the MHT file. This can be useful when you want to change an objects attributes. Use this tag with caution, it is not meant to replace user code files.
