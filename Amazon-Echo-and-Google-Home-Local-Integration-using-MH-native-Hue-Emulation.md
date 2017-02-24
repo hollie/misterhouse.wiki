@@ -13,6 +13,13 @@ Note: You must use port 80 for Google Home, it is locked down to port 80. The us
     alexaHttpPort = 80       # tells the module to send port 80 in the SSDP response and look for port 80 in the HTTP host header
     alexaObjectsPerGet = 300 # Google Home can handle us returning all objects in a single response
 
+Notes: 
+ Your reverse proxy must be listening on port 80. 
+ In the Apache proxy make sure you send any of the requests below to MH unauthenticated:
+  /discovery.xml
+  /api*
+ Being that there is no authentication, you can allow only the the Google Home IP to the directories above.
+
 # For Google Home by changing the MH web port (preferred method for Google Home):
 
     alexa_enable = 1
@@ -37,26 +44,26 @@ Note: You must use port 80 for Google Home, it is locked down to port 80. The us
     ALEXA_BRIDGE, Alexa
     ALEXABRIDGE_ITEM, AlexaItems, Alexa
 
-The most important part of the configuration is mapping the objects/code you want to present to the module (Echo/Google Home/Etc.). This allows the user to map pretty much anything in MH to a Echo/GH command.
+The most important part of the configuration is mapping the MisterHouse objects/code you want to present to the module (Echo/Google Home/Etc.). This allows the user to map pretty much anything in MisterHouse to a Echo/GH command.
 
 `ALEXABRIDGE_ADD, <actual object name>, <name you want Echo/GH to see>, <sub used to change the object state>, 
 <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>`
 
- "actual object name" - This is the only required parameter. If you are good with the defaults, you can add an object like:
+- "actual object name" - This is the only required parameter. It is the actual name you gave to an object such as a Insteon or X10 light in MisterHouse. If you are good with the defaults, you can add an object like:
 
-    ALEXABRIDGE_ADD, AlexaItems, light1        
+ `ALEXABRIDGE_ADD, AlexaItems, light1`        
 
-"name you want Echo/GH to see" - This defaults to using the <actual object name> without the $. If want to change the name you say to the Echo/GH to control the object, you can define it here. You can also make aliases for objects so it's easier to remember.
+- "name you want Echo/GH to see" - This defaults to using the "actual object name" without the $. If want to change the name you say to the Echo/GH to control the object, you can define it here. You can also make aliases for objects so it's easier to remember.
 
-"sub used to change the object state" - This defaults to 'set' which works for most objects. You can also put a code reference or 'run_voice_cmd'.
+- "sub used to change the object state" - This defaults to 'set' which works for most objects. You can also put a code reference or 'run_voice_cmd'.
 
-"State mapped to Echo/GH on command" - If you want to set an object to something other than 'on' when you say 'on' to the Echo/GH, you can define it here. Defaults to 'on'.
+- "State mapped to Echo/GH on command" - If you want to set an object to something other than 'on' when you say 'on' to the Echo/GH, you can define it here. Defaults to 'on'.
 
-"State mapped to Echo/GH OFF command" - If you want to set an object to something other than 'off' when you say 'off' to the Echo/GH, you can define it here. Defaults to 'off'.
+- "State mapped to Echo/GH OFF command" - If you want to set an object to something other than 'off' when you say 'off' to the Echo/GH, you can define it here. Defaults to 'off'.
 
-"sub used to get the object state" - If your object uses a custom sub to get the state, define it here. Defaults to 'state' which works for most objects.
+- "sub used to get the object state" - If your object uses a custom sub to get the state, define it here. Defaults to 'state' which works for most objects.
 
-The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
+- The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
 
 
 
