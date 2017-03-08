@@ -1,6 +1,6 @@
 ***
 
-### Upcoming in next release
+### Version 4.2 - Released 20170308
 
 * Enhancement [#588](../pull/588) - New DSC module.
 * Enhancement [#587](../pull/587) - New Clipsal CBus support added.
