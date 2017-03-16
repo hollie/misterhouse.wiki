@@ -2,16 +2,161 @@
 
 ### Version 4.2 - Released 20170308
 
-* Enhancement [#588](../pull/588) - New DSC module.
-* Enhancement [#587](../pull/587) - New Clipsal CBus support added.
-* Enhancement [#593](../pull/593) - Individual 1 3 phase mode per PLCBUS device 
-* Enhancement [#604](../pull/604) - Added CI tests to check that new pull requests don't break basic MisterHouse functionality. Note: this changes the default exit code to '0' if no errors are present in the code.
-* New feature [#589](../pull/589) - Add basic support for ezio8sa.
-* New feature [#592](../pull/592) - raZberry: add support for binary sensors 
-* New feature [#595](../pull/595) - WGL Rain8Net support
-* New feature [#601](../pull/601) - Doorbird support
-* New feature [#613](../pull/613) - MySensors support
-* Bugfix [#591](../pull/591) - Fix http server behind nginx 
+#System
+###              Travis CI
+[#610](../pull/610) - Regression on ubuntu
+[#604](../pull/604) - Add Travis CI regression test support  enhancement
+[#603](../pull/603) - Travis CI regression test support
+ 
+###             Enhancements / Bugfixes
+[#676](../pull/676) - Removes the debugging prints
+[#674](../pull/674) - Remove some object logger debug print statements
+[#671](../pull/671) - Weather noaa
+[#660](../pull/660) - Voice Recognition/Fuzzy Logic stuff
+[#656](../pull/656) - Add in config_parm to disable command parsing of message text
+[#655](../pull/655) - Turned on object logging by default
+[#654](../pull/654) - Fix content-length parsing
+[#651](../pull/651) - Fix incorrect newsflash animation (by david-mark)
+[#650](../pull/650) - Fix incorrect newsflash animation (by david-mark)
+[#648](../pull/648) - Added a object logging notification in the startup setup
+[#647](../pull/647) - Modified the long_poll trigger time and perltidy cleanup
+[#646](../pull/646) - removed the 'use experimental' line
+[#645](../pull/645) - Owfs noexp
+[#644](../pull/644) - Fix ticket 643
+[#639](../pull/639) - Fix incorrect News Flash animation code
+[#637](../pull/637) - updated internet_weather.pl to be compatible with new WeatherNOAA
+[#636](../pull/636) - WeatherNOAA - Fix for some local offices not issuing an RWR
+[#635](../pull/635) - Fixes for broken code due to NOAA site changes. Bug [#631](../pull/631) - [#622](../pull/622) - Fix timeout issue for post requests via get_url on OS X  bug
+[#621](../pull/621) - Update old included HTML modules  bug
+[#619](../pull/619) - Fixed Audrey and amixer code for issue #330.
+[#618](../pull/618) - Allow swift to change voice pitch and such with newer tags  enhancement
+[#617](../pull/617) - Add weather_wunderground.pl to support Weather Underground data  enhancement
+[#616](../pull/616) - Fix getting METAR reports  bug
+[#605](../pull/605) - Added new MMIE types to /lib/http_server.pl
+[#591](../pull/591) - fix misterhouse http server behind nginx
+[#585](../pull/585) - prevent oopses about experimental smartmatch operator
+[#582](../pull/582) - Updated dailystrips definition file
+[#581](../pull/581) - Merged proposed change in [#559](../pull/559) - by @jduda after perltidy change.
+[#580](../pull/580) - Declare the global variables explicitly in bsc.pl
+[#578](../pull/578) - Change line break length to 132 characters
+[#577](../pull/577) - Master - socket_item print log cleanup, refactor_cbus
+[#575](../pull/575) - Fixed object declarations that were split over two lines as a result …
+[#572](../pull/572) - Add FastOn & FastOff for RemoteLinc
+ 
+#Interface
+ 
+###              IA7 Web interface. Updated to v1.3.610
+[#673](../pull/673) - IA7 v1.3.610 - Object History now works with safari
+[#669](../pull/669) - Added in Olaf's fix to support newer versions of RRDTool
+[#663](../pull/663) - Ia7 collections updater fix
+[#658](../pull/658) - Ia7: direct control items in collection.json
+[#649](../pull/649) - Json server fixes
+[#640](../pull/640) - Ia7 update of latest changes
+[#620](../pull/620) - Ia7 v1.3.560  enhancement
+[#608](../pull/608) - Ia7
+[#607](../pull/607) - Revert pull request 599 against stable branch
+[#606](../pull/606) - Revert "Ia7 v1.2.301"
+[#599](../pull/599) - Ia7 v1.2.301
+[#573](../pull/573) - Ia7 v1.1.200
+ 
+#New Modules
+ 
+###              Alexa
+[#677](../pull/677) - Fix for specifying a multicast interface
+[#675](../pull/675) - Removes IO::Socket::Multicast again
+[#670](../pull/670) - Made the Net::Address::Ethernet error message log only when the alexa module is enabled.
+[#667](../pull/667) - Hue emulation module for Misterhouse
+ 
+###              Doorbird
+[#634](../pull/634) - Doorbird documentation updates.
+[#601](../pull/601) - Added Doorbird Doorbell module
+ 
+###              Mysensors
+[#641](../pull/641) - Updates to add MYS_MULTIMETER
+[#615](../pull/615) - Updates to lib/read_table_A.pl for MySensors objects
+[#614](../pull/614) - Update MySensors.pm
+[#613](../pull/613) - MySensors.pm - MySensors controller module for Misterhouse
+[#612](../pull/612) - Add
+[#611](../pull/611) - Add MySensors.pm
+ 
+###              Evapotranspiration
+[#624](../pull/624) - Opensprinkler support for calc_eto
+[#597](../pull/597) - Evapotranspiration Calculations
+ 
+###              Scheduler
+[#630](../pull/630) - Wayne's Scheduler component
+[#629](../pull/629) - New scheduling code, WeatherNOAA fixes, and documentation updates for DOORBIRD.pm and HARMON.pm.
+[#627](../pull/627) - New scheduling code, WeatherNOAA fixes, and documentation updates.
+ 
+###              Ecobee3
+[#653](../pull/653) - Add ecobee3 support
+ 
+###              Pushsafer
+[#623](../pull/623) - add support for pushsafer.com notification service
+ 
+###              DSC
+[#588](../pull/588) - new DSC module
+ 
+###              Insteon ezio8sa
+[#589](../pull/589) - Add basic support for ezio8sa
+ 
+###              WGL rain8Net
+[#595](../pull/595) - Rain8 serial irrigation Module
+[#594](../pull/594) - Revert "Allows the control of WGL rain8Net serial sprinkler control modules"
+[#590](../pull/590) - Allows the control of WGL rain8Net serial sprinkler control modules
+ 
+#Updated Modules
+ 
+###              Homebridge v3
+[#652](../pull/652) - Homebridge
+[#574](../pull/574) - Homebridge (Homekit support)
+ 
+###              PLCBus
+[#642](../pull/642) - PCLBUS: replace experimental smartmatch operator with grep
+[#626](../pull/626) - fix redirection of plcpus server output to seperate file
+[#593](../pull/593) - Individual 1 3 phase mode per plcbus device
+[#579](../pull/579) - Plcbus scenesupport
+ 
+###              Philips Hue
+[#586](../pull/586) - Fix for Philips Hues controlled by external application enhancement
+ 
+###              Clipsal CBus
+[#587](../pull/587) - Refactor Clipsal CBus support
+ 
+###              RazBerry v2 – support for RazBerry 2.0+, authentication, and push mode
+[#672](../pull/672) - Razberry v2.0
+[#665](../pull/665) - v2.0.16 - Added in HTTPS, some error checking
+[#664](../pull/664) - raZberry v1.6.1 - added in ability to specify full device ID for new …
+[#657](../pull/657) - raZberry binary sensor with custom ids
+[#625](../pull/625) - Razberry v1.6
+[#598](../pull/598) - Razberry 1.5.1 - support for zwave binary_sensor, and switch. Added in read_table_A support
+[#592](../pull/592) - raZberry: add support for binary sensors
+[#584](../pull/584) - fix usage of mh.private.ini raZberry debug setting
+ 
+###              Venstar v2 – background all poll requests to minimize pauses
+[#628](../pull/628) - Venstar colortouch
+[#571](../pull/571) - Venstar colortouch
+[#570](../pull/570) - Venstar colortouch
+ 
+###              Pushover
+[#596](../pull/596) - Added support for html and device to API call
+ 
+###              Harmon Receiver Control
+[#633](../pull/633) - Harmon documentation updates
+[#632](../pull/632) - Harmon documentation updates
+ 
+###              OmniStat
+[#638](../pull/638) - minor omnistat fixes.
+ 
+###              Davis AdvantageProII
+[#659](../pull/659) - Update Weather_davisvantageproii.pm
+ 
+###              UPB
+[#666](../pull/666) - update to contain name of object when there is an error
+ 
+###              Wink
+[#576](../pull/576) - New wink support file from Larry R.
+ 
 
 ### Version 4.1 - Released 20160221
 
