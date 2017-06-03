@@ -1,33 +1,33 @@
-Note: it you are new to xPL, please first read [[xAP and xPL - Getting Started]].
+Note: if you are new to xPL, please first read [[xAP and xPL - Getting Started]].
 
-=Generic Sensors= 
+# Generic Sensors
 Schema(s): sensor.basic
 
-**mht Syntax:**
+## mht Syntax:
 
-[[code]]
+```
 XPL_SENSOR, <xpl_address>:<device_id>, <mh_item_name>, <mh_grouplist>, <sensor_type>, <state_key>
-[[code]]
-
+```
 notes:
-# <mh_group_list>, <sensor_type> and <state_key> fields are optional
-# unless <sensor_type> is specified, the item will look for updates of "type=input"
-# The sensor state will track to the "current" message attribute unless the <state_key> is provided
+ * <mh_group_list>, <sensor_type> and <state_key> fields are optional
+ * unless <sensor_type> is specified, the item will look for updates of "type=input"
+ * The sensor state will track to the "current" message attribute unless the <state_key> is provided
 
-==Example Usage - Receiving status from a device:== 
+## Example Usage - Receiving status from a device:
 This example is for some generic sensor device which will report the value of a key called "pin1".
-===mht Definition:=== 
-[[code]]
+### mht Definition: 
+```
 XPL_SENSOR, my-device.monitor:1, mysensor_1, Sensors, input, pin1
-[[code]]
-===xPL message from the device:=== 
+```
+### xPL message from the device:
 
 The key parts of the message:
-* <span style="font-family: 'Courier New',Courier,monospace;">source= </span> maps to the <xpl_address> in the sensor definition: (my-device.monitor)
-* <span style="font-family: 'Courier New',Courier,monospace;">device=</span> in the schema maps to the <device_id> (right of the colon) in the definition (1)
-* <span style="font-family: 'Courier New',Courier,monospace;">type=</span> must match the <sensor_type> defined in the mht (input)
-* <span style="font-family: 'Courier New',Courier,monospace;">pin1=</span> matches the <state_key> in the definition
-[[code]]
+* ```source=``` maps to the ```xpl_address``` in the sensor definition: (my-device.monitor)
+* ```device=``` in the schema maps to the ```device_id``` (right of the colon) in the definition (1)
+* ```type=``` must match the ```sensor_type``` defined in the mht (input)
+* ```pin1=``` matches the ```state_key``` in the definition
+
+```
 xpl-stat
 {
 hop=1
@@ -40,26 +40,27 @@ type=input
 device=1
 pin1=on
 }
-[[code]]
-===Code to detect state changes:=== 
+```
+
+### Code to detect state changes:
+ 
 When an xPL message is received that completely matches the sensor definition source:device,type & key, then the state_now will be passed the value of the state_key in the message
-[[code format="perl"]]
+```
 if (my $state = $mysensor_1->state_now) {
 print_log "Sensor mysensor_1 state changed: $state";
 }
-[[code]]
+```
 When the above message is received by misterhouse, the message "Sensor mysensor_1 state changed: on" would be logged.
 
-==**Example Usage - Sending output to the device:**== 
-[[code]]
+## Example Usage - Sending output to the device:
+
 in items.mht:
-
+```
 XPL_SENSOR, mandoon-switchcontrol.loungefan:1, LoungeFan_1, Fans, output
-[[code]]
-
-[[code format="perl"]]
+```
 in user code:
 
+```
 # the following statement causes a control.basic message to be
 # sent anytime: $LoungeFan_1->set(ON);
 # it is needed since otherwise, $LoungeFan_1 is receive only
@@ -75,12 +76,12 @@ if ($LoungeFan_1->state_now) {
          print_log "LFan1 state=$state";
 }
 
-[[code]]
+```
 
-=Example Usage 2 - Sending status from MisterHouse variable= 
+## Example Usage 2 - Sending status from MisterHouse variable 
 
 In your user code, add:
-[[code format="perl"]]
+```
 $rain_sensor = new xPL_Item(&xPL::get_xpl_mh_source_info); #noloop
 
 if ($state = state_now $is_raining) {
@@ -91,38 +92,40 @@ if ($state = state_now $is_raining) {
  });
 }
 
-[[code]]
-=Power Supply Management= 
+```
+
+# Power Supply Management
+
 Schema(s): ups.basic
 
+```
 XPL_UPS, <xpl_address>:<device_id>, <mh_item_name>, <mh_grouplist>
+```
 
-
-=Irrigation= 
+# Irrigation
 
 Schema(s): sprinklr
 
-**mht Syntax**:
-
+```
 XPL_IRRIGATEWAY, <xpl_address>, <mh_item_name>, <mh_group_list>
-
 XPL_IRRIVALVE, <valve_id>, <mh_item_name>, <gateway_item_name>, <mh_group_list>
-
 XPL_IRRIQUEUE, <queue_id>, <mh_item_name>, <gateway_item_name>, <mh_group_list>
+```
 
-**Example Usage**:
-[[code]]
+Example Usage:
+
 in items.mht:
+```
 XPL_IRRIGATEWAY, cdp1802-sprinklr.irrigation, irrigateway, outside
 XPL_IRRIQUEUE, 0, default_queue, irrigateway
 XPL_IRRIQUEUE, 1, prewater_queue, irrigateway
 XPL_IRRIVALVE, 1, front_lawn_valve, irrigateway
 XPL_IRRIVALVE, 2, side_lawn_valve, irrigateway
-[[code]]
+```
 
-[[code format="perl"]]
 in user code:
 
+```
 # we always want for mh to be aware of the status of the gateway and it's valves
 # so, on reload, interrogate the gateway:
 if ($Reload) {
@@ -144,30 +147,31 @@ if ($front_lawn_is_dry) {
 if ($front_lawn_valve->state_now eq ON) {
     speak "Now watering the front lawn";
 }
-[[code]]
-**Additional hints:**
+```
+Additional hints:
 * set debug=irrigation
 
-=Lighting= 
+# Lighting
 Schema(s): lighting
 
-**mht Syntax:**
+mht Syntax:
 
+```
 XPL_LIGHTGATEWAY, <xpl_address>, <mh_item_name>, <mh_group_list>
-
 XPL_LIGHT, <device_id>, <mh_item_name>, <gateway_item_name>, <mh_group_list>
+```
 
-**Example usage:**
-[[code]]
+Example usage:
+
 in items.mht:
 
+```
 XPL_LIGHTGATEWAY, mal-xplzwave.gateway, light_gateway, Gateways
 XPL_LIGHT, light1, mh_light1, light_gateway, All_Lights
-[[code]]
-
-[[code format="perl"]]
+```
 in user code:
 
+```
 # always interrogate the gateway at startup; in turn, all other devices are interrogated
 if ($Reload) {
    $light_gateway->request_stat(1);
@@ -182,37 +186,38 @@ $mh_light1->set('60%');
 
 # note that relative dims are not intrinsically supported by the gateway and would
 # have to be interpretted by the mh code
-[[code]]
-**Additional hints:**
+```
+Additional hints:
 * set debug=xpl_light
 
-=Basic control= 
+# Basic control
 Schema: control.basic
 
-**mht syntax:**
+mht syntax:
 
+```
 XPL_SENSOR, <xpl_address>, <mh_item_name>, <mh_group_list>, output
+```
 
-**Example usage:**
-[[code]]
+Example usage:
+
 in items.mht:
 
+```
 XPL_SENSOR, hollie-utilmon.ventimon:pwmout, venti_speed, , output
+```
 
-
-[[code]]
-[[code format="perl"]]
 in user code:
 
+```
 # Set the pwm output to 60 (pwmout is of type 'variable', so valid values are 0-255)
 $venti_speed->set(60);
+```
 
-[[code]]
-
-=Useful info= 
+# Useful info
 
 If you are interfacing to device that depend on the order of the key/value pairs in the xPL message, it is possible to order them. Just prepend the key name with a sort key in this format:
 
 <sort key>##<keyname>.
 
-E.g. if the key 'current' needs to be sent last, call it 'zz##current'.
+E.g. if the key 'current' needs to be sent last, call it ```zz##current```.
