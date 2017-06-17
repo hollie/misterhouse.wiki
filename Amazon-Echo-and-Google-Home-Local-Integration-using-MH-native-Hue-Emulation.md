@@ -66,6 +66,63 @@ The most important part of the configuration is mapping the MisterHouse objects/
 - The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
 
 
+# Usage Hints:
+This was one of the harder things to get working in Misterhouse, for me in some time, so I thought I would add some hints.  Some maybe only relevant to mh-rev-4.2.
+
+
+
+## password_allow_clients
+In order for Alexa to access your devices, she needs access.  You must edit you mh.private.ini and at a minimum add your Echo devices IP to the list of allowed clients.  It is common to configure this parameter to allow access for all local LAN clients.
+
+THe syntax for password_allow_clients will not be explained here as it is not completely intuitive. A quick google of password_allow_clients will get you what you need
+
+
+
+## Net::Address::Ethernet
+Net::Address::Ethernet perl module is used by AlexaBridge.pm but installation wasn't simple. The package has a dependency on Regexp::Common that didn't auto install nor would it install via CPAN.  I fixed this on Ubuntu 12.04.5 LTS via
+
+    >>apt-file search Regexp/Common
+    libregexp-common-perl
+    >>sudo apt-get install libregexp-common-perl
+    >>sudo cpan Net::Address::Ethernet
+
+Aside- While I used cpan to install Net::Address::Ethernet you might be able to get it from apt via the libnet-address-ip-local-perl package
+
+    >>apt-file search Net/Address
+    libnet-address-ip-local-perl: /usr/share/perl5/Net/Address/IP/Local.pm
+
+
+
+my_alexa.pl
+The mh-rev-4.2 has a bug in AlexaBridge.pm that does not build items.mhp from items.mht correctly.  I was not able to specify Alexa items in items.mht.  I created ./code/my_alexa.pl.  In it I specified the full alexa bridge exposure.  Here is a simple example.  See AlexaBridge.pm for more complex examples.
+
+    use AlexaBridge;
+    $Alexa = new AlexaBridge();  # parent object
+    $AlexaItems =  new AlexaBridge_Item($Alexa);
+    $AlexaItems -> add('$KitchenLights','Kitchen_Lights','','','','',);
+    $AlexaItems -> add('$KitchenCabinet','Kitchen_Cabinet_Lights','','','','',);
+    $AlexaItems -> add('$FamilyRoomLamp','Family_Room_Lights','','','','',);
+    $AlexaItems -> add('$HolidayLightsOutside','Outside_Christmas_Lights','','','','',);
+    $AlexaItems -> add('$HolidayLightsIndoor','Inside_Christmas_Lights','','','','',);
+    $AlexaItems -> add('$FrontPorchLight','Front_Porch_Lights','','','','',);
+
+
+
+## Smart Home Skills
+You do not need to have the Hue skill enabled to get mh working with Alexa.
+
+
+
+## Device scan and multiple accounts in Household
+It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazon.com or my phone app did on my account with my devices not work because the Echo was currently set to my wife's account.  And this, even though we are both in the same household on the device settings.  I consider this a Amazon/Echo bug.
+
+
+
+##alexaHttpIp
+* Part1 - The mh-rev-4.2 has a bug in AlexaBridge.pm that does not seem to divine the address correctly.  You must specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
+* Part2 - (Oh duh! level) The name of alexaHttpIp is a bit confusing.  This is parameter is you LAN IP of you misterhouse box NOT the IP of you Echo.
+
+
 
 For more see the MisterHouse local documentation by navigating to the following on your local MisterHouse instillation:
 Home > Mr. House Home > Browse Categories > MisterHouse > Update the Documentation 
