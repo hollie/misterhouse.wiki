@@ -66,7 +66,7 @@ The most important part of the configuration is mapping the MisterHouse objects/
 - The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
 
 
-# Usage Hints:
+# Installation and Enabling Hints:
 This was one of the harder things to get working in Misterhouse, for me in some time, so I thought I would add some hints.  Some maybe only relevant to mh-rev-4.2.
 
 
