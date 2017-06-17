@@ -108,12 +108,12 @@ The mh-rev-4.2 has a bug in AlexaBridge.pm that does not build items.mhp from it
 
 
 
-## Smart Home Skills
+## Smart Home Skills (Echo)
 You do not need to have the Hue skill enabled to get mh working with Alexa.
 
 
 
-## Device scan and multiple accounts in Household
+## Device scan and multiple accounts in Household (Echo)
 It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazon.com or my phone app did on my account with my devices not work because the Echo was currently set to my wife's account.  And this, even though we are both in the same household on the device settings.  I consider this a Amazon/Echo bug.
 
 
