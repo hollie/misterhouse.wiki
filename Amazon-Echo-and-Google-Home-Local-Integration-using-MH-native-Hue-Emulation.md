@@ -114,7 +114,7 @@ You do not need to have the Hue skill enabled to get mh working with Alexa.
 
 
 ## Device scan and multiple accounts in Household (Echo)
-It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazon.com or my phone app did on my account with my devices not work because the Echo was currently set to my wife's account.  And this, even though we are both in the same household on the device settings.  I consider this a Amazon/Echo bug.
+It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazon.com or my phone app, using my login/pass, did not work **because the Echo was currently set to my wife's account.**  Both of us are registered as household members in the device settings.  I consider this a Amazon/Echo bug.
 
 
 
