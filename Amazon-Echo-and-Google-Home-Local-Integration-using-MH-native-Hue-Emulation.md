@@ -93,7 +93,7 @@ Aside- While I used cpan to install Net::Address::Ethernet you might be able to 
 
 
 
-my_alexa.pl
+## my_alexa.pl
 The mh-rev-4.2 has a bug in AlexaBridge.pm that does not build items.mhp from items.mht correctly.  I was not able to specify Alexa items in items.mht.  I created ./code/my_alexa.pl.  In it I specified the full alexa bridge exposure.  Here is a simple example.  See AlexaBridge.pm for more complex examples.
 
     use AlexaBridge;
@@ -118,7 +118,7 @@ It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazo
 
 
 
-##alexaHttpIp
+## alexaHttpIp
 * Part1 - The mh-rev-4.2 has a bug in AlexaBridge.pm that does not seem to divine the address correctly.  You must specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
 * Part2 - (Oh duh! level) The name of alexaHttpIp is a bit confusing.  This is parameter is you LAN IP of you misterhouse box NOT the IP of you Echo.
 
