@@ -119,7 +119,7 @@ It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazo
 
 
 ## alexaHttpIp
-* Part1 - Depending on if Net::Address::Ethernet is installed AlexaBridge.pm may not divine the address for alexaHttpIp correctly.  You can specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
+* Part1 - Depending on if Net::Address::Ethernet is installed, AlexaBridge.pm may not divine the address for alexaHttpIp correctly.  You can specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
 * Part2 - (Oh duh! level) The name of alexaHttpIp is a bit confusing.  This is parameter is you LAN IP of you misterhouse box NOT the IP of you Echo.
 
 ## debug=alexa:5
