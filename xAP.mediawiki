@@ -5,6 +5,16 @@ Misterhouse can send as well as receive xAP data over the network. The low level
 Here are some things you can do with Misterhouse and xAP:
 
 ----
+===MH.ini settings===
+ xap_disable  = 0|1
+ xap_nohub    = 0|1
+ xpl_disable  = 0|1
+ xpl_nohub    = 0|1
+ xap_echo_all = 0|1
+ xap_echo_mhspeech = 0|1 : Enable MH to process speech
+ xap_enable_items = 0|1 : Synchronize objects with same names between instances 
+ xap_enable_voice_cmds = 0|1 :Enable MH to process xAP Voice Commands (Note this only works in 4.3)
+
 ===xAP Speech on Windows=== 
 The easiest xAP application to get running with Misterhouse is xAP Speech for Windows. This program will announce your Misterhouse Speech output on a remote PC. Misterhouse can be running on any platform (ie. Linux, Windows, Mac.) The first thing to do is activate the xAP_send.pl script in the Misterhouse common code web interface. Next, install the xAP Speech application from here:
 
@@ -35,7 +45,6 @@ If you are running winXP or winVista, then get your hub here:http://www.edjo.pwp
 
 If you want to run xap-hub as a windows service, get a copy cygrunsrv.exe of and run something like:
 
-=== === 
 cygrunsrv.exe -I xap-hub -e CYGWINnontsec -p c:/xap-hub/xap-hub.exe -a "eth1"
 cygrunsrv.exe --start xap-hub
 
