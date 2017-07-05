@@ -1,4 +1,55 @@
 ***
+### Version 4.3 - Released tbd
+
+# System
+
+###             Enhancements / Bugfixes
+- Fixed $kpl-\>level not returning dimming level. [\#704](https://github.com/hollie/misterhouse/pull/704) ([marcmerlin](https://github.com/marcmerlin))
+- Added config\_parms xap\_enable\_voice\_cmd to manage voice commands [\#701](https://github.com/hollie/misterhouse/pull/701) ([hplato](https://github.com/hplato))
+- add in option to compress json [\#700](https://github.com/hollie/misterhouse/pull/700) ([hplato](https://github.com/hplato))
+- allow other RRDs for json server [\#698](https://github.com/hollie/misterhouse/pull/698) ([hplato](https://github.com/hplato))
+- Add ALEXA\_BRIDGE type [\#697](https://github.com/hollie/misterhouse/pull/697) ([hplato](https://github.com/hplato))
+- added object logger support [\#692](https://github.com/hollie/misterhouse/pull/692) [\#693](https://github.com/hollie/misterhouse/pull/693) [\#694](https://github.com/hollie/misterhouse/pull/694) ([hplato](https://github.com/hplato))
+- Remove pod comment breaking lines in news\_email\_breaking.pl [\#684](https://github.com/hollie/misterhouse/pull/684) ([hplato](https://github.com/hplato))
+- Fix http\_server debug statement [\#682](https://github.com/hollie/misterhouse/pull/682) ([hplato](https://github.com/hplato))
+- entries of $main::Debug are still lowerecase... [\#681](https://github.com/hollie/misterhouse/pull/681) ([tobser](https://github.com/tobser))
+- insteon: $kpl-\>level returns off or on, not the actual percentage, but $lamp-\>level works [\#494](https://github.com/hollie/misterhouse/issues/494)
+
+# Interface
+ 
+###              IA7 Web interface. Updated to v1.5.300
+- IA7 v1.5.300 [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
+- update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
+- Rrd [\#696](https://github.com/hollie/misterhouse/pull/696) ([hplato](https://github.com/hplato))
+- IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
+- IA7 v1.4.200 - Tooltips! [\#689](https://github.com/hollie/misterhouse/pull/689) ([hplato](https://github.com/hplato))
+- IA7 v1.4.100 [\#688](https://github.com/hollie/misterhouse/pull/688) ([hplato](https://github.com/hplato))
+- Ia7 [\#685](https://github.com/hollie/misterhouse/pull/685) ([hplato](https://github.com/hplato))
+- IA7 v1.3.620 - fixed password parsing to allow a ! [\#683](https://github.com/hollie/misterhouse/pull/683) ([hplato](https://github.com/hplato))
+- IA7 browse types generates 6-10 json calls/s [\#680](https://github.com/hollie/misterhouse/issues/680)
+- Get better icons for the IA7 Floorplan [\#515](https://github.com/hollie/misterhouse/issues/515)
+- IA7 Weather Station 2 doesn't pull live data [\#538](https://github.com/hollie/misterhouse/issues/538)
+
+# New Modules
+ 
+###              Nanoleaf Aurora
+- Nanoleaf aurora [\#702](https://github.com/hollie/misterhouse/pull/702) ([hplato](https://github.com/hplato))
+- Updated Aurora, support for logger, fix a null json\_server use case. [\#695](https://github.com/hollie/misterhouse/pull/695) ([hplato](https://github.com/hplato))
+- Nanoleaf aurora support [\#690](https://github.com/hollie/misterhouse/pull/690) ([hplato](https://github.com/hplato))
+
+
+# Updated Modules
+ 
+###              Venstar Colortouch
+- Venstar\_Colortouch v2.1 - better handling of network communication issues [\#686](https://github.com/hollie/misterhouse/pull/686) ([hplato](https://github.com/hplato))
+
+###              raZberry
+- raZberry v2.0.1 - some checks around battery level [\#687](https://github.com/hollie/misterhouse/pull/687) ([hplato](https://github.com/hplato))
+
+###              Alexa
+- Fix for specifying a multicast interface [\#677](https://github.com/hollie/misterhouse/pull/677) ([waynieack](https://github.com/waynieack))
+
+***
 
 ### Version 4.2 - Released 20170308
 
