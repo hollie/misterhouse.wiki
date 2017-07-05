@@ -12,6 +12,6 @@ The content of the original wikispace wiki is imported [here](Wikispaces-origina
 
 # Releases
 
-The latest stable release is [v4.1](https://github.com/hollie/misterhouse/releases/tag/v4.1). 
+The latest stable release is [v4.2](https://github.com/hollie/misterhouse/releases/tag/v4.2). 
 The [[Changelog]] shows what features haven't made it from the [development release](https://github.com/hollie/misterhouse/archive/master.zip) into stable.
 
