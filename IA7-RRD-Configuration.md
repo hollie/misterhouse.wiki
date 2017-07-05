@@ -20,5 +20,14 @@ NOTE: the file needs to be formatted correctly. Missing a bracket or comma will 
     },
 "ds" : {                                  // All the defined data sources in the RRD
     },
+"ds.SOURCE" : {                           // 4.3, DS in an external source (as defined in config_parms{rrd_source_SOURCE})
+    "temp" : {
+  	"type" : "temperature",
+  	"label" : "Test",
+  	"color" : "#330099",
+  	"round" : "1",
+  	"group" : "temp"
+  	}
+    },   	  
 }
 ```
