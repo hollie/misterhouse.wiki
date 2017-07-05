@@ -24,7 +24,7 @@
 - IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
 - IA7 v1.4.200 - Tooltips! [\#689](https://github.com/hollie/misterhouse/pull/689) ([hplato](https://github.com/hplato))
 - IA7 v1.4.100 - RRD Live refresh [\#688](https://github.com/hollie/misterhouse/pull/688) ([hplato](https://github.com/hplato))
-- Ia7 [\#685](https://github.com/hollie/misterhouse/pull/685) ([hplato](https://github.com/hplato))
+- Ia7 v1.3.630 - IA7 fixes, long poll [\#685](https://github.com/hollie/misterhouse/pull/685) ([hplato](https://github.com/hplato))
 - IA7 v1.3.620 - fixed password parsing to allow a ! [\#683](https://github.com/hollie/misterhouse/pull/683) ([hplato](https://github.com/hplato))
 - IA7 browse types generates 6-10 json calls/s [\#680](https://github.com/hollie/misterhouse/issues/680)
 - Get better icons for the IA7 Floorplan [\#515](https://github.com/hollie/misterhouse/issues/515)
