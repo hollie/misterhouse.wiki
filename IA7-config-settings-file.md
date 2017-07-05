@@ -25,6 +25,7 @@ NOTE: the file needs to be formatted correctly. Missing a bracket or comma will 
      "static_tagline" : "no",            // 4.3, dynamically update
      "stat_refresh" : "120",             // 4.3, update tagline and uptime every 120 seconds
      "rrd_refresh" : "30",               // 4.3, update the rrd graphs every 30 seconds
+     "tooltips" : "yes"                  // 4.3, show tooltips on buttons that has truncated text
      },
 "state_colors" : {                       // 4.2, color override
      "male" : "default",
