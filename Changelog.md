@@ -19,8 +19,8 @@
 # Interface
  
 ###              IA7 Web interface. Updated to v1.5.300
-- IA7 v1.5.300 [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
-- IA7 v1.4.500 update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
+- IA7 v1.5.300 - brightness slider and dynamic tagline/uptime [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
+- IA7 v1.4.500 - update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
 - IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
 - IA7 v1.4.200 - Tooltips! [\#689](https://github.com/hollie/misterhouse/pull/689) ([hplato](https://github.com/hplato))
 - IA7 v1.4.100 [\#688](https://github.com/hollie/misterhouse/pull/688) ([hplato](https://github.com/hplato))
