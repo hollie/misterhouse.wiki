@@ -13,6 +13,7 @@
 - Remove pod comment breaking lines in news\_email\_breaking.pl [\#684](https://github.com/hollie/misterhouse/pull/684) ([hplato](https://github.com/hplato))
 - Fix http\_server debug statement [\#682](https://github.com/hollie/misterhouse/pull/682) ([hplato](https://github.com/hplato))
 - entries of $main::Debug are still lowerecase... [\#681](https://github.com/hollie/misterhouse/pull/681) ([tobser](https://github.com/tobser))
+- Add 30 more RRDs to the database [\#696](https://github.com/hollie/misterhouse/pull/696) ([hplato](https://github.com/hplato))
 - insteon: $kpl-\>level returns off or on, not the actual percentage, but $lamp-\>level works [\#494](https://github.com/hollie/misterhouse/issues/494)
 
 # Interface
@@ -20,7 +21,6 @@
 ###              IA7 Web interface. Updated to v1.5.300
 - IA7 v1.5.300 [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
 - update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
-- Rrd [\#696](https://github.com/hollie/misterhouse/pull/696) ([hplato](https://github.com/hplato))
 - IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
 - IA7 v1.4.200 - Tooltips! [\#689](https://github.com/hollie/misterhouse/pull/689) ([hplato](https://github.com/hplato))
 - IA7 v1.4.100 [\#688](https://github.com/hollie/misterhouse/pull/688) ([hplato](https://github.com/hplato))
