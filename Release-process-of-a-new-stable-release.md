@@ -58,7 +58,7 @@ Once all of the desired defects have been corrected and any user documentation u
 The [stable.zip link](https://github.com/hollie/misterhouse/archive/stable.zip) on the GitHub page will automatically be updated to the latest stable, and the [releases](https://github.com/hollie/misterhouse/releases) page will automatically list the current and the previous versions for later reference.
 
 ## Update the change log
-Update the [[changelog page|Changelog]] for the new release and add a placeholder for adding new info for the upcoming release.  Ideally the Changelog will be updated as development occurs, however, it is possible to review the closed tickets and pull requests to generate the Changelog entries
+Update the [[changelog page|Changelog]] for the new release and add a placeholder for adding new info for the upcoming release.  Ideally the Changelog will be updated as development occurs, however, it is possible to review the closed tickets and pull requests to generate the Changelog entries. Using github_changelog_generator -u hollie -p misterhouse makes creating the changelog simpler.
 
 ## Regenerate and push user documentation to SourceForge
 First make sure that any required user documentation changes were made as part of the defect corrections for the release in the steps above.  The MisterHouse user documentation is stored in `.pod` and `.html` files in the source tree `docs/` directory. The process for making changes to these documentation files is the same as for any other source code change.  You should checkout [[Maintaining MisterHouse Documentation|Maintaining-MisterHouse-Documentation]] for guidance.
