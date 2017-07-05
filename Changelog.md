@@ -33,9 +33,9 @@
 # New Modules
  
 ###              Nanoleaf Aurora
-- Nanoleaf aurora [\#702](https://github.com/hollie/misterhouse/pull/702) ([hplato](https://github.com/hplato))
-- Updated Aurora, support for logger, fix a null json\_server use case. [\#695](https://github.com/hollie/misterhouse/pull/695) ([hplato](https://github.com/hplato))
-- Nanoleaf aurora support [\#690](https://github.com/hollie/misterhouse/pull/690) ([hplato](https://github.com/hplato))
+- v1.0.13 - fixed poll queue, ability to see/purge command queue [\#702](https://github.com/hollie/misterhouse/pull/702) ([hplato](https://github.com/hplato))
+- v1.0.12 - Updated Aurora, support for logger, fix a null json\_server use case. [\#695](https://github.com/hollie/misterhouse/pull/695) ([hplato](https://github.com/hplato))
+- v1.0.10 - Nanoleaf aurora support [\#690](https://github.com/hollie/misterhouse/pull/690) ([hplato](https://github.com/hplato))
 
 
 # Updated Modules
