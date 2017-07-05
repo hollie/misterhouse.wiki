@@ -16,12 +16,29 @@ NOTE: the file needs to be formatted correctly. Missing a bracket or comma will 
      "fp_icon_size" : "32",              // Default size for floorplan icons (32,48,64)
      "fp_state_popovers" : "yes",        // Floorplan Use 'popovers' for icon states instead of the modal dialog
      "substate_percentages" : "20",      // For items with 1-100%, what level to show on the modal dialog
-     "disable_current_state" : "yes"     // By default, the current state is disabled on the modal dialog
+     "disable_current_state" : "yes",    // By default, the current state is disabled on the modal dialog
+     "notifications" : "yes",            // 4.2, enable notification system
+     "speech_default" : "audio,banner",  // 4.2, what default notifications should be enabled
+     "audio_controls" : "no",            // 4.2, show audio controls
+     "floorplan_baseimg_dir" : "/ia7fp", // 4.3, location where floorplan base images are stores
+     "brightness_slider" : "yes",        // 4.3, use a slider for brightness controlls
+     "static_tagline" : "no",            // 4.3, dynamically update
+     "stat_refresh" : "120",             // 4.3, update tagline and uptime every 120 seconds
+     "rrd_refresh" : "30",               // 4.3, update the rrd graphs every 30 seconds
+     },
+"state_colors" : {                       // 4.2, color override
+     "male" : "default",
+     "test" : "blue"
      },
 "objects" : {
      "example_object" : {
   	 "disable_current_state" : "no"  // Allow the current state to be selected on the object
          }  	
-    }
+    },
+"clients" : {                         
+     "127.0.0.1" : {
+  	 "notifications" : "yes"         // 4.2, override settings on a client per IP basis
+         }
+     }
 }
 ```
