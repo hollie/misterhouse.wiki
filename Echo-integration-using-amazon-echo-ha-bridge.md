@@ -37,7 +37,7 @@ Amazon Echo HA Bridge install on Synology  (it can be run on pretty much anythin
 
     mkdir /volume1/@appstore/Amazon_Echo_HA_Bridge/
     cd /volume1/@appstore/Amazon_Echo_HA_Bridge/
-    curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge-0.2.1.jar
+    curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge.jar
     vi listen.sh
 
 insert this
