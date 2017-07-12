@@ -20,12 +20,13 @@ NOTE: the file needs to be formatted correctly. Missing a bracket or comma will 
      "notifications" : "yes",            // 4.2, enable notification system
      "speech_default" : "audio,banner",  // 4.2, what default notifications should be enabled
      "audio_controls" : "no",            // 4.2, show audio controls
-     "floorplan_baseimg_dir" : "/ia7fp", // 4.3, location where floorplan base images are stores
-     "brightness_slider" : "yes",        // 4.3, use a slider for brightness controlls
-     "static_tagline" : "no",            // 4.3, dynamically update
-     "stat_refresh" : "120",             // 4.3, update tagline and uptime every 120 seconds
-     "rrd_refresh" : "30",               // 4.3, update the rrd graphs every 30 seconds
-     "tooltips" : "yes"                  // 4.3, show tooltips on buttons that has truncated text
+     "floorplan_baseimg_dir" : "/ia7fp", // 4.3, location where floorplan base images are stored
+     "floorplan_slider" : "yes",         // 4.3, (no) use a simple slider for floorplan numeric objects
+     "state_slider" : "yes",             // 4.3, (yes) use a slider for numeric objects
+     "static_tagline" : "no",            // 4.3, (yes) dynamically update
+     "stat_refresh" : "120",             // 4.3, (60) update tagline and uptime every 120 seconds
+     "rrd_refresh" : "30",               // 4.3, (60) update the rrd graphs every 30 seconds
+     "tooltips" : "yes"                  // 4.3, (yes) show tooltips on buttons that has truncated text
      },
 "state_colors" : {                       // 4.2, color override
      "male" : "default",
