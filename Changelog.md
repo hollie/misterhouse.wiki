@@ -18,7 +18,12 @@
 
 # Interface
  
-###              IA7 Web interface. Updated to v1.5.300
+###              IA7 Web interface. Updated to v1.5.550
+- IA7 v1.5.550 - fix for dynamic load, closed color, remove modal gear [\#711](https://github.com/hollie/misterhouse/pull/711) ([hplato](https://github.com/hplato))
+- IA7 v1.5.530 [\#709](https://github.com/hollie/misterhouse/pull/709) ([hplato](https://github.com/hplato))
+- IA7 v1.5.520 - floorplan sliders [\#708](https://github.com/hollie/misterhouse/pull/708) ([hplato](https://github.com/hplato))
+- update uptime regex [\#706](https://github.com/hollie/misterhouse/pull/706) ([hplato](https://github.com/hplato))
+- IA7 1.5.310 - fixed a typo [\#705](https://github.com/hollie/misterhouse/pull/705) ([hplato](https://github.com/hplato))
 - IA7 v1.5.300 - brightness slider and dynamic tagline/uptime [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
 - IA7 v1.4.500 - update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
 - IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
@@ -33,6 +38,7 @@
 # New Modules
  
 ###              Nanoleaf Aurora
+- v1.0.14 - fixed command queue [\#710](https://github.com/hollie/misterhouse/pull/710) ([hplato](https://github.com/hplato))
 - v1.0.13 - fixed poll queue, ability to see/purge command queue [\#702](https://github.com/hollie/misterhouse/pull/702) ([hplato](https://github.com/hplato))
 - v1.0.12 - Updated Aurora, support for logger, fix a null json\_server use case. [\#695](https://github.com/hollie/misterhouse/pull/695) ([hplato](https://github.com/hplato))
 - v1.0.10 - Nanoleaf aurora support [\#690](https://github.com/hollie/misterhouse/pull/690) ([hplato](https://github.com/hplato))
@@ -41,7 +47,8 @@
 # Updated Modules
  
 ###              Venstar Colortouch
-- Venstar\_Colortouch v2.1 - better handling of network communication issues [\#686](https://github.com/hollie/misterhouse/pull/686) ([hplato](https://github.com/hplato))
+- v2.1.2 - cosmetic fix to print lines [\#707](https://github.com/hollie/misterhouse/pull/707) ([hplato](https://github.com/hplato))
+- v2.1 - better handling of network communication issues [\#686](https://github.com/hollie/misterhouse/pull/686) ([hplato](https://github.com/hplato))
 
 ###              raZberry
 - raZberry v2.0.1 - some checks around battery level [\#687](https://github.com/hollie/misterhouse/pull/687) ([hplato](https://github.com/hplato))
