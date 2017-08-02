@@ -23,7 +23,7 @@
 - IA7 v1.5.530 [\#709](https://github.com/hollie/misterhouse/pull/709) ([hplato](https://github.com/hplato))
 - IA7 v1.5.520 - floorplan sliders [\#708](https://github.com/hollie/misterhouse/pull/708) ([hplato](https://github.com/hplato))
 - update uptime regex [\#706](https://github.com/hollie/misterhouse/pull/706) ([hplato](https://github.com/hplato))
-- IA7 1.5.310 - fixed a typo [\#705](https://github.com/hollie/misterhouse/pull/705) ([hplato](https://github.com/hplato))
+- IA7 v1.5.310 - fixed a typo [\#705](https://github.com/hollie/misterhouse/pull/705) ([hplato](https://github.com/hplato))
 - IA7 v1.5.300 - brightness slider and dynamic tagline/uptime [\#703](https://github.com/hollie/misterhouse/pull/703) ([hplato](https://github.com/hplato))
 - IA7 v1.4.500 - update json/IA7 to support external RRDs [\#699](https://github.com/hollie/misterhouse/pull/699) ([hplato](https://github.com/hplato))
 - IA7 v1.4.400 - improved global vars, filtered bad JSON URLS [\#691](https://github.com/hollie/misterhouse/pull/691) ([hplato](https://github.com/hplato))
@@ -31,7 +31,7 @@
 - IA7 v1.4.100 - RRD Live refresh [\#688](https://github.com/hollie/misterhouse/pull/688) ([hplato](https://github.com/hplato))
 - Ia7 v1.3.630 - IA7 fixes, long poll [\#685](https://github.com/hollie/misterhouse/pull/685) ([hplato](https://github.com/hplato))
 - IA7 v1.3.620 - fixed password parsing to allow a ! [\#683](https://github.com/hollie/misterhouse/pull/683) ([hplato](https://github.com/hplato))
-- IA7 browse types generates 6-10 json calls/s [\#680](https://github.com/hollie/misterhouse/issues/680)
+- Fixed: IA7 browse types generates 6-10 json calls/s [\#680](https://github.com/hollie/misterhouse/issues/680)
 - Get better icons for the IA7 Floorplan [\#515](https://github.com/hollie/misterhouse/issues/515)
 - IA7 Weather Station 2 doesn't pull live data [\#538](https://github.com/hollie/misterhouse/issues/538)
 
