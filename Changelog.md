@@ -24,7 +24,7 @@
 - IA7 - larger slider [\#722](https://github.com/hollie/misterhouse/pull/722) ([hplato](https://github.com/hplato))
 - IA7 v1.5.640 - updated bootstrap, weather icons, font awesome, fixed modal [\#721](https://github.com/hollie/misterhouse/pull/721) ([hplato](https://github.com/hplato))
 - IA7 v1.5.620 - floorplan sliders [\#719](https://github.com/hollie/misterhouse/pull/719) ([hplato](https://github.com/hplato))
-- Ia7 [\#718](https://github.com/hollie/misterhouse/pull/718) ([hplato](https://github.com/hplato))
+- Ia7 - fixed long presses [\#718](https://github.com/hollie/misterhouse/pull/718) ([hplato](https://github.com/hplato))
 - Schedule Updates for slider code and a missed commit for the active schedule object.  [\#717](https://github.com/hollie/misterhouse/pull/717) ([waynieack](https://github.com/waynieack))
 - Fixed: ia7 floorplan slider [\#716](https://github.com/hollie/misterhouse/issues/716)
 - Fixed: ia7 slider does not work on android [\#715](https://github.com/hollie/misterhouse/issues/715)
