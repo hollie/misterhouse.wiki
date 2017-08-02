@@ -4,6 +4,7 @@
 # System
 
 ###             Enhancements / Bugfixes
+- Added back David Satterfield's ZWave\_RZC0P driver [\#720](https://github.com/hollie/misterhouse/pull/720) ([hplato](https://github.com/hplato))
 - Fixed $kpl-\>level not returning dimming level. [\#704](https://github.com/hollie/misterhouse/pull/704) ([marcmerlin](https://github.com/marcmerlin))
 - Added config\_parms xap\_enable\_voice\_cmd to manage voice commands [\#701](https://github.com/hollie/misterhouse/pull/701) ([hplato](https://github.com/hplato))
 - add in option to compress json [\#700](https://github.com/hollie/misterhouse/pull/700) ([hplato](https://github.com/hplato))
@@ -18,7 +19,18 @@
 
 # Interface
  
-###              IA7 Web interface. Updated to v1.5.550
+###              IA7 Web interface. Updated to v1.5.640
+
+- IA7 - larger slider [\#722](https://github.com/hollie/misterhouse/pull/722) ([hplato](https://github.com/hplato))
+- IA7 v1.5.640 - updated bootstrap, weather icons, font awesome, fixed modal [\#721](https://github.com/hollie/misterhouse/pull/721) ([hplato](https://github.com/hplato))
+- IA7 v1.5.620 - floorplan sliders [\#719](https://github.com/hollie/misterhouse/pull/719) ([hplato](https://github.com/hplato))
+- Ia7 [\#718](https://github.com/hollie/misterhouse/pull/718) ([hplato](https://github.com/hplato))
+- Schedule Updates for slider code and a missed commit for the active schedule object.  [\#717](https://github.com/hollie/misterhouse/pull/717) ([waynieack](https://github.com/waynieack))
+- Fixed: ia7 floorplan slider [\#716](https://github.com/hollie/misterhouse/issues/716)
+- Fixed: ia7 slider does not work on android [\#715](https://github.com/hollie/misterhouse/issues/715)
+- Enable UI slider in Insteon thermostat cool and heat objects [\#714](https://github.com/hollie/misterhouse/pull/714) ([waynieack](https://github.com/waynieack))
+- cosmetic fix to debugging [\#713](https://github.com/hollie/misterhouse/pull/713) ([hplato](https://github.com/hplato))
+- IA7 v1.5.560 - fixed floorplan items with labels [\#712](https://github.com/hollie/misterhouse/pull/712) ([hplato](https://github.com/hplato))
 - IA7 v1.5.550 - fix for dynamic load, closed color, remove modal gear [\#711](https://github.com/hollie/misterhouse/pull/711) ([hplato](https://github.com/hplato))
 - IA7 v1.5.530 [\#709](https://github.com/hollie/misterhouse/pull/709) ([hplato](https://github.com/hplato))
 - IA7 v1.5.520 - floorplan sliders [\#708](https://github.com/hollie/misterhouse/pull/708) ([hplato](https://github.com/hplato))
