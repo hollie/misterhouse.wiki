@@ -4,6 +4,10 @@
 # System
 
 ###             Enhancements / Bugfixes
+- json server fixes [\#730](https://github.com/hollie/misterhouse/pull/730) ([hplato](https://github.com/hplato))
+- misc speech, webservice fixes [\#725](https://github.com/hollie/misterhouse/pull/725) ([hplato](https://github.com/hplato))
+- fix json\_server /vars crash and update collections.json for 4.3 [\#724](https://github.com/hollie/misterhouse/pull/724) ([hplato](https://github.com/hplato))
+- Can't Regexp::Common::FIRSTKEY at /opt/mh/bin/../lib/json\_server.pl line 988. [\#723](https://github.com/hollie/misterhouse/issues/723)
 - Added back David Satterfield's ZWave\_RZC0P driver [\#720](https://github.com/hollie/misterhouse/pull/720) ([hplato](https://github.com/hplato))
 - Fixed $kpl-\>level not returning dimming level. [\#704](https://github.com/hollie/misterhouse/pull/704) ([marcmerlin](https://github.com/marcmerlin))
 - Added config\_parms xap\_enable\_voice\_cmd to manage voice commands [\#701](https://github.com/hollie/misterhouse/pull/701) ([hplato](https://github.com/hplato))
@@ -19,8 +23,8 @@
 
 # Interface
  
-###              IA7 Web interface. Updated to v1.5.640
-
+###              IA7 Web interface. Updated to v1.5.830
+- ia7 v1.5.830 [\#728](https://github.com/hollie/misterhouse/pull/728) ([hplato](https://github.com/hplato))
 - IA7 - larger slider [\#722](https://github.com/hollie/misterhouse/pull/722) ([hplato](https://github.com/hplato))
 - IA7 v1.5.640 - updated bootstrap, weather icons, font awesome, fixed modal [\#721](https://github.com/hollie/misterhouse/pull/721) ([hplato](https://github.com/hplato))
 - IA7 v1.5.620 - floorplan sliders [\#719](https://github.com/hollie/misterhouse/pull/719) ([hplato](https://github.com/hplato))
@@ -59,14 +63,20 @@
 # Updated Modules
  
 ###              Venstar Colortouch
+- Venstar colortouch cosmetic logging fix [\#726](https://github.com/hollie/misterhouse/pull/726) ([hplato](https://github.com/hplato))
 - v2.1.2 - cosmetic fix to print lines [\#707](https://github.com/hollie/misterhouse/pull/707) ([hplato](https://github.com/hplato))
 - v2.1 - better handling of network communication issues [\#686](https://github.com/hollie/misterhouse/pull/686) ([hplato](https://github.com/hplato))
 
 ###              raZberry
+- Razberry v2.1.1 - initial backup controller support [\#731](https://github.com/hollie/misterhouse/pull/731) ([hplato](https://github.com/hplato))
 - raZberry v2.0.1 - some checks around battery level [\#687](https://github.com/hollie/misterhouse/pull/687) ([hplato](https://github.com/hplato))
 
 ###              Alexa
 - Fix for specifying a multicast interface [\#677](https://github.com/hollie/misterhouse/pull/677) ([waynieack](https://github.com/waynieack))
+
+###              AD2
+- Fixed debug case and fixed issue with Arm Away not updating the paren… [\#727](https://github.com/hollie/misterhouse/pull/727) ([waynieack](https://github.com/waynieack))
+
 
 ***
 
