@@ -7,7 +7,7 @@
 
 ###             Enhancements / Bugfixes
 - \[SCHEDULE\] logging every new minute [\#733](https://github.com/hollie/misterhouse/issues/733)
-- Perl regexp warnings [\#732] (https://github.com/hollie/misterhouse/pull/732) ([tobser](https://github.com/tobser))
+- Perl regexp warnings [\#732](https://github.com/hollie/misterhouse/pull/732) ([tobser](https://github.com/tobser))
 - json server fixes [\#730](https://github.com/hollie/misterhouse/pull/730) ([hplato](https://github.com/hplato))
 - misc speech, webservice fixes [\#725](https://github.com/hollie/misterhouse/pull/725) ([hplato](https://github.com/hplato))
 - fix json\_server /vars crash and update collections.json for 4.3 [\#724](https://github.com/hollie/misterhouse/pull/724) ([hplato](https://github.com/hplato))
