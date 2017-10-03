@@ -2,8 +2,8 @@
 ### Version 5.0 - Release tba
 
 # System
-- Major rework to the http server. HTTP 1.1 and persistent connections ([waynieack](https://github.com/waynieack)
-- All existing scripts updated to HTTP 1.1 and headers modified ([waynieack](https://github.com/waynieack)
+- Major rework to the http server. HTTP 1.1 and persistent connections ([waynieack](https://github.com/waynieack))
+- All existing scripts updated to HTTP 1.1 and headers modified ([waynieack](https://github.com/waynieack))
 
 ###             Enhancements / Bugfixes
 - \[SCHEDULE\] logging every new minute [\#733](https://github.com/hollie/misterhouse/issues/733)
