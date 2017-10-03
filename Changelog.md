@@ -2,8 +2,12 @@
 ### Version 5.0 - Release tba
 
 # System
+- Major rework to the http server. HTTP 1.1 and persistent connections
+- All existing scripts updated to HTTP 1.1 and headers modified
 
 ###             Enhancements / Bugfixes
+- \[SCHEDULE\] logging every new minute [\#733](https://github.com/hollie/misterhouse/issues/733)
+- Perl regexp warnings [\#732] (https://github.com/hollie/misterhouse/pull/732) ([tobser](https://github.com/tobser))
 - json server fixes [\#730](https://github.com/hollie/misterhouse/pull/730) ([hplato](https://github.com/hplato))
 - misc speech, webservice fixes [\#725](https://github.com/hollie/misterhouse/pull/725) ([hplato](https://github.com/hplato))
 - fix json\_server /vars crash and update collections.json for 4.3 [\#724](https://github.com/hollie/misterhouse/pull/724) ([hplato](https://github.com/hplato))
@@ -23,8 +27,10 @@
 
 # Interface
  
-###              IA7 Web interface. Updated to v1.5.830
-- ia7 v1.5.830 [\#728](https://github.com/hollie/misterhouse/pull/728) ([hplato](https://github.com/hplato))
+###              IA7 Web interface. Updated to v1.6.610
+- Ia7 v1.6.610 - edit all collection attributes [\#735](https://github.com/hollie/misterhouse/pull/735) ([hplato](https://github.com/hplato))
+- Ia7 v1.6.540 - Sortable nav buttons, edit ia7_prefs [\#734](https://github.com/hollie/misterhouse/pull/734) ([hplato](https://github.com/hplato))
+- ia7 v1.5.830 - HTTP1.1 support [\#728](https://github.com/hollie/misterhouse/pull/728) ([hplato](https://github.com/hplato))
 - IA7 - larger slider [\#722](https://github.com/hollie/misterhouse/pull/722) ([hplato](https://github.com/hplato))
 - IA7 v1.5.640 - updated bootstrap, weather icons, font awesome, fixed modal [\#721](https://github.com/hollie/misterhouse/pull/721) ([hplato](https://github.com/hplato))
 - IA7 v1.5.620 - floorplan sliders [\#719](https://github.com/hollie/misterhouse/pull/719) ([hplato](https://github.com/hplato))
