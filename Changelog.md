@@ -6,6 +6,7 @@
 - All existing scripts updated to HTTP 1.1 and headers modified ([waynieack](https://github.com/waynieack))
 
 ###             Enhancements / Bugfixes
+- "Keys on Scalar" Syntax in json\_server.pl Causes Fatal Error in Later Perl Versions [\#737] [\#738] (https://github.com/hollie/misterhouse/issues/737) (https://github.com/hollie/misterhouse/issues/738) ([JaredF](https://github.com/JaredF))
 - \[SCHEDULE\] logging every new minute [\#733](https://github.com/hollie/misterhouse/issues/733)
 - Perl regexp warnings [\#732](https://github.com/hollie/misterhouse/pull/732) ([tobser](https://github.com/tobser))
 - json server fixes [\#730](https://github.com/hollie/misterhouse/pull/730) ([hplato](https://github.com/hplato))
@@ -27,7 +28,8 @@
 
 # Interface
  
-###              IA7 Web interface. Updated to v1.6.610
+###              IA7 Web interface. Updated to v1.6.700
+-  IA7 v1.6.700 - whats new, bugfixes [\#736](https://github.com/hollie/misterhouse/pull/736) ([hplato](https://github.com/hplato))
 - Ia7 v1.6.610 - edit all collection attributes [\#735](https://github.com/hollie/misterhouse/pull/735) ([hplato](https://github.com/hplato))
 - Ia7 v1.6.540 - Sortable nav buttons, edit ia7_prefs [\#734](https://github.com/hollie/misterhouse/pull/734) ([hplato](https://github.com/hplato))
 - ia7 v1.5.830 - HTTP1.1 support [\#728](https://github.com/hollie/misterhouse/pull/728) ([hplato](https://github.com/hplato))
@@ -60,6 +62,7 @@
 # New Modules
  
 ###              Nanoleaf Aurora
+- v1.0.15 removed nanoleaf poll queue [\#739](https://github.com/hollie/misterhouse/pull/739) ([hplato](https://github.com/hplato))
 - v1.0.14 - fixed command queue [\#710](https://github.com/hollie/misterhouse/pull/710) ([hplato](https://github.com/hplato))
 - v1.0.13 - fixed poll queue, ability to see/purge command queue [\#702](https://github.com/hollie/misterhouse/pull/702) ([hplato](https://github.com/hplato))
 - v1.0.12 - Updated Aurora, support for logger, fix a null json\_server use case. [\#695](https://github.com/hollie/misterhouse/pull/695) ([hplato](https://github.com/hplato))
