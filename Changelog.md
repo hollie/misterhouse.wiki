@@ -6,7 +6,7 @@
 - All existing scripts updated to HTTP 1.1 and headers modified ([waynieack](https://github.com/waynieack))
 
 ###             Enhancements / Bugfixes
-- "Keys on Scalar" Syntax in json\_server.pl Causes Fatal Error in Later Perl Versions [\#737] [\#738] (https://github.com/hollie/misterhouse/issues/737) (https://github.com/hollie/misterhouse/issues/738) ([JaredF](https://github.com/JaredF))
+- "Keys on Scalar" Syntax in json\_server.pl Causes Fatal Error in Later Perl Versions [\#737](https://github.com/hollie/misterhouse/issues/737)  [\#738](https://github.com/hollie/misterhouse/issues/738) ([JaredF](https://github.com/JaredF))
 - \[SCHEDULE\] logging every new minute [\#733](https://github.com/hollie/misterhouse/issues/733)
 - Perl regexp warnings [\#732](https://github.com/hollie/misterhouse/pull/732) ([tobser](https://github.com/tobser))
 - json server fixes [\#730](https://github.com/hollie/misterhouse/pull/730) ([hplato](https://github.com/hplato))
