@@ -95,6 +95,11 @@ Replace `{version}` with the version tag minus the leading v (e.g. `3.0`)
 ```text
 wget --no-check-certificate -O misterhouse_v{version}.zip https://api.github.com/repos/hollie/misterhouse/zipball/v{version}
 wget --no-check-certificate -O misterhouse_v{version}.tar.gz https://api.github.com/repos/hollie/misterhouse/tarball/v{version}
+
+or
+
+curl -k -o misterhouse_v{version}.zip  https://codeload.github.com/hollie/misterhouse/legacy.zip/v{version}
+curl -k -o misterhouse_v{version}.tar.gz https://codeload.github.com/hollie/misterhouse/legacy.tar.gz/v{version}
 ```
 * Push them to SourceForge
 
