@@ -1,5 +1,5 @@
 ***
-### Version 5.0 - Release tba
+### Version 5.0 - Released 20171031
 
 # System
 - Major rework to the http server. HTTP 1.1 and persistent connections ([waynieack](https://github.com/waynieack))
