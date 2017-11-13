@@ -179,7 +179,6 @@ AOGSMARTHOME_ITEM, AoGSmartHomeItems, front_porch_fan, Front Porch Fan, &set_if_
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, front_porch_light, Front Porch Light, &set_if_needed, , , , room=Outside
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, kitchen_mode, Kitchen Mode, voice-cmd: everybody is in the kitchen, , , , type=Scene
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, christmas_lights, Christmas Lights
-
 ```
 
 # Putting It All Together
