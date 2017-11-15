@@ -85,9 +85,13 @@ it does require some configuration and effort on your part.
 
 # Setting Things Up -- Your Developer Project
 
-Follow the instructions at the following page to create your developer project:
+Start at the following page for instructions on how to create your developer project:
 
 https://developers.google.com/actions/smarthome/create-app#create_a_developer_project_and_action_package
+
+The following document, linked to from the previous page, also has good information on how to create your project:
+
+https://developers.google.com/actions/sdk/create-a-project 
 
 An important piece of information that you need to provide is the "fulfillment"
 URL, which in the page linked to above is
@@ -96,6 +100,8 @@ you will handle the fulfillment request that will come from Google's Home Graph
 via HTTPS so it ends up being handled by the Mister House HTTP server. This
 involves port forwarding on your Internet firewall or router and the use of a
 local reverse proxy like Apache, or the use of ngrok.
+
+The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at first link above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
 
 # Setting Things Up -- Account Linking
 
