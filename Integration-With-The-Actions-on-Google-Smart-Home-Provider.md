@@ -103,6 +103,34 @@ local reverse proxy like Apache, or the use of ngrok.
 
 The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at first link above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
 
+What follows is a few screenshots of how a sample project looks like at https://console.actions.google.com/.
+
+First, the project overview:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview.png)
+
+Make sure you visit each category. Some pieces of information are optional. The web application will tell you if you have not provided some mandatory information and you try to move away.
+
+Overview -> App information -> Details:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-details.png)
+
+Overview -> App information -> Images:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-images.png)
+
+Overview -> App information -> Additional Information:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-additional-information.png)
+
+The page that you get at Overview -> "Account linking (optional)" is very important -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linkin (which MisterHouse will handle). The "Account linking" looks like this:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-account-linking.png)
+
+Clicking on the gear icon on the top left (right next to "Overview") will take you to this page:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/project-settings.png)
+
 # Setting Things Up -- Account Linking
 
 After you have created your developer project you need to configure account
