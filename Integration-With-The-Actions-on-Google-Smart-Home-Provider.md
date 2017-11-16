@@ -121,7 +121,7 @@ local reverse proxy like Apache, or the use of ngrok.
 
 The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at the first page linked to above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
 
-What follows is a few screenshots of what a sample project at https://console.actions.google.com looks like.
+What follows is a few screenshots of what a sample project at https://console.actions.google.com looks like. The screenshots can be used as a reference for creating your own project.
 
 First, the **project overview** page:
 
