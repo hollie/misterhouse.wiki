@@ -19,6 +19,12 @@ devices".
 This page documents how Mister House can be integrated with the Google
 Assistant by using the Actions on Google Smart Home Provider.
 
+Notes:
+
+1. The images below might be hard to see because they are too small. They have been uploaded to the wiki at full size but the GitHub wiki is reducing them. To see a larger version just right-click on an image and select "View Image" or similar.
+
+1. The MisterHouse code that allows integration of MisterHouse into the Actions on Google Smart Home Provider is still not officially part of MisterHouse. A pull request will be submitted if there is interest from other MisterHouse users so the official contributors can decide whether to add the code to the official repository. In the meantime, if you would like to try this code clone the "actions_on_google_smart_home_provider" branch of my fork of hollie/misterhouse (my branch is following hollie's master). The link to my fork is https://github.com/peloy/misterhouse/tree/actions_on_google_smart_home_provider
+
 # High Level Overview
 
 The following figure shows how things work once Mister House has been
@@ -156,11 +162,71 @@ A screenshot of the **Account Linking** is shown in the previous section.
 
 # Setting Things Up -- Mister House
 
-You must tell Mister House what objects you want to expose to the Google
-Assistant. To do this you can add the devices via a .mht file, or via user
-code.
+There are a few .init file parameters that must be set up.
 
-For example, using a .mht file you can do the following:
+You also must tell Mister House what objects you want to expose to the
+Google Assistant. To do this you can add the devices via a .mht file, or
+via user code.
+
+## .ini File Parameters
+
+The following .ini file parameters must be set up. Most parameters have no defaults so they must be explicitly configured.
+
+* aog_enable = 1
+
+This enables the Actions on Google integration. It is basically a flag that is checked while handling an HTTP request to determine if the Actions on Google handler must run to look at, and possibly handle, the request from Google.
+
+* aog_auth_path = /oauth
+
+ This is the path that is configured on your Google developer project, in the Account Linking section as the "Authentication URL" parameters, for Open Authentication (OAuth). This can be anything, e.g. /authenticatin, /auth, /oauth, etc. but whatever is set here must match what is set in the Account Linking section -- the MisterHouse HTTP server will check the URI in the incoming request and if it matches the path set with this parameter then it will perform the OAuth workflow.
+
+ Also, if you are using a reverse proxy to proxy HTTPS requests from Google to the non-HTTPS web server in MisterHouse, then this parameter will come into play. For example, your Apache configuration would look like this:
+
+
+```
+    <Location /oauth>
+        # For Actions on Google account linking
+        ProxyPass http://www.example.com:8080/oauth
+        ProxyPassReverse http://www.example.com:8080/oauth
+    </Location>
+```
+
+* aog_fulfillment_url = /mh
+
+ This is the path that is configured in the action package for the fulfillment URL -- the MisterHouse HTTP server will check the URI in the incoming request and if it matches the path set with this parameter then it will handle the fulfillment request ("sync", "query", or "execute"). The path can be anything, e.g. /myhouse, /mrhouse, /mh, /smarthome, etc., but what is set here must match what is set in the action package.
+
+ Also, if you are using a reverse proxy then the reverse proxy will be configured to use this URI as well. For example, if you are using Apache as your reverse proxy, you will have a configuration similar to the following:
+
+
+```
+    # Actions on Google Smart Home fullfillment
+    ProxyPass /mh http://www.chapus.net:8081/aog
+    ProxyPassReverse /mh http://www.chapus.net:8081/aog
+
+```
+
+ Note: The above two Apache configurations accomplish the same thing -- one puts the ProxyPassXXXX commands inside <Location></Location> tags and specifies the path as parameter to the "Location" tag, and the other does not use the "Location" tags and specifies the path as part of the ProxyPassXXXX commands.
+
+* aog_client_id = <Come up with something unique and random>
+
+ The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they don't match the the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
+
+* aog_oauth_tokens_file = $config_parms{data_dir}/.aog_tokens
+
+ The OAuth tokens file is maintained by MisterHouse and it contains an authentication token for MisterHouse users that link their accounts to the Actions on Google Smart Home Provider (typically it is just one user who links his/her account; there is no need for more). This parameter specifies the location of this file. The name and location of the file can be anything but what is shown above is a good value.
+
+* aog_project_id = misterhouse-bridge
+
+ The project ID is used during the OAuth/account linking to validate the OAuth request. You obtain this parameter from the project's settings page. Whatever you configure here must match what is shown there. Otherwise, the MisterHouse HTTP server will return an error when handling the OAuth HTTP request.
+
+* aog_agentuserid = mrhouse-myhouse
+
+ The agent user ID is optional, but it is recommended to be set -- it is sent with the response to the "sync" fulfillment request, and allows to send a request to Google's HomeGraph to do a re-sync, i.e. request a list of devices without having to unlink and re-link the account in the Google app. You can use anything you want but when you send a re-sync request to HomeGraph, whatever you set here must match what you send in the request.
+
+## .mht File Entries
+
+The following contains sample .mht entries that expose certain MisterHouse items to the Actions on Google Smart Home Provider:
+
 
 ```
 Format = A
@@ -218,6 +284,29 @@ AOGSMARTHOME_ITEM, AoGSmartHomeItems, kitchen_mode, Kitchen Mode, voice-cmd: eve
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, christmas_lights, Christmas Lights
 ```
 
+Note: Notice that for the "set" parameter I use a subroutine called "set_if_needed". The reason is that I use INSTEON and the regular "set" method of the INSTEON object send a request to the device regardless of the state, i.e. if the light is on, a set('on') will still send the command to the light, which generates unnecessary INSTEON network traffic. The set_if_needed() subroutine will call the "set" function only if the requested state is different than the actual state. My set_if_needed() function is shown below (I believe set_if_needed() should be a method of the INSTEON objects in MisterHouse so perhaps I'll submit a patch for that, but I digress).
+
+```perl
+#
+# Change the state of a device only if the device is not in that state
+# already.
+#
+sub set_if_needed($$$)
+{
+    my ($device, $newstate, $setby) = @_;
+    my $msg;
+
+    $msg = "set_if_needed(" . $device->get_object_name() . ", $newstate, \"$setby\")";
+
+    if ($device->state() eq $newstate) {
+        print_log("$msg: state is already " . $device->state() . "; not updating.");
+    } else {
+        print_log("$msg: state is " . $device->state() . "; changing state.");
+        $device->set($newstate, $setby);
+    }
+}
+```
+
 # Putting It All Together
 
 Follow the instructions at the following page to deploy and start testing your
@@ -227,13 +316,14 @@ https://developers.google.com/actions/smarthome/testing-deploying
 
 The actual command that you need to run to deploy (in test mode) your project to devices (Google Home smart speakers, smartphones) linked to your Google developer account will be something like this:
 
-'''
+```
 shell$ gactions test --action_package action.json --project misterhouse-bridge
-'''
+```
 
 "action.json" is a file that has this content:
 
-'''
+
+```
 {
     "actions": [{
         "name": "actions.devices",
@@ -250,7 +340,7 @@ shell$ gactions test --action_package action.json --project misterhouse-bridge
         }
     }
 }
-'''
+```
 
 "https://www.example.com/mh" is the "fulfillment URL" -- the Google cloud will make an HTTP POST over HTTPS to tell MisterHouse what to do, i.e. one of three things: "sync" (get a list of devices), "query" (ask for the state of a device), or "execute" (set the state of a device).
 
@@ -266,6 +356,8 @@ actually deploys the application for "private" use on your devices
 At this point you can do some testing using the Actions on Google Simulator -- you get to it from https://console.actions.google.com/ -- it will be in the menu on the left, under "Simulator". Here is a screenshot:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/simulator.png)
+
+Note: The Actions on Google Smart Home Provider FAQ page says that the ```gactions test``` command must be run at least once in a three-day period to prevent the project from disappearing from the list of services in the "Smarthome Control" section of the Google app. See https://developers.google.com/actions/smarthome/faq.
 
 # Letting Your Google Assistant Know About Your Devices
 
@@ -300,4 +392,42 @@ https://developers.google.com/actions/smarthome/traits/
 You will notice that there are no device types to represent common things like doors and blinds; hopefully they will be added soon.
 
 The integration of MisterHouse with the Actions on Google Smart Home Provider is also in its very early stages. Some additional work will be needed to expose more MisterHouse items to the Actions on Google Smart Home Provider.
+
+## Using ngrok
+
+If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from Google HomeGraph to MisterHouse's HTTP-only web server.
+
+To use ngrok, you would download the executable from https://ngrok.com/ and run it (*on the same machine where MisterHouse runs*) like this:
+
+```
+shell$ ./ngrok http 8080
+```
+
+ngrok will produce output like the following:
+
+```
+ngrok by @inconshreveable                                                      (Ctrl+C to quit)
+
+Session Status                online
+Version                       2.2.8
+Region                        United States (us)
+Web Interface                 http://127.0.0.1:4040
+Forwarding                    http://54ef9f3c.ngrok.io -> localhost:8080
+Forwarding                    https://54ef9f3c.ngrok.io -> localhost:8080
+
+Connections                   ttl     opn     rt1     rt5     p50     p90
+                              0       0       0.00    0.00    0.00    0.00
+```
+
+The https "Forwarding" URL ("https://54ef9f3c.ngrok.io" in the example above) is important -- when you specify the "Authorization URL" in the "Account linking" page of the project's overview, and when you specify the fulfillment URL in the action package, you must use this URL **with** the OAuth and fulfillment paths **appended** to it, e.g. "https://54ef9f3c.ngrok.io/oauth" and "https://54ef9f3c.ngrok.io/mh", respectively, if "aog_auth_path" is set to "/oauth" and "aog_fulfillment_url" is set to "/mh" in the .ini file.
+
+Using ngrok makes the set up a lot easier. One downside is that the entire MisterHouse web server is exposed to the Internet over HTTPS through the tunnel to localhost that ngrok creates. When using a reverse proxy you limit what is exposed by only proxying the OAuth and the fulfillment URIs.
+
+## To Do
+
+In no particular order:
+
+* Right now we use a "fire and forget" approach when responding to "execute" commands from HomeGraph -- for example, we send the command to turn on or off a light but don't check that the command succeeded. Not only that but we tell HomeGraph that we actually succeeded so that is lying. We should find a way to wait for a few seconds (configured by the user) until we have confirmation that the command succeeded, and *then* and only *then*, respond to the "execute" request with the status of the operation. This way the Google Assistant will tell the user what really happened, e.g. "Okay, I have turned on the light" or "Sorry, there was an error turning on the light".
+
+* Add more device types that can be exposed to HomeGraph. Right now we only support lights, switches, and scenes.
 
