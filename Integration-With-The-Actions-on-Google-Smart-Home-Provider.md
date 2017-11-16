@@ -105,25 +105,25 @@ The fulfillment URL is provided as part of the "action package", which is just a
 
 What follows is a few screenshots of how a sample project looks like at https://console.actions.google.com/.
 
-First, the project overview:
+First, the **project overview** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview.png)
 
 Make sure you visit each category. Some pieces of information are optional. The web application will tell you if you have not provided some mandatory information and you try to move away.
 
-Overview -> App information -> Details:
+Next, the **Overview -> App information -> Details:** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-details.png)
 
-Overview -> App information -> Images:
+The **Overview -> App information -> Images:** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-images.png)
 
-Overview -> App information -> Additional Information:
+The **Overview -> App information -> Additional Information:** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-additional-information.png)
 
-The page that you get at Overview -> "Account linking (optional)" is very important -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linkin (which MisterHouse will handle). The "Account linking" looks like this:
+The page that you get at **Overview -> "Account linking (optional)"** is very important, and regardless of what the name "optional" in the link says, there is nothing optional about it (it is required to be able to use the Actions on Google Smart Home Provider) -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linkin (which MisterHouse will handle). The "Account linking" page looks like this:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-account-linking.png)
 
@@ -151,6 +151,8 @@ if you are interested in knowing the details, the details are the following
 location:
 
 https://developers.google.com/actions/identity/oauth2-implicit-flow
+
+A screenshot of the **Account Linking** is shown in the previous section.
 
 # Setting Things Up -- Mister House
 
@@ -223,7 +225,79 @@ project:
 
 https://developers.google.com/actions/smarthome/testing-deploying
 
-Note that you will not be "deploying" your project as that requires submitting
-your project/application for formal review and approval. Instead, you will be
-"testing" your project, which actually deploys the application for "private"
-use on your devices (smart speakers and phones).
+The actual command that you need to run to deploy (in test mode) your project to devices (Google Home smart speakers, smartphones) linked to your Google developer account will be something like this:
+
+'''
+shell$ gactions test --action_package action.json --project misterhouse-bridge
+'''
+
+"action.json" is a file that has this content:
+
+'''
+{
+    "actions": [{
+        "name": "actions.devices",
+        "deviceControl": {
+        },
+        "fulfillment": {
+          "conversationName": "automation"
+        }
+    }],
+    "conversations": {
+        "automation": {
+            "name": "automation",
+            "url": "https://www.example.com/mh"
+        }
+    }
+}
+'''
+
+"https://www.example.com/mh" is the "fulfillment URL" -- the Google cloud will make an HTTP POST over HTTPS to tell MisterHouse what to do, i.e. one of three things: "sync" (get a list of devices), "query" (ask for the state of a device), or "execute" (set the state of a device).
+
+"misterhouse-bridge" is the project ID. You get that from the "Settings"
+screen (see screenshots in the previous section).
+
+Note that you will not be deploying your project for everybody to
+see as that requires submitting your project/application for formal
+review and approval. Instead, you will be "testing" your project, which
+actually deploys the application for "private" use on your devices
+(smart speakers and phones).
+
+At this point you can do some testing using the Actions on Google Simulator -- you get to it from https://console.actions.google.com/ -- it will be in the menu on the left, under "Simulator". Here is a screenshot:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/simulator.png)
+
+# Letting Your Google Assistant Know About Your Devices
+
+After your project has been deployed in testing mode, and after you have configured MisterHouse to interact with the Google Assistant via the Actions on Google Smart Home Provider you need to tell the Google Assistant about your devices. This is done either from the Google Home app on a smartphone or tablet, or from the "Settings" pages of the Google app (also on a smartphone or tablet). The general steps, using a recent version of the Google app, are:
+
+1. Open the Google app
+1. Tap on the "hamburger" menu at the bottom (varies by version)
+1. Select "Settings"
+1. In the "Google Assistant" section, tap on "Settings"
+1. Scroll down and tap on "Home control"
+1. Click on the blue circle with a plus ('+') sign
+1. You will see a list of services that you can choose from. If you set up your project correctly, and deployed it with the "gactions test" command mentioned above, you should see your project in that list of services -- it will be something like "[test] Mister House" (the name of the project is something you control via the "App information" page of the project; see above).
+1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's HomeGraph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
+1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app. After this point you will be able to control MisterHouse items via the Google Assistant. See this link for some examples: https://support.google.com/assistant/answer/7314909?hl=en
+
+You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot:
+
+![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
+
+# Final Notes
+
+The Actions on Google Smart Home Provider is in its very early stages -- Google is still in the process of developing this "API" and adding new device types and device traits to it.
+
+The list of supported device types is available at:
+
+https://developers.google.com/actions/smarthome/guides/
+
+And the list of supported device traits is available at:
+
+https://developers.google.com/actions/smarthome/traits/
+
+You will notice that there are no device types to represent common things like doors and blinds; hopefully they will be added soon.
+
+The integration of MisterHouse with the Actions on Google Smart Home Provider is also in its very early stages. Some additional work will be needed to expose more MisterHouse items to the Actions on Google Smart Home Provider.
+
