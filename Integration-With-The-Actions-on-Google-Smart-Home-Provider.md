@@ -233,7 +233,7 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
 * aog_agentuserid = mrhouse-myhouse
 
- The agent user ID is optional, but it is recommended to be set -- it is sent with the response to the "sync" fulfillment request, and allows to send a request to Google's HomeGraph to do a re-sync, i.e. request a list of devices without having to unlink and re-link the account in the Google app. You can use anything you want but when you send a re-sync request to HomeGraph, whatever you set here must match what you send in the request.
+ The agent user ID is optional, but it is recommended to be set -- it is sent with the response to the "sync" fulfillment request, and allows to send a request to Google's Home Graph to do a re-sync, i.e. request a list of devices without having to unlink and re-link the account in the Google app. You can use anything you want but when you send a re-sync request to Home Graph, whatever you set here must match what you send in the request.
 
 ## .mht File Entries
 
@@ -382,7 +382,7 @@ After your project has been deployed in testing mode, and after you have configu
 1. Scroll down and tap on "Home control"
 1. Click on the blue circle with a plus ('+') sign
 1. You will see a list of services that you can choose from. If you set up your project correctly, and deployed it with the "gactions test" command mentioned above, you should see your project in that list of services -- it will be something like "[test] Mister House" (the name of the project is something you control via the "App information" page of the project; see above).
-1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's HomeGraph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
+1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's Home Graph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
 1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app. After this point you will be able to control MisterHouse items via the Google Assistant. See this link for some examples: https://support.google.com/assistant/answer/7314909?hl=en
 
 You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcasting bits; I was just messing with the little ones at home):
@@ -430,7 +430,7 @@ The integration of MisterHouse with the Actions on Google Smart Home Provider is
 
 ## Using ngrok
 
-If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from Google HomeGraph to MisterHouse's HTTP-only web server.
+If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from Google Home Graph to MisterHouse's HTTP-only web server.
 
 To use ngrok, you would download the executable from https://ngrok.com/ and run it (*on the same machine where MisterHouse runs*) like this:
 
@@ -464,7 +464,7 @@ Using ngrok makes the set up a lot easier. One downside is that the entire Miste
 
 In no particular order:
 
-* Right now we use a "fire and forget" approach when responding to "execute" commands from HomeGraph -- for example, we send the command to turn on or off a light but don't check that the command succeeded. Not only that but we tell HomeGraph that we actually succeeded so that is lying. We should find a way to wait for a few seconds (configured by the user) until we have confirmation that the command succeeded, and *then* and only *then*, respond to the "execute" request with the status of the operation. This way the Google Assistant will tell the user what really happened, e.g. "Okay, I have turned on the light" or "Sorry, there was an error turning on the light".
+* Right now we use a "fire and forget" approach when responding to "execute" commands from Home Graph -- for example, we send the command to turn on or off a light but don't check that the command succeeded. Not only that but we tell Home Graph that we actually succeeded so that is lying. We should find a way to wait for a few seconds (configured by the user) until we have confirmation that the command succeeded, and *then* and only *then*, respond to the "execute" request with the status of the operation. This way the Google Assistant will tell the user what really happened, e.g. "Okay, I have turned on the light" or "Sorry, there was an error turning on the light".
 
-* Add more device types that can be exposed to HomeGraph. Right now we only support lights, switches, and scenes.
+* Add more device types that can be exposed to Home Graph. Right now we only support lights, switches, and scenes.
 
