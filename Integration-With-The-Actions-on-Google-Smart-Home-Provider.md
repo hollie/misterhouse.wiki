@@ -389,6 +389,29 @@ You can use your voice (smartphone or on smart speaker like the Google Home) to 
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
 
+** Re-Synchronizing
+
+If you make changes to your .mht file (you add, remove, rename devices), those changes will not be automatically propagated to Home Graph. Instead, you have to do one of two things:
+
+1. From the Google app on your smartphone or tablet, unlink the MisterHouse account and then re-link it -- this will cause a new "sync" request from Home Graph to MisterHouse to be sent, which will then cause MisterHouse to send the latest list of devices in the .mht file.
+
+**OR**
+
+2. Send a request to Home Graph to perform a "sync". This does not require unlinking the account and works well, but it requires obtaining an API key (a one-time operation). Once you have the API key all it takes is an HTTP request, which can be done with ```curl```:
+
+```
+shell$ curl -i -s -k -X POST -H "Content-Type: application/json" \
+  -d "{agent_user_id: \"your-agent-ID\"}" \
+  "https://homegraph.googleapis.com/v1/devices:requestSync?key=your_API_key_goes_here"
+```
+
+The details on how to obtain the API key, etc. are documented here:
+
+https://developers.google.com/actions/smarthome/create-app#request-sync
+
+Note: "agent_user_id" is specified via the "aog_agentuserid" .ini file
+parameter. See the .ini file section above for details.
+
 # Final Notes
 
 The Actions on Google Smart Home Provider is in its very early stages -- Google is still in the process of developing this "API" and adding new device types and device traits to it.
