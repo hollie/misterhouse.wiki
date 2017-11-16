@@ -21,7 +21,7 @@ devices".
 This page documents how MisterHouse can be integrated with the Google
 Assistant by using the Actions on Google Smart Home Provider.
 
-**Notes***:
+**Notes**:
 
 1. The images below might be hard to see because they are too small. They have been uploaded to the wiki at full size but the GitHub wiki is reducing them. To see a larger version just right-click on an image and select "View Image" or similar.
 
@@ -101,7 +101,7 @@ Assistant using your voice, though, so it is worth the effort.
 
 4. In the figure above, the revese proxy and the machine on which MisterHouse runs are different. However, they can actually be the same machine, in which case communication between the reverse proxy and the MisterHouse web server takes place over the loopback (lo) interface, not over the network.
 
-5. In my testing, response time has been very good -- after I say something like "hey Google, turn on the kitchen light", the light turns on before Google responds with "Okay, turning on the kitchen light".
+5. Response time: In my testing, response time has been very good -- after I say something like "hey Google, turn on the kitchen light", the "execute" request from Google (what tells MisterHouse to turn on the light) comes very quickly, and the light turns on before Google responds with "Okay, turning on the kitchen light" (MisterHouse actually tells Google in the response to the "execute" request that it has suceeded turning the light on, so a better response would probably be "Okay, I have turned on the kitchen light", but that is something for Google to improve).
 
 # Setting Things Up -- Your Developer Project
 
