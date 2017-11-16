@@ -31,7 +31,7 @@ The following figure shows how things work once Mister House has been
 integrated with the Google Assistant via the Actions on Google Smart Home
 Provider:
 
-![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/MisterHouse-AoG.png)
+![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/MisterHouse-AoG.png)
 
 The above picture shows the steps involved when a user asks the Google
 Assistant to turn on a light. The steps are as follows:
