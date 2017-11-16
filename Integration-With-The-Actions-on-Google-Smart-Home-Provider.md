@@ -414,11 +414,11 @@ At this point you will be able to control MisterHouse items via the Google Assis
 * Turn on/off the [switch name].
 * What lights are on?
 * What switches are on?
-* Activate [scene name] (for example, I have a scene called "kitchen mode" that turns off all the non-kitchen lights. We can say "active kitchen mode" and the Google Assistant will run a MisterHouse voice command that puts the house in "kitchen mode". This is obviously a good way to easily change MisterHouse modes, i.e. "activate away mode", "activate night mode", etc.)
+* Activate [scene name] (for example, I have a scene called "kitchen mode" that turns off all the non-kitchen lights. We can say "activate kitchen mode", or "turn kitchen mode on", and the Google Assistant will ask MisterHouse to run voice command that puts the house in "kitchen mode". This is obviously a good way to easily change MisterHouse modes, i.e. "activate away mode", "activate night mode", etc.)
 
 See this page for additional details and examples: https://support.google.com/assistant/answer/7314909?hl=en
 
-You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcasting bits; I was just messing with the little ones at home):
+You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcast bits; I was just messing with the little ones at home):
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
 
