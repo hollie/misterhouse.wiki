@@ -389,7 +389,7 @@ You can use your voice (smartphone or on smart speaker like the Google Home) to 
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
 
-** Re-Synchronizing
+## Re-Synchronizing
 
 If you make changes to your .mht file (you add, remove, rename devices), those changes will not be automatically propagated to Home Graph. Instead, you have to do one of two things:
 
