@@ -207,7 +207,7 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
  Note: The above two Apache configurations accomplish the same thing -- one puts the ProxyPassXXXX commands inside <Location></Location> tags and specifies the path as parameter to the "Location" tag, and the other does not use the "Location" tags and specifies the path as part of the ProxyPassXXXX commands.
 
-* aog_client_id = <Come up with something unique and random>
+* aog_client_id = Come_up_with_something_unique_and_random
 
  The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they don't match the the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
 
@@ -353,7 +353,7 @@ review and approval. Instead, you will be "testing" your project, which
 actually deploys the application for "private" use on your devices
 (smart speakers and phones).
 
-At this point you can do some testing using the Actions on Google Simulator -- you get to it from https://console.actions.google.com/ -- it will be in the menu on the left, under "Simulator". Here is a screenshot:
+At this point you can do some testing using the Actions on Google Simulator: You get to it from https://console.actions.google.com/ -- it will be in the menu on the left, under "Simulator". Here is a screenshot:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/simulator.png)
 
@@ -373,7 +373,7 @@ After your project has been deployed in testing mode, and after you have configu
 1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's HomeGraph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
 1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app. After this point you will be able to control MisterHouse items via the Google Assistant. See this link for some examples: https://support.google.com/assistant/answer/7314909?hl=en
 
-You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot:
+You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcasting bits; I was just messing with the little ones at home):
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
 
@@ -402,6 +402,8 @@ To use ngrok, you would download the executable from https://ngrok.com/ and run 
 ```
 shell$ ./ngrok http 8080
 ```
+
+Note: 8080 is the port on which the MisterHouse HTTP server is listening. ngrok will set up a tunnel between the machine on which it is running (which should be the same machine on which MisterHouse is running, or you will have to set up another reverse proxy, which defeats the purpose of running ngrok) and the ngrok infrastructure. Google will send the OAuth and fulfillment requests to the ngrok infrastructure, which in turn will use the tunnel to forward the request to the port specified in the ngrok program invocation.
 
 ngrok will produce output like the following:
 
