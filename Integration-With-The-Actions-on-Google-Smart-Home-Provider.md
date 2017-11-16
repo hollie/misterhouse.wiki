@@ -42,24 +42,26 @@ Assistant to turn on a light. The steps are as follows:
 Google Home, or on a smart phone, to turn on the light.
 
 2. Because the Google Assistant has been previously integrated with
-MisterHouse via the Actions on Google Smart Home Provider, turning on
-light is a "built-in" action, which means that the device on which the
-Google Assistant is running does not need to "talk" to an external
-entity to be told how to handle the action. Instead, it handles the
-request by forwarding it to Google's Home Graph.
+MisterHouse via the Actions on Google Smart Home Provider, a command to
+"turn on a light" is a "built-in" action, which means that the device
+on which the Google Assistant is running does not need to "talk" to an
+external entity to be told how to handle the action. Instead, it handles
+the request by forwarding it directly to Google's Home Graph.
 
-3. Home Graph, which knows about devices in the Smart Home, sends a command to
-turn on the specific light to a "fulfillment" URL that was specified during the
-setup process. In the above example, that URL is https://203.0.113.10/mrhouse.
+3. Home Graph, which knows about devices in your house that MisterHouse
+can control, sends a command to turn on the specific light to a
+"fulfillment" URL that was specified during the setup process. In the
+above example, that URL is https://203.0.113.10/mrhouse.
 
-4. The request from Home Graph reaches the Internet firewall at the Smart Home.
-The Internet firewall is configured to forward all HTTPS (TCP/443) requests to
-an internal (on the private network) reverse proxy.
+4. The request from Home Graph reaches the Internet firewall in front of
+your home network. The Internet firewall is configured to forward all
+HTTPS (TCP/443) requests to an internal (on the private network) reverse
+proxy.
 
-5. The reverse proxy at 192.168.1.10 receives the requests and reverse-proxies
-it to 192.168.1.123:8080. 192.168.1.123 is the machine where MisterHouse is
-running, and 8080 is the TCP port on which the MisterHouse HTTP server is
-listening.
+5. The reverse proxy at 192.168.1.10 receives the request and
+reverse-proxies it to 192.168.1.123:8080. 192.168.1.123 is the machine
+where MisterHouse is running, and 8080 is the TCP port on which the
+MisterHouse HTTP server is listening.
 
 6. MisterHouse finally receives the request and turns on the right light.
 
