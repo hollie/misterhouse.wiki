@@ -4,12 +4,12 @@
 that allows for the development of actions/applications that
 interact with the Google Assistant, which is the "brain" that
 powers smart speakers like the Google Home, as well as smart
-phones. For more details visit the Actions on Google homepage at
-[https://developers.google.com/actions/](https://developers.google.com/a
-ctions/).
+phones. For more details visit the
+[Actions on Google homepage](https://developers.google.com/actions/)
+(https://developers.google.com/actions/).
 
 Actions on Google has a "Smart Home" component that allows anyone to integrate
-a "Smart Home" solution (like Mister House) with the Google Assistant. This
+a "Smart Home" solution (like MisterHouse) with the Google Assistant. This
 component is called the "Actions on Google Smart Home Provider", and its
 documentation is available at https://developers.google.com/actions/smarthome/.
 
@@ -18,10 +18,10 @@ according to https://developers.google.com/actions/smarthome/, is a
 "database that stores and provides contextual data about the home and its
 devices".
 
-This page documents how Mister House can be integrated with the Google
+This page documents how MisterHouse can be integrated with the Google
 Assistant by using the Actions on Google Smart Home Provider.
 
-Notes:
+**Notes***:
 
 1. The images below might be hard to see because they are too small. They have been uploaded to the wiki at full size but the GitHub wiki is reducing them. To see a larger version just right-click on an image and select "View Image" or similar.
 
@@ -29,7 +29,7 @@ Notes:
 
 # High Level Overview
 
-The following figure shows how things work once Mister House has been
+The following figure shows how things work once MisterHouse has been
 integrated with the Google Assistant via the Actions on Google Smart Home
 Provider:
 
@@ -41,12 +41,12 @@ Assistant to turn on a light. The steps are as follows:
 1. The user asks the Google Assistant, running on a smart speaker like the
 Google Home, or on a smart phone, to turn on the light.
 
-2. Because the Google Assistant has been previously integrated with Mister
-House via the Actions on Google Smart Home Provider, turning on light is a
-"built-in" action, which means that the device on which the Google Assistant is
-running does not need to "talk" to an external entity to be told how to handle
-the action. Instead, it handles the request by forwarding it to Google's Home
-Graph.
+2. Because the Google Assistant has been previously integrated with
+MisterHouse via the Actions on Google Smart Home Provider, turning on
+light is a "built-in" action, which means that the device on which the
+Google Assistant is running does not need to "talk" to an external
+entity to be told how to handle the action. Instead, it handles the
+request by forwarding it to Google's Home Graph.
 
 3. Home Graph, which knows about devices in the Smart Home, sends a command to
 turn on the specific light to a "fulfillment" URL that was specified during the
@@ -57,11 +57,11 @@ The Internet firewall is configured to forward all HTTPS (TCP/443) requests to
 an internal (on the private network) reverse proxy.
 
 5. The reverse proxy at 192.168.1.10 receives the requests and reverse-proxies
-it to 192.168.1.123:8080. 192.168.1.123 is the machine where Mister House is
-running, and 8080 is the TCP port on which the Mister House HTTP server is
+it to 192.168.1.123:8080. 192.168.1.123 is the machine where MisterHouse is
+running, and 8080 is the TCP port on which the MisterHouse HTTP server is
 listening.
 
-6. Mister House finally receives the request and turns on the right light.
+6. MisterHouse finally receives the request and turns on the right light.
 
 It is important to note a few points about this process:
 
@@ -69,39 +69,43 @@ It is important to note a few points about this process:
 activate (turn on or off) the light. The exchange is authorized,
 authenticated, and secure (encrypted over SSL/TLS), but if you have
 concerns with this arrangement then this solution is not for you.
-Instead, look at integration via Mister House's native Philips Hue
+Instead, look at integration via MisterHouse's native Philips Hue
 emulation as a possible alternative. See this wiki page for details:
 
 https://github.com/hollie/misterhouse/wiki/Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation
 
-2. Mister House does not support HTTPS, only HTTP, and Actions on Google
+2. MisterHouse does not support HTTPS, only HTTP, and Actions on Google
 fulfillment requests **must** take place over HTTPS. This makes it
 necessary to introduce a reverse proxy, like the Apache HTTP server, so
 the fulfillment request sent over HTTPS can be reverse-proxied to the
-port on which Mister House's HTTP server is listening (TCP/8080 in the
+port on which MisterHouse's HTTP server is listening (TCP/8080 in the
 above example).
 
-There a couple of ways to set up the proxing mechanism. One involves
-the use of local reverse-proxy (the case depicted in the figure above),
-and the other involves the use of ngrok (see the **ngrok** section
-below). In either case, if you are not comfortable setting up a proxing
-mechanism then this solution is not for you and you may have better luck
-with the native Philips Hue emulation mentioned in the previous point.
+There a couple of ways to set up the proxing mechanism. One involves the
+use of local reverse-proxy (the case depicted in the figure above), and
+another involves the use of ngrok (see the **ngrok** section below). In
+either case, if you are not comfortable setting up a proxing mechanism
+then this solution is not for you and you may have better luck with the
+native Philips Hue emulation mentioned in the previous point.
 
 3. This solution requires creating a developer project at the Actions
-on Google Developer Console and using the Actions SDK. It also requires
-using your developer project in "test mode" because it is unlikely
-that Google will approve your project/application if you submit it for
-approval (nor would you want to see your integration with MisterHouse
-as a Google Assistant action that anyone can run). None of this is
-complicated, but it does require some configuration and effort on your
-part and there is a learning curve. It is pretty cool what can be done
-with the Google Assistant using your voice, though, so it is worth the
-effort.
+on Google Developer Console and using the Actions SDK (this is free and
+anyone with a Google account can do it). It also requires using your
+developer project in "test mode" because it is unlikely that Google will
+approve your project/application if you submit it for approval (nor
+would you want to see your integration with MisterHouse as a Google
+Assistant action that anyone can run). None of this is complicated, but
+it does require some configuration and effort on your part and there is
+a learning curve. It is pretty cool what can be done with the Google
+Assistant using your voice, though, so it is worth the effort.
 
-4. In the figure above, the revese proxy and the machine on which MisterHouse runs are different. However, they can actually be the same machine, in which case communication between the reverse proxy and the MisterHouse web server takes place over the loopback (lo) interface.
+4. In the figure above, the revese proxy and the machine on which MisterHouse runs are different. However, they can actually be the same machine, in which case communication between the reverse proxy and the MisterHouse web server takes place over the loopback (lo) interface, not over the network.
+
+5. In my testing, response time has been very good -- after I say something like "hey Google, turn on the kitchen light", the light turns on before Google responds with "Okay, turning on the kitchen light".
 
 # Setting Things Up -- Your Developer Project
+
+The first thing you have to do is to create your developer project. Your developer project is what tells Google where to find your MisterHouse installation for the required account linking step, and later for the fulfillment requests (requests to get a list of devices controlled by MisterHouse, to get the state of one or more devices, or to set the state of one or more devices).
 
 Start at the following page for instructions on how to create your developer project:
 
@@ -115,11 +119,11 @@ An important piece of information that you need to provide is the "fulfillment"
 URL, which in the page linked to above is
 "https://example.com/google-assistant/endpoint". You need to think about how
 you will handle the fulfillment request that will come from Google's Home Graph
-via HTTPS so it ends up being handled by the Mister House HTTP server. This
+via HTTPS so it ends up being handled by the MisterHouse HTTP server. This
 involves port forwarding on your Internet firewall or router and the use of a
 local reverse proxy like Apache, or the use of ngrok.
 
-The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at the first page linked to above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
+The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at the first page linked to above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed. (Note, you must download the ```gactions``` executable. It is available for download from https://developers.google.com/actions/tools/gactions-cli for Windows, Mac, and Linux.)
 
 What follows is a few screenshots of what a sample project at https://console.actions.google.com looks like. The screenshots can be used as a reference for creating your own project.
 
@@ -145,20 +149,22 @@ The page that you get at **Overview -> "Account linking (optional)"** is very im
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-account-linking.png)
 
-Clicking on the gear icon on the top left (right next to "Overview") will take you to this page:
+Clicking on the gear icon on the top left (right next to "Overview") will take you to the project's setting page, which looks like this:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/project-settings.png)
+
+Of note in this page is the "Project ID" -- you will need this when you run the ```gactions``` command to let Google know about your project.
 
 # Setting Things Up -- Account Linking
 
 After you have created your developer project you need to configure account
-linking -- when you set up the integration of Mister House with the Google
-Assistant you need to authenticate, and after you authenticate, Mister House
-generates an "access token" that is sent by Home Graph in every request. Mister
-House checks this access token and only accepts requests that have a valid
+linking -- when you set up the integration of MisterHouse with the Google
+Assistant you need to authenticate, and after you authenticate, MisterHouse
+generates an "access token" that is sent by Home Graph in every request.
+MisterHouse checks this access token and only accepts requests that have a valid
 access token.
 
-Account linking for the Mister House integration with the Google Assistant uses
+Account linking for the MisterHouse integration with the Google Assistant uses
 Open Authentication (OAuth) implicit flow.  To set up account linking using
 OAuth implicit flow follow the instructions at the following page:
 
@@ -172,11 +178,11 @@ https://developers.google.com/actions/identity/oauth2-implicit-flow
 A screenshot of the **Account Linking** page where the OAuth parameters
 are configured is shown in the previous section.
 
-# Setting Things Up -- Mister House
+# Setting Things Up -- MisterHouse
 
 There are a few .init file parameters that must be set up.
 
-You also must tell Mister House what objects you want to expose to the
+You also must tell MisterHouse what objects you want to expose to the
 Google Assistant. To do this you can add the devices via a .mht file, or
 via user code.
 
@@ -217,7 +223,7 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
 ```
 
- Note: The above two Apache configurations accomplish the same thing -- one puts the ProxyPassXXXX commands inside <Location></Location> tags and specifies the path as parameter to the "Location" tag, and the other does not use the "Location" tags and specifies the path as part of the ProxyPassXXXX commands.
+ **Note**: The above two Apache configurations accomplish the same thing -- one puts the ProxyPassXXXX commands inside <Location></Location> tags and specifies the path as parameter to the "Location" tag, and the other does not use the "Location" tags and specifies the path as part of the ProxyPassXXXX commands.
 
 * aog_client_id = Come_up_with_something_unique_and_random
 
@@ -296,7 +302,7 @@ AOGSMARTHOME_ITEM, AoGSmartHomeItems, kitchen_mode, Kitchen Mode, voice-cmd: eve
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, christmas_lights, Christmas Lights
 ```
 
-Note: Notice that for the "set" parameter I use a subroutine called "set_if_needed". The reason is that I use INSTEON and the regular "set" method of the INSTEON object send a request to the device regardless of the state, i.e. if the light is on, a set('on') will still send the command to the light, which generates unnecessary INSTEON network traffic. The set_if_needed() subroutine will call the "set" function only if the requested state is different than the actual state. This is usually perfectly fine, and a welcome optimization, because INSTEON is (usually) very reliable and tries hard to get a command to a device (re-transmitting commands if necessary), so the state that MisterHouse keeps is normally the actual state of the device. My set_if_needed() function is shown below (I believe set_if_needed() should be a method of the INSTEON objects in MisterHouse so perhaps I'll submit a patch for that, but I digress).
+**Note**: Notice that for the "set" parameter I use a subroutine called "set_if_needed". The reason is that I use INSTEON and the regular "set" method of the INSTEON object send a request to the device regardless of the state, i.e. if the light is on, a set('on') will still send the command to the light, which generates unnecessary INSTEON network traffic. The set_if_needed() subroutine will call the "set" function only if the requested state is different than the actual state. This is usually perfectly fine, and a welcome optimization, because INSTEON is (usually) very reliable and tries hard to get a command to a device (re-transmitting commands if necessary), so the state that MisterHouse keeps is normally the actual state of the device. My set_if_needed() function is shown below (I believe set_if_needed() should be a method of the INSTEON objects in MisterHouse so perhaps I'll submit a patch for that, but I digress).
 
 ```perl
 #
@@ -369,11 +375,21 @@ At this point you can do some testing using the Actions on Google Simulator: You
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/simulator.png)
 
-Note: The Actions on Google Smart Home Provider FAQ page says that the ```gactions test``` command must be run at least once in a three-day period to prevent the project from disappearing from the list of services in the "Smarthome Control" section of the Google app. See https://developers.google.com/actions/smarthome/faq.
+**Note**: The Actions on Google Smart Home Provider FAQ page says that the ```gactions test``` command must be run at least once in a three-day period to prevent the project from disappearing from the list of services in the "Smarthome Control" section of the Google app. See https://developers.google.com/actions/smarthome/faq. To accomplish this you will want to run ```gactions``` from a cron or systemd job. You could even use a MisterHouse trigger for this.
 
 # Letting Your Google Assistant Know About Your Devices
 
-After your project has been deployed in testing mode, and after you have configured MisterHouse to interact with the Google Assistant via the Actions on Google Smart Home Provider you need to tell the Google Assistant about your devices. This is done either from the Google Home app on a smartphone or tablet, or from the "Settings" pages of the Google app (also on a smartphone or tablet). The general steps, using a recent version of the Google app, are:
+After your project has been deployed in testing mode, and after you have configured MisterHouse to interact with the Google Assistant via the Actions on Google Smart Home Provider you need to tell the Google Assistant about your devices. This is done either from the Google Home app on a smartphone or tablet, or from the "Settings" pages of the Google app (also on a smartphone or tablet).
+
+Detailed instructions on how to set up the Google Assistance on smartphones to interact with your MisterHouse project are available at the following location:
+
+https://support.google.com/assistant/answer/7540702
+
+Detailed instructions on how to set up the Google Assistance on smart speakers (like the Google Home) to interact with your MisterHouse project are available at the following location:
+
+https://support.google.com/assistant/answer/7540703
+
+Use the previous two links for detailed instructions but, at a high level, the process goes like this (when using the Google app; the process is similar when using the Google Home app):
 
 1. Open the Google app
 1. Tap on the "hamburger" menu at the bottom (varies by version)
@@ -383,7 +399,24 @@ After your project has been deployed in testing mode, and after you have configu
 1. Click on the blue circle with a plus ('+') sign
 1. You will see a list of services that you can choose from. If you set up your project correctly, and deployed it with the "gactions test" command mentioned above, you should see your project in that list of services -- it will be something like "[test] Mister House" (the name of the project is something you control via the "App information" page of the project; see above).
 1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's Home Graph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
-1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app. After this point you will be able to control MisterHouse items via the Google Assistant. See this link for some examples: https://support.google.com/assistant/answer/7314909?hl=en
+1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app.
+
+At this point you will be able to control MisterHouse items via the Google Assistant. Some examples of what you will be able to tell the Google Assistant:
+
+* Turn on/off [light name].
+* Turn on/off all of the lights.
+* Turn on/off lights in [room name].
+* Dim the [light name].
+* Brighten the [light name].
+* Set [light name] to 50%.
+* Turn [light name] green.
+* Turn on/off the [outlet name].
+* Turn on/off the [switch name].
+* What lights are on?
+* What switches are on?
+* Activate [scene name] (for example, I have a scene called "kitchen mode" that turns off all the non-kitchen lights. We can say "active kitchen mode" and the Google Assistant will run a MisterHouse voice command that puts the house in "kitchen mode". This is obviously a good way to easily change MisterHouse modes, i.e. "activate away mode", "activate night mode", etc.)
+
+See this page for additional details and examples: https://support.google.com/assistant/answer/7314909?hl=en
 
 You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcasting bits; I was just messing with the little ones at home):
 
@@ -409,7 +442,7 @@ The details on how to obtain the API key, etc. are documented here:
 
 https://developers.google.com/actions/smarthome/create-app#request-sync
 
-Note: "agent_user_id" is specified via the "aog_agentuserid" .ini file
+**Note**: "agent_user_id" is specified via the "aog_agentuserid" .ini file
 parameter. See the .ini file section above for details.
 
 # Final Notes
@@ -438,7 +471,7 @@ To use ngrok, you would download the executable from https://ngrok.com/ and run 
 shell$ ./ngrok http 8080
 ```
 
-Note: 8080 is the port on which the MisterHouse HTTP server is listening. ngrok will set up a tunnel between the machine on which it is running (which should be the same machine on which MisterHouse is running, or you will have to set up another reverse proxy, which defeats the purpose of running ngrok) and the ngrok infrastructure. Google will send the OAuth and fulfillment requests to the ngrok infrastructure, which in turn will use the tunnel to forward the request to the port specified in the ngrok program invocation.
+**Note**: 8080 is the port on which the MisterHouse HTTP server is listening. ngrok will set up a tunnel between the machine on which it is running (which should be the same machine on which MisterHouse is running, or you will have to set up another reverse proxy, which defeats the purpose of running ngrok) and the ngrok infrastructure. Google will send the OAuth and fulfillment requests to the ngrok infrastructure, which in turn will use the tunnel to forward the request to the port specified in the ngrok program invocation.
 
 ngrok will produce output like the following:
 
