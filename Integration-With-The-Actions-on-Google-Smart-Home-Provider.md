@@ -97,7 +97,7 @@ part and there is a learning curve. It is pretty cool what can be done
 with the Google Assistant using your voice, though, so it is worth the
 effort.
 
-4. In the figure above, the revese proxy and the machine on which MisterHouse runs are different. However, the can actually be the same machine, in which case communication between the reverse proxy and the MisterHouse web server takes place over the loopback (lo) interface.
+4. In the figure above, the revese proxy and the machine on which MisterHouse runs are different. However, they can actually be the same machine, in which case communication between the reverse proxy and the MisterHouse web server takes place over the loopback (lo) interface.
 
 # Setting Things Up -- Your Developer Project
 
