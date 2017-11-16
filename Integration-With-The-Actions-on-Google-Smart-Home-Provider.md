@@ -127,15 +127,15 @@ First, the **project overview** page:
 
 Make sure you visit each category. Some pieces of information are optional. The web application will tell you if you have not provided some mandatory information and you try to move away.
 
-Next, the **Overview -> App information -> Details:** page:
+Next, the **Overview -> App information -> Details** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-details.png)
 
-The **Overview -> App information -> Images:** page:
+The **Overview -> App information -> Images** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-images.png)
 
-The **Overview -> App information -> Additional Information:** page:
+The **Overview -> App information -> Additional Information** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-additional-information.png)
 
@@ -163,12 +163,12 @@ OAuth implicit flow follow the instructions at the following page:
 https://developers.google.com/actions/identity/account-linking#enabling_account_linking
 
 You do not need to know the details of how OAuth with implicit flow works, but
-if you are interested in knowing the details, the details are the following
-location:
+if you are interested in knowing, the following page has the gory details:
 
 https://developers.google.com/actions/identity/oauth2-implicit-flow
 
-A screenshot of the **Account Linking** is shown in the previous section.
+A screenshot of the **Account Linking** page where the OAuth parameters
+are configured is shown in the previous section.
 
 # Setting Things Up -- Mister House
 
