@@ -147,7 +147,7 @@ The **Overview -> App information -> Additional Information** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-additional-information.png)
 
-The page that you get at **Overview -> "Account linking (optional)"** is very important, and regardless of what the name "optional" in the link says, there is nothing optional about it (it is required to be able to use the Actions on Google Smart Home Provider) -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linkin (which MisterHouse will handle). The "Account linking" page looks like this:
+The **Overview -> "Account linking (optional)"** page is very important, and regardless of what the name "optional" in the link says, there is nothing optional about it (it is required to be able to use the Actions on Google Smart Home Provider) -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linking (which MisterHouse will handle). The "Account linking" page looks like this:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-account-linking.png)
 
@@ -155,16 +155,16 @@ Clicking on the gear icon on the top left (right next to "Overview") will take y
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/project-settings.png)
 
-Of note in this page is the "Project ID" -- you will need this when you run the ```gactions``` command to let Google know about your project.
+Of note on this page is the "Project ID" -- you will need this when you run the ```gactions``` command to let Google know about your project.
 
 # Setting Things Up -- Account Linking
 
-After you have created your developer project you need to configure account
-linking -- when you set up the integration of MisterHouse with the Google
-Assistant you need to authenticate, and after you authenticate, MisterHouse
-generates an "access token" that is sent by Home Graph in every request.
-MisterHouse checks this access token and only accepts requests that have a valid
-access token.
+After you have created your developer project you need to configure
+account linking -- when you set up the integration of MisterHouse
+with the Google Assistant you need to authenticate, and after you
+authenticate, MisterHouse generates an "access token" that will be sent
+by Home Graph to MisterHouse with every request. MisterHouse checks this
+access token and only accepts requests that have a valid access token.
 
 Account linking for the MisterHouse integration with the Google Assistant uses
 Open Authentication (OAuth) implicit flow.  To set up account linking using
@@ -172,8 +172,10 @@ OAuth implicit flow follow the instructions at the following page:
 
 https://developers.google.com/actions/identity/account-linking#enabling_account_linking
 
-You do not need to know the details of how OAuth with implicit flow works, but
-if you are interested in knowing, the following page has the gory details:
+The Actions on Google Smart Home Provider code in MisterHouse handles
+the OAuth pieces needed to be able to do account linking so you do not
+need to know the details of how OAuth with implicit flow works, but if
+you are interested in knowing, the following page has the gory details:
 
 https://developers.google.com/actions/identity/oauth2-implicit-flow
 
@@ -182,7 +184,7 @@ are configured is shown in the previous section.
 
 # Setting Things Up -- MisterHouse
 
-There are a few .init file parameters that must be set up.
+There are a few .ini file parameters that must be set up.
 
 You also must tell MisterHouse what objects you want to expose to the
 Google Assistant. To do this you can add the devices via a .mht file, or
@@ -192,9 +194,11 @@ via user code.
 
 The following .ini file parameters must be set up. Most parameters have no defaults so they must be explicitly configured.
 
+**Note**: All .ini file parameters start with "aog", which stands for "Actions on Google".
+
 * aog_enable = 1
 
-This enables the Actions on Google integration. It is basically a flag that is checked while handling an HTTP request to determine if the Actions on Google handler must run to look at, and possibly handle, the request from Google.
+This enables the Actions on Google integration. It is basically a flag that is checked while handling an HTTP request to determine if the Actions on Google handler must run to look at, and handle, the request from Google.
 
 * aog_auth_path = /oauth
 
@@ -241,7 +245,7 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
 * aog_agentuserid = mrhouse-myhouse
 
- The agent user ID is optional, but it is recommended to be set -- it is sent with the response to the "sync" fulfillment request, and allows to sends a request to Google's Home Graph to do a re-sync, i.e. request a list of devices without having to unlink and re-link the account in the Google app. You can use anything you want but when you send a re-sync request to Home Graph, whatever you set here must match what you send in the request.
+ The agent user ID is optional, but it is recommended to be set -- it is sent with the response to the "sync" fulfillment request, and allows to send a request to Google's Home Graph to do a re-sync, i.e. request a list of devices without having to unlink and re-link the account in the Google app. You can use anything you want but when you send a re-sync request to Home Graph, whatever you set here must match what you send in the request. See the section "Re-Synchronizing" below for more details on on-demand sync requests.
 
 ## .mht File Entries
 
@@ -304,7 +308,7 @@ AOGSMARTHOME_ITEM, AoGSmartHomeItems, kitchen_mode, Kitchen Mode, voice-cmd: eve
 AOGSMARTHOME_ITEM, AoGSmartHomeItems, christmas_lights, Christmas Lights
 ```
 
-**Note**: Notice that for the "set" parameter I use a subroutine called "set_if_needed". The reason is that I use INSTEON and the regular "set" method of the INSTEON object send a request to the device regardless of the state, i.e. if the light is on, a set('on') will still send the command to the light, which generates unnecessary INSTEON network traffic. The set_if_needed() subroutine will call the "set" function only if the requested state is different than the actual state. This is usually perfectly fine, and a welcome optimization, because INSTEON is (usually) very reliable and tries hard to get a command to a device (re-transmitting commands if necessary), so the state that MisterHouse keeps is normally the actual state of the device. My set_if_needed() function is shown below (I believe set_if_needed() should be a method of the INSTEON objects in MisterHouse so perhaps I'll submit a patch for that, but I digress).
+**Note**: Notice that for the "set" parameter I use a subroutine called "set_if_needed". The reason is that I use INSTEON and the regular "set" method of MisterHouse INSTEON objects sends a request to the device regardless of the state, i.e. if the light is on, a set('on') will still send the command to the light, which generates unnecessary INSTEON network traffic. The set_if_needed() subroutine will call the "set" function only if the requested state is different than the actual state. This is usually perfectly fine, and a welcome optimization, because INSTEON is (usually) very reliable and tries hard to get a command to a device (re-transmitting commands if necessary), so the state that MisterHouse keeps is normally the actual state of the device. My set_if_needed() function is shown below (I believe set_if_needed() should be a method of the INSTEON objects in MisterHouse so perhaps I'll submit a patch for that, but I digress).
 
 ```perl
 #
@@ -381,7 +385,7 @@ At this point you can do some testing using the Actions on Google Simulator: You
 
 # Letting Your Google Assistant Know About Your Devices
 
-After your project has been deployed in testing mode, and after you have configured MisterHouse to interact with the Google Assistant via the Actions on Google Smart Home Provider you need to tell the Google Assistant about your devices. This is done either from the Google Home app on a smartphone or tablet, or from the "Settings" pages of the Google app (also on a smartphone or tablet).
+After your project has been deployed in testing mode, and after you have configured MisterHouse to interact with the Google Assistant via the Actions on Google Smart Home Provider you need to tell the Google Assistant about your devices. This is done from either the Google Home app on a smartphone or tablet, or from the "Settings" pages of the Google app (also on a smartphone or tablet).
 
 Detailed instructions on how to set up the Google Assistance on smartphones to interact with your MisterHouse project are available at the following location:
 
@@ -399,11 +403,11 @@ Use the previous two links for detailed instructions but, at a high level, the p
 1. In the "Google Assistant" section, tap on "Settings"
 1. Scroll down and tap on "Home control"
 1. Click on the blue circle with a plus ('+') sign
-1. You will see a list of services that you can choose from. If you set up your project correctly, and deployed it with the "gactions test" command mentioned above, you should see your project in that list of services -- it will be something like "[test] Mister House" (the name of the project is something you control via the "App information" page of the project; see above).
-1. Tap on your project name -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's Home Graph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials.
+1. You will see a list of services that you can choose from. If you set up your project correctly, and deployed it with the "gactions test" command mentioned above, you should see your project in that list of services -- it will be something like "[test] Mister House" (the name of the service is something you control via the "App information" page of the project; see above).
+1. Tap on your service -- that will kick off the account linking, i.e. your MisterHouse account will get linked to Google's Home Graph and an access token will be generated. All this is handled by MisterHouse. You will be redirected to a MisterHouse-generated page where you have to enter your MisterHouse credentials. (Patches to improve the look and feel of this page are welcome.)
 1. If everything goes well all the devices you have exposed to MisterHouse via AOGSMARTHOME_ITEMS as described above will show up in the app.
 
-At this point you will be able to control MisterHouse items via the Google Assistant. Some examples of what you will be able to tell the Google Assistant:
+At this point you will be able to control MisterHouse items via the Google Assistant. Some examples of what you will be able to tell the Google Assistant are:
 
 * Turn on/off [light name].
 * Turn on/off all of the lights.
@@ -416,17 +420,17 @@ At this point you will be able to control MisterHouse items via the Google Assis
 * Turn on/off the [switch name].
 * What lights are on?
 * What switches are on?
-* Activate [scene name] (for example, I have a scene called "kitchen mode" that turns off all the non-kitchen lights. We can say "activate kitchen mode", or "turn kitchen mode on", and the Google Assistant will ask MisterHouse to run voice command that puts the house in "kitchen mode". This is obviously a good way to easily change MisterHouse modes, i.e. "activate away mode", "activate night mode", etc.)
+* Activate [scene name] (for example, I have a scene called "kitchen mode" that turns off all the non-kitchen lights. We can say "activate kitchen mode", or "turn kitchen mode on", and the Google Assistant will ask MisterHouse to run voice command that puts the house in "kitchen mode". This is a good way to easily change MisterHouse modes, i.e. "activate away mode", "activate night mode", etc.)
 
 See this page for additional details and examples: https://support.google.com/assistant/answer/7314909?hl=en
 
-You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcast bits; I was just messing with the little ones at home):
+You can use your voice (smartphone or on smart speaker like the Google Home) to send commands. You do not even have to be at home to send commands (as long as you have a smartphone or tablet with you). A nice additional benefit is that you can send commands by typing on the on-screen keyboard of your smartphone or tablet; here's a screenshot (ignore the broadcast bits; I was just messing with the little ones at home):
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/assistant-keyboard.png)
 
 ## Re-Synchronizing
 
-If you make changes to your .mht file (you add, remove, rename devices), those changes will not be automatically propagated to Home Graph. Instead, you have to do one of two things:
+If you make changes to your .mht file (like adding, removing, or renaming devices), those changes will not be automatically propagated to Home Graph. Instead, you have to do one of two things:
 
 1. From the Google app on your smartphone or tablet, unlink the MisterHouse account and then re-link it -- this will cause a new "sync" request from Home Graph to MisterHouse to be sent, which will then cause MisterHouse to send the latest list of devices in the .mht file.
 
