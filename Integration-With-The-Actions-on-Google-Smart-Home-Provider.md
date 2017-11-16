@@ -1,10 +1,12 @@
 # Introduction
-  
-"Actions on Google" (AoG) is a program that allows for the development of
-actions/applications that interact with the Google Assistant, which is the
-"brain" that powers smart speakers like the Google Home, as well as smart
+
+"Actions on Google" (AoG) is a Google program for developers
+that allows for the development of actions/applications that
+interact with the Google Assistant, which is the "brain" that
+powers smart speakers like the Google Home, as well as smart
 phones. For more details visit the Actions on Google homepage at
-[https://developers.google.com/actions/](https://developers.google.com/actions/).
+[https://developers.google.com/actions/](https://developers.google.com/a
+ctions/).
 
 Actions on Google has a "Smart Home" component that allows anyone to integrate
 a "Smart Home" solution (like Mister House) with the Google Assistant. This
@@ -117,9 +119,9 @@ via HTTPS so it ends up being handled by the Mister House HTTP server. This
 involves port forwarding on your Internet firewall or router and the use of a
 local reverse proxy like Apache, or the use of ngrok.
 
-The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at first link above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
+The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at the first page linked to above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed.
 
-What follows is a few screenshots of how a sample project looks like at https://console.actions.google.com/.
+What follows is a few screenshots of what a sample project at https://console.actions.google.com looks like.
 
 First, the **project overview** page:
 
