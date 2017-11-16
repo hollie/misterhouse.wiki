@@ -63,31 +63,39 @@ listening.
 
 It is important to note a few points about this process:
 
-1. There is always a request that comes from the "cloud" to finally activate
-(turn on or off) the light. The exchange is authorized, authenticated, and
-secure (encrypted over SSL/TLS), but if you have concerns with this arrangement
-then this solution is not for you. Instead, look at integration via Mister
-House's native HUE emulation as a possible alternative.
+1. There is always a request that comes from the "cloud" to finally
+activate (turn on or off) the light. The exchange is authorized,
+authenticated, and secure (encrypted over SSL/TLS), but if you have
+concerns with this arrangement then this solution is not for you.
+Instead, look at integration via Mister House's native Philips Hue
+emulation as a possible alternative. See this wiki page for details:
+
+https://github.com/hollie/misterhouse/wiki/Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation
 
 2. Mister House does not support HTTPS, only HTTP, and Actions on Google
-fulfillment requests must take place over HTTPS. This makes it necessary to
-introduce a reverse proxy, like the Apache HTTP server, so the fulfillment
-request sent over HTTPS can be reverse-proxied to the port on which Mister
-House's HTTP server is listening (TCP/8080 in the above example).
+fulfillment requests **must** take place over HTTPS. This makes it
+necessary to introduce a reverse proxy, like the Apache HTTP server, so
+the fulfillment request sent over HTTPS can be reverse-proxied to the
+port on which Mister House's HTTP server is listening (TCP/8080 in the
+above example).
 
-There a couple of ways to set up the proxing mechanism. One involves the use of
-local reverse-proxy (the case depicted in the figure above), and the other
-involves the use of ngrok (see ngrok.com). In either case, if you are not
-comfortable setting up a proxing mechanism then this solution is not for you
-and you may have better luck with the native HUE emulation.
+There a couple of ways to set up the proxing mechanism. One involves
+the use of local reverse-proxy (the case depicted in the figure above),
+and the other involves the use of ngrok (see the **ngrok** section
+below). In either case, if you are not comfortable setting up a proxing
+mechanism then this solution is not for you and you may have better luck
+with the native Philips Hue emulation mentioned in the previous point.
 
-3. This solution requires creating a developer project at the Actions on Google
-Developer Console and using the Actions SDK. It also requires using your
-developer project in "test mode" because it is unlikely that Google will
-approve your project/application if you submit it for approval (nor would you
-want to see your integration with Mister House as a Google Assistant
-action that anyone can run). None of this is a complicated process, but
-it does require some configuration and effort on your part.
+3. This solution requires creating a developer project at the Actions
+on Google Developer Console and using the Actions SDK. It also requires
+using your developer project in "test mode" because it is unlikely
+that Google will approve your project/application if you submit it for
+approval (nor would you want to see your integration with MisterHouse
+as a Google Assistant action that anyone can run). None of this is
+complicated, but it does require some configuration and effort on your
+part and there is a learning curve. It is pretty cool what can be done
+with the Google Assistant using your voice, though, so it is worth the
+effort.
 
 # Setting Things Up -- Your Developer Project
 
