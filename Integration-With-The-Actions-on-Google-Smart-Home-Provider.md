@@ -39,7 +39,7 @@ The above picture shows the steps involved when a user asks the Google
 Assistant to turn on a light. The steps are as follows:
 
 1. The user asks the Google Assistant, running on a smart speaker like the
-Google Home, or on a smart phone, to turn on the light.
+Google Home, or on a smart phone; to, for example, turn on a light.
 
 2. Because the Google Assistant has been previously integrated with
 MisterHouse via the Actions on Google Smart Home Provider, turning on
