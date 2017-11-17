@@ -46,17 +46,11 @@ MisterHouse via the Actions on Google Smart Home Provider, a command to
 "turn on a light" is a "built-in" action, which means that the device
 on which the Google Assistant is running does not need to "talk" to an
 external entity to be told how to handle the action. Instead, it handles
-the request by forwarding it directly to Google's Home Graph.
+the request by forwarding it directly to the Actions on Google Smart Home Provider.
 
-3. Home Graph, which knows about devices in your house that MisterHouse
-can control, sends a command to turn on the specific light to a
-"fulfillment" URL that was specified during the setup process. In the
-above example, that URL is https://203.0.113.10/mrhouse.
+3. The Actions on Google Smart Home Provider, which knows through the Home Graph database about devices in your house that MisterHouse can control, sends a command to turn on the specific light to a "fulfillment" URL that was specified during the setup process. In the above example, that URL is https://203.0.113.10/mrhouse.
 
-4. The request from Home Graph reaches the Internet firewall in front of
-your home network. The Internet firewall is configured to forward all
-HTTPS (TCP/443) requests to an internal (on the private network) reverse
-proxy.
+4. The request from the Actions on Google Smart Home Provider reaches the Internet firewall in front of your home network. The Internet firewall is configured to forward all HTTPS (TCP/443) requests to an internal (on the private network) reverse proxy.
 
 5. The reverse proxy at 192.168.1.10 receives the request and
 reverse-proxies it to 192.168.1.123:8080. 192.168.1.123 is the machine
@@ -70,13 +64,14 @@ The process does not end there, however -- after MisterHouse has received from t
 ![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/MisterHouse-AoG-response.png)
 
 1. MisterHouse generates a response to the HTTP POST. The contents of the response depends on what the request was. In the case of the example above (turning on a light), the request is an "execute" to turn on a light, so the response has to indicate if the operation was successful. That is used by the Actions on Google Smart Home Provider to provide feedback to the user, e.g. "Okay, turning the light on", or "There has been an error".
+
  Because the incoming HTTP POST request was reverse-proxied, MisterHouse thinks that it is talking to the HTTP client at 192.168.1.10 (the reverse proxy), so the response actually goes back to the reverse proxy first, not directly to the Actions on Google Smart Home Provider.
 
-1. The reverse proxy sends the response from MisterHouse to the Actions on Google Smart Home Provider. The home firewall is most likely doing Network Address Translation (NAT) so as traffic passes through the firewall, it is untranslated from the private address 192.168.1.10 to the public address 203.0.113.10.
+2. The reverse proxy sends the response from MisterHouse to the Actions on Google Smart Home Provider. The home firewall is most likely doing Network Address Translation (NAT) so as traffic passes through the firewall, it is untranslated from the private address 192.168.1.10 to the public address 203.0.113.10.
 
-1. The Actions on Google Smart Home Provider processes the response from MisterHouse and tells the Google Assistant what feedback to provide to the user.
+3. The Actions on Google Smart Home Provider processes the response from MisterHouse and tells the Google Assistant what feedback to provide to the user.
 
-1. The Google Assistant on the device that initially received the command from the user provides the feedback from the user.
+4. The Google Assistant on the device that initially received the command from the user provides the feedback from the user.
 
 And that's it; the process ends there.
 
@@ -142,13 +137,7 @@ The following document, linked to from the previous page, also has good informat
 
 https://developers.google.com/actions/sdk/create-a-project 
 
-An important piece of information that you need to provide is the "fulfillment"
-URL, which in the page linked to above is
-"https://example.com/google-assistant/endpoint". You need to think about how
-you will handle the fulfillment request that will come from Google's Home Graph
-via HTTPS so it ends up being handled by the MisterHouse HTTP server. This
-involves port forwarding on your Internet firewall or router and the use of a
-local reverse proxy like Apache, or the use of ngrok.
+An important piece of information that you need to provide is the "fulfillment" URL, which in the page linked to above is "https://example.com/google-assistant/endpoint". You need to think about how you will handle the fulfillment request that will come from the Actions on Google Smart Home Provider via HTTPS so it ends up being handled by the MisterHouse HTTP server. This involves port forwarding on your Internet firewall or router and the use of a local reverse proxy like Apache, or the use of ngrok.
 
 The fulfillment URL is provided as part of the "action package", which is just a file in JSON format, and that is documented at the first page linked to above. The action package is later sent to the Google cloud when the command `gactions update --action_package PACKAGE_NAME --project PROJECT_NAME` is executed. (Note, you must download the ```gactions``` executable. It is available for download from https://developers.google.com/actions/tools/gactions-cli for Windows, Mac, and Linux.)
 
@@ -184,12 +173,7 @@ Of note on this page is the "Project ID" -- you will need this when you run the 
 
 # Setting Things Up -- Account Linking
 
-After you have created your developer project you need to configure
-account linking -- when you set up the integration of MisterHouse
-with the Google Assistant you need to authenticate, and after you
-authenticate, MisterHouse generates an "access token" that will be sent
-by Home Graph to MisterHouse with every request. MisterHouse checks this
-access token and only accepts requests that have a valid access token.
+After you have created your developer project you need to configure account linking -- when you set up the integration of MisterHouse with the Google Assistant you need to authenticate, and after you authenticate, MisterHouse generates an "access token" that will be sent by the Actions on Google Smart Home Provider to MisterHouse with every request. MisterHouse checks this access token and only accepts requests that have a valid access token.
 
 Account linking for the MisterHouse integration with the Google Assistant uses
 Open Authentication (OAuth) implicit flow.  To set up account linking using
@@ -461,7 +445,7 @@ If you make changes to your .mht file (like adding, removing, or renaming device
 
 **OR**
 
-2. Send a request to Home Graph to perform a "sync". This does not require unlinking the account and works well, but it requires obtaining an API key (a one-time operation). Once you have the API key all it takes is an HTTP request, which can be done with ```curl```:
+2. Send a request to Home Graph to perform an on-demand "sync". This does not require unlinking the account and works well, but it requires obtaining an API key (a one-time operation). Once you have the API key all it takes is an HTTP request, which can be done with ```curl```:
 
 ```
 shell$ curl -i -s -k -X POST -H "Content-Type: application/json" \
@@ -494,13 +478,13 @@ The integration of MisterHouse with the Actions on Google Smart Home Provider is
 
 ## Using ngrok
 
-If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from Google Home Graph to MisterHouse's HTTP-only web server.
+If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from the Actions on Google Smart Home Provider to MisterHouse's HTTP-only web server.
 
 When using ngrok, the traffic flow changes slightly from the flow that takes place when using a reverse proxy (depicted in the first figure above). The ngrok traffic flow is shown in the following figure, followed by an explanation of the steps involved:
 
 ![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/MisterHouse-AoG-ngrok.png)
 
-1. The user runs the ```ngrok``` executable on the machine where MisterHouse is running. This will cause a tunnel to be built between the machine and the ngrok cloud. ```ngrok``` will print out a message that indicates the HTTPS termination point. In this example, that termination point is https://54ef9f3c.ngrok.io. HTTPS connections to 54ef9f3c.ngrok.io will end up on the machine where ngrok is running and then forwarded to 127.0.0.1:8080 (the 8080 is a parameter provided during ```ngrok``` invocation; see below), which is where the MisterHouse HTTP-only web server is listening.
+1. The user runs the ```ngrok``` executable on the machine where MisterHouse is running. This will cause a tunnel to be built between the machine and the ngrok cloud, which is represented by the tick black line in the figure above. ```ngrok``` will print out a message that indicates the HTTPS termination point. In this example, that termination point is https://54ef9f3c.ngrok.io. HTTPS connections to 54ef9f3c.ngrok.io will end up on the machine where ngrok is running and then forwarded to 127.0.0.1:8080 (the 8080 is a parameter provided during ```ngrok``` invocation; see below), which is where the MisterHouse HTTP-only web server is listening.
 
 1. At some later point, when the Actions on Google Smart Home Provider needs to talk to MisterHouse, either as part of the account linking process (the OAuth workflow), or to send a fulfillment request, it will send the request to https://54ef9f3c.ngrok.io.
 
@@ -574,7 +558,7 @@ Note that AoG debug messages start with "[AoGSmartHome] Debug:" so they are easy
 
 In no particular order:
 
-* Right now we use a "fire and forget" approach when responding to "execute" commands from Home Graph -- for example, we send the command to turn on or off a light but don't check that the command succeeded. Not only that but we tell Home Graph that we actually succeeded so that is lying. We should find a way to wait for a few seconds (configured by the user) until we have confirmation that the command succeeded, and *then* and only *then*, respond to the "execute" request with the status of the operation. This way the Google Assistant will tell the user what really happened, e.g. "Okay, I have turned on the light" or "Sorry, there was an error turning on the light".
+* Right now we use a "fire and forget" approach when responding to "execute" commands from the Actions on Google Smart Home Provider -- for example, we send the command to turn on or off a light but don't check that the command succeeded. Not only that but we tell the Actions on Google Smart Home Provider that we actually succeeded so that is lying. We should find a way to wait for a few seconds (configured by the user) until we have confirmation that the command succeeded, and *then* and only *then*, respond to the "execute" request with the status of the operation. This way the Google Assistant will tell the user what really happened, e.g. "Okay, I have turned on the light" or "Sorry, there was an error turning on the light".
 
 * Add more device types that can be exposed to Home Graph. Right now we only support lights, switches, and scenes.
 
