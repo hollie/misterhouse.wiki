@@ -161,7 +161,7 @@ The **Overview -> App information -> Additional Information** page:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-appinfo-additional-information.png)
 
-The **Overview -> "Account linking (optional)"** page is very important, and regardless of what the name "optional" in the link says, there is nothing optional about it (it is required to be able to use the Actions on Google Smart Home Provider) -- there you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (something you make up), and the authorization URL for account linking (which MisterHouse will handle). The "Account linking" page looks like this:
+The **Overview -> "Account linking (optional)"** page is very important, and regardless of what the word "optional" in the link says, there is nothing optional about it -- it is actually *required* to be able to use the Actions on Google Smart Home Provider). On this page you configure the "grant type", which for the MisterHouse integration is "Implicit", the client ID (a random string that you come up with), and the authorization URL for account linking (which MisterHouse will handle). The "Account linking" page looks like this:
 
 ![Project Overview](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/overview-account-linking.png)
 
@@ -240,9 +240,22 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
  **Note**: The above two Apache configurations accomplish the same thing -- one puts the ProxyPassXXXX commands inside <Location></Location> tags and specifies the path as parameter to the "Location" tag, and the other does not use the "Location" tags and specifies the path as part of the ProxyPassXXXX commands.
 
-* aog_client_id = Come_up_with_something_unique_and_random
+* aog_client_id = Come_up_with_a_random_string
 
- The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they don't match then the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
+ The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they do not match then the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
+
+ **You** must come up with a string for the client ID -- again, you must configure the client ID in the .ini file **and** in the Google developer project, in the **Overview -> "Account linking (optional)"** page (remember: it is **not** optional).
+
+ An easy way to generate the client ID on a Linux machine is by running this command:
+
+```
+shell$ dd if=/dev/random bs=1 count=16 2> /dev/null | base64
+KoyE+VIgTy3h8OmM9qNdGQ==
+```
+
+ Your client ID would be "KoyE+VIgTy3h8OmM9qNdGQ==".
+
+ I am not sure if they will work but it is prudent to avoid using whitespaces (tabs, spaces, newlines) in the client ID string.
 
 * aog_oauth_tokens_file = $config_parms{data_dir}/.aog_tokens
 
@@ -251,6 +264,8 @@ This enables the Actions on Google integration. It is basically a flag that is c
 * aog_project_id = misterhouse-bridge
 
  The project ID is used during the OAuth/account linking to validate the OAuth request. You obtain this parameter from the project's settings page. Whatever you configure here must match what is shown there. Otherwise, the MisterHouse HTTP server will return an error when handling the OAuth HTTP request.
+
+ You do not choose the project ID -- that is set by Google when you create your project; you just have to get the correct project ID by visiting the project's settings page.
 
 * aog_agentuserid = mrhouse-myhouse
 
