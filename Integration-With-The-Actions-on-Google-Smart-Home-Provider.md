@@ -424,7 +424,6 @@ At this point you will be able to control MisterHouse items via the Google Assis
 * Dim the [light name].
 * Brighten the [light name].
 * Set [light name] to 50%.
-* Turn [light name] green.
 * Turn on/off the [outlet name].
 * Turn on/off the [switch name].
 * What lights are on?
