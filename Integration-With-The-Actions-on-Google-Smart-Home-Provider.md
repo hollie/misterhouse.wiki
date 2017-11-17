@@ -65,7 +65,33 @@ MisterHouse HTTP server is listening.
 
 6. MisterHouse finally receives the request and turns on the right light.
 
-It is important to note a few points about this process:
+The process does not end there, however -- after MisterHouse has received from the Actions on Google Smart Home Provider the HTTP POST that contains an "execute" action to turn on the light (and acted on it by turning the light on) it still needs to respond to that HTTP POST to indicate how the operation went. This process is shown in the following figure, and explained immediately after the figure:
+
+![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/MisterHouse-AoG-response.png)
+
+1. MisterHouse generates a response to the HTTP POST. The contents of the response depends on what the request was. In the case of the example above (turning on a light), the request is an "execute" to turn on a light, so the response has to indicate if the operation was successful. That is used by the Actions on Google Smart Home Provider to provide feedback to the user, e.g. "Okay, turning the light on", or "There has been an error".
+
+ Because the incoming HTTP POST request was reverse-proxied, MisterHouse thinks that it is talking to the HTTP client at 192.168.1.10 (the reverse proxy), so the response actually goes back to the reverse proxy first, not directly to the Actions on Google Smart Home Provider.
+
+1. The reverse proxy sends the response from MisterHouse to the Actions on Google Smart Home Provider. The home firewall is most likely doing Network Address Translation (NAT) so as traffic passes through the firewall, it is untranslated from the private address 192.168.1.10 to the public address 203.0.113.10.
+
+1. The Actions on Google Smart Home Provider processes the response from MisterHouse and tells the Google Assistant what feedback to provide to the user.
+
+1. The Google Assistant on the device that initially received the command from the user provides the feedback from the user.
+
+And that's it; the process ends there.
+
+Similar traffic flows happen for the other two types of requests that the Actions on Google Smart Home Provider can send -- "sync", and "query".
+
+Not that it is very important from an end user point of view, but to provide a little bit of context, the Actions on Google Smart Home Provider can send three types of requests:
+
+1. "sync" -- it is used once, when the user links their Google account with their MisterHouse account, to obtain a list of devices controlled by MisterHouse.
+1. "query" -- the Actions on Google Smart Home Provider sends "query" requests to find out the state of a device. For example, if you ask the Google Assistant "dim the dining room light", the Actions on Google Smart Home Provider needs to know what the current dim level is because what it will send to dim the light is an absolute (not relative) dim level. So, before sending the command to tell MisterHouse to actually dim the light it sends a "query" command to find the current dim level.
+1. "execute" -- the Actions on Google Smart Home Provider will send "execute" commands to change the state of devices, for example, to turn on a light.
+
+## Important Notes About This Integration
+
+It is important to note a few points about the integration of MisterHouse with the Actions on Google Smart Home Provider, and about the process described in the previous section:
 
 1. There is always a request that comes from the "cloud" to finally
 activate (turn on or off) the light. The exchange is authorized,
@@ -233,7 +259,7 @@ This enables the Actions on Google integration. It is basically a flag that is c
 
 * aog_client_id = Come_up_with_something_unique_and_random
 
- The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they don't match the the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
+ The client ID is the OAuth2 Client ID that identifies Google to MisterHouse -- during the account linking process (see below), this client ID will come to MisterHouse in the OAuth request. MisterHouse will check that this client ID, which is configured in the "Account linking" page of the developer project overview, matches what is set in this .ini file parameter. If they don't match then the MisterHouse web server will return an error. This is only used during the OAuth/account linking process.
 
 * aog_oauth_tokens_file = $config_parms{data_dir}/.aog_tokens
 
@@ -471,7 +497,19 @@ The integration of MisterHouse with the Actions on Google Smart Home Provider is
 
 If you do not have reverse proxy software like Apache that is reachable from the Internet, using ngrok (https://ngrok.com/) is an easy alternative to getting the HTTPS requests from Google Home Graph to MisterHouse's HTTP-only web server.
 
-To use ngrok, you would download the executable from https://ngrok.com/ and run it (*on the same machine where MisterHouse runs*) like this:
+When using ngrok, the traffic flow changes slightly from the flow that takes place when using a reverse proxy (depicted in the first figure above). The ngrok traffic flow is shown in the following figure, followed by an explanation of the steps involved:
+
+![Mister House AoG Traffic Flow](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/AoG/MisterHouse-AoG-ngrok.png)
+
+1. The user runs the ```ngrok``` executable on the machine where MisterHouse is running. This will cause a tunnel to be built between the machine and the ngrok cloud. ```ngrok``` will print out a message that indicates the HTTPS termination point. In this example, that termination point is https://54ef9f3c.ngrok.io. HTTPS connections to 54ef9f3c.ngrok.io will end up on the machine where ngrok is running and then forwarded to 127.0.0.1:8080 (the 8080 is a parameter provided during ```ngrok``` invocation; see below), which is where the MisterHouse HTTP-only web server is listening.
+
+1. At some later point, when the Actions on Google Smart Home Provider needs to talk to MisterHouse, either as part of the account linking process (the OAuth workflow), or to send a fulfillment request, it will send the request to https://54ef9f3c.ngrok.io.
+
+1. The ngrok infrastructure receives the request from the Google Smart Home Provider and sends it across the tunnel to the machine where ```ngrok``` is running.
+
+1. ```ngrok``` receives the request and forwards it to 127.0.0.1:8080, where the MisterHouse HTTP server is running. MisterHouse then receives the request and acts on it.
+
+In terms of specific instructions, to use ngrok, you would download the executable from https://ngrok.com/ and run it (*on the same machine where MisterHouse runs*) like this:
 
 ```
 shell$ ./ngrok http 8080
@@ -498,6 +536,40 @@ Connections                   ttl     opn     rt1     rt5     p50     p90
 The https "Forwarding" URL ("https://54ef9f3c.ngrok.io" in the example above) is important -- when you specify the "Authorization URL" in the "Account linking" page of the project's overview, and when you specify the fulfillment URL in the action package, you must use this URL **with** the OAuth and fulfillment paths **appended** to it, e.g. "https://54ef9f3c.ngrok.io/oauth" and "https://54ef9f3c.ngrok.io/mh", respectively, if "aog_auth_path" is set to "/oauth" and "aog_fulfillment_url" is set to "/mh" in the .ini file.
 
 Using ngrok makes the set up a lot easier. One downside is that the entire MisterHouse web server is exposed to the Internet over HTTPS through the tunnel to localhost that ngrok creates. When using a reverse proxy you limit what is exposed by only proxying the OAuth and the fulfillment URIs.
+
+## Debugging
+
+The "aog" debug attribute will cause the MisterHouse AoG code to generate useful debugging information. This information is sent to the standard error I/O stream, so look there (and not in the print log) for them.
+
+A value of 3 (```debug = aog:3``` in your .ini file) will generate debugging information at the highest verbosity level.
+
+Here's an example of the debug messages generated with "aog" enabled at level 3:
+
+
+```
+[AoGSmartHome] Debug: Processing fulfillment request.
+[AoGSmartHome] Debug: fulfillment request has correct token 'xxxxxxxxxxxxxxxxxxxx' for user 'admin'
+[AoGSmartHome] Debug: set_state(uuid='11', state='on', name='Upstairs Hallway Light' realname='$upstairs_hallway_light' sub='CODE(0x65be050)')
+[AoGSmartHome] Debug: running sub CODE(0x65be050)(set, on)
+11/17/17 08:17:18 AM set_if_needed($upstairs_hallway_light, on, "AoGSmartHome"): state is off; changing state.
+11/17/17 08:17:18 AM [Insteon_PLM] DEBUG2: Sending obj=$upstairs_hallway_light; command=on; extra=00 incurred delay of 0.00 seconds; starting hop-count: 3
+11/17/17 08:17:18 AM [Insteon::BaseObject] $upstairs_hallway_light::set(on, AoGSmartHome)
+[AoGSmartHome] Debug: action.devices.EXECUTE response:
+{
+ "requestId": "7200031305856772185",
+ "payload": {
+  "commands": [
+   {
+    "ids": ["11"],
+    "status": "SUCCESS"
+   }
+  ]
+ }
+}
+[AoGSmartHome] Debug: end of response.
+```
+
+Note that AoG debug messages start with "[AoGSmartHome] Debug:" so they are easy to identify.
 
 ## To Do
 
