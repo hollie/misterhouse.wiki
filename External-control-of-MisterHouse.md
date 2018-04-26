@@ -14,18 +14,29 @@ To change it in the code_select.txt file, edit local/data/code_select.txt and ad
 
 If you are able to log in to the computer where MisterHouse is running, you can connect with "telnet localhost 1234".  This will give you a "mh> " prompt.  One nice feature of this interface is that it tries to help you out when you make a mistake.  For instance, my front door light is called "ft_lt" in my insteon.mht file.  Here is some actual output.
 
-> mh> ft light off
-> ft light off
-> Searching for cmd: ft light off.
-> mh> [response] Matches for ft light off:
->  1: ft lt off
-> mh> ft lt off
-> ft lt off
-> Command executed: "ft lt off"
-> mh> ft lt off
-> ft lt off
-> Command executed: "ft lt off"
-> mh> 
+mh> ft light off
+
+ft light off
+
+Searching for cmd: ft light off.
+
+mh> [response] Matches for ft light off:
+
+ 1: ft lt off
+
+mh> ft lt off
+
+ft lt off
+
+Command executed: "ft lt off"
+
+mh> ft lt off
+
+ft lt off
+
+Command executed: "ft lt off"
+
+mh> 
 
 
 
