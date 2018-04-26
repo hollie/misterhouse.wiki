@@ -57,4 +57,5 @@ mh>
 
 ==CLI== 
 
+(I'm not sure what we are talking about here.  Are we talking about using "mhsend", or something else?
 ----
