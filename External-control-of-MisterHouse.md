@@ -17,14 +17,14 @@ If you are able to log in to the computer where MisterHouse is running, you can 
 `mh> ft light off`
 `ft light off`
 `Searching for cmd: ft light off.`
-
+``
 `mh> [response] Matches for ft light off:`
  `1: ft lt off`
-
+``
 `mh> ft lt off`
 `ft lt off`
 `Command executed: "ft lt off"`
-
+``
 `mh> `
 
 
