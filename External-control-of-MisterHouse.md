@@ -8,7 +8,7 @@ Misterhouse (MH) provides multiple ways to remotely access it. Of course there i
 ----
 By default, the telnet module is not enabled.  There are two ways to enable it, via the Web UI or via code_select.txt.  
 
-To change it in the web UI (ia7) perform the following steps.  
+To change it in the web UI (ia7) perform the following steps:
 1. Click on the gear icon in the upper right corner.
 2. In the "Mr. House Options" popup, click "Log in".
 3. In the "Authorize" popup, enter the password that you have set for the admin user in the text field
@@ -21,7 +21,11 @@ To change it in the web UI (ia7) perform the following steps.
 10. Scroll up to the top of this section, and click "Process selected files".  As soon as you click "Process selected files", the file local/data/code_select.txt will be saved.  
 11. Restart MisterHouse.
 
-To change it in the code_select.txt file, edit local/data/code_select.txt and add the line "telnet.pl" to the file.  Restart MisterHouse.
+To change it in the code_select.txt file, perform the following steps:
+
+1. Edit local/data/code_select.txt
+2. Add the line "telnet.pl" to the file.
+3. Restart MisterHouse.
 
 If you are able to log in to the computer where MisterHouse is running, you can connect with "telnet localhost 1234".  This will give you a "mh> " prompt.  One nice feature of this interface is that it tries to help you out when you make a mistake.  For instance, my front door light is called "ft_lt" in my insteon.mht file.  Here is some actual output.
 
