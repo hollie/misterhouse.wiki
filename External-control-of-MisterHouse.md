@@ -25,7 +25,12 @@ mh> ft lt off
 ft lt off
 Command executed: "ft lt off"
 
+mh> ft lt off
+ft lt off
+Command executed: "ft lt off"
+
 mh> 
+
 
 
 ==CLI== 
