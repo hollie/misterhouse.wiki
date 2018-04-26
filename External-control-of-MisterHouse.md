@@ -8,7 +8,10 @@ Misterhouse (MH) provides multiple ways to remotely access it. Of course there i
 ----
 By default, the telnet module is not enabled.  There are two ways to enable it, via the Web UI or via code_select.txt.  
 
-To change it in the web UI (ia7) perform the following steps.  Click on the gear icon in the upper right corner.  In the "Mr. House Options" popup, click "Log in".  In the "Authorize" popup, enter the password that you have set for the admin user in the text field and click "Logon".  This should return you to the main MisterHouse web page.  Click "Mr. House Home".  Click "Setup MrHouse".  Click "Common Code Activation".  Search on this page for "telnet.pl".  Select the radio box next to "telnet.pl".  Scroll up to the top of this section, and click "Process selected files".  As soon as you click "Process selected files", the file local/data/code_select.txt will be saved.  Restart MisterHouse.
+To change it in the web UI (ia7) perform the following steps.  
+1. Click on the gear icon in the upper right corner.
+2. In the "Mr. House Options" popup, click "Log in".
+3. In the "Authorize" popup, enter the password that you have set for the admin user in the text field and click "Logon".  This should return you to the main MisterHouse web page.  Click "Mr. House Home".  Click "Setup MrHouse".  Click "Common Code Activation".  Search on this page for "telnet.pl".  Select the radio box next to "telnet.pl".  Scroll up to the top of this section, and click "Process selected files".  As soon as you click "Process selected files", the file local/data/code_select.txt will be saved.  Restart MisterHouse.
 
 To change it in the code_select.txt file, edit local/data/code_select.txt and add the line "telnet.pl" to the file.  Restart MisterHouse.
 
