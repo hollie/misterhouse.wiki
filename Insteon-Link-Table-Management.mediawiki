@@ -7,7 +7,7 @@ The devices notify MisterHouse when the Link Table Databases on the device may h
 One of the primary features of the Insteon support in MisterHouse is its ability to mange this Link Table Database for you. As a result, MisterHouse contains a number of functions for interacting with the Link Table Databases on your devices. The following is a brief description of some of the voice commands that can be used to manage the Device Link Table Databases. More detail can also be found in the [http://misterhouse.sourceforge.net/lib/Insteon.html#insteon Insteon module POD page].
 
 =Device Level Commands= 
-The following commands may be available on a per device basis. Each of these commands can be found in MrHouse Home -> Setup MrHouse -> Browse Categories -> Insteon and then selecting the proper command from the device's drop down list.
+The following commands may be available on a per device basis. Each of these commands can be found in MrHouse Home -> Browse Categories -> Insteon and then selecting the proper command from the device's drop down list.
 
 ==Deaf Devices== 
 Note that if your device is deaf, the following commands will be queued and will not run until the device wakes up. See [[Insteon RF Only Devices|Deaf Devices]] for a further explanation of this.
