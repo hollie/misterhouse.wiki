@@ -258,3 +258,23 @@ if ($bathroom_light_item->state_now)
 </pre>
 
 The manual method is actually doing a lot of sophisticated functioning in one compact statement. The first argument, $bathroom_light, is needed for state tracking so that any continued change to bathroom_light can be reflected in the state of $bathroom_light_item. The next two arguments specify the on and off timers. So, if the light is turned off, then the timer is set to 1200 seconds (20 minutes); otherwise, it is set to 15 seconds. The "auto" qualifier means that the light item will track the automation state the entire time that it is in manual mode and revert to that state on completion of the timer. That is, the light light items keeps track of what the state would have been if it were in full automation mode and then sets the state of the light item on expiration of the timer.
+
+=6 Device Models= 
+The only difference between the 6 and 8 button KPLs are the faceplate and a NVRAM bit (both end user changable)
+
+In an 8 button config :01 is local load, and 2-8 are "scene B" through "scene H" with 09 being a virtual button on the newer units. 
+
+In 6 button mode 01 is still local load but scene A-D are really just mapped to 03-06 and 02,07, and 08 are disabled, which becomes clear if you know how 8 button mode is layed out.
+
+   #MHT example for 6 button
+   INSTEON_KEYPADLINC,     xx.xx.xx:01,    kpl_light,  All_Lights
+   INSTEON_KEYPADLINC,     xx.xx.xx:03,    kpl_a, All_Buttons
+   INSTEON_KEYPADLINC,     xx.xx.xx:04,    kpl_b, All_Buttons
+   INSTEON_KEYPADLINC,     xx.xx.xx:05,    kpl_c, All_Buttons
+   INSTEON_KEYPADLINC,     xx.xx.xx:06,    kpl_d, All_Buttons
+
+=Last Steps= 
+In order for the device and MH to know all about the responders and controllers, you must;
+  - Scan the link table on the KPL device
+  - On each KPL button select 'Sync Links'
+  - If you are using surrogates for web control, you also need to 'Sync Links' on the surrogate items
