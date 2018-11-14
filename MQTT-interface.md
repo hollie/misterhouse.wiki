@@ -7,12 +7,12 @@ This is a stub page that needs expansion, for initial info on how to configure t
 # Notes from my install.
 
 1.  add these lines to my mh.private.ini
-mqtt_host=192.168.1.2
-mqtt_server_port=1883
-mqtt_topic=home/#
-# mqtt_user=user                  # (optional)
-# mqtt_password=password          # (optional)
-# mqtt_keepalive=120              # (optional)
+`mqtt_host=192.168.1.2`
+`mqtt_server_port=1883`
+`mqtt_topic=home/#`
+`# mqtt_user=user                  # (optional)`
+`# mqtt_password=password          # (optional)`
+`# mqtt_keepalive=120              # (optional)`
 
 2.  restart mh, get errors
 Can't locate Net/MQTT/Constants.pm in @INC (you may need to install the Net::MQTT::Constants module) (@INC contains: ./../../local/code ./../code/common /hom\
