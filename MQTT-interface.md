@@ -67,5 +67,5 @@ TODO:
 
 1.  mqtt.pl file
 
-2.  insteon.mht file
+2.  mqtt.mht file
 
