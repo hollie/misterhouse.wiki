@@ -54,6 +54,7 @@ ib/x86_64-linux-gnu/perl-base) at /home/mh/mrhouse/mrhouse-hollie/bin/../lib/mqt
 14.  restart mh, get no errors
 
 15.  test mosquitto pub / sub
+(I used this page: http://www.steves-internet-guide.com/mosquitto_pub-sub-clients/ )
 
 16.  In one shell, mosquitto_sub -h 127.0.0.1 -v -t house/#
 
@@ -63,6 +64,8 @@ ib/x86_64-linux-gnu/perl-base) at /home/mh/mrhouse/mrhouse-hollie/bin/../lib/mqt
 
 
 TODO: 
-mqtt.pl file
-insteon.mht file
+
+1.  mqtt.pl file
+
+2.  insteon.mht file
 
