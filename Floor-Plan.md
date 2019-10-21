@@ -143,8 +143,8 @@ Flooplan.pl uses a default set of icons for its objects (devices) in a room. Thi
 
 In this example the device is a X10 thermostat who MH object is CR_Therm. To change the icons used by various states (such as on and off) add this code to a file in you code directory. My preference is for a file called icons.pl.
 
-    # $object->set_fp_icons( on => '<path to on icon>', foo  => '<path to off icon>');
-    $object->set_fp_icons( on => 'fp-therm-off.png', foo  => 'fp-therm-off.png');
+    # $object->set_fp_icons( on => '<path to on icon>', off  => '<path to off icon>');
+    $object->set_fp_icons( on => 'fp-therm-off.png', off  => 'fp-therm-off.png');
 
 The images should be stored in the **_${MH_HOME}/web/graphics_** directory in the main MH directory. Other devices may support addition or different states (such as still, motion or complete). Check the modules Perl Module to determine the supported states.
 
