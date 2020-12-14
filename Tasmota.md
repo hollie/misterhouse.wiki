@@ -8,7 +8,7 @@ This page describes how to use Misterhouse with Tasmota devices via both HTML an
 First you will need to install an MQTT Broker and note down its IP address and port. These instructions were tested with Mosquitto on a raspberry PI.
 ### Configuration
 Next you need to add the following to your mh.ini file;
-`code` 
+`
 # mandatory parameters for MQTT
 mqtt_host=192.168.100.64
 mqtt_server_port=1883
@@ -21,9 +21,9 @@ mqtt_LWT_payload=offine
 mqtt_user=user 
 mqtt_password=password 
 #mqtt_keepalive=120 
-`/code`
+`
 Next make sure your lib/read_table_A.pl contains the following;
-`code`
+`
 #-------------- MQTT Objects -----------------
     
 	elsif ( $type eq "MQTT_GATEWAY" ) {
@@ -60,15 +60,15 @@ Next make sure your lib/read_table_A.pl contains the following;
 	}
 
 	#-------------- End MQTT Objects ----------------
-`/code`
+`
 
 Then you can add MQTT items to your items.mht file as in the example below;
-`code`
+`
 # MQTT_GATEWAY, name_of_gateway
 MQTT_GATEWAY, mqtt_1
 # MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
 MQTT_DEVICE, MQTT_test, Kitchen, mqtt_1, cmnd/mh_mqtt_test/POWER 
-
+`
 Set up your Tasmota device and in its web interface add the mqtt broker ip address and the Topic (mh_mqtt_test in this example)
 You should now be able to control the device by any of the normal Misterhouses interfaces.
 
