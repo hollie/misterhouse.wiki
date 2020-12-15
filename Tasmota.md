@@ -3,7 +3,7 @@
 
 This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT. 
 
-Please be patient as it is currently a work-in-progress, we will be introducing the core Misterhouse changes into a future release of the core product.
+Please be patient as it is currently a work-in-progress, we hope to be able to introduce the Misterhouse changes described below into a future release of the core product in due course.
 
 # Installation and Configuration
 
