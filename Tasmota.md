@@ -77,7 +77,7 @@ MQTT_GATEWAY, mqtt_1
 MQTT_DEVICE, MQTT_test, Gym, mqtt_1, cmnd/Gym_lamp/power 
 ```
 ### Tasmota Configuration
-Point your browser at the Tasmota MQTT web interface on your device `http://device_ip_address/mq?` and add the mqtt broker's ip address, port and the Topic (Gym_lamp in this example), leave the rest to default values.  Then enable mqtt on the configure other page of the device `http://device_ip_address/co?`. Its a good idea to set a nice friendly name here at the same time, especially if you plan to have a number of devices.
+Point your browser at the Tasmota MQTT web interface on your device `http://device_ip_address/mq?` and add the mqtt broker's ip address, port and the Topic (MQTT_test in this example), leave the rest to default values.  Then enable MQTT on the configure other page of the device `http://device_ip_address/co?`. Its a good idea to set a nice friendly name here at the same time, especially if you plan to have a number of devices.
 
 You should now be able to control the device by any of the normal Misterhouses interfaces, however there is no feedback about the initial state of the device. There is a number of ways to do this described below.
 
