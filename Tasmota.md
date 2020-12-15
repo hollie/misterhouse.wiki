@@ -9,22 +9,22 @@ First you will need to install an MQTT Broker and note down its IP address and p
 ### Configuration
 Next you need to add the following to your mh.ini file;
 `
-# mandatory parameters for MQTT
+\# mandatory parameters for MQTT
 mqtt_host=192.168.100.64
 mqtt_server_port=1883
 mqtt_topic=stat/#
 mqtt_debug=0
 
-# optional parameters for MQTT
+\# optional parameters for MQTT
 mqtt_LWT_topic=tele/Misterhouse/LWT
 mqtt_LWT_payload=offine
 mqtt_user=user 
 mqtt_password=password 
-#mqtt_keepalive=120 
+mqtt_keepalive=120 
 `
 Next make sure your lib/read_table_A.pl contains the following;
 `
-#-------------- MQTT Objects -----------------
+\#-------------- MQTT Objects -----------------
     
 	elsif ( $type eq "MQTT_GATEWAY" ) {
  		# there must be one record for the gateway above any MQTT_DEVICE definitions
@@ -59,14 +59,14 @@ Next make sure your lib/read_table_A.pl contains the following;
 		
 	}
 
-	#-------------- End MQTT Objects ----------------
+\#-------------- End MQTT Objects ----------------
 `
 
 Then you can add MQTT items to your items.mht file as in the example below;
 `
-# MQTT_GATEWAY, name_of_gateway
+\# MQTT_GATEWAY, name_of_gateway
 MQTT_GATEWAY, mqtt_1
-# MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
+\# MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
 MQTT_DEVICE, MQTT_test, Kitchen, mqtt_1, cmnd/mh_mqtt_test/POWER 
 `
 Set up your Tasmota device and in its web interface add the mqtt broker ip address and the Topic (mh_mqtt_test in this example)
