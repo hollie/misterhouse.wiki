@@ -93,6 +93,8 @@ if ( $state = state_now $MQTT_test_status ) {
 	}
 }
 ```
+You can of course simplify this with a group if you have a lot of devices.
+
 ## Home grown detectors, e.g. PIR Motion detectors
 By default Tasmota only sends on and off commands when switches change state, so if you connect a PIR to a Tasmota device, it will just send on and off whereas you probably want it to send motion and still.  This Tasmota rule overcomes the problem and is a good example of a very simple [Tasmota Rule](https://tasmota.github.io/docs/Rules/).
 ```
