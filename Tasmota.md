@@ -74,7 +74,7 @@ Then you can add MQTT items to your items.mht file as in the example below;
 # MQTT_GATEWAY, name_of_gateway
 MQTT_GATEWAY, mqtt_1
 # MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
-MQTT_DEVICE, MQTT_test, Gym, mqtt_1, cmnd/Gym_lamp/power 
+MQTT_DEVICE, MQTT_test, Gym, mqtt_1, cmnd/MQTT_test/power 
 ```
 ### Tasmota Configuration
 Point your browser at the Tasmota MQTT web interface on your device `http://device_ip_address/mq?` and add the mqtt broker's ip address, port and the Topic (MQTT_test in this example), leave the rest to default values.  Then enable MQTT on the configure other page of the device `http://device_ip_address/co?`. Its a good idea to set a nice friendly name here at the same time, especially if you plan to have a number of devices.
