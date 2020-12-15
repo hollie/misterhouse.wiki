@@ -1,10 +1,14 @@
-This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT, it is curently a work-in-progress
+# Introduction
+[Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota allows for ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini to be controlled via HTTP, MQTT and KNX allowing for integration into just about any home automation ecosystem available.
 
+This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT. Please be patient as it is currently a work-in-progress
+
+# Installation and Configuration
 ## HTML Method
 
 
 ## MQTT method
-### Installation
+### MQTT Installation
 First you will need to install an MQTT Broker and note down its IP address and port. These instructions were tested with Mosquitto on a raspberry PI.
 ### Configuration
 Next you need to add the following to your mh.ini file;
@@ -72,12 +76,23 @@ MQTT_DEVICE, MQTT_test, Kitchen, mqtt_1, cmnd/mh_mqtt_test/POWER
 Set up your Tasmota device and in its web interface add the mqtt broker ip address and the Topic (mh_mqtt_test in this example)
 You should now be able to control the device by any of the normal Misterhouses interfaces.
 
-## More advanced implementations
+# More advanced implementation notes
 
 
-## Useful MQTT utilities
-Tazmotizer
-Tdm
-MQTTfx
+# Useful MQTT utilities
+The Tasmota web Console is extremely useful for finding out whats going on with a device, simply point your browser at `http://device_ip_addres/cs`.
+The following tools are also handy;
 
+| Activity  | Tool |
+| ------------- | ------------- |
+| Flashing devices via USB/FTDI  | [Tazmotizer](https://github.com/tasmota/tasmotizer) |
+| Managing multiple tasmota devices  | [TDM](https://github.com/jziolkowski/tdm)  |
+| Monitoring MQTT traffic | [MQTT.fx](https://mqttfx.jensd.de/) |
+
+# Acknowledgements
+Thanks to 
+Neil Cherry for creating the Misterhouse MQTT interface
+Jeff Siddall for his work on the HTML interface
+Theo Arends for starting the Tasmota project
+Andy Stanford-Clark and Arlen Nipper for creating MQTT
 
