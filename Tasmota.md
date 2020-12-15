@@ -107,10 +107,10 @@ on Switch1#state=0 do
 endon
 Rule1 1
 ```
-[This page](https://tasmota.github.io/docs/PIR-Motion-Sensors/) has a more advanced rule uses a timer to makes sure the motion command isn't sent too often.
+[This page](https://tasmota.github.io/docs/PIR-Motion-Sensors/) has a more advanced rule that uses a timer to makes sure the motion command isn't sent too often.
 
 ## Other Sensors
-Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperaure), however they usually publish the status changes via a  `tele/...` topic rather than a `stat/...` one. Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat\...` instead of `tele\...` an the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
+Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperaure), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one. Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` an the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
 
 ## Last will and testament
 MQTT [Last will and testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/) is an extremely useful feature for detecting when devices go bad.  By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker. and send a message of `tele/devicename/LWT` and a payload of `online` when they start. MQTT devices continually ping the broker with a keep alive message, if the broker doesnt tget these messages it will publish the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic. I have a separate perl process that subscribes to all LWT topics using the topic `tele/+/LWT` which emails me if it gets any offline messages; I also use it to republish `tele/...` topics as `stat/...` as described above.
