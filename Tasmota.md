@@ -112,7 +112,9 @@ Rule1 1
 [This page](https://tasmota.github.io/docs/PIR-Motion-Sensors/) has a more advanced rule that uses a timer to makes sure the motion command isn't sent too often.
 
 ## Other Sensors
-Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperaure), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one. Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` an the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
+Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperature), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one.\
+Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` an the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. \
+Many of the sensors report status as a JSON encoded payload, e.g. the 1-wire temperature interface reports `{"Time":"2020-12-15T13:49:58","DS18S20-1":{"Id":"0008019F33E0","Temperature":16.7},"DS18B20-2":{"Id":"000001888F60","Temperature":22.6},"DS18B20-3":{"Id":"0000026B7E32","Temperature":18.5},"DS18B20-4":{"Id":"0000026B9275","Temperature":13.1},"DS18B20-5":{"Id":"0000026BA8B6","Temperature":9.3},"DS18B20-6":{"Id":"0000026BAECC","Temperature":18.7},"TempUnit":"C"}` so you will need to use json_decode to get at the values.
 
 ## Last will and testament
 MQTT [Last will and testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/) is an extremely useful feature for detecting when devices go bad.  
