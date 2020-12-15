@@ -35,7 +35,7 @@ mqtt_password=password
 mqtt_keepalive=120 
 ```
 Next make sure your lib/read_table_A.pl contains the following in amongst all the other device configurations;
-```
+```perl
 #-------------- MQTT Objects -----------------  
 	elsif ( $type eq "MQTT_GATEWAY" ) {
  		# there must be one record for the gateway above any MQTT_DEVICE definitions
@@ -84,7 +84,7 @@ You should now be able to control the device by any of the normal Misterhouses i
 # More advanced implementation notes
 ## Sonoff switches
 Most Sonoff devices actually have 2 devices, a switch and a relay.  By default the switch just toggles the relay locally and sends an mqtt message with a topic of `stat/yourdevicetopic/POWER` with a payload of ON or OFF. The simple way to handle this to ensure that your MH switch value correctly reflects the actual state of the device is to add another MH device e.g. `MQTT_DEVICE, MQTT_test_status, Gym, mqtt_1, stat/MQTT_test/POWER`. then have a state change handler in MH that syncs the two, e.g.
-```
+```perl
 if ( $state = state_now $MQTT_test_status ) {
 	my $new_state = $state;
 	print_log("MQTT_test_status Switch changed to $new_state when relay is at " . $MQTT_test->{state});
@@ -165,7 +165,10 @@ The following tools are also handy;
 # Acknowledgements
 Thanks to 
 Neil Cherry for creating the Misterhouse MQTT interface
+
 Jeff Siddall for his work on the HTML interface
+
 Theo Arends for starting the Tasmota project
+
 Andy Stanford-Clark and Arlen Nipper for creating MQTT
 
