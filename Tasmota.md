@@ -12,8 +12,13 @@ How to flash you device with Tasmota is well documented on the internet, so I wo
 * [OTA flash](https://tasmota.github.io/docs/Sonoff-DIY/)
 
 # Controlling Tasmota from Misterhouse, the HTML Method
-Tasmota devices respond to the following html `http://your_device_ip_address/cm?cmnd=Power%20on` or `http://your_device_ip_address/cm?cmnd=Power%20off`
-Implement the following in order to simplify this interface.
+Tasmota devices respond to the following html `http://your_device_ip_address/cm?cmnd=Power%20on` or `http://your_device_ip_address/cm?cmnd=Power%20off`\
+Implement the following in order to simplify this interface.\
+
+
+Work in progress
+
+
 
 # Controlling Tasmota from Misterhouse,MQTT method
 ### MQTT Installation
