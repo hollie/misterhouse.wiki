@@ -163,12 +163,9 @@ The following tools are also handy;
 | Monitoring MQTT traffic | [MQTT.fx](https://mqttfx.jensd.de/) |
 
 # Acknowledgements
-Thanks to 
-Neil Cherry for creating the Misterhouse MQTT interface
-
-Jeff Siddall for his work on the HTML interface
-
-Theo Arends for starting the Tasmota project
-
-Andy Stanford-Clark and Arlen Nipper for creating MQTT
+Thanks to;
+Neil Cherry for creating the Misterhouse MQTT interface.
+Jeff Siddall for his work on the HTML interface.
+Theo Arends for starting the Tasmota project.
+Andy Stanford-Clark and Arlen Nipper for creating MQTT.
 
