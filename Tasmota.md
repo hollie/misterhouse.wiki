@@ -118,13 +118,19 @@ Rule1 1
 [This page](https://tasmota.github.io/docs/PIR-Motion-Sensors/) has a more advanced rule that uses a timer to makes sure the motion command isn't sent too often.
 
 ## Other Sensors
-Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperature), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one.\
-Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` an the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. \
+Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperature), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one.
+
+Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` and the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
+
+
 Many of the sensors report status as a JSON encoded payload, e.g. the 1-wire temperature interface reports `{"Time":"2020-12-15T13:49:58","DS18S20-1":{"Id":"0008019F33E0","Temperature":16.7},"DS18B20-2":{"Id":"000001888F60","Temperature":22.6},"DS18B20-3":{"Id":"0000026B7E32","Temperature":18.5},"DS18B20-4":{"Id":"0000026B9275","Temperature":13.1},"DS18B20-5":{"Id":"0000026BA8B6","Temperature":9.3},"DS18B20-6":{"Id":"0000026BAECC","Temperature":18.7},"TempUnit":"C"}` so you will need to use json_decode to get at the values.
 
-## Last will and testament
+## Crafting your own MQTT clients
+The Misterhouse implementation uses the perl modules `IO::Socket::INET`, `Net::MQTT::Constants` and `Net::MQTT::Message;`.  When crafting your own clients, not surprisingly, [`Net::MQTT::Simple`](https://www.loxwiki.eu/display/LOXBERRY/Perl+Modul+Net%3A%3AMQTT%3A%3ASimple) is much simpler, especially for subscribing to multiple topics.
+
+## Last Will and Testament (LWT)
 MQTT [Last will and testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/) is an extremely useful feature for detecting when devices go bad.  
-By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker. and send a message of `tele/devicename/LWT` and a payload of `online` when they start. MQTT devices continually ping the broker with a keep alive message, if the broker doesn't get these messages it will publish the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic and wait. 
+By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker. and send a message of `tele/devicename/LWT` and a payload of `online` as soon as they start. MQTT devices continually ping the broker with a keep alive message, if the broker doesn't get these messages it publishes the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic and wait. 
 I have a separate perl process that subscribes to all LWT topics using the topic `tele/+/LWT` which emails me if it gets any offline messages; I also use it to re-publish `tele/...` topics as `stat/...` as described above.
 
 If you want to have your Misterhouse instance support LWT, then do the following;
