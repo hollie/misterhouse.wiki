@@ -1,5 +1,5 @@
 # Introduction
-[Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota allows for ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini to be controlled via HTTP, MQTT and KNX.
+[Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota provides ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini a bi-directional interface via HTTP, MQTT and KNX.
 
 This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT. 
 
