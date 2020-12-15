@@ -1,5 +1,5 @@
 # Introduction
-[Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota allows for ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini to be controlled via HTTP, MQTT and KNX allowing for integration into just about any home automation ecosystem available.
+[Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota allows for ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini to be controlled via HTTP, MQTT and KNX.
 
 This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT. 
 
@@ -22,6 +22,7 @@ First you will need to install an MQTT Broker and note down its IP address and p
 Next you need to add the following to your mh.ini file;
 ```
 # mandatory parameters for MQTT
+CODE, require mqtt; #noloop
 mqtt_host=192.168.100.64
 mqtt_server_port=1883
 mqtt_topic=stat/#
