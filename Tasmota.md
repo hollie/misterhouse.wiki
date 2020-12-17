@@ -1,26 +1,82 @@
 # Introduction
 [Tasmota](https://tasmota.github.io/docs/) is custom firmware that is available for ESP8266 based devices allowing for web, timer, OTA firmware updates and sensor support. Tasmota provides ESP8266 based devices such as the Sonoff family or dev boards like the Wemos D1 mini a bi-directional interface via HTTP, MQTT and KNX.
 
-This page describes how to use Misterhouse with Tasmota devices via both HTML and MQTT. 
+This page describes how to use Misterhouse with Tasmota devices via both HTTP and MQTT. 
 
-Please be patient as it is currently a work-in-progress, we hope to be able to introduce the Misterhouse changes described below into a future release of the core product in due course.
+Please be patient as it is currently a work-in-progress.  The changes described below are in Misterhouse master as of 2020-12 and will   make it into a future stable release in the future.
 
 # Installation and Configuration
 
-How to flash you device with Tasmota is well documented on the internet, so I wont duplicate it here, however the following are useful resources;
+Flashing your device with Tasmota is well documented on the internet:  
 * [Flashing via USB](https://www.superhouse.tv/31-sonoff-tasmota-installation-and-configuration/)
 * [OTA flash](https://tasmota.github.io/docs/Sonoff-DIY/)
 
-# Controlling Tasmota from Misterhouse, the HTML Method
-Tasmota devices respond to the following html `http://your_device_ip_address/cm?cmnd=Power%20on` or `http://your_device_ip_address/cm?cmnd=Power%20off`\
-Implement the following in order to simplify this interface.
+The procedures above require GUI tools.  It is also possible to install Tasmota on Sonoff DIY OTA devices (as of 2020-12 this includes Basic R3，RFR3 and Mini) with only the CLI using this procedure:  
 
+Plug in/turn on the device.  When it boots, enter AP setup mode by holding the device button for 5+ seconds until the blue light begins to flash with a new pattern.  If necessary, release and begin holding the device button again for 5+ seconds until the blue light begins to flash approx. twice per second.  Then use a WiFi device, such as a smart phone, to connect to the Sonoff AP with SSID: `ITEAD-xxxxxxx` and password: `12345678`
 
-Work in progress
+Use your WiFi device browser to visit `http://10.10.7.1/` and set the correct WiFi AP parameters.  The device will reboot and be reachable from the WiFi AP.  Use this command to confirm the device is in DIY mode:  
+```
+curl -X POST -H "Content-Type: application/json" -d '{"deviceid":"", "data":{}}' http://<sonoff_ip_address>:8081/zeroconf/info
+```
 
+If a response is received with no errors in the reply, then proceed to update the firmware.  Note that the device will require internet access to perform the unlock.
 
+Be sure to replace `http://<server_ip>/<firmware_path>/tasmota-lite.bin` with the right URL for your firmware server.  Also update the sha256sum if you are not using release 9.1.0 by running:  
+```
+sha256sum tasmota-lite.bin
+```
 
-# Controlling Tasmota from Misterhouse,MQTT method
+When the Sonoff device boots use a WiFi device, such as a smart phone, to connect to the AP with SSID: `ITEAD-xxxxxxx` and password: `12345678`
+
+After the device connects to the WiFi AP run:  
+```
+curl -X POST -H "Content-Type: application/json" -d '{"data":{}}' http://<sonoff_ip_address>:8081/zeroconf/ota_unlock
+curl -X POST -H "Content-Type: application/json" -d '{"deviceid":"", "data":{"downloadUrl":"http://<server_ip>/<firmware_path>/tasmota-lite.bin", "sha256sum":"b8a16f18a018bd6233170ce28a625508c38770d9d8ef195c7afa50f914c4ac9c"}}' http://<sonoff_ip_address>:8081/zeroconf/ota_flash
+```
+
+# Controlling Tasmota from Misterhouse using HTTP
+### Setting up Tasmota for HTTP
+Tasmota devices can be controlled directly using HTTP GET request, for example: `http://<tasmota_ip_address>/cm?cmnd=Power%201` and `http://<tasmota_ip_address>/cm?cmnd=Power%200`
+
+Tasmota devices can also send status updates with HTTP GET requests, although this capability is not enabled by default and requires a rule to be added to the Tasmota device.  To support basic single relay switching devices add the following rule:  
+```
+Rule1 ON Power1#State DO WebSend [<mh_ip_address>:<mh_port>] /SET;none?select_item=<mh_item_name>&select_state=%value% ENDON
+```
+
+Where:  
+`<mh_ip_address>:<mh_port>` is the IPv4 address and port of the Misterhouse web interface (ex: `192.168.0.1:8081`)  
+`<mh_item_name>` is the name of the item (ex: `Kitchen_Light` -- but don't include the leading '`$`')
+
+The rule also needs to be enabled if it was not already:  
+```
+Rule1 1
+```
+
+### Adding Tasmota HTTP devices in Misterhouse
+If you have a version of Misterhouse with Tasmota_HTTP_Item.pm (ex: master branch on or after 2020-12-17) you can define use the following configuration, in either an MHT file or a code file.
+
+Define a TASMOTA_HTTP_SWITCH in an MHT:  
+```
+TASMOTA_HTTP_SWITCH,   192.168.x.y,   Kitchen_Light,    Kitchen
+```
+
+Or a Tasmota_HTTP:Switch in a code file:  
+```
+$Kitchen_Light = new Tasmota_HTTP::Switch("192.168.x.y");
+```
+
+Where:  
+`192.168.x.y` is the IPv4 address or hostname of the Tasmota device
+`Kitchen_Light` is the name of the Misterhouse item
+`Kitchen` is the group the item belongs to
+
+Reload the code and the Tasmota device can be controlled like any other device.  Ex:  
+```
+$Kitchen_Light->set(ON);
+```
+
+# Controlling Tasmota from Misterhouse using MQTT
 ### MQTT Installation
 First you will need to install an MQTT Broker and note down its IP address and port. These instructions were tested with [Mosquitto](https://mosquitto.org/) on a raspberry PI.
 ### Misterhouse Configuration
