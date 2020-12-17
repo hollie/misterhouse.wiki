@@ -24,7 +24,7 @@ Work in progress
 ### MQTT Installation
 First you will need to install an MQTT Broker and note down its IP address and port. These instructions were tested with [Mosquitto](https://mosquitto.org/) on a raspberry PI.
 ### Misterhouse Configuration
-In order to define MQTT devices in your items.mht file you will need to make sure that your /lib/read_table_A.pl has the changes describe [here](https://github.com/hollie/misterhouse/pull/804/files) and that you have the following entries in your mh.ini file\
+In order to define MQTT devices in your items.mht file you will need to make sure that your /lib/read_table_A.pl has the changes describe [here](https://github.com/hollie/misterhouse/pull/804/files) and that you have the following entries in your mh.ini file.
 ```
 # mandatory parameters for MQTT
 CODE, require mqtt; #noloop
