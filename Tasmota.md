@@ -146,7 +146,7 @@ The following tools are also handy;
 # Acknowledgements
 Thanks to;\
 Neil Cherry for creating the Misterhouse MQTT interface\
-Jeff Siddall for his work on the HTML interface\
+Jeff Siddall for his work on the HTML interface and dealing with Git\
 Theo Arends for starting the Tasmota project\
 Andy Stanford-Clark and Arlen Nipper for creating MQTT.
 
