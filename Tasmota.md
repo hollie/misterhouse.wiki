@@ -24,7 +24,7 @@ Work in progress
 ### MQTT Installation
 First you will need to install an MQTT Broker and note down its IP address and port. These instructions were tested with [Mosquitto](https://mosquitto.org/) on a raspberry PI.
 ### Misterhouse Configuration
-Next you need to add the following to your mh.ini file;
+In order to define MQTT devices in your items.mht file you will need to make sure that your /lib/read_table_A.pl has the changes describe [here](https://github.com/hollie/misterhouse/pull/804/files) and that you have the following entries in your mh.ini file\
 ```
 # mandatory parameters for MQTT
 CODE, require mqtt; #noloop
@@ -40,46 +40,12 @@ mqtt_user=user
 mqtt_password=password 
 mqtt_keepalive=120 
 ```
-Next make sure your lib/read_table_A.pl contains the following in amongst all the other device configurations;
-```perl
-#-------------- MQTT Objects -----------------  
-	elsif ( $type eq "MQTT_GATEWAY" ) {
- 		# there must be one record for the gateway above any MQTT_DEVICE definitions
-		# it takes the following format
-		# MQTT_GATEWAY, name_of_gateway
-		# e.g.MQTT_GATEWAY, mqtt_1
-		require 'mqtt.pm';
-		( $name ) = @item_info;
-		$code .= sprintf( "\n\$%-35s = new mqtt(\"%s\", \$config_parms{mqtt_host},
-				\$config_parms{mqtt_server_port},
-				\$config_parms{mqtt_topic},
-				\$config_parms{mqtt_username}, 
-				\$config_parms{mqtt_password}, 121);\n",
-			$name,
-			$name
-		);
-	}
-	elsif ( $type eq "MQTT_DEVICE" ) {
-        # there is one record per mqtt device and it must be below the MQTT_GATEWAY definition
-        # it takes the following form
-		# MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
-		# e.g. MQTT_DEVICE, MQTT_test, Kitchen, mqtt_1, stat/mh_mqtt_test/SENSOR 
-		# if the device is to transmit to MH, its topic must match the 
-		# config parameter mqtt_topic in the mh.ini file	
-		require 'mqtt.pm';
-		my ($MQTT_gateway_name, $MQTT_topic);
-		( $name, $grouplist, $MQTT_gateway_name, $MQTT_topic ) = @item_info;		
-		$code .= sprintf( "\n\$%-35s = new mqtt_Item(\$%s\,\"%s\");\n",
-			$name, $MQTT_gateway_name, $MQTT_topic );		
-	}
-#-------------- End MQTT Objects ----------------
-```
 
 Then you can add MQTT items to your items.mht file as in the example below;
 ```
-# MQTT_GATEWAY, name_of_gateway
-MQTT_GATEWAY, mqtt_1
-# MQTT_DEVICE, name_of_device, groups, name_of_gateway, topic
+# MQTT_BROKER, name_of_broker
+MQTT_BROKER, mqtt_1
+# MQTT_DEVICE, name_of_device, groups, name_of_broker, topic
 MQTT_DEVICE, MQTT_test, Gym, mqtt_1, cmnd/MQTT_test/power 
 ```
 ### Tasmota Configuration
@@ -130,7 +96,8 @@ The Misterhouse implementation uses the perl modules `IO::Socket::INET`, `Net::M
 
 ## Last Will and Testament (LWT)
 MQTT [Last will and testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/) is an extremely useful feature for detecting when devices go bad.  
-By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker. and send a message of `tele/devicename/LWT` and a payload of `online` as soon as they start. MQTT devices continually ping the broker with a keep alive message, if the broker doesn't get these messages it publishes the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic and wait. 
+By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker, and send a message of `tele/devicename/LWT` and a payload of `online` as soon as they start.\
+MQTT devices continually ping the broker with a keep alive message, if the broker doesn't get these messages it publishes the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic and wait.\
 I have a separate perl process that subscribes to all LWT topics using the topic `tele/+/LWT` which emails me if it gets any offline messages; I also use it to re-publish `tele/...` topics as `stat/...` as described above.
 
 If you want to have your Misterhouse instance support LWT, then do the following;
