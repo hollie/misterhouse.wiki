@@ -144,7 +144,13 @@ Rule1 1
 ## Other Sensors
 Tasmota has a huge number of drivers for different sensors (e.g. 1-wire temperature), however they usually publish status changes via a  `tele/...` topic rather than a `stat/...` one.
 
-Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time. There are 2 solutions to this, one is to use a Tasmota rule to publish `stat/...` instead of `tele/...` and the other is to have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
+Unfortunately the current Misterhouse MQTT implementation can only subscribe to one topic at a time.\
+Assuming you have `mqtt_topic=stat/#` there are 3 solutions to this.
+1. Change your mh.ini mqtt_topic to `#` e.g. `mqtt_topic=#` and edit `./lib/mqtt.pm` as follows;\
+Find the line with `$$self{topic} = "$topic" || "home/ha/#";` and replace this with \
+`$$self{topic} = "$topic" || "#";`.  MH will then subscribe to all topics. 
+2. Use a Tasmota rule to publish `stat/...` instead of `tele/...` 
+3. Have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
 
 
 Many of the sensors report status as a JSON encoded payload, e.g. the 1-wire temperature interface reports `{"Time":"2020-12-15T13:49:58","DS18S20-1":{"Id":"0008019F33E0","Temperature":16.7},"DS18B20-2":{"Id":"000001888F60","Temperature":22.6},"DS18B20-3":{"Id":"0000026B7E32","Temperature":18.5},"DS18B20-4":{"Id":"0000026B9275","Temperature":13.1},"DS18B20-5":{"Id":"0000026BA8B6","Temperature":9.3},"DS18B20-6":{"Id":"0000026BAECC","Temperature":18.7},"TempUnit":"C"}` so you will need to use json_decode to get at the values.
@@ -203,6 +209,7 @@ The following tools are also handy;
 
 # Acknowledgements
 Thanks to;\
+Dave Neudoerffer for spottinf the subscribe to all topics\
 Neil Cherry for creating the Misterhouse MQTT interface\
 Jeff Siddall for his work on the HTML interface and dealing with Git\
 Theo Arends for starting the Tasmota project\
