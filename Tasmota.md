@@ -148,7 +148,7 @@ Unfortunately the current Misterhouse MQTT implementation can only subscribe to 
 Assuming you have `mqtt_topic=stat/#` there are 3 solutions to this.
 1. Change your mh.ini mqtt_topic to `#` e.g. `mqtt_topic=#` and edit `./lib/mqtt.pm` as follows;\
 Find the line with `$$self{topic} = "$topic" || "home/ha/#";` and replace this with \
-`$$self{topic} = "$topic" || "#";`.  MH will then subscribe to all topics. 
+`$$self{topic} = "$topic" || "#";`.  MH will then subscribe to all topics, this doesn't seem to increase CPU use significantly even with a large number of MQTT messages.
 2. Use a Tasmota rule to publish `stat/...` instead of `tele/...` 
 3. Have a separate MQTT listener daemon that listens for `tele/...` topics and re-publishes them as `stat/...`. 
 
