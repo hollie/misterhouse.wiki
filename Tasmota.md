@@ -158,13 +158,73 @@ Many of the sensors report status as a JSON encoded payload, e.g. the 1-wire tem
 ## Crafting your own MQTT clients
 The Misterhouse implementation uses the perl modules `IO::Socket::INET`, `Net::MQTT::Constants` and `Net::MQTT::Message;`.  When crafting your own clients, not surprisingly, [`Net::MQTT::Simple`](https://www.loxwiki.eu/display/LOXBERRY/Perl+Modul+Net%3A%3AMQTT%3A%3ASimple) is much simpler, especially for subscribing to multiple topics.
 
+## MQTT Wildcards
+When a client subscribes to a topic, it can subscribe to the exact topic of a published message or it can use wildcards to subscribe to multiple topics simultaneously. A wildcard can only be used to subscribe to topics, not to publish a message. There are two types of wildcard, a single-level wildcard e.g. `tele/+/LWT` or a multi-level wildcard e.g. `stat/#`. This is how to implement wildcards in Misterhouse;\
+Add your wildcard entry as a normal MQTT device e.g. `MQTT_DEVICE, MQTT_test_wildcard, , mqtt_1, tele/+/LWT`\
+you then need to edit ./lib/mqtt.pm as follows.\
+Find the subroutine `parse_data_to_obj` and replae its contents with
+```perl
+sub parse_data_to_obj {
+	my ( $self, $msg, $p_setby ) = @_;
+	# New version by GGB to support wildcard mqtt devices e.g. in tems.mht
+	# MQTT_DEVICE, MQTT_test_wildcard, , mqtt_1, tele/+/LWT
+	# or for a multilevel wildcard
+	# MQTT_DEVICE, MQTT_test_multi_wildcard, , mqtt_1, tele/#
+	# NOTE, use of multi level wildcards can consume a lot of CPU
+	
+	my ( @split_incoming, @split_device, $counter, $device_topic , $message_topic);
+	#
+        $message_topic = "$$msg{topic}";
+	for my $obj ( @{ $$self{objects} } ) {
+		$device_topic = $obj->{topic};
+        # check if this mqtt device is a wildcard, and if so replace the wildcard characters
+        # with the incoming message topic pieces
+		if (   index( $device_topic, "\+" ) > 0
+			|| index( $device_topic, "\#" ) > 0 )
+		{
+			@split_incoming = split( "/", $$msg{topic} );
+			@split_device   = split( "/", $device_topic );
+			$counter        = 0;
+			foreach (@split_device) {
+				if ( $split_device[$counter] eq "+" ) {
+					$device_topic =~ s/\+/$split_incoming[$counter]/;
+				}
+				if ( $split_device[$counter] eq "#" ) {
+					$device_topic =
+					    substr( $device_topic, 0, index( $device_topic, "#" ) )
+					  . substr( $$msg{topic}, index( $device_topic, "#" ) );
+					last;
+				}
+				$counter++;
+			}			
+		}
+        # the device topic is now ready to compare with the incoming message topic
+		if ( $device_topic eq $message_topic ) {
+			$obj->set( $$msg{message}, $self, );
+			$obj->{set_by_topic} = $message_topic;
+			# one we have a match, no need to examine any more devices
+			last;
+		}
+	}
+
+=begin comment
+=cut
+
+}
+
+```
+Finally create a state change handler for your wildcard object e.g.
+```perl
+if ( $state = state_now $MQTT_test_wildcard ) {
+	print_log("mqtt test wildcard device changed to $state by " . $MQTT_test_wildcard->{set_by_topic});
+}
+```
+
 ## Last Will and Testament (LWT)
 MQTT [Last will and testament](https://www.hivemq.com/blog/mqtt-essentials-part-9-last-will-and-testament/) is an extremely useful feature for detecting when devices go bad.  
 By default Tasmota devices set their LWT with a topic of  `tele/devicename/LWT` and a payload of `offline` when they connect to the broker, and send a message of `tele/devicename/LWT` and a payload of `online` as soon as they start.\
 MQTT devices continually ping the broker with a keep alive message, if the broker doesn't get these messages it publishes the LWT message, so if you want to know if your device has gone bad, all you need to do is to subscribe to the LWT topic and wait.\
-I have a separate perl process that subscribes to all LWT topics using the topic `tele/+/LWT` which emails me if it gets any offline messages; I also use it to re-publish `tele/...` topics as `stat/...` as described above.
-
-If you want to have your Misterhouse instance support LWT, then do the following;
+If you want to have your Misterhouse send its own LWT messages, then do the following;
 
 Firstly add the topic and payload to your mh.ini e.g.
 ```
@@ -195,6 +255,7 @@ $mqtt_1->pub_msg(
     message      => "online"
 );
 ```
+To handle LWT messages sent by your other devices, simply add the wildcard device as described above and in the handler use the `{set_by_topic}` field to identify which device failed.
 
 # Useful MQTT utilities
 The Tasmota web Console is extremely useful for finding out whats going on with a device, simply point your browser at `http://device_ip_addres/cs`.
