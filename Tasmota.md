@@ -162,7 +162,7 @@ The Misterhouse implementation uses the perl modules `IO::Socket::INET`, `Net::M
 When a client subscribes to a topic, it can subscribe to the exact topic of a published message or it can use wildcards to subscribe to multiple topics simultaneously. A wildcard can only be used to subscribe to topics, not to publish a message. There are two types of wildcard, a single-level wildcard e.g. `tele/+/LWT` or a multi-level wildcard e.g. `stat/#`. This is how to implement wildcards in Misterhouse;\
 Add your wildcard entry as a normal MQTT device e.g. `MQTT_DEVICE, MQTT_test_wildcard, , mqtt_1, tele/+/LWT`\
 you then need to edit ./lib/mqtt.pm as follows.\
-Find the subroutine `parse_data_to_obj` and replae its contents with
+Find the subroutine `parse_data_to_obj` and replace its contents with
 ```perl
 sub parse_data_to_obj {
 	my ( $self, $msg, $p_setby ) = @_;
