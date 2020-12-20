@@ -231,7 +231,7 @@ Firstly add the topic and payload to your mh.ini e.g.
 mqtt_LWT_topic=tele/Misterhouse/LWT
 mqtt_LWT_payload=offine
 ```
-Next change /lib/mqtt.pm to include the LWT when it connects. Look for MQTT_CONNECT and add the 2 extra parameters (it occurs twice in /lib/mqtt.pm) e.g.
+Next change /lib/mqtt.pm to include the LWT when it connects. Look for MQTT_CONNECT and add the 2 extra parameters e.g.
 ```
 $self->send_mqtt_msg(
         message_type     => MQTT_CONNECT,
