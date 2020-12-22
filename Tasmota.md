@@ -123,7 +123,35 @@ if ( $state = state_now $MQTT_test_status ) {
 	}
 }
 ```
-You can of course simplify this with a group if you have a lot of devices.
+You can of course simplify this with a group if you have a lot of devices.\
+
+If you have implemented wildcards as describe below, here is a more elegant way.
+1) add an mqtt wildcard device in items.mht e.g. `MQTT_DEVICE, MQTT_switch_toggles, MQTT_device_toggles, mqtt_1, stat/+/SWITCH1T`
+2) Set up a rule so that when the switch is pressed it publishes an appropriate message e.g.
+```
+on Switch1#state 
+  do Publish stat/%topic%/SWITCH1T %value% 
+endon
+```
+3) Have a state change handler on the `MQTT_switch_toggles` misterhouse device that looks at the `$MQTT_switch_toggles->{set_by_topic}` to extract the name of the device it needs to toggle e.g.
+```perl
+if ( $state = state_now $MQTT_switch_toggles) {
+    my @mqtt_message_bits = split( /\//, $MQTT_switch_toggles->{set_by_topic} );
+    my $this_device       = $mqtt_message_bits[1];
+    my $this_object       = get_object_by_name($this_device);
+    if ( defined( $this_object->{object_name} ) ) {
+       if ( $this_object->{"state"} eq ON ) {
+            $this_object->set( OFF, "MQTT toggle" );
+       }
+       if ( $this_object->{"state"} eq OFF ) {
+	    $this_object->set( ON, "MQTT toggle" );
+       }
+    }
+    else {
+       print_log("WARNING $this_device is not an MH object");
+    }
+}
+``` 
 
 ## Home grown detectors, e.g. PIR Motion detectors
 By default Tasmota only sends on and off commands when switches change state, so if you connect a PIR to a Tasmota device, it will just send on and off whereas you probably want it to send motion and still.  This Tasmota rule overcomes the problem and is a good example of a very simple [Tasmota Rule](https://tasmota.github.io/docs/Rules/).
