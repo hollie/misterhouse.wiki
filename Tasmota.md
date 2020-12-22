@@ -86,7 +86,7 @@ In order to define MQTT devices in your items.mht file you will need to make sur
 ```
 # mandatory parameters for MQTT
 CODE, require mqtt; #noloop
-mqtt_host=192.168.100.64
+mqtt_host=192.168.1.10
 mqtt_server_port=1883
 mqtt_topic=stat/#
 mqtt_debug=0
