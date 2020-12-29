@@ -1,5 +1,5 @@
 # Introduction
-This page describes how to configure a Sonoff mini to work with Misterhouse, it should be read in conjunction with the [Tasmota](https://github.com/hollie/misterhouse/wiki/Tasmota) page in this wiki.
+This page describes how to configure a Sonoff mini to work with Misterhouse and MQTT, it should be read in conjunction with the [Tasmota](https://github.com/hollie/misterhouse/wiki/Tasmota) page in this wiki.
 
 ## Preparing the Sonoff mini
 After you have [flashed the mini with Tasmota](https://tasmota.github.io/docs/Sonoff-DIY/), it will be configured as a generic device, so you need to go to its configuration screen and set up the relay and external switch. go to the device's `Configuration` -> `Configure Module` screen, and set the device to `Generic(18)`. After it has rebooted, return to the same `Configure Module` screen and set `D3-GPIO0` to `Button 1`, `D2-GPIO4` to `Switch 1`, and `D6-GPIO12` to `Relay 1`, save this and it will reboot again.
