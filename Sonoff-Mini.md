@@ -84,6 +84,8 @@ if ( $state = state_now $Sonoff_mini_2_separate_switch_2) {
 }
 ```
 
+NOTE: With this example, the button on the mini still locally toggles the relay and sends the mqtt message back to MH and fires the `$Sonoff_mini_2_switch` handler describe above.
+
 ## Simplifying things for larger numbers of devices.
 
 If you have a number of devices, you may be able to reduce this by using wildcards, e.g. a device defined in MH like;
