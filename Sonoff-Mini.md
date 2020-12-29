@@ -44,7 +44,7 @@ if ( $state = state_now $Sonoff_mini_2) {
 	print_log("sonoff mini changed to $state ");
 }
 ```
-The built in button and the switch (if fitted) will toggle the relay locally, but not transmit anything back for MH to act on.  You can check this in a mqtt monitor like [mqtt.fx](https://mqttfx.jensd.de/) and subscribe to +/Sonoff_mini_2/+.  As an aside you will also see its LWT messages which you can subscribe to in MH as described in the wiki.
+The built in button and the switch (if fitted) will toggle the relay locally, but not transmit anything back for MH to act on.  You can check this in an MQTT monitor like [mqtt.fx](https://mqttfx.jensd.de/) and subscribe to `+/Sonoff_mini_2/+`.  As an aside you will also see its LWT messages which you can subscribe to and handle in MH as described in the wiki.
 
 What you do next depends on what you want to achieve.
 
