@@ -96,7 +96,8 @@ If you have a number of devices, you may be able to reduce this by using wildcar
 ```perl
 MQTT_DEVICE, MQTT_switch_toggles, , mqtt_1, stat/+/SWITCH1T
 ```
-Will change state whenever a device which matches the wildcard changes state, the actual topic that caused the state change is put into `MQTT_switch_toggles->{set_by_topic}`
+Will change state whenever a device which matches the wildcard changes state. The mqtt payload is put into `$MQTT_switch_toggles->{state}` and the actual topic that caused the state change is put into `$MQTT_switch_toggles->{set_by_topic}`
+
 Remember that wildcards can only be used when subscribing to a topic, not publishing, i.e  MH can only listen to wildcard topics, it cannot send a message to multiple devices using them.
 
 # Adding other peripherals to the switch port
