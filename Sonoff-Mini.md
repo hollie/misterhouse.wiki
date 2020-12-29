@@ -7,7 +7,9 @@ After you have [flashed the mini with Tasmota](https://tasmota.github.io/docs/So
 ![Sonoff mini module](https://godartbrowncom.ipage.com/content/Sonoff%20mini%20module.png)
 
 Next access the `Configure MQTT` screen and set the IP adress of your broker, the MQTT port it uses and a sensible name for the Topic, I use the same name as I intend to use for Misterhouse (`Sonoff_mini_2` in these examples), leave other parameters as defaults.
-![sonoff mini mqtt](https://godartbrowncom.ipage.com/content/Sonoff%20mini%20mqtt.png)
+
+![Sonoff mini mqtt](https://godartbrowncom.ipage.com/content/Sonoff%20mini%20mqtt.png)
+
 Next prepare Misterhouse as per the [Tasmota Wiki](https://github.com/hollie/misterhouse/wiki/Tasmota) to add the changes to mqtt.pm and read_table_A.pl, note these may already be in depending on when you downloaded Misterhouse.
 
 Next add your broker coordinates to mh.ini e.g.
