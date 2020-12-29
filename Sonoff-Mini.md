@@ -100,3 +100,8 @@ If you want to add one of the [peripherals supported by Tasmota](https://tasmota
 
 # Tailpiece
 Though written for the Sonoff mini, most of this is also applicable to many Tasmota devices.
+
+# Images
+
+![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/sonoff/sonoff_mini_module.png)
+![](https://raw.githubusercontent.com/wiki/hollie/misterhouse/images/sonoff/sonoff_mini_mqtt.png)
