@@ -71,7 +71,7 @@ MQTT_DEVICE, Sonoff_mini_2_separate_switch_2, , mqtt_1, stat/Sonoff_mini_2/SWITC
 ```
 
 Set your Sonoff so the switch no longer does a local toggle and instead sends the command you defined for mh to subscribe to above.
-Go to the device console and enter the following 3 lines to create a rule to publish on and off to stat/Sonoff_mini_2/SWITCH2 when the switch is changed.
+Go to the device console and enter the following 3 lines to create a rule to publish `on` and `off` to `stat/Sonoff_mini_2/SWITCH2` when the switch is changed.
 ```
 Backlog SwitchMode 1; SwitchTopic 0
 Rule1 on Switch1#state=1 do Publish stat/%topic%/SWITCH2 on endon on Switch1#state=0 do Publish stat/%topic%/SWITCH2 off endon
