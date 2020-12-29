@@ -94,5 +94,8 @@ MQTT_DEVICE, MQTT_switch_toggles, , mqtt_1, stat/+/SWITCH1T
 ```
 Will change state whenever a device which matches the wildcard changes state, the actual topic that caused the state change is put into `MQTT_switch_toggles->{set_by_topic}`
 
+# Adding other peripherals to the switch port
+If you want to add one of the [peripherals supported by Tasmota](https://tasmota.github.io/docs/Supported-Peripherals/) to the switch connector, you may need to pick up power for it, in which case see the [Tasmota Sonoff mini Wiki](https://tasmota.github.io/docs/devices/Sonoff-Mini/) to see the internals of the device. 
+
 # Tailpiece
 Though written for the Sonoff mini, most of this is also applicable to many Tasmota devices.
