@@ -93,6 +93,7 @@ If you have a number of devices, you may be able to reduce this by using wildcar
 MQTT_DEVICE, MQTT_switch_toggles, , mqtt_1, stat/+/SWITCH1T
 ```
 Will change state whenever a device which matches the wildcard changes state, the actual topic that caused the state change is put into `MQTT_switch_toggles->{set_by_topic}`
+Remember that wildcards can only be used when subscribing to a topic, not publishing, i.e  MH can only listen to wildcard topics, it cannot send a message to multiple devices using them.
 
 # Adding other peripherals to the switch port
 If you want to add one of the [peripherals supported by Tasmota](https://tasmota.github.io/docs/Supported-Peripherals/) to the switch connector, you may need to pick up power for it, in which case see the [Tasmota Sonoff mini Wiki](https://tasmota.github.io/docs/devices/Sonoff-Mini/) to see the internals of the device. 
