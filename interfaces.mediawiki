@@ -43,9 +43,9 @@ MisterHouse can interface with the following
 * Robodyssy ESRA robot head
 * RoboSapien robot
 * [[SitePlayer]] whole-house audio system
-* [Sonoff mini](https://github.com/hollie/misterhouse/wiki/Sonoff-Mini)
+* [[Sonoff mini]]
 * SMA SunnyBoy Inverters
-* [Tasmota](https://github.com/hollie/misterhouse/wiki/Tasmota)
+* [[Tasmota]]
 * Tivo PVR
 * TOM10 Temperature monitoring module by GadgetJunkie
 * Turtle Beach AudioTron whole-house audio system
