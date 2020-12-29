@@ -3,9 +3,9 @@ This page describes how to configure a Sonoff mini to work with Misterhouse and 
 
 ## Preparing the Sonoff mini
 After you have [flashed the mini with Tasmota](https://tasmota.github.io/docs/Sonoff-DIY/), it will be configured as a generic device, so you need to go to its configuration screen and set up the relay and external switch. go to the device's `Configuration` -> `Configure Module` screen, and set the device to `Generic(18)`. After it has rebooted, return to the same `Configure Module` screen and set `D3-GPIO0` to `Button 1`, `D2-GPIO4` to `Switch 1`, `D6-GPIO12` to `Relay 1` and `D7-GPIO13` to `Led_i 1`, save this and it will reboot again.
-![Sonoff mini module](https://godartbrowncom.ipage.com/content/Sonoff%20module%20mqtt.png | width=100)
+![Sonoff mini module](https://godartbrowncom.ipage.com/content/Sonoff%20module%20mqtt.png)
 Next access the `Configure MQTT` screen and set the IP adress of your broker, the MQTT port it uses and a sensible name for the Topic, I use the same name as I intend to use for Misterhouse (`Sonoff_mini_2` in these examples), leave other parameters as defaults.
-![sonoff mini mqtt](https://godartbrowncom.ipage.com/content/Sonoff%20mini%20mqtt.png | width=100)
+![sonoff mini mqtt](https://godartbrowncom.ipage.com/content/Sonoff%20mini%20mqtt.png)
 Next prepare Misterhouse as per the [Tasmota Wiki](https://github.com/hollie/misterhouse/wiki/Tasmota) to add the changes to mqtt.pm and read_table_A.pl, note these may already be in depending on when you downloaded Misterhouse.
 
 Next add your broker coordinates to mh.ini e.g.
