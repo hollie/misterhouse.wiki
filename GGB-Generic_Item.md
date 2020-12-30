@@ -136,11 +136,8 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `logger_mintime()` | Set the minimum number of seconds to log updates. Useful to 'throttle' noisy objects such as AD2 motion sensors |
 | `get_logger_status()` | Returns 1 if logger is enabled on the object. Otherwise 0. |
 | `get_logger_data(epoch,days back)` | Returns logged data at date, back days number of days Date format is epoch |
-| `tie_event(code, state, log_msg)` | If the state of the generic_item changes, then code will trigger, with the lexical variables $state and $object getting set. The code is a string that will be eval'd and the variables are available to it, but not to any subroutines called by it unless you pass them. You can also set the state variable explicitly since you usually know the item. The code is a string that will be eval'd.<br>
-(optional) Setting state limits this tied code to run only when the given state is set.<br>
-(optional) Setting log_msg causes the message to be logged when this tied code is run. |
-| `untie_event(code, state)` | Remove the tie to code. If you don't specify a code string, all tied code is removed.<br>
-(optional) Setting state removes the tied code previously associated with that state. |
+| `tie_event(code, state, log_msg)` | If the state of the generic_item changes, then code will trigger, with the lexical variables $state and $object getting set. The code is a string that will be eval'd and the variables are available to it, but not to any subroutines called by it unless you pass them. You can also set the state variable explicitly since you usually know the item. The code is a string that will be eval'd. (optional) Setting state limits this tied code to run only when the given state is set.(optional) Setting log_msg causes the message to be logged when this tied code is run. |
+| `untie_event(code, state)` | Remove the tie to code. If you don't specify a code string, all tied code is removed. (optional) Setting state removes the tied code previously associated with that state. |
 | `tie_items(item)` | If the state of the generic_item changes, then the state of $item will be set to that same state. |
 | `untie_items(item, state)` | Remove the tie to item. If you don't specify an item, all tied items are removed.<br>
 (optional) Setting state removes the tied item and state combination. |
@@ -149,8 +146,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 (optional) Setting log_msg causes the message to be logged when this filter is run. |
 | `untie_filter(filter, state)` | Remove the tie to filter. If you don't specify a filter, all tied filters are removed.<br>
 (optional) Setting state removes the tied filter and state combination. |
-| `tie_time(time, state, log_msg)` | Sets item to state if the time string evaluates true. state defaults to 'on' if undefined. time can be in either time_cron or time_now format.<br>
-(optional) Setting log_msg causes the message to be logged when the time string evaluates true. |
+| `tie_time(time, state, log_msg)` | Sets item to state if the time string evaluates true. state defaults to 'on' if undefined. time can be in either time_cron or time_now format. (optional) Setting log_msg causes the message to be logged when the time string evaluates true. |
 | `untie_time(time, state)` | Remove the tie to time. If you don't specify a time, all tied times are removed.<br>
 (optional) Setting state removes the tied time and state combination. |
 | `set_web_style(style)` | Contols the style of we form used when displaying states of this item on a web page. Can be 'dropdown', 'radio', or 'url'. See mh/code/examples/test_web_styles.pl |
