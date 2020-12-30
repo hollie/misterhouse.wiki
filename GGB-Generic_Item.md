@@ -83,17 +83,17 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `property_changed(property, new_value, old_value)`| This method is called internally whenever a property (instance variable) is changed. It only logs the property, new_value, and old_value, but can be overridden to do more (see X10_Item).|
 | `set(state, set_by, respond)` | Places the value into the state field (e.g. set $light on) at the start of the next mh pass.<br>(optional) set_by overrides the defeult set_by value.<br>(optional) respond overrides the default respond value. |
 | `set_now(state, set_by, respond)`|Like set, except states are set when called, not on the next pass.|
-| `set_with_timer(state, time, return_state, additional_return_states)' | Like set, but will return to return_state after time.<br>
-If return_state is not specified and state is `off`, it sets state to `on` after time. If return_state is not specified and state is missing or something other than `off`, it sets state to `on` after time. If return_state is `previous`, it returns to the previous state after time.<br>
-(optional) additional_return_states lets you specify one or more extra states to set after time (separate states with ';'). If set is called before the timer expires, the timer will be unset, and return_state not set.. <br>
-You can also stack a series of set_with_timer calls with one set call like this:<br>
-    `set('s1~t1~s2~t2...sn');` <br>
-where s1, s2, ... sn are various states, and t1, t2 ... tn are the times to wait between states. See example below. <br>
-If you want to stack a set of states without delays, you use ; like this:<br>
+| `set_with_timer(state, time, return_state, additional_return_states)' | Like set, but will return to return_state after time.\
+If return_state is not specified and state is `off`, it sets state to `on` after time. If return_state is not specified and state is missing or something other than `off`, it sets state to `on` after time. If return_state is `previous`, it returns to the previous state after time.\
+(optional) additional_return_states lets you specify one or more extra states to set after time (separate states with ';'). If set is called before the timer expires, the timer will be unset, and return_state not set.. \
+You can also stack a series of set_with_timer calls with one set call like this:\
+    `set('s1~t1~s2~t2...sn');` \
+where s1, s2, ... sn are various states, and t1, t2 ... tn are the times to wait between states. See example below. \
+If you want to stack a set of states without delays, you use ; like this:\
 `set('on~2~random:on;repeat:on;play');'<br>
 See mh/code/examples/test_states_stacked.pl for a complete example. Note, this is turnded off by default for Serial_Item objects.<br>
 To enable, run:<br>
-`$object -> state_overload(ON);` |
+| `$object -> state_overload(ON);` |
 | `get_object_name()`| Returns the object name.|
 | `set_by(set_by)` | Allows setting a description of what caused the last state change. For example, motion, sunrise, manual, serial, etc. Any string is allowed. Value is returned by get_set_by below. |
 | `get_set_by()` |Returns what caused this object to change. Standard values are web, tk, telnet, vr, xcmd, serial, xap, and xpl. <br>
