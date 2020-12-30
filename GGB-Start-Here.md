@@ -27,4 +27,5 @@ Functionality can be added to the core of MH by adding perl scripts which are 'e
 * Voice Recognition (VR) and Text To Speech (TTS) on windows
 * Voice Recognition (VR) and Text To Speech (TTS) on Unix
 * Using distributed MisterHouse proxies 
+* [Best practice, hints and tips](https://github.com/hollie/misterhouse/wiki/GGB-Hints_and_tips)
 ## Contributing
