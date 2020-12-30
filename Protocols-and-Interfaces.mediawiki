@@ -1,5 +1,22 @@
 MisterHouse can interface with the following
-===hardware interfaces=== 
+# Protocols
+
+* 1-wire
+* EIB
+* Http
+* Insteon: [[http://www.insteon.net/|Insteon.net]] and [[Insteon|Our MH/Insteon wiki page]]
+* MQTT
+* Serial (RS232 and Serial USB to RS232/RS485)
+* Universal Powerline Bus ([[UPB|Our MH UPB wiki page]]): http://www.pcslighting.com/upb/overview.html
+* X10 Infrared
+* X10 Powerline
+* [[X10RFX10SecRFXCOM|X10 Radio Frequency (wireless)]]
+* xAP: http://xapautomation.org
+* xPL: http://wiki.xplproject.org.uk
+* [[Z-Wave]]
+* Zigbee
+
+# Interfaces
 
 * [[1-Wire Examples|1-wire]] sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20 (-PAR))
 * 1-wire weather station (via OWW daemon)
