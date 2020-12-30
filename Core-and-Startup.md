@@ -23,3 +23,30 @@ Here are the basic steps of the MisterHouse program:
        Check for external command files\
        Evaluate the &user_loop function\
        Sleep for a while (default is 50 milliseconds), so mh does not hog the CPU.\
+
+# MisterHouse Startup options
+The complete list of valid startup options is in the mh.ini file. This file can be overriden by your own mh.ini file and specified at startup.
+
+Here are a few of the more important ones and their defaults:
+
+`code_dir=\mh\code\test` Points to the directory that has the user code files in it. This can be a comma delimited set of paths if you want to keep your code files in multiple directories.
+
+`html_root=$Pgm_Root/web` and `html_file=mh_default/index.html` Point to where the web interface html files are.
+
+`http_port=8080` The built in web server port. Use 80 if you want to use the normal web port (i.e. http://localhost ). If using something other than 80 (because you already have a web server running), add :port to URL (e.g. http://localhost:8080 ).
+
+`server_telnet_port=23` Use 23 to enable access via `telnet localhost`, if you are running the mh/code/common/telnet.pl member. If you use a different port, you can still get to the port with `telnet localhost port_number`.
+
+`diagnostics=1` Set this (or w=1) to enable perl -w warning messages on potential code errors. MisterHouse runs about 10% slower with this option on.
+
+`debug=` and `log=` use the -debug and -log and options to turn on debug and/or log the console errata to a file. For example: `mh -debug http -log http_socket.log` will turn on socket related debug messages and log all errata to the file `http_socket.log`. You can also stack debug flags, using ; as a separator. for example: `mh -debug serial;x10` 
+
+`time_start=`, `time_stop=`, and `time_increment=` are used to run MisterHouse in 'fast test mode', useful for debugging events. The time_increment parameter sets how many simulated seconds to increment per pass. Default is 60. If only `time_start` is specified, normal mode will resume when the current time is reached. If `time_stop` is specified, MisterHouse will exit when reached. These parameters can be any time/date string, as recognised by the time_now function
+
+Here are some examples:
+
+`mh -time_start 0 -time_stop 24 -tk 0 -voice_text 0`\
+`mh -time_start "6 AM" -time_stop "11 PM"  -time_increment 1`\
+`mh -time_start "5/14 7:10" -time_stop "5/15 10 PM" -time_increment 300`\
+
+
