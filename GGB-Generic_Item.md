@@ -80,12 +80,15 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 
 | Method | Description |
 |+++++++++|+++++++++++++|
-| `new()`|Instantiation method. |
-|`property_changed(property, new_value, old_value)`| This method is called internally whenever a property (instance variable) is changed. It only logs the property, new_value, and old_value, but can be overridden to do more (see X10_Item).|
+| `new()` |Instantiation method. |
+| `property_changed(property, new_value, old_value)`| This method is called internally whenever a property (instance variable) is changed. It only logs the property, new_value, and old_value, but can be overridden to do more (see X10_Item).|
 | `set(state, set_by, respond)` | Places the value into the state field (e.g. set $light on) at the start of the next mh pass.\
 (optional) set_by overrides the defeult set_by value.\
 (optional) respond overrides the defeult respond value. |
 | `set_now(state, set_by, respond)`|Like set, except states are set when called, not on the next pass.|
+
+
+
 
 set_with_timer(state, time, return_state, additional_return_states)
 Like set, but will return to return_state after time.
