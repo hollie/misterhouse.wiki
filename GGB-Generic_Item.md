@@ -143,8 +143,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `tie_filter(filter, state, log_msg)` | Use this to disable control of the item whenever filter returns true. Variables `$state` and `$set_by` can be used in the filter test. <br />(optional) Setting state limits this tied filter code to run only when the given state is set. <br />(optional) Setting log_msg causes the message to be logged when this filter is run. |
 | `untie_filter(filter, state)` | Remove the tie to filter. If you don't specify a filter, all tied filters are removed. <br />(optional) Setting state removes the tied filter and state combination. |
 | `tie_time(time, state, log_msg)` | Sets item to state if the time string evaluates true. state defaults to 'on' if undefined. time can be in either time_cron or time_now format. <br />(optional) Setting log_msg causes the message to be logged when the time string evaluates true. |
-| `untie_time(time, state)` | Remove the tie to time. If you don't specify a time, all tied times are removed.<br>
-<br />(optional) Setting state removes the tied time and state combination. |
+| `untie_time(time, state)` | Remove the tie to time. If you don't specify a time, all tied times are removed.<br />optional) Setting state removes the tied time and state combination. |
 | `set_web_style(style)` | Contols the style of we form used when displaying states of this item on a web page. Can be 'dropdown', 'radio', or 'url'. See mh/code/examples/test_web_styles.pl |
 | `get_web_style` | Returns the web style associated with this item. |
 | `user_data` | Returns the user data associated with this item. |
