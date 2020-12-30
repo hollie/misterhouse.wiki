@@ -22,6 +22,7 @@ After starting MisterHouse, in addition to the timed events that you defined, yo
 * Sockets, Device state changes and Serial ports can trigger events.
 * Built in Web Server. In addition to several example web interfaces, if you are familiar with HTML, you can write your own customised interface.
 * Telnet.  This is customisable with the telnet.pl module.
+* MQTT messages.
 * Voice commands.  On Windows platforms, you can use the MSVOICE icon in your tray (the green V) to control the Voice Recognition (VR) mode (manual, keyword-activated, or continuous). You also select your TTS (Text To Speech) voice with MSVOICE. On Unix platforms you can use the Festival TTS engine and pick among different accents and languages.  On Linux, you can install IBM's ViaVoice SDK to enable Voice Recognition.
 * Tk GUI. MisterHouse has a data entry field where voice commands can be entered.
 * Command line. Typing any voice command from a command line, using the mh/bin/house command
