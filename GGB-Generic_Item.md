@@ -141,7 +141,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `tie_items(item)` | If the state of the generic_item changes, then the state of $item will be set to that same state. |
 | `untie_items(item, state)` | Remove the tie to item. If you don't specify an item, all tied items are removed. <br />(optional) Setting state removes the tied item and state combination. |
 | `tie_filter(filter, state, log_msg)` | Use this to disable control of the item whenever filter returns true. Variables `$state` and `$set_by` can be used in the filter test. <br />(optional) Setting state limits this tied filter code to run only when the given state is set. <br />(optional) Setting log_msg causes the message to be logged when this filter is run. |
-| `untie_filter(filter, state)` | Remove the tie to filter. If you don't specify a filter, all tied filters are removed.<br>
+| `untie_filter(filter, state)` | Remove the tie to filter. If you don't specify a filter, all tied filters are removed.
 <br />(optional) Setting state removes the tied filter and state combination. |
 | `tie_time(time, state, log_msg)` | Sets item to state if the time string evaluates true. state defaults to 'on' if undefined. time can be in either time_cron or time_now format. <br />(optional) Setting log_msg causes the message to be logged when the time string evaluates true. |
 | `untie_time(time, state)` | Remove the tie to time. If you don't specify a time, all tied times are removed.<br>
@@ -150,8 +150,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `get_web_style` | Returns the web style associated with this item. |
 | `user_data` | Returns the user data associated with this item. |
 | `debuglevel([level], [debug_group])` | Returns 1 if debug_group or this device is at least debug level 'level', otherwise returns 0. |
-| `sort_order($ref_list_of_member_names)` | Used to store an ordered list of object names. The purpose of which is to be used to arrange the list of member objects in a specific order.<br />
-NOTE: This routine does not verify that the objects are in fact members of this object. |
+| `sort_order($ref_list_of_member_names)` | Used to store an ordered list of object names. The purpose of which is to be used to arrange the list of member objects in a specific order.<br />NOTE: This routine does not verify that the objects are in fact members of this object. |
 
 ## PACKAGE FUNCTIONS
 
