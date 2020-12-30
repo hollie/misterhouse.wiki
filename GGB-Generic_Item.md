@@ -99,31 +99,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `state_now()` | Returns the current state only for one pass after object state is set. Unlike state_changed, will return the state even if the new state matches the previous one. Otherwise, returns null. |
 | `state_changed()` | Returns the current state only for one pass after object state is set. Unlike state_now, will only return the state if the new state differs from the previous one. Otherwise, returns null. |
 | `state_final()` | Returns the state the object will be in after all queued state changes have been processed, if there is at least one state pending. Otherwise, returns null.|
-| `respond()` | This method sends a message back by whatever method was used to set this object. For example, if you use voice recognition to set an object than the message will be emailed back to you. <br> This method is almost always used by Voice_Cmd items, which inherit it. (maybe it should be moved there?)<br> No need to pass target parameter(s) to this method! (Targeting is automatic.) These are the targets derived from these set_by values: ```perl
-    set_by    target
-  
-    default   none
-    email     email
-    im        im
-    telnet    telnet
-    time      none
-    usercode  none
-    voice     speak
-    web       speak
-    xap       xap
-    xpl       xpl 
-```These are the parameters you can specify in the argument string:```perl
-    connected
-    target       - override the target derived from set_by 
-    important
-    to
-    pgm
-    mode
-    app
-    no_chime
-    force_chime
-    text 
-``` |
+| `respond()` | This method sends a message back by whatever method was used to set this object. For example, if you use voice recognition to set an object than the message will be emailed back to you. <br> This method is almost always used by Voice_Cmd items, which inherit it. (maybe it should be moved there?)<br> No need to pass target parameter(s) to this method! (Targeting is automatic.) These are the targets derived from these set_by values: `set_by    target, default   none,  email     email, im        im, telnet    telnet, time      none, usercode  none, voice     speak, web       speak, xap       xap, xpl       xpl ` These are the parameters you can specify in the argument string:  `connected, target       - override the target derived from set_by , important, to, pgm, mode, app, no_chime, force_chime, text ` |
 | `said()` | Same as `state_now()`. |
 | `state_log()` | Returns the current state log. |
 | `state_overload()` | TODO |
