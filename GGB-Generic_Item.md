@@ -90,7 +90,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `set_target(target)` | Sets the target instance variable to target. |
 | `get_target()` | Returns the current target. |
 | `get_idle_time()` | Returns number of seconds since the last state change.|
-| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. <br> (optional) time can also specify a specific state (e.g. '4 m on') |
+| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. \\ (optional) time can also specify a specific state (e.g. '4 m on') |
 | `restore_string()` | This is called by MisterHouse on exit to save persistent data. |
 | `restore_data(vars)` |Specifies which variables should be saved/restored between mh reload/restarts. The state var is always saved. Can only be run at startup or reload. |
 | `hidden(1/0)` | If set to 1, the object will not show up on Tk or Web menus. Can only be run at startup or reload. |
@@ -139,11 +139,8 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `tie_event(code, state, log_msg)` | If the state of the generic_item changes, then code will trigger, with the lexical variables $state and $object getting set. The code is a string that will be eval'd and the variables are available to it, but not to any subroutines called by it unless you pass them. You can also set the state variable explicitly since you usually know the item. The code is a string that will be eval'd. (optional) Setting state limits this tied code to run only when the given state is set.(optional) Setting log_msg causes the message to be logged when this tied code is run. |
 | `untie_event(code, state)` | Remove the tie to code. If you don't specify a code string, all tied code is removed. (optional) Setting state removes the tied code previously associated with that state. |
 | `tie_items(item)` | If the state of the generic_item changes, then the state of $item will be set to that same state. |
-| `untie_items(item, state)` | Remove the tie to item. If you don't specify an item, all tied items are removed.<br>
-(optional) Setting state removes the tied item and state combination. |
-| `tie_filter(filter, state, log_msg)` | Use this to disable control of the item whenever filter returns true. Variables `$state` and `$set_by` can be used in the filter test.<br>
-(optional) Setting state limits this tied filter code to run only when the given state is set.<br>
-(optional) Setting log_msg causes the message to be logged when this filter is run. |
+| `untie_items(item, state)` | Remove the tie to item. If you don't specify an item, all tied items are removed. (optional) Setting state removes the tied item and state combination. |
+| `tie_filter(filter, state, log_msg)` | Use this to disable control of the item whenever filter returns true. Variables `$state` and `$set_by` can be used in the filter test. (optional) Setting state limits this tied filter code to run only when the given state is set. (optional) Setting log_msg causes the message to be logged when this filter is run. |
 | `untie_filter(filter, state)` | Remove the tie to filter. If you don't specify a filter, all tied filters are removed.<br>
 (optional) Setting state removes the tied filter and state combination. |
 | `tie_time(time, state, log_msg)` | Sets item to state if the time string evaluates true. state defaults to 'on' if undefined. time can be in either time_cron or time_now format. (optional) Setting log_msg causes the message to be logged when the time string evaluates true. |
