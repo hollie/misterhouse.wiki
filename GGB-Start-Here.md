@@ -1,7 +1,7 @@
 # Introduction
 MisterHouse (MH) is an open source home automation program, written in Perl, it controls devices based on time, web, socket, voice, and serial data. It currently runs on Windows 95/98/NT/2k/XP/10 and on most Unix based platforms, including Linux, Raspian and Mac OSX. It has a very small footprint and has been implemented on devices as small as a Raspberry PI.
 MH has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
-MH has a very active support community who have created interfaces for a very large number of [supported protocols and devices](https://github.com/hollie/misterhouse/wiki/interfaces)
+MH has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
 * MH Overview - Link
 * Installation - link 
