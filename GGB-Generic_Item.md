@@ -77,6 +77,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 
 ## METHODS
 
+
 | Method | Description |
 |+++++++++|+++++++++++++|
 | `new()`|Instantiation method. |
