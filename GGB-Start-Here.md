@@ -12,7 +12,7 @@ MH has a very active support community who have created interfaces for a very la
 Functionality can be added to the core of MH by adding perl scripts which are 'eval'd at startup time. MH can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
 * [The MisterHouse core and Startup options](https://github.com/hollie/misterhouse/wiki/GGB-Core-and-Startup)
-* [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/interfaces)
+* [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 * Global variables
 * Items and their methods
 * Functions
