@@ -4,10 +4,10 @@ MH has a Web interface 'out of the box', but has been created to be easily exten
 MH has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
 * [MH Overview](https://github.com/hollie/misterhouse/wiki/GGB-MisterHouse-Overview)
-* Installation - link 
-* Configuration - link
-* Adding devices - link
-* Accessing the web pages - link
+* [Installation](https://github.com/hollie/misterhouse/wiki/GGB-Installation)
+* [Configuration](https://github.com/hollie/misterhouse/wiki/GGB-Configurtion)
+* [Adding devices](https://github.com/hollie/misterhouse/wiki/GGB-Adding_devices)
+* [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/GGB-Accessing_Web_Pages)
 # Extending MisterHouse	
 Functionality can be added to the core of MH by adding perl scripts which are 'eval'd at startup time. MH can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
@@ -27,3 +27,4 @@ Functionality can be added to the core of MH by adding perl scripts which are 'e
 * Voice Recognition (VR) and Text To Speech (TTS) on windows
 * Voice Recognition (VR) and Text To Speech (TTS) on Unix
 * Using distributed MisterHouse proxies 
+## Contributing
