@@ -3,7 +3,7 @@ MisterHouse (MH) is an open source home automation program, written in Perl, it 
 MH has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
 MH has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
-* MH Overview - Link
+* [MH Overview](https://github.com/hollie/misterhouse/wiki/GGB-MisterHouse-Overview)
 * Installation - link 
 * Configuration - link
 * Adding devices - link
