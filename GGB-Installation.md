@@ -1,0 +1,94 @@
+# Overview of installation
+The following steps are needed to install MisterHouse:
+* Get MisterHouse
+* Set up directory structure
+* Install perl 
+* Test run to see if there are any perl modules
+* Add your devices
+* Add your perl code
+* Post install steps
+There are specific installation notes for some platforms on the following wiki pages;
+* [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi)
+* [Windows with Active State Perl](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12)
+* [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack)
+There are some additional installation references at the bottom of this page.
+
+# Getting MisterHouse
+The MisterHouse code base is maintained in the git repository that accompanies this wiki. You have the option to either download a release version or to checkout a version from the git repository. The option you choose depends on your goal: if you want just to download a file and to get started, you can download a release. On the other hand, if you want to be able to easily apply changes made by other developers, checking out the git repository is the way to go.
+
+Whatever option you choose, the idea is to install the MisterHouse main code in a subfolder that is separated from your local code and settings. The reason to do so is that it is then easy to replace MisterHouse with a newer version without losing your local modifications.
+
+* To download a release version, head [here](https://github.com/hollie/misterhouse) and clone the repo or download the [stable zipfile](https://github.com/hollie/misterhouse/archive/stable.zip)
+* To download the latest unstable development version get this [zip archive](https://github.com/hollie/misterhouse/archive/master.zip)
+* To clone the git repository, see the documentation [here](Contributing#wiki-user_access)
+* To co-operate on the source code as a developer, see [here](Contributing#wiki-developer_access)
+
+Finally check you have perl working with `perl -version` if this fails you will need to install perl for your environment.
+
+# Recommended MisterHouse directory structure
+
+_Note: the instructions below are the opinion of a single user. Other 'intro' articles on getting started with MisterHouse exist and are linked to [at the bottom of this page](#References)._
+
+The idea is to create a folder that can keep your local settings, and a folder that contains the MisterHouse base code. You already got a copy of that code from the previous step. Now, how to setup the system:
+
+* create the folder that will contain all Misterhouse code and custom settings, e.g. 'mrhouse'
+* cd into the folder
+* create a subfolder called 'misterhouse' and copy the content of the tgz file into it, or perform a `git clone` as described above.
+* create a folder called 'local'. This folder will contain your settings.
+* create a folder called 'data' and a folder called 'code' under local. Those folders will be used to store data and code for running MisterHouse.
+
+The directory structure is now:
+```
+  mrhouse
+   +-> misterhouse
+   +-> local
+        +-> code
+        +-> data
+```
+
+Create a file called 'mh.private.ini' in the folder 'local'. This file will contain your custom settings to control certain settings of misterhouse.
+ 
+A basic initial version of the mh.private.ini file should look like this:
+```
+code_dir=$Pgm_Root/../local/code
+data_dir=$Pgm_Root/../local/data
+gd=0
+tk=0
+```
+
+Create in the mrhouse folder a script file with this content:
+```
+export mh_parms=<absolute path to>/mrhouse/local/mh.private.ini
+cd misterhouse/bin
+./mhl
+```
+
+This script does the following: it tells MisterHouse where to find your custom settings, and then it starts the MisterHouse program.
+
+If all goes well, you should be able to navigate to the web interface on http://localhost:8080
+
+# Check for missing perl modules
+
+If you get an error like `Can't locate Net/MQTT/Constants.pm in @INC (you may need to install the Net::MQTT::Constants module)` This means you need to install the missing perl module e.g. `ppm install Net::MQTT::Constants` or `sudo cpan install Net::MQTT::Constants` 
+
+You need to have installed all of the required modules before MisterHouse will start properly.
+
+# Adding your first devices
+Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above.
+Please visit the [Items and methods] (https://github.com/hollie/misterhouse/wiki/GGB-Items-and-methods) page to see how to define your devices to MisterHouse.
+
+# Post Install steps
+The following steps need to be done after you've got the basics working;
+* Make it autorun on startup - link
+* develop a backup strategy - link
+
+# If things go wrong
+
+This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions) and [here](http://misterhouse.wikispaces.com/HowTo). Also, if you get stuck, you can ask the friendly people at the [mailing list](http://sourceforge.net/mail/?group_id=1365) for help.
+
+# <a name="References"></a>References to other documentation
+
+[Quickstart guide of Marc Merlin](https://web.archive.org/web/20130128093415/http://misterhouse.wikispaces.com/Insteon).
+
+[Install instructions sourceforge](http://misterhouse.sourceforge.net/install.html#coding_your_own_events)
+
