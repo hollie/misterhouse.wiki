@@ -74,6 +74,13 @@ You can use this object to store and query arbitrary data. This is more useful t
 
 ## INHERITS
 This item inherits nothing, but all other mh items that have states (e.g. X10_Item, Serial_Item, iButton, Voice_Cmd, Group) inherit all Generic_Item methods.
+## Items.mht
+
+Defined in `items.mht as
+```perl
+#GENERIC,Item_name,Groups e.g.
+GENERIC, log_heating, Variable
+```
 
 ## METHODS
 
