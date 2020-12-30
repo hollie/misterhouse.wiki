@@ -86,13 +86,11 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `set_with_timer(state, time, return_state, additional_return_states)` | Like set, but will return to return_state after time. If return_state is not specified and state is `off`, it sets state to `on` after time. If return_state is not specified and state is missing or something other than `off`, it sets state to `on` after time. If return_state is `previous`, it returns to the previous state after time. (optional) additional_return_states lets you specify one or more extra states to set after time (separate states with ';'). If set is called before the timer expires, the timer will be unset, and return_state not set.. You can also stack a series of set_with_timer calls with one set call like this: `set('s1~t1~s2~t2...sn');` where s1, s2, ... sn are various states, and t1, t2 ... tn are the times to wait between states. See example below.  If you want to stack a set of states without delays, you use ; like this: `set('on~2~random:on;repeat:on;play');` See mh/code/examples/test_states_stacked.pl for a complete example. Note, this is turned off by default for Serial_Item objects. To enable, run: `$object -> state_overload(ON);` |
 | `get_object_name()`| Returns the object name.|
 | `set_by(set_by)` | Allows setting a description of what caused the last state change. For example, motion, sunrise, manual, serial, etc. Any string is allowed. Value is returned by get_set_by below. |
-| `get_set_by()` |Returns what caused this object to change. Standard values are web, tk, telnet, vr, xcmd, serial, xap, and xpl. <br>
-An example is in mh/code/examples/test_set_by.pl |
+| `get_set_by()` |Returns what caused this object to change. Standard values are web, tk, telnet, vr, xcmd, serial, xap, and xpl. An example is in mh/code/examples/test_set_by.pl |
 | `set_target(target)` | Sets the target instance variable to target. |
 | `get_target()` | Returns the current target. |
 | `get_idle_time()` | Returns number of seconds since the last state change.|
-| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. <br>
-(optional) time can also specify a specific state (e.g. '4 m on') |
+| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. <br> (optional) time can also specify a specific state (e.g. '4 m on') |
 | `restore_string()` | This is called by MisterHouse on exit to save persistent data. |
 | `restore_data(vars)` |Specifies which variables should be saved/restored between mh reload/restarts. The state var is always saved. Can only be run at startup or reload. |
 | `hidden(1/0)` | If set to 1, the object will not show up on Tk or Web menus. Can only be run at startup or reload. |
