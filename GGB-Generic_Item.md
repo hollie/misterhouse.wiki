@@ -90,7 +90,7 @@ This item inherits nothing, but all other mh items that have states (e.g. X10_It
 | `set_target(target)` | Sets the target instance variable to target. |
 | `get_target()` | Returns the current target. |
 | `get_idle_time()` | Returns number of seconds since the last state change.|
-| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. \\ (optional) time can also specify a specific state (e.g. '4 m on') |
+| `time_idle(time)` | Returns true when the object has had no state changes since the specified time. time can be be in seconds, minutes, hours, or days (e.g. '90 s' or '7 days'). Defaults to seconds. Only the first of the unit word is checked and it is case-insensitive. <br /> (optional) time can also specify a specific state (e.g. '4 m on') |
 | `restore_string()` | This is called by MisterHouse on exit to save persistent data. |
 | `restore_data(vars)` |Specifies which variables should be saved/restored between mh reload/restarts. The state var is always saved. Can only be run at startup or reload. |
 | `hidden(1/0)` | If set to 1, the object will not show up on Tk or Web menus. Can only be run at startup or reload. |
