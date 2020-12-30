@@ -1,7 +1,7 @@
 
 |Items|Description and link|
 |-------|-------------------|
-|AD2, AD2_Item, AD2_Output, AD2_Partition |AD2|
+|AD2, AD2_Item, AD2_Output, AD2_Partition |[AD2](https://github.com/hollie/misterhouse/wiki/GGB-AD2)|
 
 
 AlexaBridge
