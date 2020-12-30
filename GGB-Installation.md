@@ -77,7 +77,7 @@ You need to have installed all of the required modules before MisterHouse will s
 
 # Adding your first devices
 Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above.
-Please visit the [Items and methods] (https://github.com/hollie/misterhouse/wiki/GGB-Items-and-methods) page to see how to define your devices to MisterHouse.
+Please visit the [Items and methods](https://github.com/hollie/misterhouse/wiki/GGB-Items-and-methods) page to see how to define your devices to MisterHouse.
 
 # Post Install steps
 The following steps need to be done after you've got the basics working;
