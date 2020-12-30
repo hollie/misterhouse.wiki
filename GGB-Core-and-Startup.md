@@ -24,7 +24,19 @@ Here are the basic steps of the MisterHouse program:
        Evaluate the &user_loop function\
        Sleep for a while (default is 50 milliseconds), so mh does not hog the CPU.\
 
-# MisterHouse Startup options
+# MisterHouse Command line options
+
+Here are some examples of the MisterHouse command line options;
+
+| Command Line | Meaning |
+|--------------|----------|
+| `mh` | Normal startup |
+| `mh -h` or `mh -htlp`| Display help text |
+| `mh items.pl test1.pl test2.pl` | Only run the 3 specified members |
+| `mh -tk 0 -code_dir c:\mh\code\Bruce` | Disable the tk interface and change the code dir to the Bruce directory |
+| `mh -debug serial > test1.log` }| Log all 'print' statements to test1.log and turn on all serial related debug messages |
+
+# MisterHouse Initialisation options
 The complete list of valid startup options is in the mh.ini file. This file can be overriden by your own mh.ini file and specified at startup.
 
 Here are a few of the more important ones and their defaults:
