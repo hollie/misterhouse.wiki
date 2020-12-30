@@ -12,7 +12,8 @@ There are also specific installation notes for some platforms on the following w
 * [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi)
 * [Windows with Active State Perl](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12)
 * [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack)
-There are some additional installation references at the bottom of this page.
+
+There are smore installation references at the bottom of this page.
 
 # Getting MisterHouse
 The MisterHouse code base is maintained in the git repository that accompanies this wiki. You have the option to either download a release version or to checkout a version from the git repository. The option you choose depends on your goal: if you want just to download a file and to get started, you can download a release. On the other hand, if you want to be able to easily apply changes made by other developers, checking out the git repository is the way to go.
