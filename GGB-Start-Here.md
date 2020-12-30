@@ -13,7 +13,7 @@ Functionality can be added to the core of MH by adding perl scripts which are 'e
 ## MisterHouse Documentation
 * [The MisterHouse core and Startup options](https://github.com/hollie/misterhouse/wiki/GGB-Core-and-Startup)
 * [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
-* Global variables
+* [Global variables](https://github.com/hollie/misterhouse/wiki/GGB-Global-Variables)
 * Items and their methods
 * Functions
 * TK widget functions
