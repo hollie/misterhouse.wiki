@@ -1,5 +1,5 @@
 MisterHouse can interface with the following
-# Protocols
+== Protocols ==
 
 * 1-wire
 * EIB
@@ -16,7 +16,7 @@ MisterHouse can interface with the following
 * [[Z-Wave]]
 * Zigbee
 
-# Interfaces
+== Interfaces ==
 
 * [[1-Wire Examples|1-wire]] sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20 (-PAR))
 * 1-wire weather station (via OWW daemon)
