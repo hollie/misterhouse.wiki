@@ -3,11 +3,12 @@ The following steps are needed to install MisterHouse:
 * Get MisterHouse
 * Set up directory structure
 * Install perl 
-* Test run to see if there are any perl modules
+* Test run to see if there are any perl modules missing
 * Add your devices
 * Add your perl code
 * Post install steps
-There are specific installation notes for some platforms on the following wiki pages;
+
+There are also specific installation notes for some platforms on the following wiki pages;
 * [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi)
 * [Windows with Active State Perl](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12)
 * [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack)
