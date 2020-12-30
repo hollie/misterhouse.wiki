@@ -28,3 +28,6 @@ After starting MisterHouse, in addition to the timed events that you defined, yo
 * Command line. Typing any voice command from a command line, using the mh/bin/house command
 * xcmd_file. Programmes can create voice commands to the 'xcmd_file' (see mh.ini)
 
+The interpreted nature of Perl allows us to change/add/delete an event members quickly, without re-starting MisterHouse. After changing code, you tell MisterHouse to re-load the user event code. If there is a syntax error with the new code, the previous version of the code is re-loaded.
+
+Re-loading 20 event members with 1500 lines of event code takes about 2 seconds. MisterHouse takes about 2->5% of the CPU on a Raspberry Pi 4 with over 50 devices defined.
