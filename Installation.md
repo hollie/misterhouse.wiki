@@ -2,12 +2,12 @@ There are specific installation notes for some platforms on the pages in the tab
 
 | Platform | Installation notes |
 |----------|--------------------|
-| Raspberry Pi | [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi) |
-| Windows | [Active state perl install](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12) |
-| Ubuntu | [Ubuntu](https://github.com/hollie/misterhouse/wiki/MisterhouseOnUbuntu) |
-| BeagleBone Black | [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack) |
-| Embedded devices | [NSLU2 and Linksys WRT160NL](https://github.com/hollie/misterhouse/wiki/Embedded) |
-| Sheeva plug | [Sheeva plug](https://github.com/hollie/misterhouse/wiki/MisterPlug) |
+| Raspberry Pi | [Raspberry Pi](Raspberry-Pi) |
+| Windows | [Active state perl install](WindowsPerl5.12) |
+| Ubuntu | [Ubuntu](MisterhouseOnUbuntu) |
+| BeagleBone Black | [BeagleBone Black](BeagleBoneBlack) |
+| Embedded devices | [NSLU2 and Linksys WRT160NL](Embedded) |
+| Sheeva plug | [Sheeva plug](MisterPlug) |
 
 
 # Overview of installation
