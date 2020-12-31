@@ -4,7 +4,7 @@ MH has a Web interface 'out of the box', but has been created to be easily exten
 MH has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
 * [MH Overview](https://github.com/hollie/misterhouse/wiki/GGB-MisterHouse-Overview)
-* [Installation](https://github.com/hollie/misterhouse/wiki/GGB-Installation)
+* [Installation](https://github.com/hollie/misterhouse/wiki/Installation)
 * [Configuration](https://github.com/hollie/misterhouse/wiki/GGB-Configurtion)
 * [Adding devices](https://github.com/hollie/misterhouse/wiki/GGB-Adding_devices)
 * [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/GGB-Accessing_Web_Pages)
