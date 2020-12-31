@@ -104,7 +104,7 @@ Please visit the [Items and methods](https://github.com/hollie/misterhouse/wiki/
 # Post Install steps
 The following steps may need to be done after you've got the basics working;
 * Install a [speech engine](https://github.com/hollie/misterhouse/wiki/Speech-engines)
-* Make it autorun on startup - link
+* Make it [Automatically run after boot](https://github.com/hollie/misterhouse/wiki/Automatically-run-after-boot)
 * develop a backup strategy - link
 * Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
 
