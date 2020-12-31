@@ -12,8 +12,8 @@ There are specific installation notes for some platforms on the pages in the tab
 
 # Overview of installation
 The following steps are needed to install MisterHouse:
-* Get MisterHouse
-* Set up directory structure
+* [Get MisterHouse](#getting-misterhouse)
+* [Set up directory structure](#recommended-misterhouse-directory-structure)
 * Install perl 
 * Run MisterHouse for the first time
 * Check for missing perl modules
