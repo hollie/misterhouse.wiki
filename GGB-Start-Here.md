@@ -30,3 +30,8 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * Using distributed MisterHouse proxies 
 * [Best practice, hints and tips](https://github.com/hollie/misterhouse/wiki/GGB-Hints_and_tips)
 ## Contributing
+This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. 
+
+If you use MisterHouse, please consider paying for it by __contributing some of your time to MisterHouse__. We realise that not everyone is capable of writing software code, but nearly everyone is capable of contributing user documentation.
+
+So please if you see a mistake or you discover a problem/solution that is not documented here, please let us know.
