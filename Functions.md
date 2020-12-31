@@ -50,40 +50,46 @@ Example:
           " from the " . convert_wind_direction($weather{WindAvgDir});
           </pre></td></tr>  
           
- </table>         
+      
           
-dbm_write =item logit_dbm
-Writes data into a dbm file. If data for that key exists, it is overwritten. dbm files are useful if you want to store key-value data or hash arrays onto disk for later use.
-
-  Usage:
-
+<tr><td> <pre>dbm_write =item logit_dbm</pre> </td><td>Writes data into a dbm file. If data for that key exists, it is overwritten. dbm files are useful if you want to store key-value data or hash arrays onto disk for later use.
+<br/>Usage:
+<pre>
     dbm_write($log_file, $log_key, $log_data);
     logit_dbm($log_file, $log_key, $log_data);
 
   dbm_write simply stores data as is:    $dbm_file{$log_key}=$log_data
   logit_dbm also stores an access count: $dbm_file{$log_key}="$access_count $log_data"
+</pre><br/>
 Examples:
-
+<pre>
     logit_dbm("$Pgm_Root/data/phone/callerid.dbm",
               $cid_number, "$Time_Now $Date_Now $Year name=$cid_name");
 
     See display_callers for an example of how to read dbm files.
-dbm_read
-Read data from a dbm file. If a key is passed, only that one record is returned. Otherwise, the whole dbm is read.
+</pre></td></tr>
 
+<tr><td> <pre>dbm_read</pre> </td><td>Read data from a dbm file. If a key is passed, only that one record is returned. Otherwise, the whole dbm is read.
+<br/>
   Usage:
-
+<br/>
+<pre>
     $value = read_dbm($dbm_file, $key);
     %data  = read_dbm($dbm_file);
-dbm_search
-Search a dbm file for matches to a string. It currently searches both key and value.
-
+</pre></td></tr>    
+    
+<tr><td> <pre>dbm_search</pre> </td><td>Search a dbm file for matches to a string. It currently searches both key and value.
+<br/>
   Usage:
-
-    ($count_searched, $count_matched, %results) = search_dbm($dbm_file, $search_string);
+<br/>
+<pre>
+   ($count_searched, $count_matched, %results) = search_dbm($dbm_file, $search_string);
 
 
   See mh/code/bruce/phone.pl and mh/bin/display_callers for examples.
+</pre></td></tr> 
+
+</table>  
 display
 Displays the specified text string, text file contents, or bitmap (.gif or .jpg).
 
