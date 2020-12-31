@@ -98,14 +98,14 @@ Also try `telnet localhost 1234` and type one of the commands you saw on the web
 
 # Adding your first devices
 Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above.
-Please visit the [Items and methods](https://github.com/hollie/misterhouse/wiki/Items-and-methods) page to see how to define your devices to MisterHouse.
+Please visit the [Items and methods](Items-and-methods) page to see how to define your devices to MisterHouse.
 
 # Post Install steps
 The following steps may need to be done after you've got the basics working;
-* Install a [speech engine](https://github.com/hollie/misterhouse/wiki/Speech-engines)
-* Make it [Automatically run after boot](https://github.com/hollie/misterhouse/wiki/Automatically-run-after-boot)
-* Develop a [backup strategy](https://github.com/hollie/misterhouse/wiki/Backups)
-* Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
+* Install a [speech engine](Speech-engines)
+* Make it [Automatically run after boot](Automatically-run-after-boot)
+* Develop a [backup strategy](Backups)
+* Implement a [Watchdog](WatchDog). Note these instructions are for unix systems.
 * Adding [RRD](RRD) to create graphs
 
 # Add your code
