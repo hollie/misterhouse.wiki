@@ -1,6 +1,6 @@
 # Group
 
-##SYNOPSIS
+## SYNOPSIS
 ```perl
   $outside_lights = new Group($light1, $light2, $light3);
   $outside_lights-> add($light4, $light5);
