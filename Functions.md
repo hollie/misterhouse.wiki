@@ -155,7 +155,7 @@ Examples:
     eval_with_timer 'print_log "hi from the past"', 60;
     eval_with_timer '$Misc{insult}{flag} = 1', 2;  # Sets flag after 2 seconds
 ```
-If you want to do this with an item state, use the set_with_timer method.
+If you want to do this with an item state, use the `set_with_timer` method.
 
 ### `file_backup`
 Renames or optionally copies a file to the same name with the "backup1" extension. If the backup1 file already exists, it is renamed to backup2 first, backup2 is renamed to backup3, backup3 is renamed to backup4, and backup4 is deleted.
@@ -180,7 +180,7 @@ Examples:
 ```
 
 ### `file_changed` (or older name of `file_change`)
-Returns 1 if the specified file has change since last checked. Returns 0 if the file has not changed. Returns undef if we don't know (i.e. first check after mh was started).
+Returns 1 if the specified file has change since last checked. Returns 0 if the file has not changed. Returns undef if we don't know (i.e. first check after MisterHouse was started).
 
 Example:
 ```perl
@@ -191,85 +191,101 @@ Example:
 Checks to see if a file exists, and if not, returns a default file instead.
 
   Usage:
-
+```perl
      file_default $file, $default;
+```
 Examples:
-
+```perl
     $f_insult = new  File_Item(&check_default_file($config_parms{speak_insult_file},
                                "$config_parms{data_dir}/remarks/insults1.txt"));
-file_diff
+```
+
+### `file_diff`
 Returns true if the contents of the 2 specified files are different.
 
 Example:
-
+```perl
     print_log "Files are different" if file_diff($file1, $file2);
-file_head
+```perl
+
+### `file_head`
 Returns the first few lines of a file
 
 Example:
-
+```perl
      @data = file_head($file, $lines);
-
+```
    If $lines is not specified, the default is 3.
    If used in a list context, a list is returned,
    otherwise a string of all the requested lines is returned.
-file_size
+
+### `file_size`
 Returns the size of a file, in bytes.
 
-file_read
+### `file_read`
 Reads data from a file. If used in a list context, a list is returned, otherwise a string of all the lines.
 
 Examples:
-
+```perl
      @data = file_read($file);
      $data = file_read($file);
-file_read_dir
+```
+
+### `file_read_dir`
 Returns a member => full_path hash for all members in all dirs passed to it.
 
 Examples:
-
+```perl
     my %file_paths = &file_read_dir(@Code_Dirs);
     for my $member (keys %file_paths) {
         next unless $member =~ /(\S+).menu$/i;
         menu_parse file_read $file_paths{$member}, $1;
     }
-file_tail
+```
+
+### `file_tail`
 Returns the last few lines of a file
 
 Example:
-
+```perl
      $data = file_tail($file, $lines);
-
-   If $lines is not specified, the default is 3.
+```
+   If `$lines` is not specified, the default is 3.
    If used in a list context, a list is returned,
    otherwise a string of all the requested lines is returned.
-file_unchanged
-Returns 0 if the specified file has change since last checked. Returns 1 if the file has not changed. Returns undef if we don't know (i.e. first check after mh was started).
+
+### `file_unchanged`
+Returns 0 if the specified file has change since last checked. Returns 1 if the file has not changed. Returns undef if we don't know (i.e. first check after MisterHouse was started).
 
 Example:
-
+```perl
     my $watchdog_file = '//dm/d/misterhouse/mh/data/mh.time';
     if (file_unchanged $watchdog_file) {
         speak "MisterHouse has stopped running on the Nick's box";
         set_with_timer $watchdog_light '20%', 5;
     }
-file_write
+```
+
+### `file_write`
 Writes data into a file. Like logit, except it writes over, rather than appends to, a file.
 
 Examples:
-
+```perl
      file_write($file, $data);
-filter_cr
+```
+### `filter_cr`
 Returns the given string, with carriage returns and line feeds filtered out
 
 Examples:
-
+```perl
     print_log filter_cr get "$URL/play?p=$config_parms{mp3_program_password}";
-logit
+```
+
+### `logit`
 Appends data into a log file. Use file_write to write over a file.
 
   Usage:
-
+```perl
     logit($log_file, $log_data, $log_format, $head_tail);
 
       $log_format=0  =>  Data is written as is, no /n, no time_date stamp.
@@ -282,23 +298,25 @@ Appends data into a log file. Use file_write to write over a file.
 
       $head_tail     =>  If 1, data is logged to the top of the file, otherwise
                          it is added to the bottom.
+```
 Examples:
-
+```perl
    logit("$Pgm_Root/data/logs/wx200.$Year_Month_Now.log",  $data, 0);
    logit("$Pgm_Root/data/phone/logs/callerid.$Year_Month_Now.log", "$cid_number $cid_name");
-mht_item_add
-mht_item_delete
-mht_item_copy
-mht_item_write
+```
+
+### `mht_item_add`, `mht_item_delete`, `mht_item_copy`, `mht_item_write`
 These functions can be used to manipulate mht files.
 
-play
+### `play`
 Use this to play wave or system sound files. There are 2 modes of calling it:
 
    Simple mode:
+```perl
      play  $file_name
-
+```
    Options mode:
+```perl
      play(option => 'value', file => $file_name);
 
      Options are:
@@ -313,10 +331,10 @@ Use this to play wave or system sound files. There are 2 modes of calling it:
        volume=> dd            How loud (dd = 0->100).
        time  => $time         The amount of time to leave the PA speakers on for rooms
        mode  => $mode         $mode can be:
-         wait  : mh will pause (hang), until wav file finishes
-         loop  : mh will loop on the wav file
-         stop  : mh will stop playing the previous file
-         async : mh will play wave file asynchronously (in the background).  This is the default.
+         wait  : MisterHouse will pause (hang), until wav file finishes
+         loop  : MisterHouse will loop on the wav file
+         stop  : MisterHouse will stop playing the previous file
+         async : MisterHouse will play wave file asynchronously (in the background).  This is the default.
 
        mode   => 'unmuted'     Forces speech, even in mute and offline mode
 
@@ -325,16 +343,16 @@ Use this to play wave or system sound files. There are 2 modes of calling it:
        app    => 'xyz'   This uses the parms defined in the xyz section of
                          the mh.ini speak_app parm.  This allows us to use custom
                          parms with generic, common code.
+```
+You can control the default mode parm with the `mh.ini` `play_mode` parm.
+If `$file_name` is a blank or comma delimited list of files, they are played sequentially. If it is a wild-carded file specification (e.g. `"movement*.wav"`), then a file is picked at random from the files that match.
 
-       You can control the default mode parm with the mh.ini play_mode parm.
-If $file_name is a blank or comma delimited list of files, they are played sequentially. If it is a wild-carded file specification (e.g. "movement*.wav"), then a file is picked at random from the files that match.
+If the file does not include a path specification, the file is looked for in the `mh/sounds directory`.
 
-If the file does not include a path specification, the file is looked for in the mh/sounds directory.
-
-If the file starts with System or with sound_, the sound file is NOT logged in the speak log.
+If the file starts with `System` or with `sound_`, the sound file is NOT logged in the speak log.
 
 Here are the names of some of the Windows System sounds. Use the Control Panel Sounds menu to change their associated wav files:
-
+```perl
    - MenuPopup
    - SystemDefault
    - SystemAsterisk
@@ -343,10 +361,10 @@ Here are the names of some of the Windows System sounds. Use the Control Panel S
    - SystemHand
    - SystemQuestion
    - SystemStart
-
+```
    Examples:
-
-                        # Play a random 'garage open/close' wav file
+```perl
+     # Play a random 'garage open/close' wav file
      if($state = state_now $garage_door) {   # $state will be open or close
        play(rooms => 'all', file => "garage_door_" . $state . "*.wav");
      }
@@ -356,80 +374,91 @@ Here are the names of some of the Windows System sounds. Use the Control Panel S
      play "fun/*.wav" if time_cron '* 9 * * 6';
 
      play address => '192.168.0.82,kitchen', file => '../sounds/hello_from_bruce.wav';
-print_log
-print_msg
-print_speaklog
+```
+
+### `print_log`, `print_msg`, `print_speaklog`
 Use these to print to the various logs. These logs are listed in Tk and web frames.
 
-print_log is typically used for fairly frequent, not too important messages. If you want the message logged to a specific file (in the directory pointed to by mh.ini parm data_dir), you can prefix the text with log=my_logfile. For example:
-
+`print_log` is typically used for fairly frequent, not too important messages. If you want the message logged to a specific file (in the directory pointed to by `mh.ini` parm `data_dir`), you can prefix the text with `log=my_logfile`. For example:
+```perl
   print_log 'log=test1.log This message is logged in test1.log';
-print_msg is typically used for less frequent, more important messages. This is not currently shown on the default web windows.
+```
+`print_msg` is typically used for less frequent, more important messages. This is not currently shown on the default web windows.
 
-print_speaklog is called by the speak and play functions, so should not be normally used in user code.
+`print_speaklog` is called by the speak and play functions, so should not be normally used in user code.
 
 If you pass multiple arguments to these functions, they will print them with a space between, just as the perl print function does.
 
-round
+### `round`
 Use this function to round off a number. Usage:
-
+```perl
    round $number, $digits
-If $digits < 10, $number is rounded to $digits to the right of the decimal
+```
+If `$digits < 10`, `$number` is rounded to `$digits` to the right of the decimal
 
-If $digits >= 10, $number is rounded to $digits nearest $digits
+If `$digits >= 10`, `$number` is rounded to `$digits` nearest `$digits`
 
 Examples:
-
+```perl
    $time_left = round $time_left, 1; Round to nearest tenth
    $time_left = round $time_left, 2; Round to nearest hundredth
 
    $rank = round $1, 100;  # Round to nearest 100
    $rank = round $1, 1000; # Round to nearest 1000
-run
-You can use the run function to run a program as a separate process. On Windows, the perl Win32::Process function is used, and on Unix, the program is forked with &.
+```
 
-If you specify 'inline' as the first argument, the program will not be a background process/forked. mh will pause until the program is done.
+### `run`
+You can use the run function to run a program as a separate process. On Windows, the perl `Win32::Process` function is used, and on Unix, the program is forked with &.
+
+If you specify `'inline'` as the first argument, the program will not be a background process/forked. MisterHouse will pause until the program is done.
 
 If you want to track when the process finishes, use a Process_Item instead.
 
-Examples: run('IR_cmd VCR,3,6,RECORD'); # Start a VCR recording run 'rasdial /disconnect'; # Log off from the net (on Windows) run 'inline', 'some_fast_command_here'; run 'mplayer.exe /play /close c:\win98\media\canyon.mid'; # Play a midi file
-
-run_after_delay
-You can use this to create events with built in delays without causing mh to pause
+Examples: 
+```perl
+run('IR_cmd VCR,3,6,RECORD'); # Start a VCR recording run 'rasdial /disconnect'; # Log off from the net (on Windows) run 'inline', 'some_fast_command_here'; run 'mplayer.exe /play /close c:\win98\media\canyon.mid'; # Play a midi file
+```
+### `run_after_delay`
+You can use this to create events with built in delays without causing MisterHouse to pause
 
    Example:
-
-                   # After 2 seconds, this evals the print_log string
+```perl
+     # After 2 seconds, this evals the print_log string
      run_after_delay 2, "print_log 'Ending delay test 1'";
 
-                   # This runs anonymous subs to print after 2 and 3 seconds.
+     # This runs anonymous subs to print after 2 and 3 seconds.
      run_after_delay 2, sub {
        print_log "Printed after 2 seconds";
        run_after_delay 1, sub {
          print_log "Printed after 1 more second seconds";
        }
      }
-run_voice_cmd
+```
+
+### `run_voice_cmd`
 You can use this to have one event trigger another voice command event.
 
    Example:
-
+```perl
       run_voice_cmd 'Get the top10 list' if time_now('6:30 AM');
-SendKeys WaitForAnyWindow SetWindowText GetWindowText SetFocus EnumChildWindows sendkeys_find_window
-On Windows systems, use these functions to control other programs. Full documentation is mh/lib/site/Win32/setupsup.html.
+```
 
+### `SendKeys`, `WaitForAnyWindow`, `SetWindowText`, `GetWindowText`, `SetFocus`, `EnumChildWindows`, `sendkeys_find_window`
+On Windows systems, use these functions to control other programs. Full documentation is `mh/lib/site/Win32/setupsup.html`.
+```perl
    SendKeys($window, $keystr, $activate, [$timeout])
    WaitForAnyWindow($title, \$window, $timeout, [$refresh])
    SetFocus($window)
    EnumChildWindows($window, \@childs)
-WaitForAnyWindow will set the window handle for the window that matches the (sub)string specified in $title.
+```
+`WaitForAnyWindow` will set the window handle for the window that matches the (sub)string specified in $title.
 
-WaitForWindow is like WaitForWindow, but requires an exact string match for the window title.
+`WaitForWindow` is like `WaitForWindow`, but requires an exact string match for the window title.
 
-SetWindowText is useful in changing a genericlly named window to a specific name that can then be accessed via WaitForAnyWindow. Also, since WaitForAnyWindow will match the first (left most) part of any title, GetWindowText allows one to get window specific info that can be used to determine the status of the window application.
+`SetWindowText` is useful in changing a generically named window to a specific name that can then be accessed via WaitForAnyWindow. Also, since `WaitForAnyWindow` will match the first (left most) part of any title, `GetWindowText` allows one to get window specific info that can be used to determine the status of the window application.
 
-SendKeys sends the keys. Here is an excerpt of the valid key list:
-
+`SendKeys` sends the keys. Here is an excerpt of the valid key list:
+```perl
    ALT+ alt down ALT- alt up CTRL+ ctrl down CTRL- ctrl up SHIFT+ shift down SHIFT- shift up
    TAB tabulator RET return ESC escape BACK backspace DEL delete INS insert HELP help
    LEFT arrow left RIGHT arrow right UP arrow up DN arrow down PGUP page up PGDN page down
@@ -437,31 +466,35 @@ SendKeys sends the keys. Here is an excerpt of the valid key list:
    NUM0 0 on the num block ... NUM9 9 on the num block
    NUM* multiply key on the num block
    NUM+ add key on the num block NUM- minus key on the num block NUM/ divide key on the num block
-SetFocus sets the focus to $window. It does not activate the window (the foreground application will not be changed if $windows belongs to another application).
+```
+`SetFocus` sets the focus to `$window`. It does not activate the window (the foreground application will not be changed if `$windows` belongs to another application).
 
-EnumChildWindows enumerates all child windows that belong to $window and returns the handles in the @childsCODE> array. $window must be a valid window handle @childs must be an array reference.
+`EnumChildWindows` enumerates all child windows that belong to $window and returns the handles in the `@childsCODE>` array. `$window` must be a valid window handle `@childs` must be an array reference.
 
-sendkeys_find_window is an mh subroutine that calls WaitForAnyWindow. If the window is not found and $program is specified, it will start $program and wait for the window to appear, then return the window handle.
-
+`sendkeys_find_window` is a MisterHouse subroutine that calls `WaitForAnyWindow`. If the window is not found and `$program` is specified, it will start `$program` and wait for the window to appear, then return the window handle.
+```perl
    sendkey_find_window($title, [$program]);
+```
 Here are a few examples:
-
-                    # Start winamp, if it is not running
+```perl
+   # Start winamp, if it is not running
    unless (&WaitForAnyWindow('Winamp', \$window, 100,100)) {
        print_log "Starting winamp";
        run $config_parms{mp3_program};
    }
 
-                    # Send/receive mail, using sendkeys_find_window to start the program
-                    # if it is not already running
+   # Send/receive mail, using sendkeys_find_window to start the program
+   # if it is not already running
    if (my $window = &sendkeys_find_window('Outlook', 'D:\msOffice\Office\OUTLOOK.EXE')) {
       my $keys = '\\alt+\\tss\\alt-\\';  # For Outlook Express
       my $keys = '\\alt\\te\\ret\\';     # For Outlook
       &SendKeys($window, $keys, 1, 500);
    }
-respond
-This function can be used to send the resulting text of a command or query to a specified target. By default, valid targets are:
+```
 
+### `respond`
+This function can be used to send the resulting text of a command or query to a specified target. By default, valid targets are:
+```perl
   display -> Text is passed to the display function.
   email   -> Text is passed to net_mail_send
   im      -> Text is passed to net_im_send
@@ -469,45 +502,54 @@ This function can be used to send the resulting text of a command or query to a 
   speak   -> Text is passed to speak
   tk      -> Text is passed to speak (or display if long)
   web     -> Text is passed to the web browser.
+```
 All parms given to respond are passed to the target function. So, for example, you can specify a specific email account using the to parm, like this:
-
+```perl
   respond target => 'email', to => 'joe@cops.com', text => 'Alarm just went off';
+```
 or as with the speak and display functions, you can specify your parms in-line, like this:
-
+```perl
   respond 'target=im to=joe@jabber.com pgm=jabber Alarm just went off';
-The default respond target it whatever set_by is, so for example, if a command is run from an im client, text sent to any respond called by that command will be sent only to that im client. You can also specify multiple targets. For example:
-
+```
+The default respond target it whatever `set_by` is, so for example, if a command is run from an `im` client, text sent to any respond called by that command will be sent only to that `im client. You can also specify multiple targets. For example:
+```perl
   respond 'target=speak,im,email app=notice  The fire alarm just went off';
-In this case, the app parm is only recognized by the speak function, and would be ignored by the im and email functions.
+```
+In this case, the app parm is only recognised by the speak function, and would be ignored by the `im` and email functions.
 
 When called with no target, the default is to speak, or display if the text is long.
 
-You can specify new targets, or override the default target reponse of the above default targets, by creating respond_xyz functions in your user code. So for example, if we had callerid code with this:
-
+You can specify new targets, or override the default target response of the above default targets, by creating `respond_xyz` functions in your user code. So for example, if we had `callerid` code with this:
+```perl
   $caller = "Call from $caller.  Call is from $caller.";
   respond("app=phone target=callerid $caller");
-You could add this function anywhere in your user code to change how it is spoken and to forward the call to your im client:
-
+```
+You could add this function anywhere in your user code to change how it is spoken and to forward the call to your `im` client:
+```perl
   sub respond_netcallerid {
       my (%parms) = @_;
       $parms{text} =~ s/ ?\.[^\.]*$/\./;  # Drop the extra 'call from'
       &net_im_send(pgm => "AOL', text => $parms{text});
       &speak("app=phone $parms{text}");
   }
-speak
+```
+
+### `speak`
 Passes specified text to the TTS program. There are 2 modes of calling it:
 
    Simple mode:
+```perl
      speak 'text to speak';
      speak 'option=value text to speak';
-
+```
    Options mode:
+```perl
      speak(option => 'value', text => 'text to speak');
-
-   Default options can be specified with mh.ini parms, using a
-     speak_ prefix.  For example:  speak_voice = mike
+```
+Default options can be specified with` mh.ini` parms, using a `speak_ prefix`.  For example:  `speak_voice = mike`
 
      Options are:
+```perl
        address => 'ip_address' Use this to push TTS synthesized wav files to
                                remote computers that are enabled to received
                                pushed wav files (e.g. Audreys).  Configure
@@ -525,11 +567,9 @@ Passes specified text to the TTS program. There are 2 modes of calling it:
                           the mh.ini speak_app parm.  This allows us to use custom
                           speak parms with generic, common code.
 
-
      These options are for the Unix Festival speech engine (but don't work yet):
        rate   => '+-nn%'       (e.g. +10% or -30%)
        voice  => 'name'
-
 
      These are for Unix IBM ViaVoice TTS engine (mh.ini sound_program=vv_tts):
        default_volume xyz => default volume when -volume not set
@@ -538,7 +578,6 @@ Passes specified text to the TTS program. There are 2 modes of calling it:
        voice xyz          => voice #
        nomixer            => do not use built in mixer support
        play        xyz    => play's sound file xyz
-
 
      These options are currently for the windows MS TTS engine only.
        mode   => any of the following
@@ -567,27 +606,27 @@ Passes specified text to the TTS program. There are 2 modes of calling it:
                  To output to more than one card, specify a comma delimited list.
 
        to_file => xyz.  Saves speech to file xyz.
-
+```
    With the MS TTS V4 engine, the rate parm effects all subsequent
    spoken text (volume and voice parms do nothing).
 
    With the MS TTS V5 engine, the volume, rate, and voice parms will effect
    only the specified text.   If you want to change the default for all text,
-   specify the parm, but no text (e.g. speak voice => 'Sam')
+   specify the parm, but no text (e.g. `speak voice => 'Sam'`)
 
    The MS TTS V5 engine also supports embedded XML parms for other controls (e.g. pitch,
-   silence, pronounce, emphasis).   See mh/doc/ms_speech_xml_example.* for examples.
+   silence, pronounce, emphasis).   See `mh/doc/ms_speech_xml_example.*` for examples.
 
-   You can use the mh.ini voice_names parm to correlate generic voice names to
+   You can use the `mh.ini voice_names` parm to correlate generic voice names to
    specific names.  For example:
-
+```perl
       voice_names = female=>Crystal, male=>Rich16, male1=>Rich16, male2=>Mike,
                     Rich=>Rich16, Mary=>Crystal, Sam=>Mike
-
-   Using voice=none will cause no text NOT to be spoken.
+```
+   Using `voice=none will` cause no text NOT to be spoken.
 
    Examples:
-
+```perl
     $test_voice1 = new Voice_Cmd "Say something with at a volume of [50,100]";
     $test_voice2 = new Voice_Cmd "Say something at a [fast,slow,normal] speed";
     $test_voice3 = new Voice_Cmd "Say something in voice [male,female]";
@@ -613,31 +652,36 @@ Passes specified text to the TTS program. There are 2 modes of calling it:
 
     speak app => 'email', text => 'You have new email';
     speak app => 'timer', text => 'The timer has expired';
-
+```
     More examples can be found in mh/code/common/test_speak.pl
-time_add
+
+### `time_add`
 Use this to add/delete an offset to a time value, using the same syntax as offsets allowed for in time_now.
 
    Examples:
-
+```perl
     my $fishtank_light_on_time,$fishtank_light_off_time,$fishtank_light_duration;
     if ($Startup) {
       $fishtank_light_on_time  = time_add "$Time_Sunrise_Twilight+3:00";
       $fishtank_light_off_time = time_add "$Time_Sunset_Twilight+4:00";
       $fishtank_light_duration = time_add "$fishtank_light_off_time-$fishtank_light_on_time";
     }
-time_diff
+```
+
+### `time_diff`
 This function returns the time difference between 2 time values. The roundoff time unit is dependent on how big the difference is between the 2 times. For example, if the time difference is > 5 days, the returned value will be in days.
 
    Examples:
-
+```perl
    my $diff = time_diff $Moon{time_full}, $Time;
    speak "The last full moon was $diff ago";
-time_date_stamp
+```
+
+### `time_date_stamp`
 You can use this function to return a time/date string.
 
   Usage:
-
+```perl
     time_date_stamp($format, $file_or_time);
 
     $format can be any of the following:
@@ -660,16 +704,17 @@ You can use this function to return a time/date string.
      16:   04/14/97  2:28:00 PM
      17:   2001-04-09 14:05:16  (POSIX strftime format)
      18:   20011201 (i.e. YYYYMMDD)
+```
 The second argument can be either time (in epoc seconds) or a file, where it will use the time that it was last modified. The default is $Time (current time).
-
+```perl
     $lcd_data{1} = &time_date_stamp(14, $Time);
-
     speak "File was changed today" if time_date_stamp(6, $file) eq time_date_stamp(6);
-Note: The mh.ini time_format and date_format parms can be used to modify these formats to non-us standards (e.g. no AM/PM, use dd/mm instead of mm/dd).
+```
+Note: The `mh.ini` time_format and `date_format` parms can be used to modify these formats to non-us standards (e.g. no AM/PM, use dd/mm instead of mm/dd).
 
-time_cron
+### `time_cron`
 The cron time format matches the Unix cron format.
-
+```perl
     Cron Format:
       minutes hours day_of_month month day_of_week
 
@@ -678,93 +723,101 @@ The cron time format matches the Unix cron format.
         dom:     1-31  (day of month)
         month:   1-12
         dow:     0-6   (day of week 0=Sunday 6=Saturday)
-
-      You can use a comma delimited list for any of these fields.  * matches all values.
+```
+You can use a comma delimited list for any of these fields.  * matches all values.
 By default time_cron only operates on the pass when a new minute starts (i.e. $Second == 0). This can be overridden using a 2nd 'second' parameter to specify which second to trigger on. If this is set to '*', it returns true for all passes for the minutes that it matches on. This may be useful if a movement sensor is to trigger different events at different times.
 
    Examples:
-
-                 # Speak time every 15 minutes, between 7 am and 8:45 am on weekdays only
+```perl
+    # Speak time every 15 minutes, between 7 am and 8:45 am on weekdays only
     speak $Time_Now  if time_cron '0,15,30,45 7,8 * * 1-5';
 
-                 # Change PA speaker mode 30 seconds past at 9 pm, every day
+    # Change PA speaker mode 30 seconds past at 9 pm, every day
     pa_sleep_mode('kids', 1) if time_cron('* 21 * * * ', 30);
-
 
     if (state_now $movement_sensor eq ON and !$Save{woken_up} and
         time_cron('* 6-9 * * 1', '*') )  {
        speak "It is Monday morning. Remember to put the rubbish out.";
        $Save{woken_up} = 1;
     }
-time_greater_than
-time_greater_or_equal
-time_less_than
-time_less_or_equal
-These return true if the specified time is greater, less than, or equal to the current time. Format can have the same sorts of offsets as described in time_now below. Note unlike time_now which is only true once, these functions will return a true value for every pass that they are true.
+```
+
+### `time_greater_than`, `time_greater_or_equal`, `time_less_than`, `time_less_or_equal`
+These return true if the specified time is greater, less than, or equal to the current time. Format can have the same sorts of offsets as described in time_now below. Note unlike `time_now` which is only true once, these functions will return a true value for every pass that they are true.
 
 Example:
-
+```perl
       curtain_on('bedroom', OPEN) if
                     time_cron('22 6 * * 1-5') and
                     time_greater_than("$Time_Sunrise + 0:15");
-time_between
+```
+
+### `time_between`
 Returns true if the current time is between the 2 specified times.
 
 If the end time happens to be earlier than the start_time, then it tests if the start-time is more than 12 hours in the future. If so, it subtracts 24 hours from the start-time, otherwise it adds 24 hours to the end-time.
 
 Example:
-
+```perl
        speak 'Who goes there' if
             state_now $motion_sensor and
             time_between '10 pm', '6 am';
-time_now
-time_now is evaluate to true for the 1 pass that matches the specified date time. Date is optional. You can specify + or - offset, in hours:minutes:seconds. Time can include AM/PM or be in 24 hour format.
+```
+
+### `time_now`
+`time_now` is evaluate to true for the 1 pass that matches the specified date time. Date is optional. You can specify + or - offset, in hours:minutes:seconds. Time can include AM/PM or be in 24 hour format.
 
 A optional 2nd 'second' parameter can be used to specify which $Second it returns true on (default is on a new minute, $Second == 0). If this is set to '*', it returns true for all passes for the minute that it matches on.
 
 The best way to see how it works is to look the following examples:
 
    Examples:
-  
+```perl 
      run_voice_cmd 'close the living room curtains'  if time_now $Time_Sunset;
      set $backyard_light ON if time_now("$Time_Sunset + 0:15");
      set $left_bedroom_light +50 if $Weekday and time_now "$wakeup_time - 0:01";
      speak "Remember dentist appointment" if time_now '5/27/98 8:15 AM';
      run('min', 'IR_cmd VCR,4,RECORD') if time_now('2/07 17:59', 45);
      run('min', 'IR_cmd VCR,STOP') if time_now "$date $stop - 00:01";
-time_random
-Use time_random to code random events. It uses the same time format as time_cron, but includes frequency parameter that specifies how often the event should trigger. Frequency is the average number of minutes between occurrences.
+```
+
+### `time_random`
+Use `time_random` to code random events. It uses the same time format as `time_cron`, but includes frequency parameter that specifies how often the event should trigger. Frequency is the average number of minutes between occurrences.
 
   Usage:
+```perl
      time_random($cron_spec, $frequency)
-  
+```
 Examples:
-
-              # Speak something goofy once an hour on weekends
-    speak(read_next $april_fools) if time_random('* 8-22 * * 0,6', 60);
+```perl
+     # Speak something goofy once an hour on weekends
+     speak(read_next $april_fools) if time_random('* 8-22 * * 0,6', 60);
   
-              # Toggle a light on an off randomly every 30 minutes
-    if (time_random('* 18-22 * * *', 30)) {
-      $state = (ON eq state $bedroom_light) ? OFF : ON;
-      set $bedroom_light $state;
+     # Toggle a light on an off randomly every 30 minutes
+     if (time_random('* 18-22 * * *', 30)) {
+        $state = (ON eq state $bedroom_light) ? OFF : ON;
+        set $bedroom_light $state;
     }
   
     print 'test value=2'  if time_random '* * * * *',  2; # Fires every other minute;
     print 'test value=10' if time_random '* * * * *', 10; # Fires every other 10th minute;
     print 'test value=1'  if time_random '* * * * *',  1; # Fires every minute (not useful)
-time_random_offset
-Use time_random_offset to code a random time around a time_now formated time. It takes two arguments. The first is the same as the time_now function, '6:45 PM' for example. The second is an offset in minutes (60), seconds (:45), or minutes and seconds (2:30). The function returns true at some random time between the time specified and the offset.
+```
+
+### `time_random_offset`
+Use `time_random_offset` to code a random time around a time_now formatted time. It takes two arguments. The first is the same as the `time_now` function, '6:45 PM' for example. The second is an offset in minutes (60), seconds (:45), or minutes and seconds (2:30). The function returns true at some random time between the time specified and the offset.
 
 The offset can only be positive and if you restart between the time specified and the random offset, it won't fire.
 
   Usage:
+```perl
      time_random_offset($time_now_spec, $offset)
-  
+```
 Examples:
-
-    speak "random test" if &time_random_offset('1:20 pm', '1:23');
-  
+```perl
+    speak "random test" if &time_random_offset('1:20 pm', '1:23');  
     set $light ON if &time_random_offset(&time_add("$Time_Sunset + :15"), 15));
+```
 write_mh_opts
 This function will add or edit Misterhouse parameters in the user's ini file. It will make a backup of the ini file, and it doesn't remove any comments in the file. The first argument is a hash of parameters to set. The second (optional) argument is the ini file you want to modify, and the third (optional) argument is set to 1 if you want to log the change.
 
@@ -791,7 +844,7 @@ The trigger functions are documented here.
 
 List of Internet functions
 get
-This function will retrieve data from the web (http web pages or ftp files). If the web page is large or the site is slow, you may want to use a Process_Item call to the get_url program, so the request can be done as a separate process and mh will not get hung up while waiting.
+This function will retrieve data from the web (http web pages or ftp files). If the web page is large or the site is slow, you may want to use a Process_Item call to the get_url program, so the request can be done as a separate process and MistreHouse will not get hung up while waiting.
 
 Examples:
 
@@ -820,7 +873,7 @@ These functions will return the domain_name of the last client to access the spe
 
 If used in an array context, it returns the full domain name, and a short version of the domain name (e.g. 'www.ibm.com' and 'ibm').
 
-If you call net_domain_name_start, then check for net_domain_name_done, it will query the DNS servers as a background task, so mh will not pause if the DNS server response takes a while. The 'search_name' string must be unique for that part of the code, so that the net_domain_name_done test gets the correct results.
+If you call net_domain_name_start, then check for net_domain_name_done, it will query the DNS servers as a background task, so MistreHouse will not pause if the DNS server response takes a while. The 'search_name' string must be unique for that part of the code, so that the net_domain_name_done test gets the correct results.
 
 The data is cached. If the domain has already been searched, net_domain_name_start will return the same results as net_domain_name_done.
 
@@ -846,7 +899,7 @@ Example:
 Note this may cause my to hang for a while if the target is not pingable. A better way of testing ping-ability to use a Process_Item call. An example is in code/common/internet_connect_check.pl
 
 net_ftp
-Used to ftp data to or from an ftp server. There is also a stand alone version of this command in mh/bin/net_ftp, so you can run this command with a run or a Process_Item to avoid hanging mh with long running ftp sessions.
+Used to ftp data to or from an ftp server. There is also a stand alone version of this command in mh/bin/net_ftp, so you can run this command with a run or a Process_Item to avoid hanging MistreHouse with long running ftp sessions.
 
   Usage:
 
@@ -918,9 +971,9 @@ Information on Jabber clients (many open sourced clients are available for diffe
 
         text        Message
         file        Message.  You can use the text and/or file options.
-The first time you send a message, mh will pause for a few seconds while it logs onto a server. Subsequent messages use the same signon, so are sent much faster.
+The first time you send a message, MisterHouse will pause for a few seconds while it logs onto a server. Subsequent messages use the same signon, so are sent much faster.
 
-Once you have been logged in, mh will also display incoming messages. This code has lots of other possibilites that can be added, since jabber is XML based and very flexable.
+Once you have been logged in, MisterHouse will also display incoming messages. This code has lots of other possibilites that can be added, since jabber is XML based and very flexable.
 
 Example:
 
@@ -931,9 +984,9 @@ Example:
 More examples are in mh/code/common/internet_im.pl
 
 net_mail_send
-Used to send email. To run commands via email, see FAQ question 2.12: Can do I send mh comands via email?
+Used to send email. To run commands via email, see FAQ question 2.12: Can do I send MisterHouse comands via email?
 
-There is also a stand alone bin/send_email command you can use if you find &net_mail_send causes mh to pause.
+There is also a stand alone bin/send_email command you can use if you find &net_mail_send causes MisterHouse to pause.
 
   Usage:
     net_mail_send(option => value);
@@ -1005,7 +1058,7 @@ Example:
     my $count = net_mail_count(account => 'Bruce');
     speak "Email account Bruce has $count new email messages";
 net_mail_summary
-This returns a pointer to a hash array containing info on mail for a specified email account. Check out the mh/bin/get_email program for a usage example. Rather than call this with mh code directly, calling get_email with a Process_Item, so mh does not pause while email is being checked. See mh/code/common/internet_mail.pl for an example.
+This returns a pointer to a hash array containing info on mail for a specified email account. Check out the mh/bin/get_email program for a usage example. Rather than call this with MisterHouse code directly, calling get_email with a Process_Item, so MisterHouse does not pause while email is being checked. See mh/code/common/internet_mail.pl for an example.
 
 net_mail_read
 Returns a list array of pointers to data read from an email account. This is not tested and needs to be documented.
