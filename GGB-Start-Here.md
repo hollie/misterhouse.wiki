@@ -5,7 +5,7 @@ MisterHouse has a very active support community who have created interfaces for 
 # Getting started with MisterHouse
 * [MisterHouse Overview](https://github.com/hollie/misterhouse/wiki/MisterHouse-Overview)
 * [Installation](https://github.com/hollie/misterhouse/wiki/Installation)
-* [Configuration](https://github.com/hollie/misterhouse/wiki/GGB-Configurtion)
+* [Configuration](https://github.com/hollie/misterhouse/wiki/Configurtion)
 * [Adding devices](https://github.com/hollie/misterhouse/wiki/GGB-Adding_devices)
 * [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/GGB-Accessing_Web_Pages)
 # Extending MisterHouse	
