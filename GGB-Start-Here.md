@@ -13,7 +13,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 ## MisterHouse Documentation
 * [The MisterHouse core and Startup options](https://github.com/hollie/misterhouse/wiki/GGB-Core-and-Startup)
 * [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
-* [Global variables](https://github.com/hollie/misterhouse/wiki/GGB-Global-Variables)
+* [Global variables](https://github.com/hollie/misterhouse/wiki/Global-Variables)
 * [Items and their methods](https://github.com/hollie/misterhouse/wiki/Items-and-methods)
 * [Functions](https://github.com/hollie/misterhouse/wiki/GGB-Functions)
 * TK widget functions
