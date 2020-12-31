@@ -1,8 +1,3 @@
-[[WatchDog#Watch Dog|Watch Dog]]
-[[WatchDog#Alternate method for linux|Alternate Linux scripts]]
-= = 
-
-=[[Watch Dog]]= 
 
 =Watch Dog= 
 
