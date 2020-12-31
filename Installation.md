@@ -106,7 +106,7 @@ The following steps may need to be done after you've got the basics working;
 * Install a [speech engine](https://github.com/hollie/misterhouse/wiki/Speech-engines)
 * Make it autorun on startup - link
 * develop a backup strategy - link
-* Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog)
+* Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
 
 # If things go wrong
 
