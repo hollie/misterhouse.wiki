@@ -36,7 +36,7 @@ Generic_Item
 
 ## Items.mht
 
-Defined in `items.mht as
+Defined in `items.mht` as
 ```perl
 #GROUP, group_name,
 GROUP, Lamps, 
