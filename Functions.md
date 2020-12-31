@@ -1,14 +1,21 @@
 # Built in functions
 
-| Function | Description |
-|----------|-------------|
-| `set_by_to_target` | Checks to see if identified device is already in the chain of set_by devices. Basically identifies never ending loops of setting objects. <br/>Returns: <br/>If no_strip is set to true:<br/>The original object which initiated this action, OR the same set_by object if it appears in the set_by list already.<br/>If no_strip is set to false or undef:<br/>Undef, unless would return something which is not an object, then it returns the text preceding a [, such as web, email, ... |
-| `add_sound` | Assigns a sound file to an event name. This allows us to create and review event sounds. See mh/code/common/event_sounds.pl for an example.<br/> Example:<br/>`add_sound barcode_scan => 'sound_nature/bird.wav', volume => 20 if $Reload;`<br/>`   if ($state = state_now $barcode_scan) {`<br/>`       play 'barcode_scan';`<br/>`    }` |
+<table><tr><th>Function</th><th>Description</th></tr>
 
-
-
-
-
+<tr><td> <pre>set_by_to_target</pre> </td><td> Checks to see if identified device is already in the chain of set_by devices. 
+Basically identifies never ending loops of setting objects. <br/>Returns:<br/>If no_strip is set to true:<br/>
+The original object which initiated this action, OR the same set_by object if it appears in the set_by list already.<br/>
+If no_strip is set to false or undef:<br/>
+Undef, unless would return something which is not an object, then it returns the text preceding a [, such as web, email, ... </td></tr>
+<tr><td> <pre>add_sound</pre></td><td>Assigns a sound file to an event name. This allows us to create and review event sounds. 
+See mh/code/common/event_sounds.pl for an example.<br/>
+Example: 
+<pre>
+add_sound barcode_scan => 'sound_nature/bird.wav', volume => 20 if $Reload;
+    if ($state = state_now $barcode_scan) {
+        play 'barcode_scan';
+    }` 
+</pre></td></tr>
 <tr><td> <pre>browser</pre> </td><td>Calls up the web browser defined my the mh.ini browser parm<br/>
 Examples:
 <pre>
