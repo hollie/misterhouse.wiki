@@ -1,3 +1,15 @@
+There are specific installation notes for some platforms on the pages in the table below, however this page is intended to give the reader an overview of the steps involved and to help when things go wrong.
+
+| Platform | Installation notes |
+|----------|--------------------|
+| Raspberry Pi | [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi) |
+| Windows | [Active state perl install](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12) |
+| Ubuntu | [Ubuntu](https://github.com/hollie/misterhouse/wiki/MisterhouseOnUbuntu) |
+| BeagleBone Black | [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack) |
+| Embedded devices | [NSLU2 and Linksys WRT160NL](https://github.com/hollie/misterhouse/wiki/Embedded) |
+| Sheeva plug | [Sheeva plug](https://github.com/hollie/misterhouse/wiki/MisterPlug) |
+
+
 # Overview of installation
 The following steps are needed to install MisterHouse:
 * Get MisterHouse
@@ -7,13 +19,6 @@ The following steps are needed to install MisterHouse:
 * Add your devices
 * Add your perl code
 * Post install steps
-
-There are also specific installation notes for some platforms on the following wiki pages;
-* [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/Raspberry-Pi)
-* [Windows with Active State Perl](https://github.com/hollie/misterhouse/wiki/WindowsPerl5.12)
-* [BeagleBone Black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack)
-
-There are smore installation references at the bottom of this page.
 
 # Getting MisterHouse
 The MisterHouse code base is maintained in the git repository that accompanies this wiki. You have the option to either download a release version or to checkout a version from the git repository. The option you choose depends on your goal: if you want just to download a file and to get started, you can download a release. On the other hand, if you want to be able to easily apply changes made by other developers, checking out the git repository is the way to go.
