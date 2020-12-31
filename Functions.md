@@ -1,13 +1,12 @@
 # Built in functions
 
 <table><tr><th>Function</th><th>Description</th></tr>
-
-<tr style="background-color:white"><td style="background-color:white"> <pre>set_by_to_target</pre> </td><td style="background-color:white"> Checks to see if identified device is already in the chain of set_by devices. 
+<tr><td > <pre>set_by_to_target</pre> </td><td> Checks to see if identified device is already in the chain of set_by devices. 
 Basically identifies never ending loops of setting objects. <br/>Returns:<br/>If no_strip is set to true:<br/>
 The original object which initiated this action, OR the same set_by object if it appears in the set_by list already.<br/>
 If no_strip is set to false or undef:<br/>
 Undef, unless would return something which is not an object, then it returns the text preceding a [, such as web, email, ... </td></tr>
-<tr style="background-color:white"><td style="background-color:white"> <pre>add_sound</pre></td><td style="background-color:white">Assigns a sound file to an event name. This allows us to create and review event sounds. 
+<tr><td> <pre>add_sound</pre></td><td>Assigns a sound file to an event name. This allows us to create and review event sounds. 
 See mh/code/common/event_sounds.pl for an example.<br/>
 Example: 
 <pre>
@@ -16,13 +15,13 @@ add_sound barcode_scan => 'sound_nature/bird.wav', volume => 20 if $Reload;
         play 'barcode_scan';
     }` 
 </pre></td></tr>
-<tr style="background-color:#000000"><td> <pre>browser</pre> </td><td>Calls up the web browser defined my the mh.ini browser parm<br/>
+<tr><td> <pre>browser</pre> </td><td>Calls up the web browser defined my the mh.ini browser parm<br/>
 Examples:
 <pre>
     browser 'http://misterhouse.net';
     browser "$config_parms{tracking_dir}/today.html" if said $v_show_tracking;
 </pre></td></tr>    
-<tr style="background-color:#000000"><td> <pre>convert_k2f
+<tr><td> <pre>convert_k2f
 convert_c2f </pre> </td><td>Converts from degrees Kelvin/Centigrade to Farenheight<br/>
 Example:
 <pre>
@@ -44,7 +43,7 @@ Here is a complete list of conversion functions:
   convert_mps2mph    # convert miles per hour to meters per second
   </pre></td></tr>
   
-<tr style="background-color:#000000"><td> <pre>convert_direction</pre> </td><td>Converts 0->360 degrees into north, north east, east, etc<br/>
+<tr><td> <pre>convert_direction</pre> </td><td>Converts 0->360 degrees into north, north east, east, etc<br/>
 Example:
 <pre>
     speak "Wind speed is " . round($weather{WindAvgSpeed}) .
