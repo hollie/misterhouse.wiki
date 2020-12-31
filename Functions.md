@@ -78,7 +78,7 @@ Examples:
     logit_dbm("$Pgm_Root/data/phone/callerid.dbm",
               $cid_number, "$Time_Now $Date_Now $Year name=$cid_name");
 ```
-    See display_callers for an example of how to read dbm files.
+See display_callers for an example of how to read dbm files.
 
 ### `dbm_read`
 Read data from a dbm file. If a key is passed, only that one record is returned. Otherwise, the whole dbm is read.
@@ -96,7 +96,6 @@ Search a dbm file for matches to a string. It currently searches both key and va
 ```perl
     ($count_searched, $count_matched, %results) = search_dbm($dbm_file, $search_string);
 ```
-
   See mh/code/bruce/phone.pl and mh/bin/display_callers for examples.
 
 ### `display`
@@ -162,28 +161,33 @@ If you want to do this with an item state, use the set_with_timer method.
 Renames or optionally copies a file to the same name with the "backup1" extension. If the backup1 file already exists, it is renamed to backup2 first, backup2 is renamed to backup3, backup3 is renamed to backup4, and backup4 is deleted.
 
 Examples:
-
+```perl
     file_backup $log_file, "force";
     file_backup $parm_file, "copy";
+```
 Normally, this function will only run if the file is older than ten minutes. Use the "force" option if you want to override this behavior. Use the "copy" option if you want to copy the file instead of renaming it. The "copy" option implies "force".
 
-file_cat
+### `file_cat`
 Concatonates data from one file onto another. If an optional 3rd parm of 'top' is specified, the first files is added to the top of the 2nd file. If not, then it is added to the bottom.
 
 Examples:
-
+```perl
     file_cat $file, $file_total;
 
     file_cat "$config_parms{html_dir}/aprs/week2.html",
              "$config_parms{html_dir}/aprs/old/${Year_Month_Now}.html",
              'top';
-file_changed (or older name of file_change)
+```
+
+### `file_changed` (or older name of `file_change`)
 Returns 1 if the specified file has change since last checked. Returns 0 if the file has not changed. Returns undef if we don't know (i.e. first check after mh was started).
 
 Example:
-
+```perl
     print_log "File $file has change" if file_changed($file);
-file_default
+```
+
+### `file_default`
 Checks to see if a file exists, and if not, returns a default file instead.
 
   Usage:
