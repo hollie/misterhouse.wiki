@@ -106,6 +106,7 @@ The following steps may need to be done after you've got the basics working;
 * Make it [Automatically run after boot](https://github.com/hollie/misterhouse/wiki/Automatically-run-after-boot)
 * Develop a [backup strategy](https://github.com/hollie/misterhouse/wiki/Backups)
 * Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
+* Adding [RRD](RRD) to create graphs
 
 # Add your code
 Create your perl code in the `code_dir` that you defined in your `mh.private.ini`. Its a good idea now to look at the distributed `code_dir\bin\mh.ini` file to see if there are any parameters you wish to override, e.g.;
