@@ -818,31 +818,33 @@ Examples:
     speak "random test" if &time_random_offset('1:20 pm', '1:23');  
     set $light ON if &time_random_offset(&time_add("$Time_Sunset + :15"), 15));
 ```
-write_mh_opts
+
+### `write_mh_opts`
 This function will add or edit Misterhouse parameters in the user's ini file. It will make a backup of the ini file, and it doesn't remove any comments in the file. The first argument is a hash of parameters to set. The second (optional) argument is the ini file you want to modify, and the third (optional) argument is set to 1 if you want to log the change.
 
 Examples:
-
+```play
     write_mh_opts({"photo_dir" -> $state}, undef, 1);
     write_mh_opts(%parms);
-new_second
-new_minute
-new_hour
+```
+
+### `new_second`, `new_minute`, `new_hour`
 These functions are like the $New_Second/Minute/Hour variables, except they can return true only on the nth second/minute/hour.
 
 Examples:
-
+```play
     print_log "This occurs every 10th second" if new_second 10;
     print_log "This occurs once every even hour" if new_second 2;
+```
 If you pass no argument, it defaults to 1 (i.e. the same as the $New_* variables).
 
-List of tk widget functions
-The tk widget functions are documented here.
+# List of tk widget functions
+The tk widget functions are documented [here](Tk-widget-functions).
 
-List of trigger functions
-The trigger functions are documented here.
+# List of trigger functions
+The trigger functions are documented [here](Trigger-functions).
 
-List of Internet functions
+# List of Internet functions
 get
 This function will retrieve data from the web (http web pages or ftp files). If the web page is large or the site is slow, you may want to use a Process_Item call to the get_url program, so the request can be done as a separate process and MistreHouse will not get hung up while waiting.
 
