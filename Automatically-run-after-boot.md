@@ -1,5 +1,5 @@
 # Automatic startup on boot
-There are a number of generic Unix guides to auto startup
+There is a number of generic Unix guides to auto startup
 * Auto start with [Upstart](https://github.com/hollie/misterhouse/wiki/UpstartScript)
 * Auto start with [INITTAB](https://github.com/hollie/misterhouse/wiki/AutomaticStartup-INITTAB-method)
 * Auto start with [init.d](https://github.com/hollie/misterhouse/wiki/StartupScripts)
