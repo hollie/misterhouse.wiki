@@ -1,4 +1,7 @@
-SYNOPSIS
+# Group
+
+##SYNOPSIS
+```perl
   $outside_lights = new Group($light1, $light2, $light3);
   $outside_lights-> add($light4, $light5);
   $outside_lights-> add($light6);
@@ -22,35 +25,45 @@ SYNOPSIS
     set $master_bedroom ON;
     set $all OFF;
   }
-See mh/code/examples/test_group.pl and mh/code/public/monitor_occupancy_jason.pl for more examples.
+```
+See `mh/code/examples/test_group.pl` and `mh/code/public/monitor_occupancy_jason.pl` for more examples.
 
-DESCRIPTION
+## DESCRIPTION
 You can use this object to group and operate on groups of items:
 
-INHERITS
+## INHERITS
 Generic_Item
 
-METHODS
-new(@item_list)
-add(@item_list)
-set
-list
-member_changed
-Returns a member object name whenever one changes
+## Items.mht
 
-member_changed_log
-Returns a list of recenty changed members. The first one was the most recently changed.
+Defined in `items.mht as
+```perl
+#GROUP, group_name,
+GROUP, Lamps, 
+```
 
-remove
-Remove an item from a group
+## METHODS
 
-INHERITED METHODS
-state
-state_now
-Like the Generic_Item methods, these return the last state that the group was set to. If a group member changed, these methods will return 'member $state_name' rather than just '$state_name'. You can use the member_changed or get_set_by methods to see which member changed.
+| Method | Description |
+|--------|------------|
+| `new(@item_list)`<br/>`add(@item_list)`<br/>`set'<br/>list | |
+| `member_changed` | Returns a member object name whenever one changes |
+| `member_changed_log` | Returns a list of recently changed members. The first one was the most recently changed.|
+| `remove` | Remove an item from a group |
 
-state_log
-Returns a list array of the last max_state_log_entries (mh.ini parm) time_date stamped states.
+## INHERITED METHODS
 
-INI PARAMETERS
+| Method | Description |
+|--------|------------|
+| `state`<br/>`state_now` | Like the Generic_Item methods, these return the last state that the group was set to. If a group member changed, these methods will return `'member $state_name'` rather than just `'$state_name'`. You can use the `member_changed` or `get_set_by methods` to see which member changed. |
+| state_log | Returns a list array of the last `max_state_log_entries` (`mh.ini` parm) time_date stamped states. |
+
+## INI PARAMETERS
 NONE
+
+## AUTHOR
+UNK
+
+## SEE ALSO
+NONE
+
