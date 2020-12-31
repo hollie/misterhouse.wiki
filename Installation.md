@@ -137,7 +137,7 @@ When you restart MisterHouse, these new parameters will be loaded and it will at
 
 # If things go wrong
 
-This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions). Also, if you get stuck, you can ask the friendly people at the mailing list <misterhouse-users@lists.sourceforge.net> for help.
+This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found elsewhere in this wiki, or, if you get stuck, you can ask the friendly people at the mailing list <misterhouse-users@lists.sourceforge.net> for help.
 
 # <a name="References"></a>References to other documentation
 
