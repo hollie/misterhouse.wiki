@@ -23,13 +23,13 @@ Defined in `items.mht` as
 
 | Method | Description |
 |--------|------------|
-| `new()` |Instantiation method. |
+|  | |
 
 ## PACKAGE FUNCTIONS
 
 | Function | Description |
 |--------|------------|
-| `delete_old_tied_times()` | TODO |
+|  | |
 
 ## INI PARAMETERS
 
