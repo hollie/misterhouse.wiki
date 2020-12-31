@@ -12,15 +12,14 @@ There are specific installation notes for some platforms on the pages in the tab
 
 # Overview of installation
 The following steps are needed to install MisterHouse:
-* [Get MisterHouse](#getting-misterhouse)
+* [Get MisterHouse and install perl](#getting-misterhouse)
 * [Set up directory structure](#recommended-misterhouse-directory-structure)
-* Install perl 
-* Run MisterHouse for the first time
-* Check for missing perl modules
-* Take a look around
-* Add your devices
-* Add your perl code
-* Post install steps
+* [Run MisterHouse for the first time](#run-misterhouse-for-the-first-time)
+* [Check for missing perl modules](#check-for-missing-perl-modules)
+* [Take a look around](#take-a-look-around)
+* [Add your devices](#adding-your-first-devices)
+* [Add your perl code](#add-your-code)
+* [Post install steps](#post-install-steps)
 
 # Getting MisterHouse
 The MisterHouse code base is maintained in the git repository that accompanies this wiki. You have the option to either download a release version or to checkout a version from the git repository. The option you choose depends on your goal: if you want just to download a file and to get started, you can download a release. On the other hand, if you want to be able to easily apply changes made by other developers, checking out the git repository is the way to go.
@@ -107,6 +106,9 @@ The following steps may need to be done after you've got the basics working;
 * Make it [Automatically run after boot](https://github.com/hollie/misterhouse/wiki/Automatically-run-after-boot)
 * develop a backup strategy - link
 * Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
+
+# Add your code
+WIP
 
 # If things go wrong
 
