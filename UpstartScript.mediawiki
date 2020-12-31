@@ -1,6 +1,6 @@
 The following is an Upstart script that can be used on machines running a version of Linux supporting Upstart. This is yet another alternative method for automatically starting MisterHouse, others include [[AutomaticStartup-INITTAB method|Inittab]], [[StartupScripts]]. Upstart will automatically restart MisterHouse if it truly exits. However, this script will not perform any test to determine if the instance of MisterHouse has locked up. If you need something like that, look at the <span style="line-height: 1.5;">[[WatchDog |WatchDog ]]examples.</span>
 
-[[code]]
+```shell
 # mh - MisterHouse job file
 description "MisterHouse Server"
 author "Kevin Robert Keegan <kevin@krkeegan.com>"
@@ -35,4 +35,4 @@ setgid mh
 
 # Start the process
 exec perl mh
-[[code]]
+```
