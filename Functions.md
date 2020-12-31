@@ -10,35 +10,26 @@ Undef, unless would return something which is not an object, then it returns the
 <tr><td> <pre>add_sound</pre></td><td>Assigns a sound file to an event name. This allows us to create and review event sounds. 
 See mh/code/common/event_sounds.pl for an example.<br/>
 Example: 
-<pre>add_sound barcode_scan => 'sound_nature/bird.wav', volume => 20 if $Reload;
+<pre>
+add_sound barcode_scan => 'sound_nature/bird.wav', volume => 20 if $Reload;
     if ($state = state_now $barcode_scan) {
         play 'barcode_scan';
     }` 
 </pre></td></tr>
-
-
-
-</table>
-    
-    
-    
-    
-browser
-Calls up the web browser defined my the mh.ini browser parm
-
+<tr><td> <pre>browser</pre> </td><td>Calls up the web browser defined my the mh.ini browser parm<br/>
 Examples:
-
+<pre>
     browser 'http://misterhouse.net';
     browser "$config_parms{tracking_dir}/today.html" if said $v_show_tracking;
-convert_k2f
-convert_c2f
-Converts from degrees Kelvin/Centigrade to Farenheight
-
+</pre></td></tr>    
+<tr><td> <pre>convert_k2f
+convert_c2f </pre> </td><td>Converts from degrees Kelvin/Centigrade to Farenheight<br/>
 Example:
-
+<pre>
     $weather{TempF} = convert_c2f($weather{TempC});
+     </pre>
 Here is a complete list of conversion functions:
-
+<pre>
   convert_k2f        # Convert degrees Kelvin to Farenheight
   convert_c2f        # Convert degrees Celsius to Farenheight
   convert_f2c        # Convert degrees fahrenheit to celsius
@@ -51,13 +42,17 @@ Here is a complete list of conversion functions:
   convert_mm2in      # convert millimeters (per hour) to inches (per hour)
   convert_mps2mph    # convert meters per second to miles per hour
   convert_mps2mph    # convert miles per hour to meters per second
-convert_direction
-Converts 0->360 degrees into north, north east, east, etc
-
+  </pre></td></tr>
+  
+<tr><td> <pre>convert_direction</pre> </td><td>Converts 0->360 degrees into north, north east, east, etc<br/>
 Example:
-
+<pre>
     speak "Wind speed is " . round($weather{WindAvgSpeed}) .
           " from the " . convert_wind_direction($weather{WindAvgDir});
+          </pre></td></tr>  
+          
+ </table>         
+          
 dbm_write =item logit_dbm
 Writes data into a dbm file. If data for that key exists, it is overwritten. dbm files are useful if you want to store key-value data or hash arrays onto disk for later use.
 
