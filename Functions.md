@@ -22,24 +22,23 @@ Example:
         play 'barcode_scan';
     }
 ```
-
-
-browser
+### `browser'
 Calls up the web browser defined my the mh.ini browser parm
 
 Examples:
-
+```perl
     browser 'http://misterhouse.net';
     browser "$config_parms{tracking_dir}/today.html" if said $v_show_tracking;
-convert_k2f
-convert_c2f
+```
+### `convert_k2f` and `convert_c2f'
 Converts from degrees Kelvin/Centigrade to Farenheight
 
 Example:
-
+```perl
     $weather{TempF} = convert_c2f($weather{TempC});
+```
 Here is a complete list of conversion functions:
-
+```perl
   convert_k2f        # Convert degrees Kelvin to Farenheight
   convert_c2f        # Convert degrees Celsius to Farenheight
   convert_f2c        # Convert degrees fahrenheit to celsius
@@ -52,13 +51,17 @@ Here is a complete list of conversion functions:
   convert_mm2in      # convert millimeters (per hour) to inches (per hour)
   convert_mps2mph    # convert meters per second to miles per hour
   convert_mps2mph    # convert miles per hour to meters per second
-convert_direction
+```
+
+### `convert_direction`
 Converts 0->360 degrees into north, north east, east, etc
 
 Example:
-
+```perl
     speak "Wind speed is " . round($weather{WindAvgSpeed}) .
           " from the " . convert_wind_direction($weather{WindAvgDir});
+```
+
 dbm_write =item logit_dbm
 Writes data into a dbm file. If data for that key exists, it is overwritten. dbm files are useful if you want to store key-value data or hash arrays onto disk for later use.
 
