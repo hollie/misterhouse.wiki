@@ -46,7 +46,7 @@ GROUP, Lamps,
 
 | Method | Description |
 |--------|------------|
-| `new(@item_list)`<br/>`add(@item_list)`<br/>`set'<br/>list | |
+| `new(@item_list)`<br/>`add(@item_list)`<br/>`set`<br/>`list` | |
 | `member_changed` | Returns a member object name whenever one changes |
 | `member_changed_log` | Returns a list of recently changed members. The first one was the most recently changed.|
 | `remove` | Remove an item from a group |
@@ -56,7 +56,7 @@ GROUP, Lamps,
 | Method | Description |
 |--------|------------|
 | `state`<br/>`state_now` | Like the Generic_Item methods, these return the last state that the group was set to. If a group member changed, these methods will return `'member $state_name'` rather than just `'$state_name'`. You can use the `member_changed` or `get_set_by methods` to see which member changed. |
-| state_log | Returns a list array of the last `max_state_log_entries` (`mh.ini` parm) time_date stamped states. |
+| `state_log` | Returns a list array of the last `max_state_log_entries` (`mh.ini` parm) time_date stamped states. |
 
 ## INI PARAMETERS
 NONE
