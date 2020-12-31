@@ -43,6 +43,7 @@
 * [time_random_offset](#time_random_offset)
 * [write_mh_opts](#write_mh_opts)
 * [new_second, new_minute, new_hour](#new_second-new_minute-new_hour)
+## Tk widget functions
 * [tk widget functions](Tk-widget-functions)
 ## Trigger functions
 * [trigger functions](Trigger-functions) 
