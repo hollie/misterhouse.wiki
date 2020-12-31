@@ -3,7 +3,7 @@
 
 The benefit of devices running Tasmota is that they leverage WiFi networks and thus use readily available, standards based networking equipment that can be extended to provides reliable communication.  More importantly, the open source firmware means these devices do not rely on any cloud providers and are fully configurable and controllable with support for a large range of hardware and capabilities.
 
-This page describes how to use Misterhouse with Tasmota devices via both HTTP and MQTT.  For those unfamiliar ith, please see this [mqtt tutorial](https://www.hivemq.com/blog/how-to-get-started-with-mqtt/)
+This page describes how to use Misterhouse with Tasmota devices via both HTTP and MQTT.  For those unfamiliar with, please see this [MQTT tutorial](https://www.hivemq.com/blog/how-to-get-started-with-mqtt/)
 
 Please be patient as it is currently a work-in-progress.  The changes described below are in Misterhouse master as of 2020-12 and will   make it into a future stable release in the future.
 
