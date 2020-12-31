@@ -2,11 +2,7 @@
 
 | Function | Description |
 |----------|-------------|
-| `set_by_to_target` | Checks to see if identified device is already in the chain of set_by devices. 
-Basically identifies never ending loops of setting objects. <br/>Returns:<br/>If no_strip is set to true:<br/>
-The original object which initiated this action, OR the same set_by object if it appears in the set_by list already.<br/>
-If no_strip is set to false or undef:<br/>
-Undef, unless would return something which is not an object, then it returns the text preceding a [, such as web, email, ... |
+| `set_by_to_target` | Checks to see if identified device is already in the chain of set_by devices. Basically identifies never ending loops of setting objects. <br/>Returns:<br/>If no_strip is set to true:<br/>The original object which initiated this action, OR the same set_by object if it appears in the set_by list already.<br/>If no_strip is set to false or undef:<br/>Undef, unless would return something which is not an object, then it returns the text preceding a [, such as web, email, ... |
 
 
 
