@@ -3,20 +3,20 @@ MisterHouse is an open source home automation program, written in Perl, it contr
 MisterHouse has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
 MisterHouse has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
-* [MisterHouse Overview](https://github.com/hollie/misterhouse/wiki/MisterHouse-Overview)
-* [Installation](https://github.com/hollie/misterhouse/wiki/Installation)
-* [Configuration](https://github.com/hollie/misterhouse/wiki/Configuration)
-* [Adding devices](https://github.com/hollie/misterhouse/wiki/Adding-Items-and-devices)
-* [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/Modern-Web-Interface---IA7)
-* [Examples](https://github.com/hollie/misterhouse/wiki/Example-Code)
+* [MisterHouse Overview](MisterHouse-Overview)
+* [Installation](Installation)
+* [Configuration](Configuration)
+* [Adding devices](Adding-Items-and-devices)
+* [Accessing the web pages](Modern-Web-Interface---IA7)
+* [Examples](Example-Code)
 # Extending MisterHouse	
 Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
-* [The MisterHouse core and Startup options](https://github.com/hollie/misterhouse/wiki/GGB-Core-and-Startup)
-* [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
-* [Global variables](https://github.com/hollie/misterhouse/wiki/Global-Variables)
-* [Items and their methods](https://github.com/hollie/misterhouse/wiki/Items-and-methods)
-* [Functions](https://github.com/hollie/misterhouse/wiki/GGB-Functions)
+* [The MisterHouse core and Startup options](GB-Core-and-Startup)
+* [Supported hardware interfaces](Protocols-and-Interfaces)
+* [Global variables](Global-Variables)
+* [Items and their methods](Items-and-methods)
+* [Functions](Functions)
 * TK widget functions
 * Trigger functions
 * Internet functions
@@ -28,7 +28,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * Voice Recognition (VR) and Text To Speech (TTS) on windows
 * Voice Recognition (VR) and Text To Speech (TTS) on Unix
 * Using distributed MisterHouse proxies 
-* [Best practice, hints and tips](https://github.com/hollie/misterhouse/wiki/GGB-Hints_and_tips)
+* [Best practice, hints and tips](Hints-and-tips)
 ## Contributing
 This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. 
 
