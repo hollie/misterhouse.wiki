@@ -39,6 +39,8 @@ You can use this object to run external programs. On Win32 systems, the Win32::P
 
 ## INHERITS
 
+## Items.mht
+
 ## METHODS
 
 | Method | Description |
