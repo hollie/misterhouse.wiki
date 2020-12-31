@@ -6,5 +6,5 @@ There is a number of generic Unix guides to auto startup
 
 
 There are also guides within the device specific installation pages;
-* [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack#automatic-startup)
-* [BeagleBone black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack#automatic-startup)
+* Auto start on [Raspberry Pi](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack#automatic-startup)
+* Auto start on [BeagleBone black](https://github.com/hollie/misterhouse/wiki/BeagleBoneBlack#automatic-startup)
