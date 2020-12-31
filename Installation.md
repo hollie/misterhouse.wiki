@@ -17,6 +17,7 @@ The following steps are needed to install MisterHouse:
 * Install perl 
 * Run MisterHouse for the first time
 * Check for missing perl modules
+* Take a look around
 * Add your devices
 * Add your perl code
 * Post install steps
@@ -77,7 +78,7 @@ open a `cmd` window and navigate to where you pit the Misterhouse `bin` director
 
 These script do the following: they tell MisterHouse where to find your custom settings, and then start the MisterHouse program.
 
-If all goes well, you should be able to navigate to the web interface on http://localhost:8080
+If all goes well, you should be able to navigate to the web interface on `http://youripaddress:yourport' substituting the IP address of your MisterHouse machine for `youripaddress` and the port you set in your 'mh.private.ini' or 80.
 
 # Check for missing perl modules
 
@@ -85,12 +86,24 @@ If you get an error like `Can't locate Net/MQTT/Constants.pm in @INC (you may ne
 
 You need to have installed all of the required modules before MisterHouse will start properly.
 
+# Take a look around
+Navigate your browser to `http://youripaddress:yourport' and see the default functionality.  The default setup runs only a few core scripts from `code/common` directory (listed in `data_dir/code_select.txt`). You can use the `http://youripaddress:yourport/bin/code_select.pl` menu or default web page -> MrHouse Home -> Setup MrHouse -> Common Code Activation to select other standard code files you want to run.
+
+To quickly test many of the code files, run:
+```
+  mh -code_select code_select_test.txt
+```
+To use less memory and cpu, or if you get graphics related errors, you can run without the tk local gui inteface with: `mh -tk 0`
+
+Also try `telnet localhost 1234` and type one of the commands you saw on the web interface (e.g. say something mean from code/common/goofy.pl).
+
 # Adding your first devices
 Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above.
 Please visit the [Items and methods](https://github.com/hollie/misterhouse/wiki/Items-and-methods) page to see how to define your devices to MisterHouse.
 
 # Post Install steps
-The following steps need to be done after you've got the basics working;
+The following steps may need to be done after you've got the basics working;
+* Install a [speech engine](https://github.com/hollie/misterhouse/wiki/Speech-engines)
 * Make it autorun on startup - link
 * develop a backup strategy - link
 
