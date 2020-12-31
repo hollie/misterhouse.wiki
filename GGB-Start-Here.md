@@ -1,15 +1,15 @@
 # Introduction
-MisterHouse (MH) is an open source home automation program, written in Perl, it controls devices based on time, web, socket, voice, and serial data. It currently runs on Windows 95/98/NT/2k/XP/10 and on most Unix based platforms, including Linux, Raspian and Mac OSX. It has a very small footprint and has been implemented on devices as small as a Raspberry PI.
-MH has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
-MH has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
+MisterHouse is an open source home automation program, written in Perl, it controls devices based on time, web, socket, voice, and serial data. It currently runs on Windows 95/98/NT/2k/XP/10 and on most Unix based platforms, including Linux, Raspian and Mac OSX. It has a very small footprint and has been implemented on devices as small as a Raspberry PI.
+MisterHouse has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
+MisterHouse has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # Getting started with MisterHouse
-* [MH Overview](https://github.com/hollie/misterhouse/wiki/GGB-MisterHouse-Overview)
+* [MisterHouse Overview](https://github.com/hollie/misterhouse/wiki/GGB-MisterHouse-Overview)
 * [Installation](https://github.com/hollie/misterhouse/wiki/Installation)
 * [Configuration](https://github.com/hollie/misterhouse/wiki/GGB-Configurtion)
 * [Adding devices](https://github.com/hollie/misterhouse/wiki/GGB-Adding_devices)
 * [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/GGB-Accessing_Web_Pages)
 # Extending MisterHouse	
-Functionality can be added to the core of MH by adding perl scripts which are 'eval'd at startup time. MH can be interfaced to other systems by using the web interface.
+Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
 * [The MisterHouse core and Startup options](https://github.com/hollie/misterhouse/wiki/GGB-Core-and-Startup)
 * [Supported hardware interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
