@@ -12,7 +12,7 @@ MisterHouse has a very active support community who have created interfaces for 
 # Extending MisterHouse	
 Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
-* [The MisterHouse core and Startup options](GB-Core-and-Startup)
+* [The MisterHouse core and Startup options](Core-and-Startup)
 * [Supported hardware interfaces](Protocols-and-Interfaces)
 * [Global variables](Global-Variables)
 * [Items and their methods](Items-and-methods)
