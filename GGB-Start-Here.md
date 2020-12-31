@@ -8,6 +8,7 @@ MisterHouse has a very active support community who have created interfaces for 
 * [Configuration](https://github.com/hollie/misterhouse/wiki/Configuration)
 * [Adding devices](https://github.com/hollie/misterhouse/wiki/Adding-Items-and-devices)
 * [Accessing the web pages](https://github.com/hollie/misterhouse/wiki/Modern-Web-Interface---IA7)
+* [Examples](https://github.com/hollie/misterhouse/wiki/Example-Code)
 # Extending MisterHouse	
 Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
