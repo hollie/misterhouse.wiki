@@ -22,7 +22,7 @@ Example:
         play 'barcode_scan';
     }
 ```
-### `browser'
+### `browser`
 Calls up the web browser defined my the mh.ini browser parm
 
 Examples:
@@ -30,7 +30,7 @@ Examples:
     browser 'http://misterhouse.net';
     browser "$config_parms{tracking_dir}/today.html" if said $v_show_tracking;
 ```
-### `convert_k2f` and `convert_c2f'
+### `convert_k2f` and `convert_c2f`
 Converts from degrees Kelvin/Centigrade to Farenheight
 
 Example:
@@ -62,48 +62,56 @@ Example:
           " from the " . convert_wind_direction($weather{WindAvgDir});
 ```
 
-dbm_write =item logit_dbm
+### `dbm_write =item logit_dbm`
 Writes data into a dbm file. If data for that key exists, it is overwritten. dbm files are useful if you want to store key-value data or hash arrays onto disk for later use.
 
   Usage:
-
+```perl
     dbm_write($log_file, $log_key, $log_data);
     logit_dbm($log_file, $log_key, $log_data);
+```
+  dbm_write simply stores data as is:    `$dbm_file{$log_key}=$log_data`
+  logit_dbm also stores an access count: `$dbm_file{$log_key}="$access_count $log_data"`
 
-  dbm_write simply stores data as is:    $dbm_file{$log_key}=$log_data
-  logit_dbm also stores an access count: $dbm_file{$log_key}="$access_count $log_data"
 Examples:
-
+```perl
     logit_dbm("$Pgm_Root/data/phone/callerid.dbm",
               $cid_number, "$Time_Now $Date_Now $Year name=$cid_name");
-
+```
     See display_callers for an example of how to read dbm files.
-dbm_read
+
+### `dbm_read`
 Read data from a dbm file. If a key is passed, only that one record is returned. Otherwise, the whole dbm is read.
 
   Usage:
-
+```perl
     $value = read_dbm($dbm_file, $key);
     %data  = read_dbm($dbm_file);
-dbm_search
+```
+
+### `dbm_search`
 Search a dbm file for matches to a string. It currently searches both key and value.
 
   Usage:
-
+```perl
     ($count_searched, $count_matched, %results) = search_dbm($dbm_file, $search_string);
-
+```
 
   See mh/code/bruce/phone.pl and mh/bin/display_callers for examples.
-display
+
+### `display`
 Displays the specified text string, text file contents, or bitmap (.gif or .jpg).
 
   Simple mode:
+```perl
      display $file_or_text, $time, $title, $font, $window_name, $append;
-
+```
   Options mode:
+```perl
      display option => 'value', text => $file_or_text;
-
+```
   Options:
+```perl
       $time is how long (in seconds) till the box will auto-close.
              Defaults to 120.  Use 0 to disable auto-close.
       $title is the title of the display box.
@@ -116,8 +124,9 @@ Displays the specified text string, text file contents, or bitmap (.gif or .jpg)
               device=alpha will display data with the &display_alpha function.
       app     This uses the parms defined in the  the mh.ini display_app parm.
               This allows us to use custom parms with generic, common code.
+```
 Examples:
-
+```perl
     display "Internet message: $msg", 300, 'Internet message';
     display $f_trivia_answer;
     display '/pictures/photo.jpg';
@@ -130,23 +139,26 @@ Examples:
     display "device=alpha $caller";
     display "app=bingo $bingo_text";
     display app => 'bingo', text => $bingo_text;
+```
 If -tk 1 (i.e. Tk is installed and used), the data is displayed in a Tk popup window. If -tk 0 or the data is echoed to the console.
 
-If the data is requested from a web browser, the data is echoed to the browser print_log window. It will be displayed to a local tk window only if the $time parm is specified.
+If the data is requested from a web browser, the data is echoed to the browser print_log window. It will be displayed to a local tk window only if the `$time parm` is specified.
 
-eval_with_timer
+### `eval_with_timer`
 Use this to run some code after some delay.
 
   Usage:
-
+```perl
      eval_with_timer $code, $time;
+```
 Examples:
-
+```perl
     eval_with_timer 'print_log "hi from the past"', 60;
     eval_with_timer '$Misc{insult}{flag} = 1', 2;  # Sets flag after 2 seconds
+```
 If you want to do this with an item state, use the set_with_timer method.
 
-file_backup
+### `file_backup`
 Renames or optionally copies a file to the same name with the "backup1" extension. If the backup1 file already exists, it is renamed to backup2 first, backup2 is renamed to backup3, backup3 is renamed to backup4, and backup4 is deleted.
 
 Examples:
