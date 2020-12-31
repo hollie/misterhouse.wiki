@@ -56,7 +56,7 @@ The directory structure is now:
 
 Create a file called 'mh.private.ini' in the folder 'local'. This file will contain your custom settings to control certain settings of misterhouse.
  
-A basic initial version of the mh.private.ini file should look like this:
+A basic initial version of the `mh.private.ini` file should look like this:
 ```
 code_dir=$Pgm_Root/../local/code
 data_dir=$Pgm_Root/../local/data
@@ -108,7 +108,32 @@ The following steps may need to be done after you've got the basics working;
 * Implement a [Watchdog](https://github.com/hollie/misterhouse/wiki/WatchDog). Note these instructions are for unix systems.
 
 # Add your code
-WIP
+Create your perl code in the `code_dir` that you defined in your `mh.private.ini`. Its a good idea now to look at the distributed `code_dir\bin\mh.ini` file to see if there are any parameters you wish to override, e.g.;
+```perl
+data_dir               = /home/pi/mh/mydata
+password_allow_clients = 127\.0\.0\.1,192\.168\.100\..+
+password_protect       = all
+tk                     = 0
+http_port              = 8088
+latitude               = 52
+longitude              = 1
+time_zone              = 0
+time_format            = 24
+date_format            = ddmmyyyy
+time_format_log        = 12
+default_temp           = Celsius
+speak_engine           = festival
+voice_text             = festival
+voice_text_festival    = /usr/bin/festival
+festival_host          = localhost
+festival_port          = 1314
+speak_volume           = 90
+speak_voice            = us1_mbrola
+sound_program          = omxplayer
+sound_error            = error.wav
+sound_reload           = hello.wav
+```
+When you restart MisterHouse, these new parameters will be loaded and it will attempt to eval your code to create `$data_dir\mh_temp.user_code`. If it detects an error and you cannot see where it is happening, the line numbers of the error refer to `$data_dir\mh_temp.user_code`.
 
 # If things go wrong
 
