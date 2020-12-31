@@ -845,66 +845,70 @@ The tk widget functions are documented [here](Tk-widget-functions).
 The trigger functions are documented [here](Trigger-functions).
 
 # List of Internet functions
-get
-This function will retrieve data from the web (http web pages or ftp files). If the web page is large or the site is slow, you may want to use a Process_Item call to the get_url program, so the request can be done as a separate process and MistreHouse will not get hung up while waiting.
+### `get`
+This function will retrieve data from the web (http web pages or ftp files). If the web page is large or the site is slow, you may want to use a Process_Item call to the get_url program, so the request can be done as a separate process and MisterHouse will not get hung up while waiting.
 
 Examples:
-
+```perl
     my $html = get 'http://marketing.cbs.com/lateshow/topten';
+```
+    Other examples are in `mh/code/bruce/internet_data.pl`
 
-    Other examples are in mh/code/bruce/internet_data.pl
-get_ip_addresses
+### `get_ip_addresses`
 Returns the numeric IP address of the specified hostname. If hostname is blank, localhost is used. If used in a list context, all associated IP address are returned (e.g. dial up address and local address).
 
 Examples:
-
+```perl
     print_log "Current IP address " . get_ip_address;
 
-                       #  Echo dynamic IP address to the Tk gui
+    #  Echo dynamic IP address to the Tk gui
     if ($New_Minute and net_connect_check) {
          $Tk_objects{ip_address} = "IP address: " . get_ip_address;
     }
     tk_label(\$Tk_objects{ip_address});
-html_unescape
-Un-escapes "%xx" data back into the original characters. Use on HTML FORM data.
+```
 
-net_domain_name 'address'
-net_domain_name_start 'search_name', 'address'
-net_domain_name_done 'search_name'
-These functions will return the domain_name of the last client to access the specified port. If the mh.ini DNS_server parm is NOT set, it will return the IP address instead. You can also pass it an IP address, instead of a server port name.
+### `html_unescape`
+Un-escapes `"%xx"` data back into the original characters. Use on HTML FORM data.
+
+### `net_domain_name 'address'`, `net_domain_name_start 'search_name', 'address'`, `net_domain_name_done 'search_name'`
+These functions will return the `domain_name` of the last client to access the specified port. If the `mh.ini` DNS_server parm is NOT set, it will return the IP address instead. You can also pass it an IP address, instead of a server port name.
 
 If used in an array context, it returns the full domain name, and a short version of the domain name (e.g. 'www.ibm.com' and 'ibm').
 
-If you call net_domain_name_start, then check for net_domain_name_done, it will query the DNS servers as a background task, so MistreHouse will not pause if the DNS server response takes a while. The 'search_name' string must be unique for that part of the code, so that the net_domain_name_done test gets the correct results.
+If you call `net_domain_name_start`, then check for `net_domain_name_done`, it will query the DNS servers as a background task, so MisterHouse will not pause if the DNS server response takes a while. The 'search_name' string must be unique for that part of the code, so that the `net_domain_name_done` test gets the correct results.
 
-The data is cached. If the domain has already been searched, net_domain_name_start will return the same results as net_domain_name_done.
+The data is cached. If the domain has already been searched, `net_domain_name_start` will return the same results as `net_domain_name_done`.
 
 Examples:
-
-                           # Run in the foreground
+```perl
+   # Run in the foreground
    my $domain_name = net_domain_name 'http';
    my ($name, $name_short) = net_domain_name 'server_speak';
    my ($name, $name_short) = net_domain_name '204.146.18.33';
-#  Results: $name = 'www.ibm.com', $name_short = 'ibm';
+   #  Results: $name = 'www.ibm.com', $name_short = 'ibm';
 
-                           # Run in the background
-  $v_test_dns2  = new Voice_Cmd 'Run the dns test2';
-  $v_test_dns2 -> tie_event("net_domain_name_start 'test', '204.146.18.33'");
-  print_log "Domain=$state" if $state = net_domain_name 'test';
-net_ping
+   # Run in the background
+   $v_test_dns2  = new Voice_Cmd 'Run the dns test2';
+   $v_test_dns2 -> tie_event("net_domain_name_start 'test', '204.146.18.33'");
+   print_log "Domain=$state" if $state = net_domain_name 'test';
+```
+
+### `net_ping`
 Checks to see if an IP address is available. Returns true if pingable.
 
 Example:
-
+```perl
     &net_ping($host);           #  Default protocol is specified in mh.ini
     &net_ping($host, $protocol);
-Note this may cause my to hang for a while if the target is not pingable. A better way of testing ping-ability to use a Process_Item call. An example is in code/common/internet_connect_check.pl
+```
+Note this may cause my to hang for a while if the target is not pingable. A better way of testing ping-ability to use a Process_Item call. An example is in `code/common/internet_connect_check.pl`
 
-net_ftp
-Used to ftp data to or from an ftp server. There is also a stand alone version of this command in mh/bin/net_ftp, so you can run this command with a run or a Process_Item to avoid hanging MistreHouse with long running ftp sessions.
+### `net_ftp`
+Used to ftp data to or from an ftp server. There is also a stand alone version of this command in `mh/bin/net_ftp`, so you can run this command with a run or a `Process_Item` to avoid hanging MisterHouse with long running ftp sessions.
 
   Usage:
-
+```perl
     net_ftp(option1 => $value1, option2 => value2 ...);
 
        These are the possible options:
@@ -940,26 +944,33 @@ Used to ftp data to or from an ftp server. There is also a stand alone version o
       start $p_test_ftp;
     }
     print_log "Ftp command done" if done_now $p_test_ftp;
-net_connect_check
-Returns true if connected to the Internet. If the mh.ini parm net_connect=persistent, this always returns true.
+```
 
-net_socket_check
-Returns true if the specified host:port is avilable, 0 otherwise.
+### `net_connect_check`
+Returns true if connected to the Internet. If the `mh.ini` parm `net_connect=persistent`, this always returns true.
+
+### `net_socket_check`
+Returns true if the specified `host:port` is avilable, 0 otherwise.
 
   Usage:
+ ```perl
+   net_socket_check($host_port, $protocol);
+```
 
-    net_socket_check($host_port, $protocol);
 Examples:
-
+```perl
     return &net_socket_check("$host:$port");
-net_im_send
+```
+
+### `net_im_send`
 Used to send and AOL Instant Message, Jabber, or MSN message across the internet.
 
-Information on AIM clients (available for various different platforms) can be found at http://www.aol.com/aim/faq/getstarted.html . Tik, a tk based client for use on a Unix os, can be found at http://tarp.linuxos.org/tik . You can register for an AIM name at http://www.aol.com/aim/faq/registration.html .
+Information on AIM clients (available for various different platforms) can be found at `http://www.aol.com/aim/faq/getstarted.html` . `Tik,` a tk based client for use on a Unix os, can be found at `http://tarp.linuxos.org/tik` . You can register for an AIM name at `http://www.aol.com/aim/faq/registration.html`.
 
-Information on Jabber clients (many open sourced clients are available for different platforms AND the protocol is open) can be found at http://www.jabber.com and http://www.jabbercentral.org.
+Information on Jabber clients (many open sourced clients are available for different platforms AND the protocol is open) can be found at `http://www.jabber.com and http://www.jabbercentral.org`.
 
   Usage:
+```perl
     net_im_send(option => value);
 
      These are the options:
@@ -973,24 +984,27 @@ Information on Jabber clients (many open sourced clients are available for diffe
 
         text        Message
         file        Message.  You can use the text and/or file options.
+```
 The first time you send a message, MisterHouse will pause for a few seconds while it logs onto a server. Subsequent messages use the same signon, so are sent much faster.
 
 Once you have been logged in, MisterHouse will also display incoming messages. This code has lots of other possibilites that can be added, since jabber is XML based and very flexable.
 
 Example:
-
+```perl
     net_im_send(pgm => 'jabber', text => "Stock summary\n  $Save{stock_data1}\n  $Save{stock_data2}")
 
     net_im_send(text => "Internet mail summary for $Date_Now $Time_Now",
                 file => "$config_parms{data_dir}/get_email2.txt") if time_cron '05 12 * * 1-5';
-More examples are in mh/code/common/internet_im.pl
+```
+More examples are in `mh/code/common/internet_im.pl`
 
-net_mail_send
-Used to send email. To run commands via email, see FAQ question 2.12: Can do I send MisterHouse comands via email?
+### `net_mail_send`
+Used to send email. To run commands via email, see FAQ question 2.12: Can do I send MisterHouse commands via email?
 
-There is also a stand alone bin/send_email command you can use if you find &net_mail_send causes MisterHouse to pause.
+There is also a stand alone `bin/send_email` command you can use if you find `&net_mail_send` causes MisterHouse to pause.
 
   Usage:
+```perl
     net_mail_send(option => value);
 
      These are the options:
@@ -1023,8 +1037,9 @@ There is also a stand alone bin/send_email command you can use if you find &net_
         baseref     If sending html with mime => 'html', use this to set the BASE HREF
 
         priority    Can be 1->5 (1 is high, 5 is low).  Default is 3.
+```
 Example:
-
+```perl
     net_mail_send(text => "Test email sent at $Time_Now\n\n");
 
     net_mail_send(account => 'Bruce', to => 'winter@misterhouse.net', text => $msg);
@@ -1040,10 +1055,13 @@ Example:
 
                         # Use run to launch a background process
     run 'send_email -subject "test" -text "Test background send_email"';
-net_mail_count
+```
+
+### `net_mail_count`
 Returns the number of email message on the specified account.
 
   Usage:
+```perl
     net_mail_count(option => value);
 
      These are the options:
@@ -1055,15 +1073,18 @@ Returns the number of email message on the specified account.
 
         account     This is the ACCOUNT field used in finding the above parms.
                     It defaults to the mh.ini parm net_mail_send_account.
+```
 Example:
-
+```perl
     my $count = net_mail_count(account => 'Bruce');
     speak "Email account Bruce has $count new email messages";
-net_mail_summary
-This returns a pointer to a hash array containing info on mail for a specified email account. Check out the mh/bin/get_email program for a usage example. Rather than call this with MisterHouse code directly, calling get_email with a Process_Item, so MisterHouse does not pause while email is being checked. See mh/code/common/internet_mail.pl for an example.
+```
 
-net_mail_read
+### `net_mail_summary`
+This returns a pointer to a hash array containing info on mail for a specified email account. Check out the `mh/bin/get_email` program for a usage example. Rather than call this with MisterHouse code directly, calling get_email with a `Process_Item`, so MisterHouse does not pause while email is being checked. See `mh/code/common/internet_mail.pl` for an example.
+
+### `net_mail_read`
 Returns a list array of pointers to data read from an email account. This is not tested and needs to be documented.
 
-net_mail_delete
+### `net_mail_delete`
 Deletes mail from an account. A dangerous, but requested, function.
