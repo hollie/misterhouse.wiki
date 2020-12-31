@@ -15,7 +15,8 @@ The following steps are needed to install MisterHouse:
 * Get MisterHouse
 * Set up directory structure
 * Install perl 
-* Test run to see if there are any perl modules missing
+* Run MisterHouse for the first time
+* Check for missing perl modules
 * Add your devices
 * Add your perl code
 * Post install steps
@@ -30,7 +31,7 @@ Whatever option you choose, the idea is to install the MisterHouse main code in 
 * To clone the git repository, see the documentation [here](Contributing#wiki-user_access)
 * To co-operate on the source code as a developer, see [here](Contributing#wiki-developer_access)
 
-Finally check you have perl working with `perl -version` if this fails you will need to install perl for your environment.
+Finally check you have perl working with `perl -version` if this fails, or the version os older than 5.8, you will need to install perl for your environment.  ActiveState has been tested on Windows with MisterhHouse.
 
 # Recommended MisterHouse directory structure
 
@@ -63,14 +64,18 @@ gd=0
 tk=0
 ```
 
+# Run MisterHouse for the first time
+### Unix systems
 Create in the mrhouse folder a script file with this content:
 ```
 export mh_parms=<absolute path to>/mrhouse/local/mh.private.ini
 cd misterhouse/bin
 ./mhl
 ```
+### Windows
+open a `cmd` window and navigate to where you pit the Misterhouse `bin` directory and run `mh.bat`, this will call `mhe.exe` if it exists or `perl mh` if not. 
 
-This script does the following: it tells MisterHouse where to find your custom settings, and then it starts the MisterHouse program.
+These script do the following: they tell MisterHouse where to find your custom settings, and then start the MisterHouse program.
 
 If all goes well, you should be able to navigate to the web interface on http://localhost:8080
 
@@ -91,7 +96,7 @@ The following steps need to be done after you've got the basics working;
 
 # If things go wrong
 
-This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions) and [here](http://misterhouse.wikispaces.com/HowTo). Also, if you get stuck, you can ask the friendly people at the [mailing list](http://sourceforge.net/mail/?group_id=1365) for help.
+This article is a short overview of how to get MisterHouse up and running. If you want to get the details of it, info can be found [here](http://misterhouse.sourceforge.net/install.html#mister_house_install_instructions). Also, if you get stuck, you can ask the friendly people at the [mailing list](http://sourceforge.net/mail/?group_id=1365) for help.
 
 # <a name="References"></a>References to other documentation
 
@@ -99,3 +104,4 @@ This article is a short overview of how to get MisterHouse up and running. If yo
 
 [Install instructions sourceforge](http://misterhouse.sourceforge.net/install.html#coding_your_own_events)
 
+[Getting to know MisterHouse by Gordon Meyer](http://misterhouse.sourceforge.net/get_to_know_mh.html)
