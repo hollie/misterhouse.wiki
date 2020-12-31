@@ -32,7 +32,7 @@ See `mh/code/examples/test_group.pl` and `mh/code/public/monitor_occupancy_jason
 You can use this object to group and operate on groups of items:
 
 ## INHERITS
-Generic_Item
+[Generic_Item](Items-Generic_Item)
 
 ## Items.mht
 
