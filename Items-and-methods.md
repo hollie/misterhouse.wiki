@@ -24,10 +24,10 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Compool_Item | [Compool Item](Items-Compool_Item) |
 | ConceptZone | [Concept Zone](Items-ConceptZone) |
 | console_utils | [console_utils](Items-console_utils) <br/>Awaiting contributions |
+| Device_Item | [Device Item](Items-Device_Item)<br/>Awaiting contributions |
 | DOORBIRD, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Motion, <br/>DOORBIRD_Relay | [DOORBIRD](Items-DOORBIRD) |
 | DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC) |
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
-| Device_Item | [Device Item](Items-Device_Item) |
 | Display, <br/>Display_osd232, <br/>Display_osd232page | [Device Item](Items-Display) |
 | dss_interface | [dss_interface](Items-dss_interface) |
 | Dummy_Interface | [Dummy_Interface](Items-Dummy_Interface ) |
