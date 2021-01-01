@@ -61,15 +61,24 @@ Or in user code:
 ```
 ## NOTES
 The most important part of the configuration is mapping the objects/code you want to present to the module (Echo/Google Home/Etc.). This allows the user to map pretty much anything in MisterHouse to a Echo/GH command.
-
+```perl
  ALEXABRIDGE_ADD, <actual object name>, <name you want Echo/GH to see>, <sub used to change the object state>, 
  <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>
-<actual object name> - This is the only required parameter. If you are good with the defaults, you can add an object like: # In MHT
+<actual object name>
+```
+This is the only required parameter. If you are good with the defaults, you can add an object like: 
 
- ALEXABRIDGE_ADD, AlexaItems, light1 
-# or in user code
+## Items.mht
 
- $AlexaItems->add('$light1');         
+```perl
+#
+ALEXABRIDGE_ADD, AlexaItems, light1 
+
+```
+or in user code
+```perl
+ $AlexaItems->add('$light1'); 
+```        
 <name you want Echo/GH to see> - This defaults to using the <actual object name> without the $. If want to change the name you say to the Echo/GH to control the object, you can define it here. You can also make aliases for objects so it's easier to remember.
 
 <sub used to change the object state> - This defaults to 'set' which works for most objects. You can also put a code reference or 'run_voice_cmd'.
@@ -85,7 +94,7 @@ The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 
 The module supports 300 devices which is the max supported by the Echo
 
 Complete Examples
-MHT examples:
+items.mht examples:
 ```perl
  ALEXA_BRIDGE, Alexa
  ALEXABRIDGE_ITEM, AlexaItems, Alexa
