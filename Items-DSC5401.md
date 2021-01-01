@@ -20,7 +20,7 @@ None
 | `check_for_data` |  check for incoming data on serial port |
 | `CmdStr` | Validate the command and perform action |
 | `LocalLogit` | local logit call |
-|` IsChecksumOK | Validate if checksum is OK, from the string receive |
+| `IsChecksumOK | Validate if checksum is OK, from the string receive |
 | `ResetDscState` | Reset DSC state to simulate a "now" on some value ie: zone, temp etc. |
 | `DoChecksum` | calculate checksum |
 | `DefineEventMsg` | Define hash with DSC message event |
