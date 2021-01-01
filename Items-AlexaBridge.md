@@ -1,4 +1,5 @@
 # AlexaBridge
+See [original](http://misterhouse.sourceforge.net/lib/AlexaBridge.html)
 
 ## DESCRIPTION
 Module emulates the HUE to allow for direct connectivity from the Amazon Echo, Google Home, and any other devices that support the HUE bridge.
