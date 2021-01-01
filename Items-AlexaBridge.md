@@ -66,7 +66,7 @@ The most important part of the configuration is mapping the objects/code you wan
  <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>
 
 ```
-`<actual object name>' This is the only required parameter. If you are good with the defaults, you can add an object like: 
+`<actual object name>` This is the only required parameter. If you are good with the defaults, you can add an object like: 
 
 ## items.mht
 
