@@ -17,7 +17,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | caddx| [caddx](Items-caddx) |
 | Caller_ID | [Caller_ID](Items-Caller_ID) |
 | CCNet_Monitor | [CCNet_Monitor](Items-CCNet_Monitor) |
-| CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID](Items-CID) |
+| CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID_Announce](Items-CID_Announce)<br/> [CID_Log](Items-CID_Log)<br/>[CID_Lookup](Items-CID_Lookup)<br/>[CID_Server](Items-CID_Server)|
 | ChangeWaiter | [ChangeWaiter ](Items-ChangeWaiter ) |
 | Chatbot::Eliza | [Eliza Chatbot](Items-Chatbot_Eliza) |
 | Clipsal_CBus::CGate, <br/>Clipsal_CBus::Group, <br/>Clipsal_CBus::TriggerGroup, <br/>Clipsal_CBus::Unit | [Clipsal CBus](Items-Clipsal_CBus) | 
