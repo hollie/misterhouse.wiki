@@ -101,7 +101,7 @@ Special Thanks to: Bruce Winter - MisterHouse
 | `get_playlist()` | Returns current playlist |
 | `get_playlist_length()` | Returns length current playlist |
 | `quit()` | Shuts down the player (restart by calling start()) |
-| `restart()' | Restarts the player (I use this on my voice output channel... once I play MP3s on that output, until I restart alsaplayer aplay does not produce very good quality audio) |
+| `restart()` | Restarts the player (I use this on my voice output channel... once I play MP3s on that output, until I restart alsaplayer aplay does not produce very good quality audio) |
 
 
 ## INI PARAMETERS
