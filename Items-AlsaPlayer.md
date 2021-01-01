@@ -92,8 +92,8 @@ Special Thanks to: Bruce Winter - MisterHouse
 | `get_album()` | Returns the current album title (only if ID3 tags are set to be read in your alsaplayer config and the MP3 has ID3 tags). |
 | `get_title()` | Returns the current song title (if ID3 tags are set to be read in your alsaplayer config and the MP3 has ID3 tags) or the name of the current MP3. |
 | `get_artist()` | Returns the current artist name (only if ID3 tags are set to be read in your alsaplayer config and the MP3 has ID3 tags). |
-| `get_path()' | Returns the filename of the song currently being played. |
-| `get_playlist_length()' | Returns number of songs in playlist. |
+| `get_path()` | Returns the filename of the song currently being played. |
+| `get_playlist_length()` | Returns number of songs in playlist. |
 | `is_busy()` | Returns true if one or more commands are waiting to be executed OR if songs are waiting to be added to the playlist. |
 | `add_files()` | Adds arbitrary MP3s to this player |
 | `remove_files()` | Removes arbitrary MP3s from this player |
