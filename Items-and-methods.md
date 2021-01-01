@@ -18,8 +18,8 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Caller_ID | [Caller_ID](Items-Caller_ID) |
 | CCNet_Monitor | [CCNet_Monitor](Items-CCNet_Monitor) |
 | CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID_Announce](Items-CID_Announce)<br/> [CID_Log](Items-CID_Log)<br/>[CID_Lookup](Items-CID_Lookup)<br/>[CID_Server](Items-CID_Server)|
-| ChangeWaiter | [ChangeWaiter ](Items-ChangeWaiter ) |
-| Chatbot::Eliza | [Eliza Chatbot](Items-Chatbot_Eliza) |
+| ChangeWaiter | [ChangeWaiter ](Items-ChangeWaiter )<br/>Awaiting contributions|
+| Chatbot::Eliza | [Eliza Chatbot](Items-Chatbot_Eliza)<br/>Awaiting contributions |
 | Clipsal_CBus::CGate, <br/>Clipsal_CBus::Group, <br/>Clipsal_CBus::TriggerGroup, <br/>Clipsal_CBus::Unit | [Clipsal CBus](Items-Clipsal_CBus) | 
 | Compool_Item | [Compool Item](Items-Compool_Item) |
 | ConceptZone | [Concept Zone](Items-ConceptZone) |
