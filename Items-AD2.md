@@ -15,49 +15,49 @@ Finally, this library permits the definition of Partitions. Partitions are avail
 
 Within MisterHouse, the Partition is used primarily as a stand in for the alarm panel. The Partition object is used to arm/disarm the panel as well as to check on the aggregate state of all of the zones.
 
-Interface Configuration
+### Interface Configuration
 There is a small difference in configuring the AD2 Interface for direct connections (Serial or USB) or IP Connections (Ser2Sock).
 
-AD2-Prefix
+### AD2-Prefix
 This library envisions that a user may connect multiple AD2 Interfaces to MisterHouse. In order to distinguish between each interface, each interface must use a unique prefix. This prefix must take the following form:
 
-`AD2[_digits]`
+`AD2[_digits]`<br/>
 Wherein the _digits suffix is optional. Each of the following prefixes would define a separate Interface:
 ```perl
    AD2
    AD2_1
    AD2_11
 ```
-Direct Connections (USB or Serial)
-INI file:
+### Direct Connections (USB or Serial)
 
-   `AD2_serial_port=/dev/ttyAMA0`
-
+## INI file:
+```perl
+AD2_serial_port=/dev/ttyAMA0`
+```
 Wherein the format for the parameter name is:
 
    `AD2-Prefix_serial_port`
 IP Connections (Ser2Sock)
-INI file:
+
+## INI file:
 ```perl
-   AD2_server_ip=192.168.11.17
-   AD2_server_port=10000
+AD2_server_ip=192.168.11.17
+AD2_server_port=10000
 ```
 Wherein the format for the parameter name is:
 ```perl
    AD2-Prefix_server_ip
    AD2-Prefix_server_port
 ```
-Defining the Interface Object (All Connection Types)
+### Defining the Interface Object (All Connection Types)
 In addition to the above configuration, you must also define the interface object. The object can be defined in either an mht file or user code.
 
 In mht file:
 ```perl
-   AD2_INTERFACE, AD2_Interface, AD2
+#AD2_INTERFACE, Object Name, AD2-Prefix
+AD2_INTERFACE, AD2_Interface, AD2
 ```
-Wherein the format for the definition is:
-```perl
-   AD2_INTERFACE, Object Name, AD2-Prefix
-```
+
 In user code:
 ```perl
    $AD2 = new AD2(AD2);
@@ -66,22 +66,22 @@ Wherein the format for the definition is:
 ```perl
    $AD2 = new AD2(AD2-Prefix);
 ```
-Partition Configuration
+### Partition Configuration
 See AD2_Partition
 
-Zone Configuration
+### Zone Configuration
 See AD2_Item
 
-NOTES
+## NOTES
 Hardwired zones are difficult for us to deal with. Due to their nature, the AD2 board only receives Alphanumberic fault messages for these zones and never receives ready messages. Due to the way these Alphanumeric fault messages cycle around, the resetting of a hardwired zone from fault to ready may take a bit longer then expected. Additionally, in certain circumstances a hardwired zone will be reset from fault to ready improperly, it will be tripped back to fault a few seconds later. The only way to avoid these annoyances is to map your hardwired zones to fake relays. See the discussion of Relay Mappings in the AD2_Item documentation below.
 
-TODO
+## TODO
 - Add support for control of emulated zones on the AD2 device. Would allow MisterHouse to "communicate" with the alarm panel. Perhaps to trigger an alarm if certain conditions are met.
 
-INHERITS
+## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-METHODS
+## METHODS
 
 | Method | Description |
 |--------|------------|
