@@ -1,4 +1,6 @@
 # PAobj
+See [original](http://misterhouse.sourceforge.net/lib/PAobj.html)
+
 
 ## SYNOPSIS
 Example initialization:
