@@ -29,7 +29,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Display, <br/>Display_osd232, <br/>Display_osd232page | [Display](Items-Display)<br/>[Display_osd232](Items-Display_osd232) |
 | Door_Item | [Door_Item](Items-Door_Item) |
 | DOORBIRD, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Motion, <br/>DOORBIRD_Relay | [DOORBIRD](Items-DOORBIRD) |
-| DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC) |
+| DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC)<br/>[DSC_Alarm](Items-DSC_Alarm) |
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
 | dss_interface | [dss_interface](Items-dss_interface) |
 | Dummy_Interface | [Dummy_Interface](Items-Dummy_Interface ) |
