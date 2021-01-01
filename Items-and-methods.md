@@ -11,7 +11,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Android_Item | [Android Item](Items-Android_item) |
 | Audible_Menu | [Audible Menu](Items-Audible_Menu ) |
 | AudiotronPlayer | [AudiotronPlayer](Items-AudiotronPlayer ) |
-| Audrey_Play | [Audrey Play ](Items-Audrey_Play ) |
+| Audrey_Play<br/>Audrey_CID| [Audrey Play ](Items-Audrey_Play )<br/>[Audrey CID ](Items-Audrey_CID ) |
 | BSCMH_Item, <br/>BSC_Item | [BSC Items](Items-BSCMH_Item ) |
 | Base_Item | [Base Item](Items-Base_Item) |
 | CCNet_Monitor | [CCNet_Monitor](Items-CCNet_Monitor) |
