@@ -17,8 +17,9 @@ Input states:
 ```
   "cid"           - Caller ID event
   "ring"          - Ring event 'to pass along to other consumers of this object'
+```
 Output states:
-
+```
   "cid"           - Caller ID event
   "ring"          - Ring event 'to pass along to other consumers of this object'
 ```
