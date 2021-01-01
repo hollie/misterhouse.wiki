@@ -64,14 +64,14 @@ The most important part of the configuration is mapping the objects/code you wan
 ```perl
  ALEXABRIDGE_ADD, <actual object name>, <name you want Echo/GH to see>, <sub used to change the object state>, 
  <State mapped to Echo/GH ON command>, <State mapped to Echo/GH OFF command>, <sub used to get the object state>
-<actual object name>
-```
-This is the only required parameter. If you are good with the defaults, you can add an object like: 
 
-## Items.mht
+```
+`<actual object name>' This is the only required parameter. If you are good with the defaults, you can add an object like: 
+
+## items.mht
 
 ```perl
-#
+#ALEXABRIDGE_ADD, AlexaItems, actual_object_name 
 ALEXABRIDGE_ADD, AlexaItems, light1 
 
 ```
@@ -79,21 +79,22 @@ or in user code
 ```perl
  $AlexaItems->add('$light1'); 
 ```        
-<name you want Echo/GH to see> - This defaults to using the <actual object name> without the $. If want to change the name you say to the Echo/GH to control the object, you can define it here. You can also make aliases for objects so it's easier to remember.
+`<name you want Echo/GH to see>` This defaults to using the <actual object name> without the $. If want to change the name you say to the Echo/GH to control the object, you can define it here. You can also make aliases for objects so it's easier to remember.
 
-<sub used to change the object state> - This defaults to 'set' which works for most objects. You can also put a code reference or 'run_voice_cmd'.
+`<sub used to change the object state>` This defaults to 'set' which works for most objects. You can also put a code reference or 'run_voice_cmd'.
 
-<State mapped to Echo/GH on command> - If you want to set an object to something other than 'on' when you say 'on' to the Echo/GH, you can define it here. Defaults to 'on'.
+`<State mapped to Echo/GH on command>` If you want to set an object to something other than 'on' when you say 'on' to the Echo/GH, you can define it here. Defaults to 'on'.
 
-<State mapped to Echo/GH OFF command> - If you want to set an object to something other than 'off' when you say 'off' to the Echo/GH, you can define it here. Defaults to 'off'.
+`<State mapped to Echo/GH OFF command>` If you want to set an object to something other than 'off' when you say 'off' to the Echo/GH, you can define it here. Defaults to 'off'.
 
-<sub used to get the object state> - If your object uses a custom sub to get the state, define it here. Defaults to 'state' which works for most objects.
+`<sub used to get the object state>` If your object uses a custom sub to get the state, define it here. Defaults to 'state' which works for most objects.
 
 The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
 
 The module supports 300 devices which is the max supported by the Echo
 
-Complete Examples
+### Complete Examples
+
 items.mht examples:
 ```perl
  ALEXA_BRIDGE, Alexa
