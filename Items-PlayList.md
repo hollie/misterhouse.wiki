@@ -1,4 +1,5 @@
 # PlayList
+See [original](http://misterhouse.sourceforge.net/lib/PlayList.html)
 
 ## SYNOPSIS
 Note that you can have as many AlsaPlayer objects as you want but each one must have a unique alsa device name.
