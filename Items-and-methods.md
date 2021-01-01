@@ -4,7 +4,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Items| Description and link|
 |-------|-------------------|
 | AD2, <br/>AD2_Item, <br/>AD2_Output, <br/>AD2_Partition |[AD2](Items-AD2)|
-| AlexaBridge, <br/>AlexaBridge_Item | [Amazon Alexa](Items-Alexa) |
+| AlexaBridge, <br/>AlexaBridge_Item | [Amazon Alexa](Items-Alexa)<br/>Awaiting contribution |
 | AlsaPlayer | [AlsaPlayer](Items-AlsaPlayer) |
 | AnalogAveraging_Item, <br/>AnalogAveraging_Item, <br/>AnalogRangeSensor_Item, <br/>AnalogSensor_Item | [Analogue Items](Items-Analogue_items) |
 | Android_Item | [Android Item](Items-Android_item) |
