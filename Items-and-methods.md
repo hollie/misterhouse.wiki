@@ -17,13 +17,13 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | caddx| [caddx](Items-caddx) |
 | Caller_ID | [Caller_ID](Items-Caller_ID) |
 | CCNet_Monitor | [CCNet_Monitor](Items-CCNet_Monitor) |
-| CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID_Announce](Items-CID_Announce)<br/> [CID_Log](Items-CID_Log)<br/>[CID_Lookup](Items-CID_Lookup)<br/>[CID_Server](Items-CID_Server)|
+| CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID_Announce](Items-CID_Announce)<br/> [ CID_Log](Items-CID_Log)<br/>[CID_Lookup](Items-CID_Lookup)<br/>[CID_Server](Items-CID_Server)|
 | ChangeWaiter | [ChangeWaiter ](Items-ChangeWaiter )<br/>Awaiting contributions|
 | Chatbot::Eliza | [Eliza Chatbot](Items-Chatbot_Eliza)<br/>Awaiting contributions |
 | Clipsal_CBus::CGate, <br/>Clipsal_CBus::Group, <br/>Clipsal_CBus::TriggerGroup, <br/>Clipsal_CBus::Unit | [Clipsal CBus](Items-Clipsal_CBus) | 
 | Compool_Item | [Compool Item](Items-Compool_Item) |
 | ConceptZone | [Concept Zone](Items-ConceptZone) |
-| console_utils | [console_utils Zone](Items-console_utils) <br/>Awaiting contributions |
+| console_utils | [console_utils](Items-console_utils) <br/>Awaiting contributions |
 | DOORBIRD, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Motion, <br/>DOORBIRD_Relay | [DOORBIRD](Items-DOORBIRD) |
 | DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC) |
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
