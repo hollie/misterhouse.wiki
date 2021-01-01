@@ -31,7 +31,7 @@ DOORBIRD_user=doorbirduser
 DOORBIRD_password=doorbirdpass
 ```
 
-Defining the Interface Object
+### Defining the Interface Object
 In addition to the above configuration, you must also define the interface object. The object can be defined in the user code.
 
 In user code:
