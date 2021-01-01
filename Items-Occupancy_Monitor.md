@@ -281,7 +281,7 @@ Sometimes we have people come over and spend the night in which case I enable a 
 The idea is that the system will try to keep occupancy at the expected occupancy.  But if occupancy exceeds this expected value twice within a specified period of time, then it allows the occupancy to increase. Once it is increased, the expected occupancy is actually increased to the new value.  This means that it can increase yet again if it needs to. But it will never increase to above the maximum occupancy, if set.
 
 To reset the expected occupancy, just set it again.  This will put it back to the value specified and reset any timers related to it.  What I do is do such a reset whenever my front door is opened which is how our guests always come into or leave the house.
-``perl
+```perl
          $om->expected_occupancy(2, 300);
 ```
 This resets the expected occupancy to 2 people and allows it to increase whenever an increase looks necessary twice within 300 seconds.  Note that this does not actually affect any presence information, unless the current occupancy count is greater than the new expected count, in which case only the most recent presence is maintained.
