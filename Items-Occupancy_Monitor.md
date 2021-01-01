@@ -70,7 +70,10 @@ Draw up a diagram of house rooms and number the connected rooms passageways add 
 ```
 You can have more than one motion detector and/or door in the same room, just be sure to set the same edges on each detector.
 ```perl
-$garage_door_switch->tie_items($om,'off','reset'); $utility_door_switch->tie_items($om,'off','reset'); $patio_door_switch->tie_items($om,'off','reset'); $front_door_switch->tie_items($om,'off','reset');
+$garage_door_switch->tie_items($om,'off','reset'); 
+$utility_door_switch->tie_items($om,'off','reset'); 
+$patio_door_switch->tie_items($om,'off','reset'); 
+$front_door_switch->tie_items($om,'off','reset');
 
 $om->tie_event('info_monitor($state, $object)');
 
