@@ -87,8 +87,7 @@ Wed 10/11/00 07:38:11 07:38 10/11/00 System Opening by User Code 40
 | `user` | User number of last code used to arm/disarm system. If present, `mh.ini` parm `DSC_Alarm_user_nn=xyz` will cause "user" to return string "xyz" from the parm. |
 |`alarm_now` | True when system enters Alarm state. Valid for 1 pass only. |
 | `zone` | Zone number that caused Alarm. Valid only when alarm_now is true. |
-| `mode` |Returns arming mode. Valid only when state = Armed.<br/>Stay = System armed in stay mode; User pressed F1 key before arming.<br/>  Away = System armed in away mode; User pressed F2 key (or nothing) before arming
-Note: Most DSC systems will not arm in "Stay" mode unless at least one zone is defined as a "Stay/Away" zone. Also, even when "Away" mode is requested system will be in "Stay" mode unless a delay zone is violated during the exit delay.
+| `mode` |Returns arming mode. Valid only when state = Armed.<br/>Stay = System armed in stay mode; User pressed F1 key before arming.<br/>  Away = System armed in away mode; User pressed F2 key (or nothing) before arming Note: Most DSC systems will not arm in "Stay" mode unless at least one zone is defined as a "Stay/Away" zone. Also, even when "Away" mode is requested system will be in "Stay" mode unless a delay zone is violated during the exit delay. |
 
 ## INHERITED METHODS
 
