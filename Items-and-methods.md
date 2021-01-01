@@ -27,7 +27,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Device_Item | [Device Item](Items-Device_Item)<br/>Awaiting contributions |
 | Display_Alpha | [Display_Alpha Item](Items-Display_Alpha) |
 | Display, <br/>Display_osd232, <br/>Display_osd232page | [Display](Items-Display)<br/>[Display_osd232](Items-Display_osd232) |
-| Door_Item | [Device Door_Item](Items-Door_Item) |
+| Door_Item | [Door_Item](Items-Door_Item) |
 | DOORBIRD, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Motion, <br/>DOORBIRD_Relay | [DOORBIRD](Items-DOORBIRD) |
 | DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC) |
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
