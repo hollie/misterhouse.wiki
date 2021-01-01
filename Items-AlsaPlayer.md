@@ -50,17 +50,17 @@ Output States: You can watch for the following states from an AlsaPlayer object:
  - new_song: Player just started playing a new song.
  - playlist_loaded: Player just finished loading the current playlist
 ```
-## TODO:
+### TODO:
 
 * Have not implemented seeking/jumping to points in a MP3 (--seek and --relative)
 * Have not implemented variable speed (--speed)
 * Have not implemented the ability to jump straight to a specific track (--jump)
 
-Notes:
+### Notes:
 
 The alsaplayer processes are not stopped when Misterhouse exits, but you could kill them by running `'killall alsaplayer'` upon shutdown.  This module attempts to reconnect with players through restarts, but if there are problems you may want to do a `'killall alsaplayer'` followed by a `'rm /tmp/alsaplayer*'`.
 
-Bugs:
+### Bugs:
 
 * Since the command-line of Alsaplayer only has `'--pause'` (toggle) and `--play`, this module attempts to keep track of the pause state, but sometimes it can get it wrong.  So, it is best to set up a remote or voice command to allow you to manually pause/resume the MP3s...
 * I believe the file `~/.alsaplayer/alsaplayer.m3u` will mess things up and I recommend removing it before starting up Misterhouse.
