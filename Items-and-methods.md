@@ -10,7 +10,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | AnalogAveraging_Item, <br/>AnalogAveraging_Item, <br/>AnalogRangeSensor_Item, <br/>AnalogSensor_Item | [Analogue Sensor Items](Items-Analogue_Sensor_Items) |
 | Android_Item | [Android Item](Items-Android_item) |
 | Audible_Menu | [Audible Menu](Items-Audible_Menu ) |
-| AudiotronPlayer | [AudiotronP layer](Items-AudiotronPlayer ) |
+| AudiotronPlayer | [AudiotronPlayer](Items-AudiotronPlayer ) |
 | Audrey_Play | [Audrey Play ](Items-Audrey_Play ) |
 | BSCMH_Item, <br/>BSC_Item | [BSC Items](Items-BSCMH_Item ) |
 | Base_Item | [Base Item](Items-Base_Item) |
