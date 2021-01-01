@@ -23,6 +23,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Clipsal_CBus::CGate, <br/>Clipsal_CBus::Group, <br/>Clipsal_CBus::TriggerGroup, <br/>Clipsal_CBus::Unit | [Clipsal CBus](Items-Clipsal_CBus) | 
 | Compool_Item | [Compool Item](Items-Compool_Item) |
 | ConceptZone | [Concept Zone](Items-ConceptZone) |
+| console_utils | [console_utils Zone](Items-console_utils) <br/>Awaiting contributions |
 | DOORBIRD, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Bell, <br/>DOORBIRD_Motion, <br/>DOORBIRD_Relay | [DOORBIRD](Items-DOORBIRD) |
 | DSC, <br/>DSC5401, <br/>DSC5401, <br/>DSC::Partition, <br/>DSC::Zone, <br/>DSC_Alarm | [DSC](Items-DSC) |
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
