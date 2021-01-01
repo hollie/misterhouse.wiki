@@ -7,7 +7,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Ajax | [Ajax](Items-Ajax)|
 | AlexaBridge, <br/>AlexaBridge_Item | [Alexa Bridge](Items-AlexaBridge) |
 | AlsaPlayer | [AlsaPlayer](Items-AlsaPlayer) |
-| AnalogAveraging_Item, <br/>AnalogAveraging_Item, <br/>AnalogRangeSensor_Item, <br/>AnalogSensor_Item | [Analogue Items](Items-Analogue_items) |
+| AnalogAveraging_Item, <br/>AnalogAveraging_Item, <br/>AnalogRangeSensor_Item, <br/>AnalogSensor_Item | [Analogue Sensor Items](Items-Analogue_Sensor_Items) |
 | Android_Item | [Android Item](Items-Android_item) |
 | Audible_Menu | [Audible Menu](Items-Audible_Menu ) |
 | AudiotronPlayer | [AudiotronP layer](Items-AudiotronPlayer ) |
