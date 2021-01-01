@@ -74,7 +74,7 @@ Use the device parameter of the display function to direct text and/or graphics 
 The easiest method to maintain schemes of colours, modes, graphics, fonts, etc. is with the application display parameters:
 ```
 display_apps = control => color=amber mode=scrolldown, error => color=red mode=cherrybomb
-
+```
 ## AUTHOR
 
 ## SEE ALSO
