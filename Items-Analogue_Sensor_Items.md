@@ -1,4 +1,5 @@
 # AnalogSensor_Item
+See [original](http://misterhouse.sourceforge.net/lib/AnalogSensor_Item.html)
 
 ## SYNOPSIS
 Declaration:
