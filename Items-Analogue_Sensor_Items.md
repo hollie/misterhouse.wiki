@@ -86,7 +86,8 @@ Alternatively, if declaring via code:
   $server_hda1 = new AnalogRangeSensor_Item('sda1.free', 'disk', 50000, 100000);
   $server_load = new AnalogRangeSensor_Item('loadavg1', 'cpu', , , 4, 6);
 ```
-## TODO: More generic states if requested
+## TODO: 
+More generic states if requested
 
 ## DESCRIPTION
 This package provides is a derivative AnalogSensor to provide 'range' type functionality.
