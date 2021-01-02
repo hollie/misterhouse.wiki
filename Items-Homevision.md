@@ -7,6 +7,8 @@ None
 ## DESCRIPTION
 This module implements code to support the Homevision controller http://www.csi3.com/homevis2.htm
 
+## WARNING: This product has been discontinued
+
 ## INHERITS
 None
 
