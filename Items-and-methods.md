@@ -33,8 +33,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | DVDPlayer | [DVD Player ](Items-DVDPlayer) |
 | dss_interface | [dss_interface](Items-dss_interface) |
 | Dummy_Interface | [Dummy_Interface](Items-Dummy_Interface ) |
+| Ecobee_Generic, <br/>Ecobee_Interface, <br/>Ecobee_Thermo_Climate, <br/>Ecobee_Thermo_HVAC_Status, <br/>Ecobee_Thermo_Humidity, 
 | EIB1G_Item, <br/>EIB1_Item, <br/>EIB2_Item, <br/>EIB2_Subitem, <br/>EIB7_Item, <br/>EIB7_Subitem, <br/>EIB8_Item, <br/>EIBW_Item, <br/>EIBW_Subitem, <br/>EIB_Item | [EIB](Items-EIB) |
-| Ecobee_Generic, <br/>Ecobee_Interface, <br/>Ecobee_Thermo_Climate, <br/>Ecobee_Thermo_HVAC_Status, <br/>Ecobee_Thermo_Humidity, <br/>Ecobee_Thermo_Mode, <br/>Ecobee_Thermostat | [Ecobee](Items-Ecobee) |
+<br/>Ecobee_Thermo_Mode, <br/>Ecobee_Thermostat | [Ecobee](Items-Ecobee) |
 | FPCamera_Item | [FPCamera](Items-FPCamera_Item) |
 | Fan_Light, <br/>Fan_Motor| [Fan Light](Items-Fan_Light) |
 | File_Item | [File Item](Items-File_Item) |
