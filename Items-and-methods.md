@@ -40,8 +40,8 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | example_interface| [example_interface](Items-example_interface) |
 | ExamplePOD| [ExamplePOD](Items-ExamplePOD) |
 | Fan_Control| [Fan_Control](Items-Fan_Control) |
-| Fan_Control| [Fan_Control](Items-Fan_Control) |
 | File_Item | [File Item](Items-File_Item) |
+| floorplan| [floorplan](Items-floorplan) |
 | FPCamera_Item | [FPCamera](Items-FPCamera_Item) |
 | FroggyRita | [FroggyRita](Items-FroggyRita) |
 | Generic_Item | [Generic Item](Items-Generic_Item) |
