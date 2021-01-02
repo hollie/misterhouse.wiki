@@ -52,6 +52,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | HARMON, <br/>HARMON_Control, <br/>HARMON_Input, <br/>HARMON_Mute, <br/>HARMON_Power, <br/>HARMON_Volume | [HARMON](Items-HARMON) |
 | HomeBase| [HomeBase](Items-HomeBase) |
 | Homevision| [Homevision](Items-Homevision) |
+| http_server| [http_server](Items-http_server)<br/>Awaiting contributions |
+| http_server_aog| [http_server_aog](Items-http_server_aog)<br/>Awaiting contributions |
+| http_utils| [http_utils](Items-http_utils)<br/>Awaiting contributions |
 | HVweb_Item | [HVweb_Item](Items-HVweb_Item) |
 | iButton, <br/>iButton::Weather | [iButton](Items-iButton) |
 | IR_Item | [IR_Item](Items-IR_Item) |
