@@ -3,7 +3,7 @@ See [original](http://misterhouse.sourceforge.net/lib/ExamplePOD.html)
 
 ## SYNOPSIS
 Example code and usage
-'`` perl 
+``` perl 
  
 ```
 ## DESCRIPTION
