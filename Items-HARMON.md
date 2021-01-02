@@ -81,7 +81,7 @@ Wherein the format for the definition is:
 | `new($receiver, $zone )`| Instantiates a new object.<br/>`$receiver`= The Harmon-Prefix of the receiver that this zone is found on<br/>`$zone` = The zone number, usually 1 |
 
 # HARMON_Volume
-SYNOPSIS
+## SYNOPSIS
 User code:
 ```perl
 $HARMON_VOLUME_Z1 = new HARMON_Volume('HARMON', 1);
@@ -90,9 +90,11 @@ Wherein the format for the definition is:
 ```perl
         <object_name> = new HARMON_Volume(<receiver>, <zone_number>);
 ```
-NOTES
-DESCRIPTION
-INHERITS
+## NOTES
+
+## DESCRIPTION
+
+## INHERITS
 [Generic_Item](Items-Generic_Item)
 
 ## METHODS
