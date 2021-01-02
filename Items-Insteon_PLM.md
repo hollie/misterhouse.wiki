@@ -52,7 +52,7 @@ Insteon::BaseInterface
 
 
 
-NOTES
+## NOTES
 Special Thanks to:
 
 Brian Warren for significant testing and patches
