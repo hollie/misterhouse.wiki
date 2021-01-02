@@ -46,4 +46,6 @@ Special Thanks to: Bruce Winter - Misterhouse
 ## SEE ALSO
 None
 
-## TODO: Need to add support for dimming (the daemon does not yet support this either)
+## TODO: 
+
+Need to add support for dimming (the daemon does not yet support this either)
