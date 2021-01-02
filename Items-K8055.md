@@ -36,8 +36,7 @@ K8055 daemon MisterHouse Interface http://www.velleman.be/ot/en/product/view/?id
 | `writeAnalogue, writeDigital` | Sets the value of the output ports.<br/>`  # sets analogue port 2 to 143/255 x 5V (i.e. 0=0 V, 255 = 5 V).`<br/>`  $k8055->writeAnalogue(2,143);`|
 | `resetCounter` | Resets the given counter.<br/>`  # resets counter 2`<br/>`  $k8055->resetCounter(2);` |
 | `setDebounce` | Sets the debounce of each counter in milliseconds.<br/>`  # sets the debounce of timer 1 to 350ms`<br/>`  $k8055->setDebounce(1,350);` |
-| `doUpdateAnalogue, doUpdateDigital, doUpdateCounter` | Tells the object to care about the given port(s). If this command isn't called, then the corresponding read... method will always return -1 and the state variable will never be set.<br/>`
-  # read and monitor digital ports 2, 3 and 5`<br/>`  $k8055->doUpdateDigital(2,5,3);` |
+| `doUpdateAnalogue, doUpdateDigital, doUpdateCounter` | Tells the object to care about the given port(s). If this command isn't called, then the corresponding read... method will always return -1 and the state variable will never be set.<br/>`  # read and monitor digital ports 2, 3 and 5`<br/>`  $k8055->doUpdateDigital(2,5,3);` |
 | `setUpdatePeriod` | Sets how often we update the input port readings. Defaults to 10 seconds.<br/>`  # input ports will be read every 2 seconds.`<br/>`  $k8055->setUpdatePeriod(2);` |
 | `getUpdatePeriod` | Gets the current auto update period in seconds.<br/>`  print "current update period is ".$k8055->getUpdatePeriod()." seconds";` |
 | `update` | Immediate requests updated values from the ports that we are interested in. Note that the data will not immediately be available on return from this method as updates are asynchronous.<br/>`  $k8055->update();` |
