@@ -1,4 +1,4 @@
-# EIB_Items
+# EIB_Item
 See [original](http://misterhouse.sourceforge.net/lib/EIB_Items.html)
 
 ## SYNOPSIS
