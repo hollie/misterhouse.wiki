@@ -15,7 +15,7 @@ Second: Add the API key string to your mh.private.ini file:
 ```
   Ecobee_api_key=<API key generated in the previous step>
 ```
-Create an Ecobee instance in the .mht file, or is user code:
+Create an Ecobee instance in the .mht file, or in user code:
 ## Items.mht
 
 Defined in `items.mht` as
