@@ -222,8 +222,7 @@ EIBW: Windows type of object wich uses 2 underlaying EIB1 Items (Top and Bottom)
 | Method | Description |
 |-------|-------|
 | `new` | create an EIBW_Item. Instantiate the three underlying items. |
-| `set_receive` | received an event from one of the sub_items. \
-|
+| `set_receive` | received an event from one of the sub_items. |
 
 ## EIBW_Subitem
 Generic class for the three dimming sub-functions
