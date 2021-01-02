@@ -36,9 +36,14 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Ecobee_Generic, <br/>Ecobee_Interface, <br/>Ecobee_Thermo_Climate, <br/>Ecobee_Thermo_HVAC_Status, <br/>Ecobee_Thermo_Humidity, 
 | EIB1G_Item, <br/>EIB1_Item, <br/>EIB2_Item, <br/>EIB2_Subitem, <br/>EIB7_Item, <br/>EIB7_Subitem, <br/>EIB8_Item, <br/>EIBW_Item, <br/>EIBW_Subitem, <br/>EIB_Item | [EIB_Items](Items-EIB_Items)<br/> [EIB_Device](Items-EIB_Device)|
 <br/>Ecobee_Thermo_Mode, <br/>Ecobee_Thermostat | [Ecobee](Items-Ecobee) |
-| FPCamera_Item | [FPCamera](Items-FPCamera_Item) |
-| Fan_Light, <br/>Fan_Motor| [Fan Light](Items-Fan_Light) |
+| Eliza| [Eliza](Items-Eliza) |
+| eto| [eto](Items-eto)<br/>Awaiting contributions |
+| example_interface| [example_interface](Items-example_interface) |
+| ExamplePOD| [ExamplePOD](Items-ExamplePOD) |
+| Fan_Control| [Fan_Control](Items-Fan_Control) |
+| Fan_Control| [Fan_Control](Items-Fan_Control) |
 | File_Item | [File Item](Items-File_Item) |
+| FPCamera_Item | [FPCamera](Items-FPCamera_Item) |
 | FroggyRita | [FroggyRita](Items-FroggyRita) |
 | Generic_Item | [Generic Item](Items-Generic_Item) |
 | Group | [Group](Items-Group) |
