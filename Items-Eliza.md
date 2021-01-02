@@ -3,9 +3,8 @@ A clone of the classic Eliza program. see [original](http://misterhouse.sourcefo
 
 
 ## SYNOPSIS
-'`` perl 
+``` perl 
 use Chatbot::Eliza;
-
 ```
 
 ## DESCRIPTION
