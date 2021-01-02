@@ -46,7 +46,11 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | FroggyRita | [FroggyRita](Items-FroggyRita) |
 | Generic_Item | [Generic Item](Items-Generic_Item) |
 | Group | [Group](Items-Group) |
+| handy_net_utilities| [handy_net_utilities](Items-handy_net_utilities) <br/>Awaiting contributions|
+| handy_tk_utilities| [handy_tk_utilities](Items-handy_tk_utilities) |
+| handy_utilities| [handy_utilities](Items-handy_utilities) |
 | HARMON, <br/>HARMON_Control, <br/>HARMON_Input, <br/>HARMON_Mute, <br/>HARMON_Power, <br/>HARMON_Volume | [HARMON](Items-HARMON) |
+| HomeBase| [HomeBase](Items-HomeBase) |
 | HVweb_Item | [HVweb_Item](Items-HVweb_Item) |
 | iButton, <br/>iButton::Weather | [iButton](Items-iButton) |
 | IR_Item | [IR_Item](Items-IR_Item) |
