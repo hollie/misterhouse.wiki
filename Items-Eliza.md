@@ -56,6 +56,7 @@ You can also use an anonymous hash to set these parameters. Any of the fields ca
                 memory_on  => 0,
                 myrand     => sub { rand($_[0]); },
         };
+```
 If you don't specify a script file, then the Eliza module will initialize the new Eliza object with a default script that the module contains within itself.
 
 You can use any of the internal functions in a calling program. The code below takes an arbitrary string and retrieves the reply from the Eliza object:
