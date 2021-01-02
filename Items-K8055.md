@@ -9,6 +9,7 @@ This is the MisterHouse client interface for my K8055 interface board daemon. On
     $k8055->doUpdateDigital(4);
     $k8055->doUpdateAnalogue(2);
   }
+```
 Whenever the value of these ports change, `$k8055->state_now` will return the name of the port that has changed (i.e. 'digital 4'). The state of each port is checked every 10 seconds (by default, can be changed).
 
 Use the write... methods to change the value of the output ports.
