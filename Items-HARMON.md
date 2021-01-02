@@ -20,10 +20,10 @@ HARMON_baudrate=115200                       @This must be 115200
 ```
    
 Wherein the format for the parameter name is:
-
+```
    HARMON_serial_port
    HARMON_baudrate 
-
+```
 ## INI PARAMETERS IP Connections (Ser2Sock)
 ```
 HARMON_server_ip=192.168.1.33 @IP address of the machine running ser2sock
