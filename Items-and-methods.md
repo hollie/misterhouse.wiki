@@ -19,7 +19,6 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | CCNet_Monitor | [CCNet_Monitor](Items-CCNet_Monitor) |
 | CID_Announce, <br/>CID_Log, <br/>CID_Lookup,<br/> CID_Server, <br/>CID_Server_YAC | [CID_Announce](Items-CID_Announce)<br/> [ CID_Log](Items-CID_Log)<br/>[CID_Lookup](Items-CID_Lookup)<br/>[CID_Server](Items-CID_Server)|
 | ChangeWaiter | [ChangeWaiter ](Items-ChangeWaiter )<br/>Awaiting contributions|
-| Chatbot::Eliza | [Eliza Chatbot](Items-Chatbot_Eliza)<br/>Awaiting contributions |
 | Clipsal_CBus::CGate, <br/>Clipsal_CBus::Group, <br/>Clipsal_CBus::TriggerGroup, <br/>Clipsal_CBus::Unit | [Clipsal CBus](Items-Clipsal_CBus) | 
 | Compool_Item | [Compool Item](Items-Compool_Item) |
 | ConceptZone | [Concept Zone](Items-ConceptZone) |
@@ -36,7 +35,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Ecobee_Generic, <br/>Ecobee_Interface, <br/>Ecobee_Thermo_Climate, <br/>Ecobee_Thermo_HVAC_Status, <br/>Ecobee_Thermo_Humidity, 
 | EIB1G_Item, <br/>EIB1_Item, <br/>EIB2_Item, <br/>EIB2_Subitem, <br/>EIB7_Item, <br/>EIB7_Subitem, <br/>EIB8_Item, <br/>EIBW_Item, <br/>EIBW_Subitem, <br/>EIB_Item | [EIB_Items](Items-EIB_Items)<br/> [EIB_Device](Items-EIB_Device)|
 <br/>Ecobee_Thermo_Mode, <br/>Ecobee_Thermostat | [Ecobee](Items-Ecobee) |
-| Eliza| [Eliza](Items-Eliza) |
+| Eliza <br/>Chatbot::Eliza | [Eliza](Items-Eliza) |
 | eto| [eto](Items-eto)<br/>Awaiting contributions |
 | example_interface| [example_interface](Items-example_interface) |
 | ExamplePOD| [ExamplePOD](Items-ExamplePOD) |
