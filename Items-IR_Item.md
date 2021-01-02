@@ -12,7 +12,7 @@ See [original](http://misterhouse.sourceforge.net/lib/IR_Item.html)
   set $VCR "STOP"      if time_cron('00 20 * * 3');
 ```
 ## WARNING: 
-Many of these devices are obsolete and most of the links on this page are broken
+Many of these devices are obsolete and all of the links on this page are broken
 
 ## DESCRIPTION
 This object controls IR transmiters. The devices currently supported are the X10 IR Commander, HomeVision, CPU-XA/Ocelot/Leopard, and UIRT2 (http://www.fukushima.us/UIRT2/).
@@ -30,8 +30,7 @@ None
 
 | Method | Description |
 |-------|-------|
-| `new($type, $code, $interface, $mapref)` | Creates a new Item. <br/>`$type` is the type of device being controlled. Default is TV. Here are the only valid types for the X10 IR Commander; TV, VCR, CAB, CD, SAT, DVD<br/>`$code` specifies how numbers will be treated. Default is 2digit.<br/>`  - noPad   : numbers are not modified`<br/>`  - 2digit  : single digits will be padded with a leading zero`<br/>`  - 3digit  : numbers will be padded to 3 digits with leading zeros`<br/>`  - addEnter: adds an ENTER command after any numbers, to make changing channels faster on devices that wait for a timeout (e.g. Sony TVs).`<br/>
-`$interface` is the transmitter to be used. Default is cm17.<br/>`  - cm17    : X10 IR Commander`<br/>`  - homevision: HomeVision`<br/>`  - ncpuxa  : CPU-XA/Ocelot/Leopard`<br/>`<br/>`  - uirt2   : UIRT2 (http://www.fukushima.us/UIRT2/)`<br/>`  - xAP     : Sends / receives data via the xAP protocol.`<br/>`$mapref` is a reference to a hash that specifies commands to be mapped to other commands. This is useful for transmitters like the Ocelot which use slot numbers instead of device and function name pairs. Default is a reference to a hash containing ( ON => POWER, OFF => POWER ) Which you would not want if you had discrete ON and OFF codes. |
+| `new($type, $code, $interface, $mapref)` | Creates a new Item. <br/>`$type` is the type of device being controlled. Default is TV. Here are the only valid types for the X10 IR Commander; TV, VCR, CAB, CD, SAT, DVD<br/>`$code` specifies how numbers will be treated. Default is 2digit.<br/>`  - noPad   : numbers are not modified`<br/>`  - 2digit  : single digits will be padded with a leading zero`<br/>`  - 3digit  : numbers will be padded to 3 digits with leading zeros`<br/>`  - addEnter: adds an ENTER command after any numbers, to make changing channels faster on devices that wait for a timeout (e.g. Sony TVs).`<br/>`$interface` is the transmitter to be used. Default is cm17.<br/>`  - cm17    : X10 IR Commander`<br/>`  - homevision: HomeVision`<br/>`  - ncpuxa  : CPU-XA/Ocelot/Leopard`<br/>`<br/>`  - uirt2   : UIRT2 (http://www.fukushima.us/UIRT2/)`<br/>`  - xAP     : Sends / receives data via the xAP protocol.`<br/>`$mapref` is a reference to a hash that specifies commands to be mapped to other commands. This is useful for transmitters like the Ocelot which use slot numbers instead of device and function name pairs. Default is a reference to a hash containing ( ON => POWER, OFF => POWER ) Which you would not want if you had discrete ON and OFF codes. |
 
 ## INHERITED METHODS
 
