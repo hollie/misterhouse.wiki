@@ -7,6 +7,9 @@ This module is included from MisterHouse. Just place it in your user code direct
 
 These direct MisterHouse to connect to the fan control daemon, which you must have running for the fan control to work. Here are some example 
 
+## DESCRIPTION
+Allows control of Hampton Bay RF ceiling fans with appropriate custom hardware, as described at http://www.linux.kaybee.org:81/tabs/fancontrol/
+
 ## INI PARAMETERS
 ```
   fancontrol_module=Fan_Control
@@ -27,8 +30,6 @@ FANMOTOR,   patio,  patio_fan_motor,        Fans
 ```
 Currently, a FANLIGHT can be set to 'on' or 'off'. A FANMOTOR can be set to 'off', 'low', 'med', 'high'.
 
-## DESCRIPTION
-Allows control of Hampton Bay RF ceiling fans with appropriate custom hardware, as described at http://www.linux.kaybee.org:81/tabs/fancontrol/
 
 ## TODO: Need to add support for dimming (the daemon does not yet support this either)
 
