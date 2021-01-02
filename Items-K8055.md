@@ -32,8 +32,7 @@ K8055 daemon MisterHouse Interface http://www.velleman.be/ot/en/product/view/?id
 | Method | Description |
 |-------|-------|
 | `state_now` | For one pass, will return the name of the input port that has just changed.<br>`  if ($state=$k8055->state_now()) {`<br/>`    if ($state eq 'digital 5') {`<br/>`      speak "The digital 5 port just changed value";`<br/>`    }`<br/>`    if ($state eq 'counter 1') {`<br/>`      speak "Counter number 1 just changed";`<br/>`    }`<br/>`    if ($state eq 'analogue 2') {`<br/>`      speak ("Analogue port 2 now reads ".$k8055->readAnalogue(2));`<br/>`    }`<br/>`  }` |
-| `readAnalogue, readDigital, readCounter` | Returns the value of the given port as read on the last check.<br/>`
-  # returns the last read value of digital port 4`<br/>`  $k8055->readDigital(4);`|
+| `readAnalogue, readDigital, readCounter` | Returns the value of the given port as read on the last check.<br/>`  # returns the last read value of digital port 4`<br/>`  $k8055->readDigital(4);`|
 | `writeAnalogue, writeDigital` | Sets the value of the output ports.<br/>`  # sets analogue port 2 to 143/255 x 5V (i.e. 0=0 V, 255 = 5 V).`<br/>`  $k8055->writeAnalogue(2,143);`|
 | `resetCounter` | Resets the given counter.<br/>`  # resets counter 2`<br/>`  $k8055->resetCounter(2);` |
 | `setDebounce` | Sets the debounce of each counter in milliseconds.<br/>`  # sets the debounce of timer 1 to 350ms`<br/>`  $k8055->setDebounce(1,350);` |
