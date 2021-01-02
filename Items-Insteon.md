@@ -43,8 +43,7 @@ A comma seperated list of states that will be added as voice commands to dimmabl
 |---------|---------|
 | `on` | Turns the device on. |
 | `off` | Turns the device off. |
-| `Sync Links` | Similar to Sync All Links above, but this will only add links that are related to this device. Useful when adding a new device.<br/>
-On deaf devices, this command will perform its tasks the next time the device is awake. You can awaken a device temporarily by triggering it (walk in front of a motion sensor, press a button on a `remotelinc`). Or you can place the device in awake mode for a longer period of time. See Mark as Manually Awake |
+| `Sync Links` | Similar to Sync All Links above, but this will only add links that are related to this device. Useful when adding a new device.<br/>On deaf devices, this command will perform its tasks the next time the device is awake. You can awaken a device temporarily by triggering it (walk in front of a motion sensor, press a button on a `remotelinc`). Or you can place the device in awake mode for a longer period of time. See Mark as Manually Awake |
 | `Link to Interface` | Will create the controller/responder links between the device and the PLM. |
 | `Unlink with Interface` | Will delete the controller/responder links between the device and the PLM. Useful if you are removing a device from your network. |
 | `Status` | Requests the status of the device. |
