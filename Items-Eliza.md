@@ -5,7 +5,7 @@ A clone of the classic Eliza program. see [original](http://misterhouse.sourcefo
 ## SYNOPSIS
 '`` perl 
 use Chatbot::Eliza;
-# see below for details
+
 ```
 
 ## DESCRIPTION
