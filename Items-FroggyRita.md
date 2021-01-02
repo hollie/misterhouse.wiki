@@ -34,7 +34,7 @@ To get a good accuracy on pressure, you have to provide an altitude parameter. N
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-INI PARAMETERS
+## INI PARAMETERS
 ```
  FroggyRita_serial_port=/dev/ttyM7              # serial port
  FroggyRita_altitude=450                        # altitude in meters (feet*.3048)
