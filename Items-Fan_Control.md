@@ -31,7 +31,7 @@ FANMOTOR,   patio,  patio_fan_motor,        Fans
 Currently, a FANLIGHT can be set to 'on' or 'off'. A FANMOTOR can be set to 'off', 'low', 'med', 'high'.
 
 
-## TODO: Need to add support for dimming (the daemon does not yet support this either)
+
 
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
@@ -45,3 +45,5 @@ Special Thanks to: Bruce Winter - Misterhouse
 
 ## SEE ALSO
 None
+
+## TODO: Need to add support for dimming (the daemon does not yet support this either)
