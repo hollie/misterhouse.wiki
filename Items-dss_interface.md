@@ -8,7 +8,7 @@ None
 None
 
 ## INHERITS
-[Generic_Item](Generic_Item)
+[Generic_Item](Items-Generic_Item)
 
 ## METHODS
 
