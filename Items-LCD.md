@@ -25,7 +25,7 @@ Send and receive data to LCD type displays with keypads
 | `stop` | Disconnect the LCD. |
 | `load($menu)` | Load menu `$menu`. Default menu is the first one. |
 | `check_key` | Returns whatever key is keyed in |
-| `set(@data)` | Sends @data to the LCD, one line per list element |
+| `set(@data)` | Sends `@data `to the LCD, one line per list element |
 | `set_key($key)` | Simulates the keyboard being pressed with $key |
 | `inactive` | Returns true if no key has been pressed in 10 seconds. |
 
