@@ -51,6 +51,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | handy_utilities| [handy_utilities](Items-handy_utilities) |
 | HARMON, <br/>HARMON_Control, <br/>HARMON_Input, <br/>HARMON_Mute, <br/>HARMON_Power, <br/>HARMON_Volume | [HARMON](Items-HARMON) |
 | HomeBase| [HomeBase](Items-HomeBase) |
+| Homevision| [Homevision](Items-Homevision) |
 | HVweb_Item | [HVweb_Item](Items-HVweb_Item) |
 | iButton, <br/>iButton::Weather | [iButton](Items-iButton) |
 | IR_Item | [IR_Item](Items-IR_Item) |
