@@ -16,14 +16,14 @@ Bugs:
     in here either yet and can makes tables get goofy.   Your table will look correct if
     all of your coords are correct. "Garbage in -> Garbage out"
 ```
+
+## INI PARAMETERS
+None
+
 ## INHERITS
 None
 
 ## METHODS
-
-
-INI PARAMETERS
-None
 
 ## AUTHOR
 Jason Sharpee jason@sharpee.com
