@@ -1,35 +1,34 @@
 MisterHouse has support for the following interfaces and protocols.
 
 
-| Protocol or Interface | How-to guide | Items and Modules |
-|-----------------------|--------------|-------------------|
-| 1-wire | | | 
-| EIB | | | 
-| Http | | | 
-| [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) |
-| [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | |
-| Serial (RS232 and Serial USB to RS232/RS485) | | |
-| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | |
-| X10 Infrared | | |
-| X10 Powerline | | |
-| X10 Radio Frequency | [X10RF](X10RFX10SecRFXCOM) | |
-| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | |
-| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) | |
-| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | |
-| [Zigbee](https://zigbeealliance.org/) | | |
+| Protocol or Interface | How-to guide | Items and Modules | Comment |
+|-----------------------|--------------|-------------------|---------|
+| 1-wire | | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
+| ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
+| Applied Digital | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
+| BetaBrite | | | |LED display |
+| BH24 | [BH24](BH24) | | RF transmitter/receiver (AKA BX24-AHT) |
+| Bluetooth | | | via xAP |
+| [CADDX nx8e](https://www.cunninghamsecurity.com/nx-8/) | | [Caddx](Items-caddx) | Alarm panel |
+| [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | (c-bus)[Items-Clipsal_CBus]| Clipsal CGATE powerline interface |
+| EIB | | | |
+| Http | | | |
+| [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | |
+| [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | | |
+| Serial  | | | RS232 and Serial USB to RS232/RS485  |
+| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | | |
+| X10 Infrared | | | |
+| X10 Powerline | | | |
+| X10 Radio Frequency | [X10RF](X10RFX10SecRFXCOM) | | |
+| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | | |
+| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) | | |
+| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | | |
+| [Zigbee](https://zigbeealliance.org/) | | | |
 
 
 # Interfaces 
+ 
 
-* [[1-Wire Examples|1-wire]] sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20 (-PAR))
-* 1-wire weather station (via OWW daemon)
-* [[act ti103|ACT TI103]] powerline interface
-* Applied Digital Inc CPU-XA, Ocelot, and Leopard powerline, IR, and I/O interface (via xalib and [[OcelotWindows|directly]])
-* BetaBrite LED display
-* [[BH24]] RF transmitter/receiver (AKA BX24-AHT)
-* Bluetooth wireless interface (via xAP)
-* CADDX nx8e alarm panel
-* [[c-bus|Clipsal CGATE powerline interface]]
 * Concept 4000 alarm panel
 * Crystalfontz LCD display
 * Cue Kat barcode scanner
