@@ -11,10 +11,32 @@ MisterHouse has support for the following interfaces and protocols.
 | Bluetooth | | | via xAP |
 | [CADDX nx8e](https://www.cunninghamsecurity.com/nx-8/) | | [Caddx](Items-caddx) | Alarm panel |
 | [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | [c-bus](Items-Clipsal_CBus)| Clipsal CGATE powerline interface |
-| EIB | | | |
+| [Concept 4000](http://assetcloud.innerrange.com/ProductFiles/1678-630026_C4000User-V8_0-Full.pdf) | | [ConceptZone](Items-ConceptZone) | Alarm Panel |
+| [Crystalfontz](https://www.crystalfontz.com/) | | | LCD display |
+| Cue Kat | | | Barcode scanner |
+| [Cybiko](https://en.wikipedia.org/wiki/Cybiko) | [Cybiko](Cybiko) | | Wireless messenger |
+| [Davis Weather Master II](https://www.davisinstruments.com/) | | | Weather Stations |
+| DSC alarm panel | [DSC5401 PC interface](DSC5401-PC-interface) | [DSC](Items-DSC)<br/>[DSC5401](Items-DSC5401)<br/>[DSC_Alarm](Items-DSC_Alarm)| via PC5400 or PC interface interface|
+| [EIB](https://www.kunbus.com/european-installation-bus.html) | [EIB HowTo](EIBHowTo) | [EIB_Device](Items-EIB_Device)<br/>[EIB_Items](Items-EIB_Items) | European Installation Bus Powerline interface |
+| EIO  | | | Ethernet I/O board by Hugh Duff |
+| ELK-924 | (Elk-M1](Elk-M1]| | I/O interface |
+| [ER1](https://en.wikipedia.org/wiki/Evolution_Robotics) | | | Evolution Robotics robot |
+| HAI Omnistats | [Omnistat](Omnistat)<br\>[hai_stats](hai_stats)| | Wired programmable thermostats RC-80, RC-90 and the newer Omnistat2 |
+| HomeBase | | [HomeBase](Items-HomeBase)| Powerline, IR, and I/O interface |
+| [HomeVision](https://homevisiontech.com) | | [Homevision](Items-Homevision)| Powerline, IR, and I/O interface |
 | Http | | | |
-| [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | |
+| [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | 2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be |
+| Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
+| IRTrans | | | IR transmitter/receiver (via xAP) |
+| [JDS Stargate](http://www.jdstechnologies.com/stargate.html) | | | Powerline, IR, and I/O interface |
+| Lynx10-PLC | | | Marrick powerline interface |
+| Mini SSC II  | | | serial servo control board |
 | [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | | |
+| [MythTV](https://www.mythtv.org/) | | | PVR |
+| NetCallerID | | | Serial Caller ID interface |
+| Netstreams Musica | | | Whole-house audio system |
+
+
 | Serial  | | | RS232 and Serial USB to RS232/RS485  |
 | [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | | |
 | X10 Infrared | | | |
@@ -23,34 +45,12 @@ MisterHouse has support for the following interfaces and protocols.
 | [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | | |
 | [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) | | |
 | [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | | |
-| [Zigbee](https://zigbeealliance.org/) | | | |
-
-
-# Interfaces 
+| [Zigbee](https://zigbeealliance.org/) | | |  |
  
 
-* Concept 4000 alarm panel
-* Crystalfontz LCD display
-* Cue Kat barcode scanner
-* [[Cybiko]] wireless messenger
-* Davis Weather Master II Weather Stations
-* DSC alarm panel (via PC5400 or [[DSC5401 PC interface|PC5401]] interface)
-* EIB (European Installation Bus) powerline interface
-* EIO Ethernet I/O board by Hugh Duff
-* ELK-924 I/O interface
-* Evolution Robotics ER1 robot
-* [[hai_stats|HAI Omnistats (wired programmable thermostats RC-80, RC-90 and the newer Omnistat2)]]
-* HomeBase powerline, IR, and I/O interface
-* HomeVision powerline, IR, and I/O interface
-* [[Insteon|2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems]] (PLM) Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be
-* Intuitive Circuits OSD-232 on-screen video overlay interface
-* IRTrans IR transmitter/receiver (via xAP)
-* JDS Stargate powerline, IR, and I/O interface
-* Marrick Lynx10-PLC powerline interface
-* Mini SSC II serial servo control board
-* MythTV PVR
-* NetCallerID serial CID interface
-* Netstreams Musica whole-house audio system
+
+* 
+*  
 * [[X10RFX10SecRFXCOM#X10RF,%20X10%20security,%20rfxcom%20supported%20RF%20devices%20with%20MR26a,%20W800,%20or%20rfxcom-RF%20Protocols-433.92Mhz:%20W800%20vs%20rfxcom-US:%20Oregon%20Scientific%20Weather%20Sensors-Weather_wmr968.pm|Oregon Scientific WX200/WM918/WMR-918/968/Radio Shack Accuweather weather stations]]
 * Peet Bros. Ultimeter 2000 weather station
 * Phanderson K256 iButton interface
