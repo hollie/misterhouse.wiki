@@ -6,7 +6,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [1-wire](https://en.wikipedia.org/wiki/1-Wire) | | | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
 | ACID client | | [Audrey CID](Items-Audrey_CID)<br/>[Audrey Play](Items-Audrey_Play) | Audrey, phone | 
 | ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
-| Applied Digital | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
+| [Applied Digital](http://www.appdig.com/adicon_new/ocelot.htm) | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
 | [Asterisk](https://www.asterisk.org/) | | | |
 | [AudioTron](https://en.wikipedia.org/wiki/AudioTron) | | [Audiotron Player](Items-AudiotronPlayer) | Turtle Beach whole-house audio system |
 | BetaBrite | | | |LED display |
