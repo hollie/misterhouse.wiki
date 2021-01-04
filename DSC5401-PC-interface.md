@@ -1,5 +1,3 @@
-|| [[image:MH_DSC_PC5401_1.png]] [[image:MH_DSC_PC5401_2.png]] || =Misterhouse=DSC Alarm PC5401 Serial Module ||
-[[toc]]
 =Introduction=
 This document presents the integration between Misterhouse (MH) and the DSC Alarm System via its PC5401 serial module.
 
