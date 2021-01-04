@@ -111,12 +111,15 @@ The mh-rev-4.2 (fixed in 4.3) has a bug in AlexaBridge.pm that does not build it
 ## Smart Home Skills (Echo)
 You do not need to have the Hue skill enabled to get mh working with Alexa.
 
-
-
 ## Device scan and multiple accounts in Household (Echo)
-It is easiest to scan by saying 'Alexa scan for new devices'.  Using alexa.amazon.com or my phone app, using my login/pass, did not work **because the Echo was currently set to my wife's account.**  Both of us are registered as household members in the device settings.  I consider this a Amazon/Echo bug.
+Amazon has recently made it impossible to simply scan for your devices by saying 'Alexa scan for new devices', because they cache all of the devices it discovers, so each time you make a change to your MisterHouse configuration you need to do the following;
+1. Delete all of your devices via the Amazon Echo phone App or the [web interface](https://alexa.amazon.com/)
+1. If you have more than one Echo power them all down but one.
+1. Factory reset this Echo [here are some instructions](https://www.cnet.com/how-to/how-to-reset-alexa-on-your-amazon-echo-smart-speakers-and-displays/)
+1. Add this Echo back using the Alexa phone App
+1. Now use the app or web interface to re-scan for your MisterHouse devices.
 
-
+NOTE: Be especially careful if you have more than one account registered as household members in the device settings, each echo becomes set to the account that registered it.
 
 ## alexaHttpIp
 * Part1 - Depending on if Net::Address::Ethernet is installed, AlexaBridge.pm may not divine the address for alexaHttpIp correctly.  You can specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
