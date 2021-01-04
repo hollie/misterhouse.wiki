@@ -71,112 +71,122 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Light Switch Item | [Light Switch Item](Items-Light_Switch_Item) |
 | lirc_mh | [lirc_mh](Items-lirc_mh) |
 | Logger | [Logger](Items-Logger) |
+| Lynx10PLC | [Lynx10PLC](Items-Lynx10PLC) |
+| Marrick | [Marrick](Items-Marrick) |
 | MBM_mh | [MBM_mh](Items-MBM_mh) |
-| MSN | [MSN](Items-MSN) |
-| MWI_xAP | [MWI_xAP](Items-MWI_xAP) |
+| MBM_sensors | [MBM_sensors](Items-MBM_sensors) |
+| menu_code | [menu_code](Items-menu_code) |
+| mh_perl2exe_list | [mh_perl2exe_list](Items-mh_perl2exe_list) |
+| Motion_Item | [Motion_Item](Items-Motion_Item) |
 | Motion_Tracker | [Motion_Tracker](Items-Motion_Tracker) |
 | Mp3Player | [Mp3Player](Items-Mp3Player) |
-| mqtt, <br/>mqtt_Item | [mqtt](Items-mqtt) |
+| mqtt | [mqtt](Items-mqtt) |
+| MSN | [MSN](Items-MSN) |
 | Musica, <br/>Musica::Source, <br/>Musica::Zone | [Musica](Items-Musica) |
-| MySensors::Binary, <br/>MySensors::Door, <br/>MySensors::Humidity, <br/>MySensors::Interface, <br/>MySensors::Light, <br/>MySensors::Motion, <br/>MySensors::Node, <br/>MySensors::Sensor, <br/>MySensors::Temperature | [MySensors](Items-MySensors) |
+| my_lib | [my_lib](Items-my_lib) |
+| MySensors | [MySensors](Items-MySensors) |
 | Nanoleaf_Aurora, <br/>Nanoleaf_Aurora_Comm, <br/>Nanoleaf_Aurora_Effects, <br/>Nanoleaf_Aurora_Static| [Nanoleaf_Aurora](Items-Nanoleaf_Aurora) |
-| Nest_Generic, <br/>Nest_Interface, <br/>Nest_Smoke_CO_Alarm, <br/>Nest_Structure, <br/>Nest_Thermo_Away_High, <br/>Nest_Thermo_Away_Low, <br/>Nest_Thermo_Fan, <br/>Nest_Thermo_HVAC_State, <br/>Nest_Thermo_Humidity, <br/>Nest_Thermo_Leaf, <br/>Nest_Thermo_Mode, <br/>Nest_Thermo_Target, <br/>Nest_Thermo_Target_High, <br/>Nest_Thermo_Target_Low, <br/>Nest_Thermostat, <br/>Network_Item, <br/> | [Nest](Items-Nest) |
+| ncpuxa | [ncpuxa](Items-ncpuxa)<br/>[ncpuxa_mh](Items-ncpuxa_mh) |
+| Nest | [Nest](Items-Nest) |
+| net_gmail_utils | [net_gmail_utils](Items-net_gmail_utils) |
+| Network_Item | [Network_Item](Items-Network_Item) |
 | Numbered_Menu | [Numbered_Menu](Items-Numbered_Menu) |
 | Occupancy_Monitor | [Occupancy_Monitor](Items-Occupancy_Monitor) |
 | Omnistat | [Omnistat](Items-Omnistat) |
 | OneWire_xAP | [OneWire_xAP](Items-OneWire_xAP) |
-| OpenSprinkler, <br/>OpenSprinkler_Comm, <br/>OpenSprinkler_Program, <br/>OpenSprinkler_Rainstatus, <br/>OpenSprinkler_Station, <br/>OpenSprinkler_Waterlevel | [OpenSprinkler](Items-OpenSprinkler) |
-| Owfs_DS18S20| [Owfs_DS18S20](Items-Owfs_DS18S20) |
-| Owfs_DS2405, <br/>Owfs_DS2405_pio, <br/>Owfs_DS2405_sense | [Owfs_DS2405](Items-Owfs_DS2405) |
-| Owfs_DS2408, <br/>Owfs_DS2408_latch, <br/>Owfs_DS2408_pio, <br/>Owfs_DS2408_sense | [Owfs_DS2408](Items-Owfs_DS2408) |
-| Owfs_DS2413, <br/>Owfs_DS2413_pio, <br/>Owfs_DS2413_sense | [Owfs_DS2413](Items-Owfs_DS2413) |
-| Owfs_DS2450 | [Owfs_DS2450](Items-Owfs_DS2450) |
-| Owfs_Item, <br/>Owfs_Switch, <br/>Owfs_Thermostat | [Owfs_Item](Items-Owfs_Item) |
+| OpenSprinkler | [OpenSprinkler](Items-OpenSprinkler) |
+| Override_print | [Override_print](Items-Override_print) |
+| Owfs_Item | [Owfs_Item](Items-Owfs_Item) |
+| Owfs_Thermostat | [Owfs_Thermostat](Items-Owfs_Thermostat) |
 | PAobj, <br/>PAobj_zone | [PAobj](Items-PAobj) |
-| PLCBUS_2268, <br/>PLCBUS_Item, <br/>PLCBUS_Scene, <br/>PLCBUS_Shutter | [PLCBUS](Items-PLCBUS) |
 | Parport_Item | [Parport_Item](Items-Parport_Item) |
 | Philips_Hue | [Philips_Hue](Items-Philips_Hue) |
+| Photocell_Item | [Photocell_Item](Items-Photocell_Item) |
 | PlayList | [PlayList](Items-PlayList) |
+| PLCBUS_2268, <br/>PLCBUS_Item, <br/>PLCBUS_Scene, <br/>PLCBUS_Shutter | [PLCBUS](Items-PLCBUS) |
 | PocketSphinx_Listener | [PocketSphinx_Listener](Items-PocketSphinx_Listener) |
 | Presence_Monitor | [Presence_Monitor](Items-Presence_Monitor) |
 | Process_Item | [Process_Item](Items-Process_Item) |
 | Pushbullet | [Pushbullet](Items-Pushbullet) |
 | Pushover | [Pushbullet](Items-Pushbullet) |
 | Pushsafer | [Pushsafer](Items-Pushsafer) |
-| raZberry, <br/>raZberry_battery, <br/>raZberry_binary_sensor, <br/>raZberry_blind, <br/>raZberry_comm, <br/>raZberry_dimmer, <br/>raZberry_generic, <br/>raZberry_lock, <br/>raZberry_openclose, <br/>raZberry_switch, <br/>raZberry_temp_sensor, <br/>raZberry_thermostat, <br/>raZberry_voltage | [raZberry](Items-raZberry) |
-| RCS_Item, <br/>RCSs, <br/>RCSsTR40 | [RCS](Items-RCS) |
-| RF_Item | [RF_Item](Items-RF_Item) |
 | Rain8Net | [Rain8Net](Items-Rain8Net) |
-| RedRat | [RedRat](Items-RedRat) |
+| raZberry, <br/>raZberry_battery, <br/>raZberry_binary_sensor, <br/>raZberry_blind, <br/>raZberry_comm, <br/>raZberry_dimmer, <br/>raZberry_generic, <br/>raZberry_lock, <br/>raZberry_openclose, <br/>raZberry_switch, <br/>raZberry_temp_sensor, <br/>raZberry_thermostat, <br/>raZberry_voltage | [raZberry](Items-raZberry) |
+| RCS_Item, <br/>RCSs, <br/>RCSsTR40 | [RCSs](Items-RCSs)<br/>[RCS_Item](Items-RCS_Item) <br/> [RCSsTR40](Items-RCSsTR40)|
+| read_table_A | [read_table_A](Items-read_table_A) |
+| read_table_xml | [read_table_xml](Items-read_table_xml) |
 | RedirAgent | [RedirAgent](Items-RedirAgent) |
+| RedRat | [RedRat](Items-RedRat) |
+| RF_Item | [RF_Item](Items-RF_Item) |
 | RollFileHandle | [RollFileHandle](Items-RollFileHandle) |
-| SCHEDULE, <br/>SCHEDULE_Generic, <br/>SCHEDULE_Temp, <br/>SCHEDULE_Temp_Active | [SCHEDULE](Items-SCHEDULE) |
-| SMS_Item | [SMS_Item](Items-SMS_Item) |
 | Scene | [Scene](Items-Scene) |
+| SCHEDULE, <br/>SCHEDULE_Generic, <br/>SCHEDULE_Temp, <br/>SCHEDULE_Temp_Active | [SCHEDULE](Items-SCHEDULE) |
 | SchoolDays | [SchoolDays](Items-SchoolDays) |
-| Sensor_Zone | [Sensor_Zone](Items-Sensor_Zone) |
 | Serial_Item | [Serial_Item](Items-Serial_Item) |
 | Servo_Item | [Servo_Item](Items-Servo_Item) |
 | Slinke | [Slinke](Items-Slinke) |
+| SoapServer | [SoapServer](Items-SoapServer) |
 | Socket_Item | [Socket_Item](Items-Socket_Item) |
 | SqueezeboxCLI_Interface, <br/>SqueezeboxCLI_Player | [SqueezeboxCLI](Items-SqueezeboxCLI) |
-| StargateASCII, <br/>StargateDigitalInput, <br/>StargateFlag, <br/>StargateLCDKeypad, <br/>StargateRCSThermostat, <br/>StargateRelay, <br/>StargateTelephone, <br/>StargateThermostat, <br/>StargateVariable, <br/>StargateVoicemail | [Stargate](Items-Stargate) |
+| StargateASCII, <br/>StargateDigitalInput, <br/>StargateFlag, <br/>StargateLCDKeypad, <br/>StargateRCSThermostat, <br/>StargateRelay, <br/>StargateTelephone, <br/>StargateThermostat, <br/>StargateVariable, <br/>StargateVoicemail | [Stargate](Items-Stargate)<br\>[Stargate485](Items-Stargate485)<br\>[StargateJTelephone](Items-StargateJTelephone) |
+| SunTime_mh | [SunTime_mh](Items-SunTime_mh) |
 | SysDiag_xAP | [SysDiag_xAP](Items-SysDiag_xAP) |
+| table_A2XML | [table_A2XML](Items-table_A2XML) |
 | TED | [TED](Items-TED) |
 | Telephone_logger | [Telephone_logger](Items-Telephone_logger) |
-| Telephony_DTMF, <br/>Telephony_Identifier, <br/>Telephony_Interface, <br/>Telephony_Item, <br/>Telephony_xAP | [Telephony](Items-Telephony) |
+| Telephony_DTMF, <br/>Telephony_Identifier, <br/>Telephony_Interface, <br/>Telephony_Item, <br/>Telephony_xAP | [Telephony_DTMF](Items-Telephony_DTMF)<br/>[Telephony_Identifier](Items-Telephony_Identifier)<br/>[Telephony_Interface](Items-Telephony_Interface)<br/>[Telephony_Item](Items-Telephony_Item)<br/>[Telephony_xAP](Items-Telephony_xAP) |
 | Terminal_Menu | [Terminal_Menu](Items-Terminal_Menu) |
 | Text_Cmd | [Terminal_Menu](Items-Terminal_Menu) |
+| TI103 | [TI103](Items-TI103) |
 | Timer | [Timer](Items-Timer) |
 | Tivo_Control | [Tivo_Control](Items-Tivo_Control) |
-| UPBPIM, <br/>UPB_Device, <br/>UPB_Link, <br/>UPB_Rain8, <br/>UPB_Thermostat | [UPB](Items-UPB) |
-| Venstar_Colortouch, <br/>Venstar_Colortouch_Comm, <br/>Venstar_Colortouch_Cool_sp, <br/>Venstar_Colortouch_Fan, <br/>Venstar_Colortouch_Heat_sp, <br/>Venstar_Colortouch_Humidity, <br/>Venstar_Colortouch_Humidity_sp, <br/>Venstar_Colortouch_Mode, <br/>Venstar_Colortouch_Schedule, <br/>Venstar_Colortouch_Temp | [Venstar](Items-Venstar) |
+| tk_widgets | [tk_widgets](Items-tk_widgets) |
+| trigger_code | [trigger_code](Items-trigger_code) |
+| UIR | [UIR](Items-UIR) |
+| UIRT2 | [UIRT2](Items-UIRT2) |
+| Ultimeter | [Ultimeter](Items-Ultimeter) |
+| UPBPIM, <br/>UPB_Device, <br/>UPB_Link, <br/>UPB_Rain8, <br/>UPB_Thermostat | [UPB_Device](Items-UPB_Device)<br/>[UPB_Link](Items-UPB_Link)<br/>[UPB_Rain8](Items-UPB_Rain8) <br/>[UPB_Thermostat](Items-UPB_Thermostat)<br/>[UPBPIM](Items-UPBPIM)|
+| USB_UIRT | [USB_UIRT](Items-USB_UIRT) |
+| Venstar_Colortouch, <br/>Venstar_Colortouch_Comm, <br/>Venstar_Colortouch_Cool_sp, <br/>Venstar_Colortouch_Fan, <br/>Venstar_Colortouch_Heat_sp, <br/>Venstar_Colortouch_Humidity, <br/>Venstar_Colortouch_Humidity_sp, <br/>Venstar_Colortouch_Mode, <br/>Venstar_Colortouch_Schedule, <br/>Venstar_Colortouch_Temp | [Venstar_Colortouch](Items-Venstar_Colortouch) |
+| Video_Inline | [Video_Inline](Items-Video_Inline) |
 | VirtualAudio::Router, <br/>VirtualAudio::Source | [VirtualAudio](Items-VirtualAudio) |
 | Voice_Cmd | [Voice_Cmd](Items-Voice_Cmd) |
+| Voice_Text | [Voice_Text](Items-Voice_Text) |
 | vsDB | [vsDB](Items-vsDB) |
 | vsEmail | [vsEmail](Items-vsEmail) |
 | vsLock | [vsLock](Items-vsLock) |
 | WakeOnLan | [WakeOnLan](Items-WakeOnLan) |
+| Weather_Common | [Weather_Common](Items-Weather_Common) |
+| Weather_davisvantageproii | [Weather_davisvantageproii](Items-Weather_davisvantageproii) |
+| Weather_daviswm2 | [Weather_daviswm2](Items-Weather_daviswm2) |
 | Weather_Item | [Weather_Item](Items-Weather_Item) |
+| Weather_vw | [Weather_vw](Items-Weather_vw) |
+| Weather_wmr968 | [Weather_wmr968](Items-Weather_wmr968) |
+| Weather_wx200 | [Weather_wx200](Items-Weather_wx200) |
+| Weather_wx200d | [Weather_wx200d](Items-Weather_wx200d) |
+| WebServices | [WebServices](Items-WebServices) |
 | Weeder_Light | [Weeder_Light](Items-Weeder_Light) |
 | Wink | [Wink](Items-Wink) |
-| X10SL_Scene | [X10SL_Scene](Items-X10SL_Scene) |
-| X10_6ButtonRemote | [X10_6ButtonRemote](Items-X10_6ButtonRemote) |
-| X10_Appliance | [X10_Appliance](Items-X10_Appliance) |
-| X10_Appliancelinc | [X10_Appliancelinc](Items-X10_Appliancelinc) |
-| X10_Camera | [X10_Camera](Items-X10_Camera) |
-| X10_Garage_Door | [X10_Garage_Door](Items-X10_Garage_Door) |
+| X10_BX24 | [X10_BX24](Items-X10_BX24) |
+| X10_CMxx | [X10_CMxx](Items-X10_CMxx) |
 | X10_Interface | [X10_Interface](Items-X10_Interface) |
-| X10_IrrigationController | [X10_IrrigationController](Items-X10_IrrigationController) |
-| X10_Item | [X10_Item](Items-X10_Item) |
-| X10_Keypadlinc | [X10_Keypadlinc](Items-X10_Keypadlinc) |
-| X10_Lamplinc | [X10_Lamplinc](Items-X10_Lamplinc) |
-| X10_Ote | [X10_Ote](Items-X10_Ote) |
-| X10_Relaylinc | [X10_Relaylinc](Items-X10_Relaylinc) |
-| X10_Scenemaster | [X10_Scenemaster](Items-X10_Scenemaster) |
-| X10_Scenemaster_Advanced_Controller | [X10_Scenemaster_Advanced_Controller](Items-X10_Scenemaster_Advanced_Controller) |
-| X10_Scenemaster_Controller | [X10_Scenemaster_Controller](Items-X10_Scenemaster_Controller) |
-| X10_Sensor | [X10_Sensor](Items-X10_Sensor) |
-| X10_Switchlinc | [X10_Switchlinc](Items-X10_Switchlinc) |
-| X10_TempLinc | [X10_TempLinc](Items-X10_TempLinc) |
-| X10_Transmitter | [X10_Transmitter](Items-X10_Transmitter) |
-| Xantech_Zone | [Xantech_Zone](Items-Xantech_Zone) |
-| xAP_Item | [xAP_Item](Items-xAP_Item) |
-| xPL_Area | [xPL_Area](Items-xPL_Area) |
-| xPL_IrrigationGateway, <br/>xPL_IrrigationQueue, <br/>xPL_IrrigationValve| [xPL_Irrigation](Items-xPL_Irrigation) |
-| xPL_Item | [xPL_Item](Items-xPL_Item) |
-| xPL_Light, <br/>xPL_LightGateway | [xPL_Light](Items-xPL_Light) |
-| xPL_Plugwise, <br/>xPL_PlugwiseGateway | [xPL_Plugwise](Items-xPL_Plugwise) |
-| xPL_Rio | [xPL_Rio](Items-xPL_Rio) |
-| xPL_SecurityGateway | [xPL_SecurityGateway](Items-xPL_SecurityGateway) |
-| xPL_Sensor | [xPL_Sensor](Items-xPL_Sensor) |
-| xPL_Squeezebox | [xPL_Squeezebox](Items-xPL_Squeezebox) |
-| xPL_UPS | [xPL_UPS](Items-xPL_UPS) |
-| xPL_X10Basic, <br/>xPL_X10Security | [xPL_X10Basic](Items-xPL_X10Basic) |
-| xPL_Zone | [xPL_Zone](Items-xPL_Zone) |
-| ZM_MonitorItem, <br/>ZM_ZoneItem | [ZM](Items-ZM) |
-| ZWave_Appliance_Item, <br/>ZWave_Light_Item, <br/>ZWave_RZC0P | [ZWave](Items-ZWave) |
+| X10_iplcs | [X10_iplcs](Items-X10_iplcs) |
+| X10_Items | [X10_Items](Items-X10_Items) |
+| X10_JR21A | [X10_JR21A](Items-X10_JR21A) |
+| X10_MR26 | [X10_MR26](Items-X10_MR26) |
+| X10_RedRat | [X10_RedRat](Items-X10_RedRat) |
+| X10_RF | [X10_RF](Items-X10_RF) <br/>[X10_RF_digimax](Items-X10_RF_digimax) <br/>[X10_RF_powerline](Items-X10_RF_powerline) <br/>[X10_RF_rfxsensor](Items-X10_RF_rfxsensor) <br/>[X10_RF_security](Items-X10_RF_security)<br/>[X10_RF_tv_remote](Items-X10_RF_tv_remote)|
+| X10_Scene | [X10_Scene](Items-X10_Scene) |
+| X10_W800 | [X10_W800](Items-X10_W800) |
+| X10_Wish | [X10_Wish](Items-X10_Wish) |
+| Xantech | [Xantech](Items-Xantech) |
+| xAP_Items | [xAP_Items](Items-xAP_Items) |
+| xml_server | [xml_server](Items-xml_server) |
+| xPL | [xPL_X10Basic](Items-xPL_X10Basic)<br/> [xPL_Irrigation](Items-xPL_Irrigation)<br/>[xPL_Items](Items-xPL_Items)<br/>[xPL_Lighting](Items-xPL_Lighting)<br/> [xPL_Plugwise](Items-xPL_Plugwise)<br/> [xPL_Security](Items-xPL_Security)<br/> [xPL_Squeezebox](Items-xPL_Squeezebox)|
 | Zmtrigger_Item | [Zmtrigger_Item](Items-Zmtrigger_Item) |
+| ZoneMinder_xAP | [Zmtrigger_Item](Items-ZoneMinder_xAP) |
+| ZWave_Items | [ZWave Items](Items-ZWave_Items) |
+| ZWave_RZC0P | [ZWave_RZC0P](Items-ZWave_RZC0P) |
 
 
 
