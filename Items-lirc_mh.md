@@ -7,8 +7,9 @@ To enable this module, you'll need to create the `lirc_client` socket in your us
 ```perl 
   use lirc_mh;
   $lirc_client = new  Socket_Item(undef, undef, '192.168.2.12:8765','lirc','tcp','record');
+```
 Then, add code to start the socket:
-
+```perl 
   if ($Startup) {
     start $lirc_client;
   }
