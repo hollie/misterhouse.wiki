@@ -1,7 +1,7 @@
-=Introduction=
+## Introduction
 This document presents the integration between Misterhouse (MH) and the DSC Alarm System via its PC5401 serial module.
 
-==Compatibility==
+## Compatibility
 The PC5401 is compatible with the following PowerSeries control panels:
 
 * Power432™ PC580
@@ -9,17 +9,16 @@ The PC5401 is compatible with the following PowerSeries control panels:
 * Power832® PC5010/5015
 * Power864™ PC5020
 
-=Hardware Installation=
+# Hardware Installation
 * Remove the existing PC5400 printer module (with the main panel powered down)
 * Enable DSC Alarm Supervision (function 902)
 * Now install PC5401 Serial Module (With the main panel powered down)
 * Enable DSC Alarm Supervision (function 902)
 
-==DSC5401 Serial Module==
+## DSC5401 Serial Module
 Carefully read the DSC documentation for all official specifications. Adding the PC5401 to your Alarm Panel requires that you re-calculate the total panel current draw to ensure that the power requirement does not exceed the current available on the panel power supply. The PC5401 requires 35mA
 
-[[#BaudRate]]
-===Baud Rate Selection===
+## Baud Rate Selection
 BAUD selection can only be changed by cycling power to the module (Default: 9600 BAUD)
 
 Baud rate selection table:
@@ -29,7 +28,7 @@ Baud rate selection table:
 || **19200** || ON || OFF || ON ||
 || **57600** || ON || OFF || OFF ||
 
-===Module connection===
+### Module connection
 || [[image:MH_DSC_PC5401_4.png]] ||
 || Connect the module to the KEYBUS,with panel powered down ||
 || Select the desired BAUD using JP1-3 ||
@@ -37,14 +36,14 @@ Baud rate selection table:
 || Connect an RS-232 cable to the application ||
 || Power up the system ||
 
-===LEDs Indicator===
+### LEDs Indicator
 || **LED** || **Description** || **Normal Operation** || **Notes** ||
 || **Key** || KEYBUS Link Active || GREEN Solid ||  ||
 || **Pwr** || Module Status || RED Flashing (2 seconds) ||  ||
 || **RX** || Serial Communication Activity || Flashing when Receiving and transmiting data || Solid RED: The module is NOT operating properly ||
 || **Tx** || Serial Communication Activity || Flashing when Receiving and transmiting data ||  ||
 
-==Serial Cable==
+## Serial Cable
 ||  || [[image:MH_DSC_PC5401_5.png]] ||  ||
 || 2 Red (TX) ||  || 1-6-4 Jump (DCD, DSR et DTR) ||
 || 3 Black (RX) ||  || 7-8 Jump ensemble (CTS et RTS) ||
@@ -54,7 +53,7 @@ Baud rate selection table:
 ||  ||  || 5 Yellow (SG) ||
 
 
-=Misterhouse Integration=
+# MisterHouse Integration
 
 The MH.PRIVATE.INI file must be configured properly to integrate the PC5401 into Misterhouse (MH). You may also begin your personal code with the following examples.
 
@@ -72,7 +71,7 @@ Also included is this release:
 
 Some entries in in the code are needed to trigger specific events, like thermostat broadcast etc. The card mainly allows passive events (no user intervention), so it listen to the serial port for information provided by the card. The module will change state in response to the information received
 
-==MH.PRIVATE.INI Configuration==
+## MH.PRIVATE.INI Configuration
 
 Look at mh/bin/mh.ini for a list of the valid parameters.  They all start with DSC_5401.  Here is a list of some of them and a quick explanation.
 * DSC_5401_module=DSC5401
@@ -103,4 +102,3 @@ Look at mh/bin/mh.ini for a list of the valid parameters.  They all start with D
 * DSC_5401_zone_002=Garage Door
 >> Optional, recommended.  Lets misterhouse use zone names instead of zone numbers when reporting zone status.
 
-[[user:gaetanlord|1143616904]]
