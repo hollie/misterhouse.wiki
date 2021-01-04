@@ -17,7 +17,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Global variables](Global-Variables)
 * [Items and their methods](Items-and-methods)
 * [Functions](Functions)
-* TK widget functions
+* [TK widget functions](Tk-widget-functions)
 * Trigger functions
 * Internet functions
 * Companion programs
