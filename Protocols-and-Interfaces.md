@@ -1,5 +1,5 @@
+MisterHouse has support for the following interfaces and protocols.
 
-MisterHouse has support for the following interfaces and protocols
 
 | Protocol / Interface | How-to guide | Items and Modules |
 |----------|-----------|--------------|-------------------|
