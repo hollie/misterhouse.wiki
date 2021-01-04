@@ -6,12 +6,10 @@
 ** Modules used
 *** RCSsTR40.pm
 ** Connection to PC
-*** RS232 connection using RS232/RJ45 adaptor for Data Communication
+RS232 connection using RS232/RJ45 adaptor for Data Communication
 
-| RJ45    | RS232 | Controller |
-|---------|-------|------------|
-
-
+| RJ45 | RS232 | Controller |
+|------|-------|------------|
 | Blue | Pin 5 | G (Gnd) |
-| Green | Pin 2 | T+ (Transmit) |
-| Green/White | Pin3 | R- (Receive) |
+| Green | Pin 2 | T\+ (Transmit) |
+| Green\/White | Pin3 | R\- (Receive) |
