@@ -55,7 +55,7 @@ MisterHouse has support for the following interfaces and protocols.
 | UIR IR receiver | | | AKA Irman|
 | UIRT2 | [USB UIRT](USB-UIRT) | | USB IR transmitter/receiver |
 | [Ultimeter 2000](https://www.peetbros.com/shop/item.aspx?itemid=2) | | | Peet Bros. weather station |
-| Universal Powerline Bus | [UPB](UPB) | |  e.g. [UMC-DB9-W](http://www.simply-automated.com/products/sa_UMC.htm) Powerline Interface Module (RS232)  |
+| [Universal Powerline Bus](https://en.wikipedia.org/wiki/Universal_powerline_bus) | [UPB](UPB) | |  e.g. [UMC-DB9-W](http://www.simply-automated.com/products/sa_UMC.htm) Powerline Interface Module (RS232)  |
 | USB-UIRT | [USB-UIRT](USB-UIRT)| | IR transmitter/receiver |
 | [Velleman K8055](https://www.velleman.eu/products/view/?country=ot&lang=en&id=351346) | [K8055](K8055) | [K8055](Items-K8055) | I/O interface |
 | [VIOM](http://www.phaedrusltd.com/acatalog/VIOM.html) | | | I/O modules by Phaedrus Ltd |
