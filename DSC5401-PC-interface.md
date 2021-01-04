@@ -22,29 +22,36 @@ Carefully read the DSC documentation for all official specifications. Adding the
 BAUD selection can only be changed by cycling power to the module (Default: 9600 BAUD)
 
 Baud rate selection table:
-|| **Baud** || **JP3** || **JP2** || **JP1** ||
-|| **4800** || ON || ON || OFF ||
-|| **9600** || OFF || OFF || OFF ||
-|| **19200** || ON || OFF || ON ||
-|| **57600** || ON || OFF || OFF ||
+
+| **Baud** | **JP3** | **JP2** | **JP1** |
+|----------|---------|---------|---------|
+| **4800** | ON | ON | OFF |
+| **9600** | OFF | OFF | OFF |
+| **19200** | ON | OFF | ON |
+| **57600** | ON | OFF | OFF |
 
 ### Module connection
-|| [[image:MH_DSC_PC5401_4.png]] ||
-|| Connect the module to the KEYBUS,with panel powered down ||
-|| Select the desired BAUD using JP1-3 ||
-|| Default is 9600 Baud ||
-|| Connect an RS-232 cable to the application ||
-|| Power up the system ||
+
+[[image:MH_DSC_PC5401_4.png]] 
+* Connect the module to the KEYBUS,with panel powered down
+* Select the desired BAUD using JP1-3 
+* Default is 9600 Baud 
+* Connect an RS-232 cable to the application 
+* Power up the system 
 
 ### LEDs Indicator
-|| **LED** || **Description** || **Normal Operation** || **Notes** ||
-|| **Key** || KEYBUS Link Active || GREEN Solid ||  ||
-|| **Pwr** || Module Status || RED Flashing (2 seconds) ||  ||
-|| **RX** || Serial Communication Activity || Flashing when Receiving and transmiting data || Solid RED: The module is NOT operating properly ||
-|| **Tx** || Serial Communication Activity || Flashing when Receiving and transmiting data ||  ||
+
+| **LED** | **Description** | **Normal Operation** | **Notes** |
+|---------|-----------------|----------------------|-----------|
+| **Key** | KEYBUS Link Active | GREEN Solid |  |
+| **Pwr** | Module Status | RED Flashing (2 seconds) |  |
+|| **RX** | Serial Communication Activity | Flashing when Receiving and transmitting data | Solid RED: The module is NOT operating properly |
+|| **Tx** | Serial Communication Activity | Flashing when Receiving and transmitting data |  |
 
 ## Serial Cable
+
 ||  || [[image:MH_DSC_PC5401_5.png]] ||  ||
+
 || 2 Red (TX) ||  || 1-6-4 Jump (DCD, DSR et DTR) ||
 || 3 Black (RX) ||  || 7-8 Jump ensemble (CTS et RTS) ||
 || 5 Yellow (SG) ||  || 9 NC (RI) ||
@@ -55,9 +62,9 @@ Baud rate selection table:
 
 # MisterHouse Integration
 
-The MH.PRIVATE.INI file must be configured properly to integrate the PC5401 into Misterhouse (MH). You may also begin your personal code with the following examples.
+The MH.PRIVATE.INI file must be configured properly to integrate the PC5401 into MisterHouse. You may also begin your personal code with the following examples.
 
-There are two sets of example files in mh/code/examples/DSC5401.  You can choose either of these sets as templates to copy into your personal code directory.
+There are two sets of example files in `mh/code/examples/DSC5401`.  You can choose either of these sets as templates to copy into your personal code directory.
 
 * **DSC5401-2nd_approach.pl**: This is a monolithic file that shows different ways to interface with the DSC5401 library including writing log files to an SQL interface.
 * **DSC5401startup.pl, DSCmotion.pl, DSC_Clock.pl, DSC_Alert_Controls.pl**: This set of examples shows how you can split the DSC5401 functionality into multiple files.
@@ -83,22 +90,22 @@ Look at mh/bin/mh.ini for a list of the valid parameters.  They all start with D
 * DSC_5401_verbose_arming=1
 >> Optional, recommended.  Activates a more verbose form of arming notification that allows mh to differentiate between the different types of arming (e.g. Armed Stay vs Armed Away)
 * DSC_5401_time_log=1
->> Optional.  Tells misterhouse to log time broadcast events.
+>> Optional.  Tells MisterHouse to log time broadcast events.
 * DSC_5401_ring_log=1
->> Optional.  Tells misterhouse to log telephone ringing events.
+>> Optional.  Tells MisterHouse to log telephone ringing events.
 * DSC_5401_temp_log=1
->> Optional.  Tells misterhouse to log temperature readings, if you have the required hardware installed in the DSC5401.
+>> Optional.  Tells MisterHouse to log temperature readings, if you have the required hardware installed in the DSC5401.
 * DSC_5401_part_log=1
->> Optional.  Tells misterhouse to log changes to partition status.
+>> Optional.  Tells MisterHouse to log changes to partition status.
 * DSC_5401_zone_log=1
->> Optional.  Tells misterhouse to log changes to zone status.  This will create A LOT of messages.
+>> Optional.  Tells MisterHouse to log changes to zone status.  This will create A LOT of messages.
 * DSC_5401_user_0001=User1
 * DSC_5401_user_0002=User2
->> Optional, recommended.  Lets misterhouse use user names instead of user numbers when reporting who arms/disarms the system.
+>> Optional, recommended.  Lets MisterHouse use user names instead of user numbers when reporting who arms/disarms the system.
 * DSC_5401_part_1=Partition1
 * DSC_5401_part_2=Partition2
->> Optional, recommended.  Lets misterhouse use partition names instead of partition numbers when reporting partition status.
+>> Optional, recommended.  Lets MisterHouse use partition names instead of partition numbers when reporting partition status.
 * DSC_5401_zone_001=Front Door
 * DSC_5401_zone_002=Garage Door
->> Optional, recommended.  Lets misterhouse use zone names instead of zone numbers when reporting zone status.
+>> Optional, recommended.  Lets MisterHouse use zone names instead of zone numbers when reporting zone status.
 
