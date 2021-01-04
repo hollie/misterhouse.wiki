@@ -3,14 +3,14 @@ MisterHouse has support for the following interfaces and protocols.
 
 | Protocol or Interface | How-to guide | Items and Modules | Comment |
 |-----------------------|--------------|-------------------|---------|
-| 1-wire | | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
+| 1-wire | | | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
 | ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
 | Applied Digital | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
 | BetaBrite | | | |LED display |
 | BH24 | [BH24](BH24) | | RF transmitter/receiver (AKA BX24-AHT) |
 | Bluetooth | | | via xAP |
 | [CADDX nx8e](https://www.cunninghamsecurity.com/nx-8/) | | [Caddx](Items-caddx) | Alarm panel |
-| [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | (c-bus)[Items-Clipsal_CBus]| Clipsal CGATE powerline interface |
+| [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | [c-bus](Items-Clipsal_CBus)| Clipsal CGATE powerline interface |
 | EIB | | | |
 | Http | | | |
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | |
