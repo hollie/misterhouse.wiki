@@ -1,22 +1,22 @@
-TODO - add links to wiki pages where missing
 
-MisterHouse can interface with the following
-== Protocols ==
+MisterHouse has support for the following interfaces and protocols
 
-* 1-wire
-* EIB
-* Http
-* Insteon: [[http://www.insteon.net/|Insteon.net]] and [[Insteon|Our MH/Insteon wiki page]]
-* MQTT
-* Serial (RS232 and Serial USB to RS232/RS485)
-* Universal Powerline Bus ([[UPB|Our MH UPB wiki page]]): http://www.pcslighting.com/upb/overview.html
-* X10 Infrared
-* X10 Powerline
-* [[X10RFX10SecRFXCOM|X10 Radio Frequency (wireless)]]
-* xAP: http://xapautomation.org
-* xPL: http://wiki.xplproject.org.uk
-* [[Z-Wave]]
-* Zigbee
+| Protocol / Interface | How-to guide | Items and Modules |
+|----------|-----------|--------------|-------------------|
+| 1-wire | | | 
+| EIB | | | 
+| Http | | | 
+| [Insteon](http://www.insteon.net/) |(Insteon) | (Items-Insteon)<br/>(Items-Insteon_PLM) |
+| [MQTT](https://mqtt.org/) | (MQTT interface) | |
+| Serial (RS232 and Serial USB to RS232/RS485) | | |
+| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | (UPB) | |
+| X10 Infrared | | |
+| X10 Powerline | | |
+| X10 Radio Frequency | (X10RFX10SecRFXCOM) | |
+| [xAP](http://xapautomation.org) | (xAP)<br/>(xAP and xPL Getting started) | |
+| [xPL](http://wiki.xplproject.org.uk) | (xAP and xPL Getting started) | |
+| [Z-Wave](https://www.z-wave.com/) | (Z Wave) | |
+| [Zigbee](https://zigbeealliance.org/) | | |
 
 == Interfaces ==
 
