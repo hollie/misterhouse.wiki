@@ -18,7 +18,8 @@ MisterHouse has support for the following interfaces and protocols.
 | [Z-Wave](https://www.z-wave.com/) | (Z Wave) | |
 | [Zigbee](https://zigbeealliance.org/) | | |
 
-== Interfaces ==
+
+# Interfaces 
 
 * [[1-Wire Examples|1-wire]] sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20 (-PAR))
 * 1-wire weather station (via OWW daemon)
@@ -84,14 +85,16 @@ MisterHouse has support for the following interfaces and protocols.
 * X10 IR Commander IR transmitter (doesn't appear to be supported by X10 anymore)
 * [[X10RFX10SecRFXCOM|X10 MR26A RF receiver]]
 
-===RF Protocols=== 
+# RF Protocols
 * [[X10RFX10SecRFXCOM|X10RF]] (both US 310Mhz and Europe 433.92Mhz, via MR26a, W800, and rfxcom)
 * [[X10RFX10SecRFXCOM|X10 Security]] (via W800 and rfxcom)
 * [[X10RFX10SecRFXCOM#X10RF,%20X10%20security,%20rfxcom%20supported%20RF%20devices%20with%20MR26a,%20W800,%20or%20rfxcom-List%20and%20type%20of%20433.92Mhz%20devices%20that%20can%20be%20read%20with%20rfxcom|loads of devices supported by rfxcom 433.92Mhz like Oregon weather sensors]]
 * more (update me)
-===software packages=== 
+
+# software packages
 * OWW 1-wire weather station software
-===network protocols:=== 
+
+# network protocols
 * ACID client (audrey, phone)
 * Asterisk (new)
 * MythTV (entertainment)
