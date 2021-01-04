@@ -8,6 +8,7 @@
 ** Connection to PC
 *** RS232 connection using RS232/RJ45 adaptor for Data Communication
 
+
 | RJ45    | RS232 | Controller |
 |---------|-------|------------|
 | Blue | Pin 5 | G (Gnd) |
