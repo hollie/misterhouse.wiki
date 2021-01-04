@@ -4,8 +4,11 @@ MisterHouse has support for the following interfaces and protocols.
 | Protocol or Interface | How-to guide | Items and Modules | Comment |
 |-----------------------|--------------|-------------------|---------|
 | 1-wire | | | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
+| ACID client | | [Audrey CID](Items-Audrey_CID)<br/>[Audrey Play](Items-Audrey_Play) | Audrey, phone | 
 | ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
 | Applied Digital | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
+| [Asterisk](https://www.asterisk.org/) | | | |
+| [AudioTron](https://en.wikipedia.org/wiki/AudioTron) | | [Audiotron Player](Items-AudiotronPlayer) | Turtle Beach whole-house audio system |
 | BetaBrite | | | |LED display |
 | BH24 | [BH24](BH24) | | RF transmitter/receiver (AKA BX24-AHT) |
 | Bluetooth | | | via xAP |
@@ -25,6 +28,7 @@ MisterHouse has support for the following interfaces and protocols.
 | HomeBase | | [HomeBase](Items-HomeBase)| Powerline, IR, and I/O interface |
 | [HomeVision](https://homevisiontech.com) | | [Homevision](Items-Homevision)| Powerline, IR, and I/O interface |
 | Http | | | |
+| [iButton](https://www.maximintegrated.com/en/products/ibutton-one-wire/ibutton.html) | [iButton](iButton)<br/>[One-Wire iButton](One-Wire---iButton) |  [iButton](Items-iButton)| iButton interface e.g. Phanderson K256 |
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | 2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be |
 | Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
 | IRTrans | | | IR transmitter/receiver (via xAP) |
@@ -33,76 +37,40 @@ MisterHouse has support for the following interfaces and protocols.
 | Mini SSC II  | | | serial servo control board |
 | [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | | |
 | [MythTV](https://www.mythtv.org/) | | | PVR |
+| NCID server | | | | phone |
 | NetCallerID | | | Serial Caller ID interface |
 | Netstreams Musica | | | Whole-house audio system |
-
-
+| OWW | | | 1-wire weather station software |
+| RCS_HVAC | [RCS_HVAC](RCS_HVAC) | | RCS TR16/TR40/TX15-B/TXB16 thermostats |
+| [RedRat]{https://www.redrat.co.uk/) | | | RedRat2 and RedRat3 IR transmitter/receivers |
+| [Robodyssey ESRA](https://www.robodyssey.com/) | | | robot head |
+| [RoboSapien](https://wowwee.com/robosapien-x) | | |  robot |
 | Serial  | | | RS232 and Serial USB to RS232/RS485  |
-| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | | |
-| X10 Infrared | | | |
-| X10 Powerline | | | |
-| X10 Radio Frequency | [X10RF](X10RFX10SecRFXCOM) | | |
-| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | | |
-| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) | | |
+| SitePlayer | [SitePlayer Telnet](SitePlayer_Telnet)| | Whole-house audio system |
+| [Sonoff Mini](https://sonoff.tech/) | [Sonoff Mini](Sonoff-Mini) | | [Tasmota](Tasmota) device|
+| [SMA SunnyBoy](https://www.sma-uk.com/products/overview.html) | | | Inverter |
+| [Tasmota](https://tasmota.github.io/docs/) | [Tasmota](Tasmota) | | Open source firmware for ESP8266 devices |
+| [Tivo](https://www.tivo.com/) | | | PVR |
+| TOM10 | | | Temperature monitoring module by GadgetJunkie |
+| UIR IR receiver | | | AKA Irman|
+| UIRT2 | [USB UIRT](USB-UIRT) | | USB IR transmitter/receiver |
+| [Ultimeter 2000](https://www.peetbros.com/shop/item.aspx?itemid=2) | | | Peet Bros. weather station |
+| Universal Powerline Bus | [UPB](UPB) | |  e.g. [UMC-DB9-W](http://www.simply-automated.com/products/sa_UMC.htm) Powerline Interface Module (RS232)  |
+| USB-UIRT | [USB-UIRT](USB-UIRT)| | IR transmitter/receiver |
+| [Velleman K8055](https://www.velleman.eu/products/view/?country=ot&lang=en&id=351346) | [K8055](K8055) | [K8055](Items-K8055) | I/O interface |
+| [VIOM](http://www.phaedrusltd.com/acatalog/VIOM.html) | | | I/O modules by Phaedrus Ltd |
+| [VSCP](https://en.wikipedia.org/wiki/Very_Simple_Control_Protocol) | [VSCP](VSCP) | | |
+| [Weeder Boards](https://homechip.com/collections/serial-boards/weeder) | [WeederBoards](WeederBoards)| | Homechip Weeder I/O interface |
+| [WinAMP](https://en.wikipedia.org/wiki/Winamp) | | | mp3 |
+| [X10](https://en.wikipedia.org/wiki/X10_(industry_standard)) | [X10](X10)| | Powerline, Wireless and IR. 1-wire sensor transmitter (via rfxcom receiver or W800 RF receiver, RF receiver (AKA W800RF32, W800RF32A, W800RF32AE, W800USB) both US 310Mhz and Europe 433.92Mhz |
+| X10 CM11 | [CM11](CM11) | | Powerline interface (CM12 is 220-240V equivalent for Europe, Australia, etc) |
+| X10 CM15 | [CM15](/X10-CM15A) | | powerline interface limited support with Neil's linux kernel driver |
+| X10 CM17A | | | RF transmitter |
+| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | | Display ,speak, CID, and weather clients |
+| [XINE](http://xinehq.de/) | | | multimedia |
+| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) |  Display and CID clients| |
+| [XMMS](https://www.xmms.org/) | [Xmms Setup](Xmms-Setup)| | mp3 |
+| [YAC](https://www.yac.com/) | | | Telephony client |
 | [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | | |
-| [Zigbee](https://zigbeealliance.org/) | | |  |
- 
+| [Zigbee](https://zigbeealliance.org/) | | | e.g. [Plugwise](http://www.plugwise.com/en) USB Zigbee interface and devices (via xPL) | 
 
-
-* 
-*  
-* [[X10RFX10SecRFXCOM#X10RF,%20X10%20security,%20rfxcom%20supported%20RF%20devices%20with%20MR26a,%20W800,%20or%20rfxcom-RF%20Protocols-433.92Mhz:%20W800%20vs%20rfxcom-US:%20Oregon%20Scientific%20Weather%20Sensors-Weather_wmr968.pm|Oregon Scientific WX200/WM918/WMR-918/968/Radio Shack Accuweather weather stations]]
-* Peet Bros. Ultimeter 2000 weather station
-* Phanderson K256 iButton interface
-* [[http://www.plugwise.com/en|Plugwise]] USB Zigbee interface and devices (via xPL)
-* [[RCS_HVAC|RCS TR16/TR40/TX15-B/TXB16 thermostats]]
-* RedRat2 and RedRat3 IR transmitter/receivers
-* [[X10RFX10SecRFXCOM|Rfxcom via XPL]]
-* [[X10RFX10SecRFXCOM|RFXSensor wireless 1-wire sensor transmitter (via rfxcom receiver or W800 RF receiver)]]
-* Robodyssy ESRA robot head
-* RoboSapien robot
-* [[SitePlayer]] whole-house audio system
-* [[Sonoff mini]]
-* SMA SunnyBoy Inverters
-* [[Tasmota]]
-* Tivo PVR
-* TOM10 Temperature monitoring module by GadgetJunkie
-* Turtle Beach AudioTron whole-house audio system
-* UIR IR receiver (AKA Irman)
-* UIRT2 IR transmitter/receiver
-* [[UPB]] Simply Automated [[http://www.simply-automated.com/products/sa_UMC.htm|UMC-DB9-W]] Powline Interface Module (RS232)
-* [[USB-UIRT]] IR transmitter/receiver
-* Velleman [[K8055]] I/O interface
-* VIOM I/O modules by Phaedrus Ltd
-* [[X10RFX10SecRFXCOM|W800]] RF receiver (AKA W800RF32, W800RF32A, W800RF32AE, W800USB)
-* [[WeederBoards|Weeder Boards]] I/O interface
-* [[CM11|X10 CM11]] powerline interface (CM12 is 220-240V equivalent for Europe, Australia, etc)
-* [[X10-CM15A|X10 CM15A]] powerline interface limited support with Neil's linux kernel driver
-* [[X10RFX10SecRFXCOM#CMxx|X10-CM15A]] support via the lib/X10_CMxx driver that gateways to [[http://sourceforge.net/projects/mochad/|mochad]]
-* [[X10RFX10SecRFXCOM#CMxx|X10-CM19A]] support via the lib/X10_CMxx driver that gateways to [[http://sourceforge.net/projects/mochad/|mochad]]
-* X10 CM17A RF transmitter
-* X10 IR Commander IR transmitter (doesn't appear to be supported by X10 anymore)
-* [[X10RFX10SecRFXCOM|X10 MR26A RF receiver]]
-
-# RF Protocols
-* [[X10RFX10SecRFXCOM|X10RF]] (both US 310Mhz and Europe 433.92Mhz, via MR26a, W800, and rfxcom)
-* [[X10RFX10SecRFXCOM|X10 Security]] (via W800 and rfxcom)
-* [[X10RFX10SecRFXCOM#X10RF,%20X10%20security,%20rfxcom%20supported%20RF%20devices%20with%20MR26a,%20W800,%20or%20rfxcom-List%20and%20type%20of%20433.92Mhz%20devices%20that%20can%20be%20read%20with%20rfxcom|loads of devices supported by rfxcom 433.92Mhz like Oregon weather sensors]]
-* more (update me)
-
-# software packages
-* OWW 1-wire weather station software
-
-# network protocols
-* ACID client (audrey, phone)
-* Asterisk (new)
-* MythTV (entertainment)
-* NCID server (phone)
-* [[VSCP]]
-* WinAMP (mp3)
-* xAP display ,speak, CID, and weather clients
-* xPL display and CID clients
-* XMMS (mp3)
-* XINE (multimedia)
-* [[xAP and xPL - Getting started]]
-* YAC client
