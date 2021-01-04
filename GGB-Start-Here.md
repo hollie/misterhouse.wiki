@@ -19,7 +19,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Functions](Functions)
 * [TK widget functions](Tk-widget-functions)
 * [Trigger functions](Trigger-functions)
-* Internet functions
+* [Internet functions](Functions#internet-functions)
 * Companion programs
 * Authentication
 * Customising the Menu interfaces
