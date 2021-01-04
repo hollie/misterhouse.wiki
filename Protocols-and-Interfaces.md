@@ -1,7 +1,7 @@
 MisterHouse has support for the following interfaces and protocols.
 
 
-| Protocol / Interface | How-to guide | Items and Modules |
+| Protocol or Interface | How-to guide | Items and Modules |
 |----------|-----------|--------------|-------------------|
 | 1-wire | | | 
 | EIB | | | 
