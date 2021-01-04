@@ -66,6 +66,10 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | json_server | [json_server](Items-json_server) |
 | K8055 | [K8055](Items-K8055) |
 | LCD | [LCD](Items-LCD) |
+| Light Item | [Light Item](Items-Light_Item) |
+| Light Restriction Item | [Light Restriction Item](Items-Light_Restriction_Item) |
+| Light Switch Item | [Light Switch Item](Items-Light_Switch_Item) |
+| lirc_mh | [lirc_mh](Items-lirc_mh) |
 | Logger | [Logger](Items-Logger) |
 | MBM_mh | [MBM_mh](Items-MBM_mh) |
 | MSN | [MSN](Items-MSN) |
