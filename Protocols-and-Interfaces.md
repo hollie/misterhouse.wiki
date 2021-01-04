@@ -7,7 +7,7 @@ MisterHouse has support for the following interfaces and protocols.
 | EIB | | | 
 | Http | | | 
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) |
-| [MQTT](https://mqtt.org/) | [mqtt](MQTT interface) | |
+| [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | |
 | Serial (RS232 and Serial USB to RS232/RS485) | | |
 | [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | |
 | X10 Infrared | | |
