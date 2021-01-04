@@ -1,4 +1,4 @@
-There are specific installation notes for some platforms on the pages in the table below, however this page is intended to give the reader an overview of the steps involved and to help when things go wrong.
+There are links to specific installation notes for the popular platforms in the table below, however this page is intended to give the reader an overview of the steps involved and to help when things go wrong.
 
 | Platform | Installation notes |
 |----------|--------------------|
