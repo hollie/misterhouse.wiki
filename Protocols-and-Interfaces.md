@@ -6,16 +6,16 @@ MisterHouse has support for the following interfaces and protocols.
 | 1-wire | | | 
 | EIB | | | 
 | Http | | | 
-| [Insteon](http://www.insteon.net/) |(Insteon) | (Items-Insteon)<br/>(Items-Insteon_PLM) |
-| [MQTT](https://mqtt.org/) | (MQTT interface) | |
+| [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) |
+| [MQTT](https://mqtt.org/) | [MQTT](MQTT interface) | |
 | Serial (RS232 and Serial USB to RS232/RS485) | | |
-| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | (UPB) | |
+| [Universal Powerline Bus](http://www.pcslighting.com/upb/overview.html) | [UPB](UPB) | |
 | X10 Infrared | | |
 | X10 Powerline | | |
-| X10 Radio Frequency | (X10RFX10SecRFXCOM) | |
-| [xAP](http://xapautomation.org) | (xAP)<br/>(xAP and xPL Getting started) | |
-| [xPL](http://wiki.xplproject.org.uk) | (xAP and xPL Getting started) | |
-| [Z-Wave](https://www.z-wave.com/) | (Z Wave) | |
+| X10 Radio Frequency | [X10RF](X10RFX10SecRFXCOM) | |
+| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP and xPL Getting started) | |
+| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP and xPL Getting started) | |
+| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z Wave) | |
 | [Zigbee](https://zigbeealliance.org/) | | |
 
 
