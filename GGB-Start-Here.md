@@ -20,7 +20,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [TK widget functions](Tk-widget-functions)
 * [Trigger functions](Trigger-functions)
 * [Internet functions](Functions#internet-functions)
-* Companion programs
+* [Companion programs](Companion-programs)
 * [Authentication](Web-interface-authentication)
 * Customising the Menu interfaces
 * Customising the Tk Interface
