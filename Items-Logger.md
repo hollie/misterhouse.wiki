@@ -34,7 +34,7 @@ None
 | Method | Description |
 |-------|-------|
 | `new` | Creates a new Logger class. $p_name - optional argument to easily set `$$self{object_name}` |
-| `print_expression` | This can be set to have your own custom expression to print. This can include writing to a file or whatever you want.<br/>Available Variables:<br/>`  $self` - the logger<br/>`  $msg` - the message to be printed<br/>`  $level` - the logged message level of severity (error, debug, trace, etc)<br/>Default Value:<br/>`  my $tmp = $self->get_object_name();'<br/>`  $tmp =~ s/(_logger|_log)$//i;`<br/>`  &main::print_log( $tmp . ' [' . $level . '] ' . $msg );' |
+| `print_expression` | This can be set to have your own custom expression to print. This can include writing to a file or whatever you want.<br/>Available Variables:<br/>`  $self` - the logger<br/>`  $msg` - the message to be printed<br/>`  $level` - the logged message level of severity (error, debug, trace, etc)<br/>Default Value:<br/>`  my $tmp = $self->get_object_name();`<br/>`  $tmp =~ s/(_logger|_log)$//i;`<br/>`  &main::print_log( $tmp . ' [' . $level . '] ' . $msg );' |
 
 ## AUTHOR
 
