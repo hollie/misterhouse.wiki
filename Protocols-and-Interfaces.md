@@ -13,9 +13,9 @@ MisterHouse has support for the following interfaces and protocols.
 | X10 Infrared | | |
 | X10 Powerline | | |
 | X10 Radio Frequency | [X10RF](X10RFX10SecRFXCOM) | |
-| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL-Getting-started) | |
-| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL-Getting-started) | |
-| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | |
+| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | |
+| [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) | |
+| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z--Wave) | |
 | [Zigbee](https://zigbeealliance.org/) | | |
 
 
