@@ -1,4 +1,4 @@
-# Generic_Item
+# OpenSprinkler
 Awaiting Contributions
 ## SYNOPSIS
 
