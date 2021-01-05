@@ -13,7 +13,7 @@ With the widespread availability of very inexpensive, powerful computers like th
 
 ## Simple Redundant design
 
-This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave'. It uses the `hostname` in scripts and MisterHouse to decide how to behave.
+This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave`. It uses the `hostname` in scripts and MisterHouse to decide how to behave.
 
 The Slave machine runs a script run by crontab every few minutes to ping the Master and the Master runs the watchdog script to monitor itself  e.g.
 ```
