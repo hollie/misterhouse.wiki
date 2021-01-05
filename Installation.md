@@ -90,7 +90,7 @@ This means you need to install the missing perl module e.g. `ppm install Net::MQ
 You need to have installed all of the required modules before MisterHouse will start properly.
 
 # Take a look around
-Navigate your browser to `http://youripaddress:yourport' and see the default functionality.  The default setup runs only a few core scripts from `code/common` directory (listed in `data_dir/code_select.txt`). You can use the `http://youripaddress:yourport/bin/code_select.pl` menu or default web page -> MrHouse Home -> Setup MrHouse -> Common Code Activation to select other standard code files you want to run.
+Navigate your browser to `http://youripaddress:yourport` and see the default functionality.  The default setup runs only a few core scripts from `code/common` directory (listed in `data_dir/code_select.txt`). You can use the `http://youripaddress:yourport/bin/code_select.pl` menu or default web page -> MrHouse Home -> Setup MrHouse -> Common Code Activation to select other standard code files you want to run.
 
 To quickly test many of the code files, run:
 ```
