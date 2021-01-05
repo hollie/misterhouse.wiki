@@ -1,4 +1,4 @@
-If you want to just update parts of the default web interface, use this mh.ini parameter to point to your own dir:
+If you want to just update parts of the default web interface, use this `mh.ini` parameter to point to your own dir:
 ```
 html_alias2_ia7 = /misterhouse/web/ia7
 ```
