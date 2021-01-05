@@ -8,6 +8,7 @@ These programs are included in MisterHouse `mh/bin` directory. Most of these are
 - [`get_email`](#get_email)
 - [`get_mp3_data`](#get_mp3_data)
 - [`get_tv_grid`](#get_tv_grid)
+- [get_tv_grid_xmltv](#get_tv_grid_xmltv)
 - [`get_tv_info`](#get_tv_info)
 - [`get_url`](#get_url)
 - [`get_weather`](#get_weather)
@@ -201,7 +202,7 @@ get_mp3_data c:\mp3 d:\mp3 get_mp3_data -dbm e:\mh\data\mp3_dbm c:\mp3
 
 ```diff 
 - WARNING this program is broken because because the source of the data went away, 
-- please bear with us as we develop an alternative. 
+- please use get_tv_grid_xmltv, which can use the XML coming from SchedulesDirect and XMLTV.. 
 ```
 Gets a TV grid/schedule from the web (clicktv.com) and changes so it to be used by the MisterHouse program to create VCR and TV event reminders. Creates a DBM for use by get_tv_info.
 
@@ -296,6 +297,9 @@ get_tv_grid -day 25 -hour 4pm -outfile my_tv.html get_tv_grid -days 7 -hour all 
    by doing a string search for you provider.  For example:
       <OPTION value="255248">Charter Communications - Rochester</OPTION>
 ```
+### `get_tv_grid_xmltv`
+
+Awaiting docs
 
 ### `get_tv_info`
 Returns info about tv programs that match the requested parms. It uses a database created by the get_tv_grid program. See mh/code/bruce/tv_info.pl for examples on how to use this from mh.
