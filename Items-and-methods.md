@@ -85,7 +85,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Musica, <br/>Musica::Source, <br/>Musica::Zone | [Musica](Items-Musica) |
 | my_lib | [my_lib](Items-my_lib) |
 | MySensors | [MySensors](Items-MySensors) |
-| Nanoleaf_Aurora, <br/>Nanoleaf_Aurora_Comm, <br/>Nanoleaf_Aurora_Effects, <br/>Nanoleaf_Aurora_Static| [Nanoleaf_Aurora](Items-Nanoleaf_Aurora)<br\>Awaiting contributions |
+| Nanoleaf_Aurora, <br/>Nanoleaf_Aurora_Comm, <br/>Nanoleaf_Aurora_Effects, <br/>Nanoleaf_Aurora_Static| [Nanoleaf_Aurora](Items-Nanoleaf_Aurora)<br/>Awaiting contributions|
 | ncpuxa | [ncpuxa](Items-ncpuxa)<br/>[ncpuxa_mh](Items-ncpuxa_mh) |
 | Nest | [Nest](Items-Nest) |
 | net_gmail_utils | [net_gmail_utils](Items-net_gmail_utils) |
