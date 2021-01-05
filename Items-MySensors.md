@@ -12,9 +12,7 @@ The node must be defined with 3 parameters: a node ID, name and gateway object.
 
 The sensors must also be defined with 3 parameters: a sensor ID, name and node object.
 
-Debugging information can be enabled by setting: debug=MySensors
-
-in a Misterhouse INI file.
+Debugging information can be enabled by setting: `debug=MySensors` in a MisterHouse INI file.
 
 In user code:
 ```perl
