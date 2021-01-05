@@ -102,7 +102,7 @@ Also try `telnet localhost 1234` and type one of the commands you saw on the web
 
 # Adding your first devices
 Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above and in [this page](Adding-Items-and-devices).
-Please visit the [Items and methods](Items-and-methods) and (Protocols and Interfaces)[Protocols-and-Interfaces] pages to see how to define your devices to MisterHouse.
+Please visit the [Protocols and Interfaces](Protocols-and-Interfaces) and [Items and methods](Items-and-methods) pages to see how to define your devices to MisterHouse.
 
 # Post Install steps
 The following steps may need to be done after you've got the basics working;
