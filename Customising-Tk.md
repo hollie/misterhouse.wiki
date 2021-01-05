@@ -10,4 +10,4 @@ The `tk_xyz` widgets are 'packed' into the menu_bar or grid in the order that th
 
 Note, you can also use native Perl tk commands, or create or override the `tk_xyz` subroutines in your own code for more flexibility.
 
-For more info on the `tk_xyz widgets`, see the MisterHouse [Tk widget functions](Tk-widget-functions) documentation.
+For more info on the `tk_xyz widgets`, see the MisterHouse [Tk widget functions](Tk-widget-functions) and the [handy Tk utilities](Items-handy_tk_utilities) documentation.
