@@ -1,4 +1,4 @@
-# Index
+# Table of Contents
 * [set_by_to_target](#set_by_to_target)
 * [add_sound](#add_sound)
 * [browser](#browser)
