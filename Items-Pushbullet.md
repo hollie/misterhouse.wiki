@@ -44,7 +44,7 @@ The Pushbullet instance establishes the defaults for pushes.
 ## INHERITS
 
 
-DEPENDENCIES
+### DEPENDENCIES
   Data::Dumper:     Used for error reporting and debugging<br/>
   LWP::UserAgent:   Implements HTTPS for interaction with Pushbullet.com<br/>
   JSON:             Decodes responses from Pushbullet.com
