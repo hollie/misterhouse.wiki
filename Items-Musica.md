@@ -90,11 +90,9 @@ These functions can all be called on the main Musica object to influence all zon
 | Method | Description |
 |-------|-------|
 | `set_treble(level)` | Sets the treble level for the zone.  Valid values are -14 through 14 with 0 being the default (note that the keypads only have a    resolution of two, such as -4, -2, 0, 2, 4, and a value such as 1 will be the same as 0 or 2). |
-| `set_bass(level)` | Sets the bass level for the zone.  Valid values are -14 through 14 with 0 being the default (note that the keypads only have a
-   resolution of two, such as -4, -2, 0, 2, 4, and a value such as 1 will be the same as 0 or 2).
+| `set_bass(level)` | Sets the bass level for the zone.  Valid values are -14 through 14 with 0 being the default (note that the keypads only have a    resolution of two, such as -4, -2, 0, 2, 4, and a value such as 1 will be the same as 0 or 2).
 | `set_source(identifier)` | Changes zone or zones to specified source.  The parameter can be a number 1-4, the letter 'E' for the local expansion port, and the letter 'F' for the integrated FM tuner. the label assigned to a specific source (such as 'MP3'), or a source object. Examples:<br/>`$zone1_obj->set_source(1);`<br/>`$Musica->set_source('E');`<br/>`$zone1_obj->set_source('MP3');`<br/>`$Musica->set_source($source1_obj);` |
-| `set_volume(level)` | Sets the volume of one or all zones, where the level specified must range from 0 to 35.  Can also be specified as a percentage
-   where '0%' is off and '100%' is full volume. |
+| `set_volume(level)` | Sets the volume of one or all zones, where the level specified must range from 0 to 35.  Can also be specified as a percentage where '0%' is off and '100%' is full volume. |
 | `set_balance(level)` | Sets the balance where -7 is full-left, +7 is full-right, and 0 is centered. |
 | `mute()` | Mutes one or all zones. |
 | `unmute()` |  Unmutes one or all zones. |
