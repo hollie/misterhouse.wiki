@@ -5,7 +5,7 @@ MisterHouse has a very active support community who have created interfaces for 
 # News
 * These pages are being developed, please let us know what you think
 * Following changes with the Amazon Echo, we have revised the [advice for discovering devices](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation#device-scan-and-multiple-accounts-in-household-echo)
-* We have added some new [post installation instructions](Installation#post-install-steps)
+* We have added a page on  [Resilience](Resilience)
 # Getting started with MisterHouse
 * [MisterHouse Overview](MisterHouse-Overview)
 * [Installation](Installation)
