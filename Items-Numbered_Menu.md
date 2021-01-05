@@ -40,7 +40,9 @@ Output states:
   "ITEM:x:yyyy"   - Item number x with name yyyyyy (x is '-' at the end of the menu)
   "RESPONSE:xxxx" - Reponse xxxx from selected item if any
   <input states>  - All input states are echoed exactly to the output state as well.
-For keyboard example, enable code/common/keyboard_numbered_menu.pl
+```
+For keyboard example, enable `code/common/keyboard_numbered_menu.pl`
+
 ## INI PARAMETERS
 
 ## DESCRIPTION
