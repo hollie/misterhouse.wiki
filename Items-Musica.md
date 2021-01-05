@@ -260,7 +260,7 @@ The following functions allow you to make changes to a particular source accessi
 ### Monitoring the Musica source objects
 
 You can watch for state changes of the Musica source object to see when a user changes the system in a way that affects a particular source.
-````
+```
    error: An error has occurred, call get_last_error() for details.
    label_changed: somebody changed the label for this source from a keypad
       (call get_set_by() to find the object name of the keypad used to make
@@ -285,7 +285,7 @@ To better understand the following examples, you should know that I have an arra
             push @players, new AlsaPlayer($_);
          }
       }
-````
+```
 Then I create an array of all of the Musica::Source objects (which are already defined in my .mht file):
 ```perl
       my @musica_sources = ( $music_source1, $music_source2, $music_source3,
