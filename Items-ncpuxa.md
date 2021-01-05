@@ -10,6 +10,9 @@ Requires cpuxad, part of the XALIB package by Mark A. Day available here: ~~http
 
 The cpuxad daemon was written to run on Unix/Linux, but Neil Cherry has compiled the xalib package on Windows using the Cygwin tools and made it available here: ~~http://mywebpages.comcast.net/ncherry/common/cpuxad/xalib-0.48_bin.tgz~~ Broken link
 
+
+EDITOR NOTE: (http://www.linuxha.com/athome/common/cpuxad/index.html) may help.
+
 ## INHERITS
 
 ## INI PARAMETERS
