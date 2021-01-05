@@ -52,8 +52,14 @@ fi
 ```
 The `launchslave.pl` script does the following
 ```
-Ping the masters http port
-If the Master ping succeeds but MisterHouse is already running on the Slave, stop MisterHouse on the Slave and email what happened
-If the Master ping succeeds copy over the mh_temp.saved_states so that if we need to satrt the Slave, it has a recent status
-If the master ping failed and MisterHouse is not running on the Slave, start MisterHouse on the Slave and email what happened
+    Ping the masters http port
+
+    If the Master ping succeeds but MisterHouse is already running on the Slave, 
+    stop MisterHouse on the Slave and email what happened
+
+    If the Master ping succeeds copy over the mh_temp.saved_states 
+    so that if we need to satrt the Slave, it has a recent status
+
+    If the master ping failed and MisterHouse is not running on the Slave, 
+    start MisterHouse on the Slave and email what happened
 ```
