@@ -1,6 +1,8 @@
 # MBM_mh
 See [original](http://misterhouse.sourceforge.net/lib/MBM_mh.html)
 
+WARNING: duplicate of [MBM_sensors](Items-MBM_sensors)
+
 ## SYNOPSIS
 
 ## DESCRIPTION
