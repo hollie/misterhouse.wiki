@@ -38,16 +38,16 @@ The low level commands in this module were written with the expectation of futur
 
 This module is broken down into a few parts:
 
-### NEST_INTERFACE
+NEST_INTERFACE
 This handles the interaction between the Nest API servers and MisterHouse. This is the object that is required. An advanced user could interact with the Nest API solely through this object.
 
-### NEST_GENERIC
+NEST_GENERIC
 This provides a generic base for building objects that receive data from the interface. This object is inherited by all parent and child objects and in most cases, a user will not need to worry about this object.
 
-### PARENT ITEMS
+PARENT ITEMS
 These currently include `Nest_Smoke_CO_Alarm`, `Nest_Thermostat`, and `Nest_Structure`. This classes provide more specific support for each of the current Nest type of objects. These objects provide all of the access needed to interact with each of the devices in a user friendly way.
 
-### CHILD ITEMS
+CHILD ITEMS
 Currently these are named `Nest_Thermo_....` These are very specific objects that provide very specific support for individual features on the Nest Thermostats. I have in the past commonly referred to these as child objects. In general, the state of these objects reports the state of a single parameter on the thermostat. A few of the objects also offer writable features that allow changing certain parameters on the thermostat.
 
 # Nest_Interface
