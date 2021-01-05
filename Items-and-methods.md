@@ -110,7 +110,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Pushbullet | [Pushbullet](Items-Pushbullet) |
 | Pushover | [Pushover](Items-Pushover) |
 | Pushsafer | [Pushsafer](Items-Pushsafer) |
-| Rain8Net | [Rain8Net](Items-Rain8Net) |
+| Rain8Net | [Rain8Net](Items-Rain8Net)<br/>Awaiting contributions |
 | raZberry, <br/>raZberry_battery, <br/>raZberry_binary_sensor, <br/>raZberry_blind, <br/>raZberry_comm, <br/>raZberry_dimmer, <br/>raZberry_generic, <br/>raZberry_lock, <br/>raZberry_openclose, <br/>raZberry_switch, <br/>raZberry_temp_sensor, <br/>raZberry_thermostat, <br/>raZberry_voltage | [raZberry](Items-raZberry) |
 | RCS_Item, <br/>RCSs, <br/>RCSsTR40 | [RCSs](Items-RCSs)<br/>[RCS_Item](Items-RCS_Item) <br/> [RCSsTR40](Items-RCSsTR40)|
 | read_table_A | [read_table_A](Items-read_table_A) |
