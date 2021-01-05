@@ -23,7 +23,9 @@ These programs are included in MisterHouse `mh/bin` directory. Most of these are
 - [`speak`](#speak)
 
 ***
-```+ red hello ```
+```diff 
++ red 
+hello ```
 
 ### `alpha_page`
   
