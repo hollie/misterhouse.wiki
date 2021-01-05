@@ -110,6 +110,7 @@ The following steps may need to be done after you've got the basics working;
 * Make it [Automatically run after boot](Automatically-run-after-boot)
 * Develop a [backup strategy](Backups)
 * Implement a [Watchdog](WatchDog). Note these instructions are for unix systems.
+* Add [Resilience](Resilience)
 * Adding [RRD](RRD) to create graphs
 
 # Add your code
