@@ -301,7 +301,7 @@ The 'first_listener' and 'no_listeners' states are handy to start/stop or pause/
             $players[$_->get_source_num()]->pause();
          }
       }
-``
+```
 To watch for button presses on all keypads and all sources and take the appropriate action:
 ```perl
       foreach (@musica_sources) {
