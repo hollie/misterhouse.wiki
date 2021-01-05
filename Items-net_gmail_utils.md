@@ -18,7 +18,7 @@ Requires the following perl modules
 ```
 if the IMAP scan hangs before authenticating against the gmail account, reinstall the `IO::Socket::SSL`
 
-  v 0.1 - initial test concept, inspired by Pete's script - H. Plato - 2 June 2008
+  v 0.1 - initial test concept, inspired by Pete's script - H. Plato - 2 June 2008<br/>
   v 0.2 - added pete's gmail send function, gmail list folders, better error checking
 
 ## TODO
