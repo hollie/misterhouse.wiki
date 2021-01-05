@@ -104,7 +104,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Photocell_Item | [Photocell_Item](Items-Photocell_Item) |
 | PlayList | [PlayList](Items-PlayList) |
 | PLCBUS_2268, <br/>PLCBUS_Item, <br/>PLCBUS_Scene, <br/>PLCBUS_Shutter | [PLCBUS](Items-PLCBUS) |
-| PocketSphinx_Listener | [PocketSphinx_Listener](Items-PocketSphinx_Listener) |
+| PocketSphinx_Listener | [PocketSphinx_Listener](Items-PocketSphinx_Listener)<br/>Awaiting contributions |
 | Presence_Monitor | [Presence_Monitor](Items-Presence_Monitor) |
 | Process_Item | [Process_Item](Items-Process_Item) |
 | Pushbullet | [Pushbullet](Items-Pushbullet) |
