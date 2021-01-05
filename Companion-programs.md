@@ -1,6 +1,6 @@
 These programs are included in MisterHouse `mh/bin` directory. Most of these are meant to be called from MisterHouse events, as separate processes, but they can also be run stand alone. You can get the help text for most of these programs with the -h option (e.g. `get_tv_grid -h`).
 
-`alpha_page`
+### `alpha_page`
   
 Sends alphanumeric page.
 
@@ -19,7 +19,7 @@ Example:
 alpha_page -pin 123456 -message 'Bring home bread and milk' alpha_page -name craig -message 'Bring home bread and milk'
 ```
 
-`backup_data`
+### `backup_data`
 Walks directories and stores selected files to gziped tar files.
 
   Usage:
@@ -45,7 +45,7 @@ Examples:
 backup_data /www backup_data -size 10 -no_zip -int /usr/local/bin backup_data -file /backup/misc /bin //misterhouse.net/bin backup_data -file /backup/mh -skip "(/tv$)|(/articles$)" /misterhouse backup_data -file /backup/mh_articles -size 100000 /misterhouse/articles backup_data -file /backup/docs -age 30 -size 100000 /docs
 ```
 
-`display`
+### `display`
 
 Use this to display a string of text or the contents of a file using a Tk window.
 
@@ -63,7 +63,7 @@ Examples:
 display weather_forcast.txt display -title 'triva answer' c:/data/triva_answer.txt display "Remember to take out the garbage" -time 0
 ```
 
-`display_callers`
+### `display_callers`
 Use this to display a Tk window with a list of the incoming and outgoing phone logs. An example of how to create these logs is in `mh/code/bruce/phone.pl
 
   Usage:
@@ -91,7 +91,7 @@ Examples:
 find_files mp3 find_files -v -boxes "house,dm,c2" mp3 find_files -dirs "//house/c,//dm/d" mp3
 ```
 
-`find_programs`
+### `find_programs`
 Finds programs running on networked Windows computers.
 
 Requires WMI to be installed on both/all computers.
@@ -113,8 +113,8 @@ find_programs house find_programs "house,dm,c2" quake find_programs -all "house,
 ```
 
 
-`get_email`
-Use this program to check all the email accounts defined in your mh.ini file. It will create the following files:
+### `get_email`
+Use this program to check all the email accounts defined in your `mh.ini` file. It will create the following files:
 ```
   mh/data/get_email.data
      It uses this database so see what email is new
@@ -154,7 +154,8 @@ Here is an example of how to call it from MisterHouse (see mh/code/common/intern
   }
   &tk_mlabel(\$Save{email_flag});
 ```
-`get_mp3_data`
+
+### `get_mp3_data`
 Reads mp3 directories and stores the results in a dbm file. This data is used by `mh/bruce/mp3_playlist/pl` to search/play mp3 tag data, file names, and playlist files.
 
   Usage:
@@ -171,7 +172,10 @@ Examples:
 get_mp3_data c:\mp3 d:\mp3 get_mp3_data -dbm e:\mh\data\mp3_dbm c:\mp3
 ```
 
-`get_tv_grid`
+### `get_tv_grid`
+
+<span style="red">WARNING the link to clicktv.com is broken.</span>
+
 Gets a TV grid/schedule from the web (clicktv.com) and changes so it to be used by the MisterHouse program to create VCR and TV event reminders. Creates a DBM for use by get_tv_info.
 
   Usage:
@@ -266,7 +270,7 @@ get_tv_grid -day 25 -hour 4pm -outfile my_tv.html get_tv_grid -days 7 -hour all 
       <OPTION value="255248">Charter Communications - Rochester</OPTION>
 ```
 
-`get_tv_info`
+### `get_tv_info`
 Returns info about tv programs that match the requested parms. It uses a database created by the get_tv_grid program. See mh/code/bruce/tv_info.pl for examples on how to use this from mh.
 
   Version: 1.14
@@ -311,20 +315,17 @@ get_tv_info -channels "4-12" -lengths 2 get_tv_info -channels "4,6,12" -times "7
   Shows which have already started are excluded unless you search
   without specifying -times or you search for -times 'all'.
 ```
-
-ggb
-
-get_url
-get_url gets a web page and echoes it to STDOUT or a local file.
+### `get_url`
+Gets a web page and echoes it to STDOUT or a local file.
 
   Usage:
+```perl
     get_url URL [local_file]
+```
+If local_file is specified, data is stored there,   otherwise it is echoed to STDOUT.
 
-    If local_file is specified, data is stored there,
-    otherwise it is echoed to STDOUT.
-
-    Options are:
-
+Options are:
+```
      -quiet: no output on stdout
 
      -cookies 'cookiestr': Uses the specified cookie string for the request.
@@ -342,15 +343,21 @@ get_url gets a web page and echoes it to STDOUT or a local file.
       as the form data, such as: 'name1=val1&name2=val2'
 
      -header 'header_file': HTTP headers from the server are stored in this file
-Examples: get_url http://marketing.cbs.com/lateshow/topten/ $f_top10_html;
+```
+Examples:
+```
+get_url http://marketing.cbs.com/lateshow/topten/ $f_top10_html;
+```
 
-get_weather
-get_weather gets weather info NOAA web servers.
+### `get_weather`
+Gets weather info NOAA web servers.
 
-  Usage:
+Usage:
+```
     get_weather [options]
-
-  Options:
+```
+Options:
+```
     -h         => This help text
     -help      => This help text
 
@@ -365,10 +372,13 @@ get_weather gets weather info NOAA web servers.
 
     -no_log       => Unless this option is used, the results also get filed
                      into the mh/data/web directory
-Example: get_weather -city Rochester -state MN
-
-Here is an example mh event for calling get_weather as a background process using the 'run' function:
-
+```
+Example: 
+```
+get_weather -city Rochester -state MN
+```
+Here is an example MisterHouse event for calling `get_weather` as a background process using the `'run'` function:
+```perl
   $v_get_internet_weather_data  = new  Voice_Cmd('Get internet weather data');
   $v_show_internet_weather_data = new  Voice_Cmd('Show internet weather data');
   if (said  $v_get_internet_weather_data) {
@@ -380,24 +390,30 @@ Here is an example mh event for calling get_weather as a background process usin
      display name $f_weather_forecast;
      display name $f_weather_conditions;
   }
-house
-This is a simple shell that echoes whatever you type into the 'xcmd_file'. The name of the 'xcmd_file' is specified in mh.ini. If mh detects this file, it will read and execute its contents, then delete it.
+```
 
-Examples: house speak hi there house display c:\autoexec.bat house Turn the backyard light on house XA1AJ
+### `house`
+This is a simple shell that echoes whatever you type into the `'xcmd_file'`. The name of the `'xcmd_file'` is specified in `mh.ini`. If MisterHouse detects this file, it will read and execute its contents, then delete it.
 
+Examples: 
+```
+house speak hi there house display c:\autoexec.bat house Turn the backyard light on house XA1AJ
+```
 The last example will fire trigger an X10 command, but only if you have an item defined that matches that data (e.g. X10 A1 in the above example).
 
-ical_load
-ical_load reads an icalendar calendar file from the Unix ical program. Optionally creates a mh code file to implement calendar events.
+###  `ical_load`
+Reads an icalendar calendar file from the Unix `ical` program. Optionally creates a MisterHouse code file to implement calendar events.
 
-See outlook_read for a Windows solution.
+See [`outlook_read`](#outlook_read) for a Windows solution.
 
   Version: 1.0
 
   Usage:
+```
     ical_load [options]
-
+```
   Options:
+```
     -help    -> help text
 
     -calendar_file xyz-> Location of .calendar file. It defaults to $HOME/.calendar.
@@ -416,20 +432,26 @@ See outlook_read for a Windows solution.
 
     -date mm/dd/yy    -> Get data with a start_time on date.  Default is today.
     -days ###         -> Look out ### days from -date.  Default is none, today only.
-Examples: ical_load -help ical_load -calendar_file /home/dbl/.calendar -pl_file /projects/mhcode/calendar_events.pl ical_load -calendar_file /home/dbl/.calendar -date 11/07/00 -days 2 ical_load -calendar_file /home/dbl/mh/data/calendar ical_load
+```
+Examples: 
+```
+ical_load -help ical_load -calendar_file /home/dbl/.calendar -pl_file /projects/mhcode/calendar_events.pl ical_load -calendar_file /home/dbl/.calendar -date 11/07/00 -days 2 ical_load -calendar_file /home/dbl/mh/data/calendar ical_load
+```
 
-mhl
-A Unix script you can use mhl to start mh (rather than calling mh directly) to help ensure that mh will always be running. This is a simple shell will restart mh if it detects that mh exited abnormally. You can pass in the same startup parms to mhl as you us for mh.
+### `mhl`
+A Unix script you can use to start MisterHouse (rather than calling `mh` directly) to help ensure that MisterHouse will always be running. This is a simple shell will restart MisterHouse if it detects that `mh` exited abnormally. You can pass in the same startup parms to `mhl` as you us for `mh`.
 
-On windows, this function is built into the mh.bat script.
+On windows, this function is built into the `mh.bat` script.
 
-net_ftp
-net_ftp sends, receives, or deletes a file to remote site via ftp. There is also an identical net_ftp function, if you want to call it directly from mh.
+### `net_ftp`
+Sends, receives, or deletes a file to remote site via ftp. There is also an identical [`net_ftp`](Functions#net_ftp) function, if you want to call it directly from MisterHouse.
 
   Usage:
+```
     net_ftp -option value -option value ...
-
-    Where -option can be any of the following
+```
+    Where -option can be any of the following:
+```
        server          Default is mh.ini parm net_www_server
        user            Default is mh.ini parm net_www_user
        password        Default is mh.ini parm net_www_password
@@ -441,17 +463,23 @@ net_ftp sends, receives, or deletes a file to remote site via ftp. There is also
        type            ASCII/binary  (default is ASCII)
        passive         0/1.  Default is 0
        timeout         Defaults to 20 (seconds)
-Example: net_ftp -command put -file junk1.txt -file_remote /tmp/junk1.txt
+```
+Example: 
+```
+net_ftp -command put -file junk1.txt -file_remote /tmp/junk1.txt
+```
 
-outlook_read
-outlook_read reads MS Outlook (a windows mail/calendar program) folder data and optionally creates a mh code file to implement calendar events.
+### `outlook_read`
+Reads an MS Outlook (a windows mail/calendar program) folder data and optionally creates a MisterHouse code file to implement calendar events.
 
-See ical_load for a Unix solution.
+See [`ical_load`](#ical_load)  for a Unix solution.
 
   Usage:
+```
     outlook_read [options]
-
+```
   Options:
+```
     -help    -> help text
 
     -version xyz -> Version of Outlook.  Use 98 if you have Outlook 98.
@@ -476,13 +504,17 @@ See ical_load for a Unix solution.
     -date xyz    -> Get data with a start_time on date xyz.  Default is today.
     -date_end xyz-> Get data with a start_time between -date and -date_end
     -days xyz    -> Look out xyz days from -date.  Default is 1 day.
-Examples: outlook_read -help outlook_read -date 1/17 outlook_read -date 12/25/97 -days 2 outlook_read -pl_file /projects/mhcode/outlook_events.pl outlook_read
+```
+Examples: 
+```
+outlook_read -help outlook_read -date 1/17 outlook_read -date 12/25/97 -days 2 outlook_read -pl_file /projects/mhcode/outlook_events.pl outlook_read
+```
 
-report_weblog
+### `report_weblog`
 report_weblog reads MisterHouse and/or Apache server logs and generates report graphs and optionally email them.
 
 Usage:
-
+```
   report_weblog [options] logfile(s)
 
     -h        => This help text
@@ -495,15 +527,18 @@ Usage:
 
     -runid      xyz => All graphs will have xyz as a prefix.  Default is blank.
     -outdir     xyz => All graphs be stored in directory xyz.  Default is .
-Examples: report_weblog -mailto 'bruce@misterhouse.net' /var/log/httpd/access_log report_weblog -mailto winters@home.net -mailserver 24.2.1.70 e:/mh/data/logs/server.1999_07.log
+```
+Examples: 
+```
+report_weblog -mailto 'bruce@misterhouse.net' /var/log/httpd/access_log report_weblog -mailto winters@home.net -mailserver 24.2.1.70 e:/mh/data/logs/server.1999_07.log
+```
 
-mhsend
-mhsend allows you to send data to mh over the intra/internet. Data can be logged, filed, spoken, displayed, or run. The data processed by mh/code/common/mhsend_server.pl
+### `mhsend`
+Allows you to send data to MisterHouse over the intra/internet. Data can be logged, filed, spoken, displayed, or run. The data processed by `mh/code/common/mhsend_server.pl`
 
-  mhsend sends data to the MisterHouse program, through the internet/intranet.
 
-  The following flags control what the companion mh server.pl code does:
-
+  The following flags control what the companion `mh server.pl` code does:
+```
     -file xyz    -> Files the data into mh/data/mhsend/xyz
 
     -log xyz     -> Logs  the data into mh/data/mhsend/xyz.log
@@ -515,8 +550,9 @@ mhsend allows you to send data to mh over the intra/internet. Data can be logged
     -speak       -> Speaks and displays the data.
 
     -pwfile xyz  -> Points to a password file.
-
+```
   Usage:
+```
     mhsend 'hi there'
     mhsend -display 60 hi there Bruce
     mhsend -port 8083 -host misterhouse.net 'hi there'
@@ -526,9 +562,9 @@ mhsend allows you to send data to mh over the intra/internet. Data can be logged
     echo 'hi there' | mhsend -stdin
 monitor_weblog
 monitor_weblog monitors a Apache server log file. When the server logs hits, this code will summarize them and pass them onto the MisterHouse speak_server.pl code via a tcp/ip socket.
-
+```
 Usage:
-
+```
   monitor_weblog [options] logfile
 
     -h        => This help text
@@ -537,15 +573,21 @@ Usage:
     -mh_server xyz => The ip address of your MisterHouse box.
     -mh_port   xyz => The ip port you set mh.ini server_speak to.
     -ignore    xyz => A comma-delimited list of ip address to ignore.
-Examples: monitor_weblog -mh_server house -ignore 'house,10.0.0.1' /var/log/httpd/access_log
+```
+Examples: 
+```
+monitor_weblog -mh_server house -ignore 'house,10.0.0.1' /var/log/httpd/access_log
+```
 
-set_clock
-set_clock sets the clock according to the time from an internet connected NIST atomic clock server. Instead of requiring accurate time zone information, set_clock will simply set the time minute and second, but will keep to the nearest hour it was already set to.
+### `set_clock`
+Sets the clock according to the time from an internet connected NIST atomic clock server. Instead of requiring accurate time zone information, `set_clock` will simply set the time minute and second, but will keep to the nearest hour it was already set to.
 
   Usage:
+```
     set_clock [options]
-
+```
   Options:
+```
     -h         => This help text
     -help      => This help text
 
@@ -560,25 +602,31 @@ set_clock sets the clock according to the time from an internet connected NIST a
                     time-a.timefreq.bldrdoc.gov:14  (default)
                     time.nist.gov:??
                     time-nw.nist.gov:??
-Example: set_clock set_clock -server time-a.timefreq.bldrdoc.gov:14
-
-  More info about NIST clock servers if available at:
-    http://www.boulder.nist.gov/doc-tour/atomic_clock.html
-Here is an example call from mh. Since this is typically quick, we do it here with a 'do' instead of a call with Process_Item:
-
+```
+Example: 
+```
+set_clock set_clock -server time-a.timefreq.bldrdoc.gov:14
+```
+  More info about NIST clock servers if available [here](https://tf.nist.gov/tf-cgi/servers.cgi)
+Here is an example call from MisterHouse. Since this is typically quick, we do it here with a `'do'` instead of a call with `Process_Item`:
+```perl
    if (time_cron '7 6 * * * ') {
      my $status = do "$Pgm_Path/set_clock";
      speak $status unless $Save{sleeping_parents};
    }
-set_password
-set_password creates and/or queries the mh password file, using the crypt function. If this password is set, then various menus (e.g. web, telnet, wap) will prompt for it. By default, the mh setup web pages can only be controled with the admin logon, but you can add/delete other commands by adding authority=admin to the password_allow file. You can also specify authority with the set_authority item method, or by adding it to your web/bin xyz.pl file # Authority=user comment.
+```
 
-The crypt function limits the password to 8 characters. If -user is not specified, it defaults to family.
+### `set_password`
+Creates and/or queries the MisterHouse password file, using the crypt function. If this password is set, then various menus (e.g. web, telnet, wap) will prompt for it. By default, the MisterHouse setup web pages can only be controlled with the admin logon, but you can add/delete other commands by adding `authority=admin` to the `password_allow` file. You can also specify authority with the `set_authority` item method, or by adding it to your `web/bin xyz.pl` file `# Authority=user comment`.
+
+The crypt function limits the password to 8 characters. If -user is not specified, it defaults to `family`.
 
   Usage:
+```
     set_password [options]
-
+```
   Options:
+```
     -h         => This help text
     -help      => This help text
 
@@ -591,13 +639,17 @@ The crypt function limits the password to 8 characters. If -user is not specifie
 
     -pw_file xyz  => xyz is the file that the crypt-ed password is read/written to.
                      Default is mh/data/.password
+```
 Examples:
-
+```
     set_password  -user admin
     set_password  -user family -password xyz
-speak
-speak will pass the file or text to mh. It simply runs the house program.
+```
+
+### `speak`
+Passes the file or text to MisterHouse. It simply runs the `house` program.
 
 Example:
-
+```
     speak "Boo, did I scare you?"
+```
