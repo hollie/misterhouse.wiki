@@ -103,6 +103,8 @@ NOTE: With the demise of WAP, the following contains broken links.
 
 If you have a LCD supported by `lcdproc` program (http://lcdproc.omnipotent.net) (e.g. `crystalfontz` or `matrix-orbital`), you can use `mh/code/bruce/lcdproc.pl` to display menus. Currently only the linux version of `lcdproc` supports the keypad option on the `maxrix-orbital` displays. Several other MisterHousers are writing similar code for their LCD displays.
 
+NOTE: With the demise of WAP, the following contains broken links.
+
 If you have a 24x7 internet connection, you can walk the menus with either a WAP compatible cell phone, or using voice commands with any phone via a Voice Portal like `http://studio.tellme.com`.
 
 For cell phones, simply point your phone to `http://your_domain/sub?menu_wml`. You can test your menus with a web based phone simulator at `http://www.yospace.com` or download a phone simulator from `http://phone.com` . Other browsers are listed at /http://www.gelon.net .
