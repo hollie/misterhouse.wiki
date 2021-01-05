@@ -1,4 +1,10 @@
-It is essential that Smart Home systems are reliable. There are techniques that can increase the reliability of a single MisterHouse installation such as * [MisterHouse Watchdog](Watchdog)
+It is essential that Smart Home systems are reliable. 
+
+## Increasing Reliability of a single MisterHouse instance
+
+The following techniques increase the reliability of a single MisterHouse installation;
+
+* [MisterHouse Watchdog](Watchdog)
 * Use a hardware watchdog e.g. The [Raspberry Pi Watchdog](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog)
 * Use SSD's instead of SD cards
 * [Have a backup/recovery strategy](Backups)
@@ -6,6 +12,7 @@ It is essential that Smart Home systems are reliable. There are techniques that 
 With the widespread availability of very inexpensive, powerful computers like the Raspberry Pi, it is now viable to build in redundancy.
 
 ## Simple Redundant design
+
 This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave'. It uses the `hostname` in scripts and MisterHouse to decide how to behave.
 
 The Slave machine runs a script run by crontab every few minutes to ping the Master and the Master runs the watchdog script to monitor itself  e.g.
