@@ -137,7 +137,7 @@ You can also define your own functions in your code files to return html, and th
      return "results from function 2: $arg1, $arg2";
   }
 ```
-  # Add this if you want unauthorized web access to these functions
+Add this if you want unauthorized web access to these functions
 ```perl
   if ($Reload) {
     $Password_Allow{'&web_func1'} = 1;
