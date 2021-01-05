@@ -1,6 +1,6 @@
 These programs are included in MisterHouse `mh/bin` directory. Most of these are meant to be called from MisterHouse events, as separate processes, but they can also be run stand alone. You can get the help text for most of these programs with the -h option (e.g. `get_tv_grid -h`).
 # Table of contents
-- [`alpha_page`](Companion-programs#alpha_page)
+- [`alpha_page`](#alpha_page)
 - [`backup_data`](Companion-programs#backup-data)
 - [`display`](Companion-programs#display)
 - [`display_callers`](#-display-callers-)
