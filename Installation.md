@@ -101,7 +101,7 @@ To use less memory and cpu, or if you get graphics related errors, you can run w
 Also try `telnet localhost 1234` and type one of the commands you saw on the web interface (e.g. say something mean from code/common/goofy.pl).
 
 # Adding your first devices
-Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above.
+Devices are added in your `items.mht` file which is placed in the `code_dir` that you defined in your `mh.private.ini` file as described above and in [This page](Adding-Items-and-devices).
 Please visit the [Items and methods](Items-and-methods) and (Protocols and Interfaces)[Protocols-and-Interfaces] pages to see how to define your devices to MisterHouse.
 
 # Post Install steps
