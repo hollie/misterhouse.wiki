@@ -94,7 +94,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Occupancy_Monitor | [Occupancy_Monitor](Items-Occupancy_Monitor) |
 | Omnistat | [Omnistat](Items-Omnistat) |
 | OneWire_xAP | [OneWire_xAP](Items-OneWire_xAP) |
-| OpenSprinkler | [OpenSprinkler](Items-OpenSprinkler) |
+| OpenSprinkler | [OpenSprinkler](Items-OpenSprinkler)<br/>Awaiting contributions |
 | Override_print | [Override_print](Items-Override_print) |
 | Owfs_Item | [Owfs_Item](Items-Owfs_Item) |
 | Owfs_Thermostat | [Owfs_Thermostat](Items-Owfs_Thermostat) |
