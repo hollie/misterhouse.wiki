@@ -25,9 +25,9 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Internet functions](Functions#internet-functions)
 * [Companion programs](Companion-programs)
 * [Authentication](Web-interface-authentication)
-* [Customising the Menu interfaces](Customising Menus)
-* [Customising the Tk Interface](Customising Tk)
-* [Customising the Web Interface](Customising Web)
+* [Customising the Menu interfaces](Customising-Menus)
+* [Customising the Tk Interface](Customising-Tk)
+* [Customising the Web Interface](Customising-Web)
 * Voice Recognition (VR) and Text To Speech (TTS) on windows
 * Voice Recognition (VR) and Text To Speech (TTS) on Unix
 * Using distributed MisterHouse proxies 
