@@ -29,7 +29,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Customising the Tk Interface](Customising-Tk)
 * [Customising the Web Interface](Customising-Web)
 * [Voice Recognition (VR) and Text To Speech (TTS)](Voice-Recognition-and-Text-To-Speech)
-* [distributed MisterHouse proxies](distributed MisterHouse proxies)
+* [distributed MisterHouse proxies](distributed-MisterHouse-proxies)
 * [Best practice, hints and tips](Hints-and-tips)
 ## Contributing
 This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. Please see [here](Project-Governance) for the project governance.
