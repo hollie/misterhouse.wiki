@@ -198,7 +198,7 @@ The following input states are recognized by the Musica zone objects:
 ### Monitoring the Musica zone objects:
 
 You can watch for state changes of the Musica zone object to see when a user changes the system in a way that affects a particular zone.
-````
+```
    error: An error has occurred, call get_last_error() for details.
    zone_on: The zone was turned on from an off state.
    zone_off: The zone was turned off from an on state.
