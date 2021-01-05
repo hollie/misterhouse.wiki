@@ -299,7 +299,12 @@ get_tv_grid -day 25 -hour 4pm -outfile my_tv.html get_tv_grid -days 7 -hour all 
 ```
 ### `get_tv_grid_xmltv`
 
-Awaiting docs
+Awaiting docs, in short you configure XMLTV to do the pull from `scheduledDirect`, and then you feed the XML to `get_tv_grid_xmltv` with 
+```
+tv_xml = d:/temp/tv.xml 
+```
+in the ```mh.private.ini``
+
 
 ### `get_tv_info`
 Returns info about tv programs that match the requested parms. It uses a database created by the get_tv_grid program. See mh/code/bruce/tv_info.pl for examples on how to use this from mh.
