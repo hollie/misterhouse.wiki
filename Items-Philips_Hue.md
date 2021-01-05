@@ -49,7 +49,6 @@ This module communicates with the Hue lights through the bridge device. You need
 ## DEPENDENCIES: 
 This code depends on the Perl module `Device::Hue`. This module is published on CPAN.
 
-## AUTHOR Lieven Hollevoet <lieven@lika.be>
 
 # Philips_Lux
 ## SYNOPSIS
@@ -62,4 +61,6 @@ This module inherits from `Philips_Hue` and disables the features that are not a
 [Philips_Hue](#Philips_Hue)
 
 
+## AUTHOR 
+Lieven Hollevoet <lieven@lika.be>
 
