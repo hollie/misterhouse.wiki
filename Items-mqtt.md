@@ -66,3 +66,4 @@ Based loosely on the UPMPIM.pm and SqueezeCLI.pm code
 ## SEE ALSO
 [Controlling Tasmota from misterhouse using mqtt](Tasmota#controlling-tasmota-from-misterhouse-using-mqtt)
 ## TODO
+Trailing wildcards
