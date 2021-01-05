@@ -96,7 +96,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | OneWire_xAP | [OneWire_xAP](Items-OneWire_xAP) |
 | OpenSprinkler | [OpenSprinkler](Items-OpenSprinkler)<br/>Awaiting contributions |
 | Override_print | [Override_print](Items-Override_print)<br/>Awaiting contributions |
-| Owfs_Item | [Owfs_Item](Items-Owfs_Item) |
+| Owfs_Item | [Owfs_Item](Items-Owfs_Item)<br/>Awaiting contributions |
 | Owfs_Thermostat | [Owfs_Thermostat](Items-Owfs_Thermostat) |
 | PAobj, <br/>PAobj_zone | [PAobj](Items-PAobj) |
 | Parport_Item | [Parport_Item](Items-Parport_Item) |
