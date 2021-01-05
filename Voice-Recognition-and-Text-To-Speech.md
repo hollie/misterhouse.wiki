@@ -20,7 +20,7 @@ There is a now also a Festival lite ending that looks promising at `http://www.s
 
 For VR with ViaVoice, use `mh/code/bruce/viavoice_control.pl`
 
-# see also
+# See also
 * [Speech engines](Speech-engines)
 * [FC 14 64-bit Cepstral voice installation](FC-14-64-bit-Cepstral-voice-installation)
 * [Running a voice command from user code](Running-a-voice-command-from-user-code)
