@@ -18,9 +18,7 @@ The only keypad versions I know are:
       40822: MU4602 FM-Tuner keypad
 ```
 ## DESCRIPTION
-Allows control of the Musica whole-house audio system by Netstreams over the RS232 port. This system has excellent controllability through Misterhouse and provides 6 zones and 4 sources with very nice keypads.
-
-http://www.netstreams.com
+Allows control of the Musica whole-house audio system by Netstreams over the RS232 port. This system has excellent controllability through Misterhouse and provides 6 zones and 4 sources with very nice keypads. ~~http://www.netstreams.com~~ Broken link
 
 If you are interested in installing a Netstreams Musica system yourself, contact me and I can put you in contact with somebody who can give you a good price.
 
