@@ -22,6 +22,8 @@ These programs are included in MisterHouse `mh/bin` directory. Most of these are
 - [`set_password`](#-set-password-)
 - [`speak`](#-speak-)
 
+***
+
 ### `alpha_page`
   
 Sends alphanumeric page.
