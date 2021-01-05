@@ -1,6 +1,8 @@
 # MBM_sensors
 See [original](http://misterhouse.sourceforge.net/lib/MBM_sensors.html)
+
 WARNING: duplicate of [MBM_mh](Items-MBM_mh)
+
 ## SYNOPSIS
 ```perl 
   require 5.003;
