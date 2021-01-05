@@ -99,7 +99,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Owfs_Item | [Owfs_Item](Items-Owfs_Item)<br/>Awaiting contributions |
 | Owfs_Thermostat | [Owfs_Thermostat](Items-Owfs_Thermostat) |
 | PAobj, <br/>PAobj_zone | [PAobj](Items-PAobj) |
-| Parport_Item | [Parport_Item](Items-Parport_Item) |
+| Parallel Port | [Parport_Item](Items-Parport_Item) |
 | Philips_Hue | [Philips_Hue](Items-Philips_Hue) |
 | Photocell_Item | [Photocell_Item](Items-Photocell_Item) |
 | PlayList | [PlayList](Items-PlayList) |
