@@ -108,7 +108,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Presence_Monitor | [Presence_Monitor](Items-Presence_Monitor) |
 | Process_Item | [Process_Item](Items-Process_Item) |
 | Pushbullet | [Pushbullet](Items-Pushbullet) |
-| Pushover | [Pushbullet](Items-Pushover) |
+| Pushover | [Pushover](Items-Pushover) |
 | Pushsafer | [Pushsafer](Items-Pushsafer) |
 | Rain8Net | [Rain8Net](Items-Rain8Net) |
 | raZberry, <br/>raZberry_battery, <br/>raZberry_binary_sensor, <br/>raZberry_blind, <br/>raZberry_comm, <br/>raZberry_dimmer, <br/>raZberry_generic, <br/>raZberry_lock, <br/>raZberry_openclose, <br/>raZberry_switch, <br/>raZberry_temp_sensor, <br/>raZberry_thermostat, <br/>raZberry_voltage | [raZberry](Items-raZberry) |
