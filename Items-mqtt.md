@@ -64,5 +64,5 @@ Based loosely on the UPMPIM.pm and SqueezeCLI.pm code
     - Jason Sharpee (UPB)
     - Lieven Hollevoet (SqueezeCLI)
 ## SEE ALSO
-
+[Controlling Tasmota from misterhouse using mqtt](Tasmota#controlling-tasmota-from-misterhouse-using-mqtt)
 ## TODO
