@@ -8,8 +8,7 @@ Pushbullet is similar to, but slightly simpler than Pushover. The Pushbullet cli
 
 ## CONFIGURATION
 ## INI PARAMETERS
-```
-Configure the required pushbullet settings in your mh.private.ini file:
+Configure the required pushbullet settings in your mh.ini file:
 ```
   Pushbullet_token = <API token from Pushbullet.net registration> 
   Pushbullet_title = "MisterHouse" Default title for notes if none provided 
