@@ -13,9 +13,13 @@ With the widespread availability of very inexpensive, powerful computers like th
 
 ## Simple Redundant design
 
-This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave`. It uses the `hostname` in scripts and MisterHouse to decide how to behave.
+This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave`. If MisterHouse stops responding on the Master for any reason, the Slave takes over. 
 
-The Slave machine runs a script run by crontab every few minutes to ping the Master and the Master runs the watchdog script to monitor itself  e.g.
+### CAVEAT: This technique only works where the MisterHouse instance is not directly connected to the sensors, so for example it wouldn't work if you have only have one CM11 connected to the serial port of the Master, where once the Master dies, connection to that CM11 stops, you would need a CM11 connected to each MisterHouse instance.
+
+Use the `hostname` in scripts and MisterHouse to decide how to behave so the code on both machines is identical.
+
+Both machines run a crontab script every few minutes, the slave checks the Master and the Master runs the watchdog script to monitor itself  e.g.
 ```
 THISHOST=$(hostname -s)
 case $THISHOST in
@@ -52,14 +56,16 @@ fi
 ```
 The `launchslave.pl` script does the following
 ```
-    Ping the masters http port
+    Quit if run on the Master machine, otherwise;
 
-    If the Master ping succeeds but MisterHouse is already running on the Slave, 
-    stop MisterHouse on the Slave and email what happened
+    Ping the Master's http port to detect if MisterHouse is running
 
-    If the Master ping succeeds copy over the mh_temp.saved_states 
-    so that if we need to satrt the Slave, it has a recent status
+    If MisterHouse is running on the Master and MisterHouse is also running on the Slave, 
+    stop MisterHouse on the Slave and email what happened.
 
-    If the master ping failed and MisterHouse is not running on the Slave, 
+    If MisterHouse is running on the Master copy over the mh_temp.saved_states 
+    so that if we need to start the Slave in the future, it has a recent status.
+
+    If MisterHouse is NOT running on the Master and MisterHouse is NOT running on the Slave, 
     start MisterHouse on the Slave and email what happened
 ```
