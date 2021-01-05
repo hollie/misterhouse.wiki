@@ -17,9 +17,11 @@ OWX,  liming.oxc.house,   house_owx
 
 # declare the oxc "conduit" object
 $oxc = new OneWire_xAP;
-# create one or more AnalogSensor_Items that will be attached to the OneWire_xAP
-# See additional comments in AnalogSensor_Items for .mht based declaration
+```
 
+Ccreate one or more AnalogSensor_Items that will be attached to the OneWire_xAP
+See additional comments in AnalogSensor_Items for .mht based declaration
+```perl
 $indoor_temp = new AnalogSensor_Item('indoor-t', 'temp');
 # 'indoor-t' is the device name, 'temp' is the sensor type
 $indoor_humid = new AnalogSensor_Item('indoor-h', 'humid');
