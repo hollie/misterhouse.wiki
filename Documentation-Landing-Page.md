@@ -33,8 +33,14 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * Using distributed MisterHouse proxies 
 * [Best practice, hints and tips](Hints-and-tips)
 ## Contributing
-This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. 
+This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. Please see [here](Project-Governance) for the project governance.
 
-If you use MisterHouse, please consider paying for it by __contributing some of your time to MisterHouse__. We realise that not everyone is capable of writing software code, but nearly everyone is capable of contributing user documentation.
+If you use MisterHouse, please consider paying for it by [contributing](Contributing) some of your time to MisterHouse. We realise that not everyone is capable of writing software code, but nearly everyone is capable of contributing user documentation.
 
 So please if you see a mistake or you discover a problem/solution that is not documented here, please let us know.
+## Licensing
+This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
