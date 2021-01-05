@@ -13,13 +13,14 @@ Each "device" is subaddressed using the convention: :<type>.<name> where <type> 
 Defined in `items.mht` as
 ```perl
 OWX,  liming.oxc.house,   house_owx
-# Where `'liming.oxc.house'` is the xAP source address and '`house_owx'` is the object
+```
+Where `'liming.oxc.house'` is the xAP source address and '`house_owx'` is the object
 
-# declare the oxc "conduit" object
+Declare the oxc "conduit" object
+```perl
 $oxc = new OneWire_xAP;
 ```
-
-Ccreate one or more AnalogSensor_Items that will be attached to the OneWire_xAP
+Create one or more AnalogSensor_Items that will be attached to the OneWire_xAP
 See additional comments in AnalogSensor_Items for .mht based declaration
 ```perl
 $indoor_temp = new AnalogSensor_Item('indoor-t', 'temp');
