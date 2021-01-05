@@ -2,6 +2,9 @@
 MisterHouse is an open source home automation program, written in Perl, it controls devices based on time, web, socket, voice, and serial data. It currently runs on Windows 95/98/NT/2k/XP/10 and on most Unix based platforms, including Linux, Ubuntu, Raspian and Mac OSX. It has a very small footprint and has been implemented on devices as small as a Raspberry PI.
 MisterHouse has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
 MisterHouse has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
+# News
+* These pages are being developed, please let us know what you think
+* Following changes with the Amazon Echo, we have revised the [advice for discovering devices](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation#device-scan-and-multiple-accounts-in-household-echo)
 # Getting started with MisterHouse
 * [MisterHouse Overview](MisterHouse-Overview)
 * [Installation](Installation)
