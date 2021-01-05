@@ -7,6 +7,7 @@ There are several methods available in Misterhouse for talking to 1-wire devices
 * RF_Item, W800, RFXSensor
 * weather_iB_OWW_client script, oww
 * xPL_Sensor_Item, xpl-owfs, and owfs
+* Using Tasmota as a data collector
 
 # 1-wire primer
 1-wire can be a bit daunting at first, there are lots of interfaces, sensors and multiple ways to read them. The following page from Marc gives an example of what can be done, where to buy some of this, and what is recommended for use.
@@ -29,6 +30,8 @@ Here is a comparison of the various methods of using 1-wire devices in misterhou
 | weather_iB_OWW_client script, oww | [see list](http://oww.sourceforge.net/hardware.html) | Yes | [see list](http://oww.sourceforge.net/hardware.html) | [see list](http://oww.sourceforge.net/hardware.html) | No |   |
 | xPL_Sensor_Item, xpl-owfs, and owfs | [see list](http://oww.sourceforge.net/hardware.html) | Yes | [see list](http://owfs.org/index.php?page=standard-devices) | [see list](http://owfs.org/index.php?page=standard-devices) Note that xpl-owfs supports temperature, humidity, counters (rain). and current (solar) sensors | Yes | See the xpl-owfs man page for information on using digital outputs. |
 
+## Tasmota and 1-wire
+[Tasmota](Tasmota) is a firmware that can be downloaded to most EST8266 based wifi modules and comes with drivers that support the [DS18B20 temperature sensor](https://tasmota.github.io/docs/DS18x20/). The standard build supports up to 8 sensors connected to each of its GPIO pins.  MisterHouse can then receive these readings via HTTP or MQTT as described [here](Tasmota#other-sensors).
 ## 1- Wire Reliability
 [[1-Wire Reliability]]
 ### Pool Sensors
