@@ -200,7 +200,8 @@ get_mp3_data c:\mp3 d:\mp3 get_mp3_data -dbm e:\mh\data\mp3_dbm c:\mp3
 ### `get_tv_grid`
 
 ```diff 
--  WARNING this program is broken because because the source of the data went away, please bear with us as we develop an alternative. 
+-  WARNING this program is broken because because the source of the data went away, 
+please bear with us as we develop an alternative. 
 ```
 Gets a TV grid/schedule from the web (clicktv.com) and changes so it to be used by the MisterHouse program to create VCR and TV event reminders. Creates a DBM for use by get_tv_info.
 
