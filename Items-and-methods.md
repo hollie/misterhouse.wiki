@@ -135,7 +135,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | TED | [TED](Items-TED) |
 | Telephone_logger | [Telephone_logger](Items-Telephone_logger) |
 | Telephony_DTMF, <br/>Telephony_Identifier, <br/>Telephony_Interface, <br/>Telephony_Item, <br/>Telephony_xAP | [Telephony_DTMF](Items-Telephony_DTMF) Awaiting Contributions <br/>[Telephony_Identifier](Items-Telephony_Identifier) Awaiting Contributions <br/>[Telephony_Interface](Items-Telephony_Interface)<br/>[Telephony_Item](Items-Telephony_Item) Awaiting Contributions<br/>[Telephony_xAP](Items-Telephony_xAP) Awaiting Contributions |
-| Terminal_Menu | [Terminal_Menu](Items-Terminal_Menu) |
+| Terminal_Menu | [Terminal_Menu](Items-Terminal_Menu) Awaiting Contributions |
 | Text_Cmd | [Text_Cmd ](Items-Text_Cmd ) |
 | TI103 | [TI103](Items-TI103) |
 | Timer | [Timer](Items-Timer) |
