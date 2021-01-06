@@ -117,3 +117,13 @@ I chose option 2:
 copy "C:\Program Files\Sleepycat Software\Berkeley DB 4.3.29\bin\libdb43.dll" "C:\perl\site\bin"
 copy "C:\Program Files\Sleepycat Software\Berkeley DB 4.3.29\bin\msvcp71.dll" "C:\perl\site\bin"
 [[code]]
+
+### Windows CPU and task mnoitor
+Another handy utility for Windows users will help you monitor how much CPU and memory MisterHouse takes. [TaskInfo80](http://www.iarsn.com/index.html)
+
+### Out of environment space
+If you are getting the message "Out of environment space" try adding these records:
+```
+  config.sys:   shell=command.com /e:8000 /p
+  autoexec.bat: set comspec=c:\command.com
+```
