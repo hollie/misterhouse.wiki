@@ -1,5 +1,5 @@
 ### Noloop
-By default, declaration code like `$item = new ...`, or 'my `$var = ...` is pulled out of the user loop code and put in the start-up code, so it is only run once. If you want to force additional code out of the loop code, you can use add `# noloop=start/stop` comments before and after the code segment, or you can add a `# noloop` comment to the end of the record. For example:
+By default, declaration code like `$item = new ...`, or `my $var = ...` is pulled out of the user loop code and put in the start-up code, so it is only run once. If you want to force additional code out of the loop code, you can use add `# noloop=start/stop` comments before and after the code segment, or you can add a `# noloop` comment to the end of the record. For example:
 ```perl
                  # Example of noloop record comments
   my $weather_wind_gust_threshold=$config_parms{weather_wind_gust_threshold}; # noloop
