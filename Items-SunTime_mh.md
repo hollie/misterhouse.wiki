@@ -23,7 +23,7 @@ Results can be checked with: ~~http://aa.usno.navy.mil/AA/data/docs/RS_OneYear.h
 ## SEE ALSO
 
 
-## BNOTES/BUGS
+## NOTES/BUGS
 09/03/00 :: winter Make ParseDate optional. It is overkill and I could not get it to compile in perl2exe. It gave runaway comment errors :( 10/12/00 :: winter Change time_zone check to defined, to allow for time_zone 0 06/02/01 :: winter Moved from mh/site/lib/Astro and renamed from SunTime.pm to avoid picking up old non-mh versions.
 
 
