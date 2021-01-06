@@ -140,7 +140,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | TI103 | [TI103](Items-TI103) |
 | Timer | [Timer](Items-Timer) |
 | Tivo_Control | [Tivo_Control](Items-Tivo_Control) Awaiting contributions |
-| tk_widgets | [tk_widgets](Items-tk_widgets) |
+| tk_widgets | [tk_widgets](Items-tk_widgets) Awaiting contributions  |
 | trigger_code | [trigger_code](Items-trigger_code) |
 | UIR | [UIR](Items-UIR) |
 | UIRT2 | [UIRT2](Items-UIRT2) |
