@@ -155,7 +155,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | vsDB | [vsDB](Items-vsDB) |
 | vsEmail | [vsEmail](Items-vsEmail) |
 | vsLock | [vsLock](Items-vsLock) |
-| WakeOnLan | [WakeOnLan](Items-WakeOnLan) |
+| WakeOnLan | [WakeOnLan](Items-WakeOnLan) waiting contributions|
 | Weather_Common | [Weather_Common](Items-Weather_Common) |
 | Weather_davisvantageproii | [Weather_davisvantageproii](Items-Weather_davisvantageproii) |
 | Weather_daviswm2 | [Weather_daviswm2](Items-Weather_daviswm2) |
