@@ -22,8 +22,8 @@ Provides support for common serial and network attached Caller ID devices. The m
     zyxel           Zyxel modems
     netcallerid     NetCallerID devices (no longer available)
     ncid            NCID - Network Caller ID server
-
-### NCID
+```
+# NCID
 When using `callerid_type = ncid`, the `callerid_port` must be given in the format `hostname/IP:port` such as:
 ```perl
     callerid_port = localhost:3333
