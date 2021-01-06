@@ -71,6 +71,7 @@ Note: not all of the X10 interfaces support this command.
 Since this item is inherits from [Generic_Item](Items-Generic_Item), you can use the `set_with_timer` method. For example, this event will turn on a on a warning light to 20% for 5 seconds:
 ```perl
   set_with_timer $watchdog_light '20%', 5 if file_unchanged $watchdog_file;
+```
 
 
 ## INHERITS
