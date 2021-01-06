@@ -128,7 +128,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | SoapServer | [SoapServer](Items-SoapServer) |
 | Socket_Item | [Socket_Item](Items-Socket_Item) |
 | SqueezeboxCLI_Interface, <br/>SqueezeboxCLI_Player | [SqueezeboxCLI](Items-SqueezeboxCLI) |
-| StargateASCII, <br/>StargateDigitalInput, <br/>StargateFlag, <br/>StargateLCDKeypad, <br/>StargateRCSThermostat, <br/>StargateRelay, <br/>StargateTelephone, <br/>StargateThermostat, <br/>StargateVariable, <br/>StargateVoicemail | [Stargate](Items-Stargate)<br\>[Stargate485](Items-Stargate485)<br\>[StargateJTelephone](Items-StargateJTelephone) |
+| StargateASCII, <br/>StargateDigitalInput, <br/>StargateFlag, <br/>StargateLCDKeypad, <br/>StargateRCSThermostat, <br/>StargateRelay, <br/>StargateTelephone, <br/>StargateThermostat, <br/>StargateVariable, <br/>StargateVoicemail | [Stargate](Items-Stargate)<br/>[Stargate485](Items-Stargate485)<br/>[StargateJTelephone](Items-StargateJTelephone) |
 | SunTime_mh | [SunTime_mh](Items-SunTime_mh) |
 | SysDiag_xAP | [SysDiag_xAP](Items-SysDiag_xAP) |
 | table_A2XML | [table_A2XML](Items-table_A2XML) |
