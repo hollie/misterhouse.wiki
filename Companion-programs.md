@@ -299,22 +299,26 @@ get_tv_grid -day 25 -hour 4pm -outfile my_tv.html get_tv_grid -days 7 -hour all 
 ```
 ### `get_tv_grid_xmltv`
 
-Gets a TV grid/schedule from XML and changes so it to be used by the MisterHouse program to create VCR and TV event reminders. Creates a DBM for use by get_tv_info.
+Gets a TV grid/schedule from XML and changes so it to be used by the MisterHouse program to create VCR and TV event reminders. Creates a DBM for use by [`get_tv_info`](#get_tv_info).
 
-Configuration options for get_tv_grid_xmltv are similar to get_tv_grid. The difference is the data source for the TV schedule information. 
+Configuration options for `get_tv_grid_xmltv` are similar to [`get_tv_grid`](#get_tv_grid). The difference is the data source for the TV schedule information. 
 
-In short, in short you configure XMLTV to regularly (every 24 hours) pull TV listings from `SchedulesDirect`, and then you feed the XML to `get_tv_grid_xmltv` with 
+In short, you configure XMLTV to regularly (every 24 hours) pull TV listings from `SchedulesDirect`, and then you feed the XML to `get_tv_grid_xmltv` with 
 ```
 tv_xml = d:/temp/tv.xml 
 ```
-in the ```mh.private.ini``
+in the `mh.ini`
 
 Example: 
+```
 get_tv_grid_xmltv -infile /media/xmtv/TV.xml
+```
+Then create a scheduled task in MisterHouse 
+```
+"Update TV Grid", time_cron '0 2 * * 3,6', run_voice_cmd 'Get all TV XML data'
+```
 
-Then create a scheduled task in MH "Update TV Grid", time_cron '0 2 * * 3,6', run_voice_cmd 'Get all TV XML data'
-
-You need a source for your TV listings in XML. One source is SchedulesDirect (schedulesdirect.com). Once that's configured, you will need to set up the XML using XMLTV (see wiki.xmltv.org/index.php/Main_Page) to create the tv.xml file.
+You need a source for your TV listings in XML. One source is SchedulesDirect (https://schedulesdirect.org). Once that's configured, you will need to set up the XML using [XMLTV](http://wiki.xmltv.org/index.php/Main_Page) to create the `tv.xml` file.
 
 ### `get_tv_info`
 Returns info about tv programs that match the requested parms. It uses a database created by the get_tv_grid program. See mh/code/bruce/tv_info.pl for examples on how to use this from mh.
