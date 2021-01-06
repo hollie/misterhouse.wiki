@@ -179,9 +179,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | X10_Scene | [X10_Scene](Items-X10_Scene) Awaiting contributions |
 | X10_W800 | [X10_W800](Items-X10_W800) Awaiting contributions |
 | X10_Wish | [X10_Wish](Items-X10_Wish) Awaiting contributions |
-| Xantech | [Xantech](Items-Xantech) |
-| xAP_Items | [xAP_Items](Items-xAP_Items) |
-| xml_server | [xml_server](Items-xml_server) |
+| Xantech | [Xantech](Items-Xantech)  Awaiting contributions |
+| xAP_Items | [xAP_Items](Items-xAP_Items)  Awaiting contributions |
+| xml_server | [xml_server](Items-xml_server)   Awaiting contributions|
 | xPL | [xPL_X10Basic](Items-xPL_X10Basic)<br/> [xPL_Irrigation](Items-xPL_Irrigation)<br/>[xPL_Items](Items-xPL_Items)<br/>[xPL_Lighting](Items-xPL_Lighting)<br/> [xPL_Plugwise](Items-xPL_Plugwise)<br/> [xPL_Security](Items-xPL_Security)<br/> [xPL_Squeezebox](Items-xPL_Squeezebox)|
 | Zmtrigger_Item | [Zmtrigger_Item](Items-Zmtrigger_Item) |
 | ZoneMinder_xAP | [ZoneMinder_xAP](Items-ZoneMinder_xAP) |
