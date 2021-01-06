@@ -28,7 +28,7 @@ When the CM11a detect a command on the line we have the following 2 lines note: 
 
 When we receive a barometric signal, we get Barometer: 868
 
-.INI PARAMETERS
+## INI PARAMETERS
 Use these mh.ini parameters to enable the BX24 code:
 ```
   BX24_module = X10_BX24
