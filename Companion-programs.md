@@ -8,7 +8,7 @@ These programs are included in MisterHouse `mh/bin` directory. Most of these are
 - [`get_email`](#get_email)
 - [`get_mp3_data`](#get_mp3_data)
 - [`get_tv_grid`](#get_tv_grid)
-- [`get_tv_grid_xmltv`](#get_tv_grid_xmltv`)
+- [`get_tv_grid_xmltv`](#get_tv_grid_xmltv)
 - [`get_tv_info`](#get_tv_info)
 - [`get_url`](#get_url)
 - [`get_weather`](#get_weather)
