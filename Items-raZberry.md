@@ -73,7 +73,10 @@ Only one raZberry controller can be the push source, due to only a single contro
 
 ## INI PARAMETERS
 ```
-raZberry_timeout raZberry_poll_seconds raZberry_user raZberry_password
+raZberry_timeout 
+raZberry_poll_seconds 
+raZberry_user 
+raZberry_password
 ```
 ## METHODS
 
