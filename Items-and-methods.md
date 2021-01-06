@@ -172,8 +172,8 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | X10_Interface | [X10_Interface](Items-X10_Interface) waiting contributions  |
 | X10_iplcs | [X10_iplcs](Items-X10_iplcs) waiting contributions  |
 | X10_Items | [X10_Items](Items-X10_Items) |
-| X10_JR21A | [X10_JR21A](Items-X10_JR21A) |
-| X10_MR26 | [X10_MR26](Items-X10_MR26) |
+| X10_JR21A | [X10_JR21A](Items-X10_JR21A) waiting contributions  |
+| X10_MR26 | [X10_MR26](Items-X10_MR26) waiting contributions  |
 | X10_RedRat | [X10_RedRat](Items-X10_RedRat) |
 | X10_RF | [X10_RF](Items-X10_RF) <br/>[X10_RF_digimax](Items-X10_RF_digimax) <br/>[X10_RF_powerline](Items-X10_RF_powerline) <br/>[X10_RF_rfxsensor](Items-X10_RF_rfxsensor) <br/>[X10_RF_security](Items-X10_RF_security)<br/>[X10_RF_tv_remote](Items-X10_RF_tv_remote)|
 | X10_Scene | [X10_Scene](Items-X10_Scene) |
