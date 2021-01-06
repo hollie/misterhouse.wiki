@@ -160,10 +160,10 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Weather_davisvantageproii | [Weather_davisvantageproii](Items-Weather_davisvantageproii) waiting contributions |
 | Weather_daviswm2 | [Weather_daviswm2](Items-Weather_daviswm2) waiting contributions |
 | Weather_Item | [Weather_Item](Items-Weather_Item) |
-| Weather_vw | [Weather_vw](Items-Weather_vw) |
-| Weather_wmr968 | [Weather_wmr968](Items-Weather_wmr968) |
-| Weather_wx200 | [Weather_wx200](Items-Weather_wx200) |
-| Weather_wx200d | [Weather_wx200d](Items-Weather_wx200d) |
+| Weather_vw | [Weather_vw](Items-Weather_vw)  waiting contributions|
+| Weather_wmr968 | [Weather_wmr968](Items-Weather_wmr968) waiting contributions |
+| Weather_wx200 | [Weather_wx200](Items-Weather_wx200) waiting contributions |
+| Weather_wx200d | [Weather_wx200d](Items-Weather_wx200d) waiting contributions |
 | WebServices | [WebServices](Items-WebServices) |
 | Weeder_Light | [Weeder_Light](Items-Weeder_Light) |
 | Wink | [Wink](Items-Wink) |
