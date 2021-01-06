@@ -69,8 +69,7 @@ Generic Scene base class
 | Method | Description |
 |-------|-------|
 | `add($x10sl_light, $on_level, $ramp_rate)` | Adds a scene member <br/>Note that this does NOT automatically enrol the scene at the device level. `$on_level` and `ramp_rate` must both be expressed in percentage. See ramp rate table abovefor ramp rate mapping. `$ramp_rate` is optional.<br/>TO-DO: ensure that new member doesn't already exist |
-| `remove_member($x10sl_light)` | Removes a member at the device level. Consider only using this method sparingly and possibly via `Voice_Command`.<br/>
-Unenrolls member(s) from scene <be/>Deletes (object) member if passed in; otherwise, deletes all members |
+| `remove_member($x10sl_light)` | Removes a member at the device level. Consider only using this method sparingly and possibly via `Voice_Command`.<br/>Unenrolls member(s) from scene <be/>Deletes (object) member if passed in; otherwise, deletes all members |
 | `remove_all_members()` | Removes all members defined for a scene at the device level. Consider only using this method sparingly and possibly via Voice_Command. <br/>Convenience method as invoking a null argument `remove_member` isn't obvious | 
 | `resume` | Allows a restore of members' original state values; no restore occurs if the scene has not been set on prior to a resume |
 
