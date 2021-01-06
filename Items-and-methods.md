@@ -184,9 +184,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | xml_server | [xml_server](Items-xml_server)   Awaiting contributions|
 | xPL | [xPL_X10Basic](Items-xPL_X10Basic)  Awaiting contributions<br/> [xPL_Irrigation](Items-xPL_Irrigation)   Awaiting contributions<br/>[xPL_Items](Items-xPL_Items)  Awaiting contributions<br/>[xPL_Lighting](Items-xPL_Lighting)  Awaiting contributions<br/> [xPL_Plugwise](Items-xPL_Plugwise)  Awaiting contributions<br/> [xPL_Security](Items-xPL_Security)  Awaiting contributions<br/> [xPL_Squeezebox](Items-xPL_Squeezebox)|
 | Zmtrigger_Item | [Zmtrigger_Item](Items-Zmtrigger_Item) |
-| ZoneMinder_xAP | [ZoneMinder_xAP](Items-ZoneMinder_xAP)   Awaiting contributions |
-| ZWave_Items | [ZWave Items](Items-ZWave_Items) |
-| ZWave_RZC0P | [ZWave_RZC0P](Items-ZWave_RZC0P) |
+| ZoneMinder_xAP | [ZoneMinder_xAP](Items-ZoneMinder_xAP) Awaiting contributions |
+| ZWave_Items | [ZWave Items](Items-ZWave_Items) Awaiting contributions |
+| ZWave_RZC0P | [ZWave_RZC0P](Items-ZWave_RZC0P) Awaiting contributions |
 
 
 
