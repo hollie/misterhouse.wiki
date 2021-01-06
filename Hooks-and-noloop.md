@@ -1,4 +1,4 @@
-### Noloop
+# noloop
 By default, declaration code like `$item = new ...`, or `my $var = ...` is pulled out of the user loop code and put in the start-up code, so it is only run once. If you want to force additional code out of the loop code, you can use add `# noloop=start/stop` comments before and after the code segment, or you can add a `# noloop` comment to the end of the record. For example:
 ```perl
                  # Example of noloop record comments
@@ -22,6 +22,7 @@ By default, declaration code like `$item = new ...`, or `my $var = ...` is pulle
   if ($state = said $v_play_music) {
     ... more code here ...
 ```
+# Hooks
 If you want to have a user defined function called once per loop, but you want it before or after all the other user code has been called, use the `&MainLoop_pre_add`_hook and `&MainLoop_post_add`_hook functions to add callbacks to your functions. For example:
 ```perl
   $v_hook_pre_add   = new Voice_Cmd 'Add  pre  code hook';
