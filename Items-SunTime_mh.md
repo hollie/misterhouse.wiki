@@ -15,7 +15,7 @@ Results can be checked with: ~~http://aa.usno.navy.mil/AA/data/docs/RS_OneYear.h
 
 | Method | Description |
 |-------|-------|
-| `sun_time` | sun_time takes:`  type => 'rise' | 'set'`<br/>`  latitude<br/>`  longitude<br/>`  time_zone => hours from GMT<br/>`  date => date parsable by Time::ParseDate::parsedate()<br/>`  time => to feed to localtime`|
+| `sun_time` | sun_time takes:`  type => 'rise' \| 'set'`<br/>`  latitude<br/>`  longitude<br/>`  time_zone => hours from GMT<br/>`  date => date parsable by Time::ParseDate::parsedate()<br/>`  time => to feed to localtime`|
 
 ## AUTHOR
 
