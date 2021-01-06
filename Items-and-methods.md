@@ -168,9 +168,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Weeder_Light | [Weeder_Light](Items-Weeder_Light) waiting contributions  |
 | Wink | [Wink](Items-Wink) waiting contributions  |
 | X10_BX24 | [X10_BX24](Items-X10_BX24) |
-| X10_CMxx | [X10_CMxx](Items-X10_CMxx) |
-| X10_Interface | [X10_Interface](Items-X10_Interface) |
-| X10_iplcs | [X10_iplcs](Items-X10_iplcs) |
+| X10_CMxx | [X10_CMxx](Items-X10_CMxx) waiting contributions  |
+| X10_Interface | [X10_Interface](Items-X10_Interface) waiting contributions  |
+| X10_iplcs | [X10_iplcs](Items-X10_iplcs) waiting contributions  |
 | X10_Items | [X10_Items](Items-X10_Items) |
 | X10_JR21A | [X10_JR21A](Items-X10_JR21A) |
 | X10_MR26 | [X10_MR26](Items-X10_MR26) |
