@@ -164,9 +164,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Weather_wmr968 | [Weather_wmr968](Items-Weather_wmr968) waiting contributions |
 | Weather_wx200 | [Weather_wx200](Items-Weather_wx200) waiting contributions |
 | Weather_wx200d | [Weather_wx200d](Items-Weather_wx200d) waiting contributions |
-| WebServices | [WebServices](Items-WebServices) |
-| Weeder_Light | [Weeder_Light](Items-Weeder_Light) |
-| Wink | [Wink](Items-Wink) |
+| WebServices | [WebServices](Items-WebServices) waiting contributions  |
+| Weeder_Light | [Weeder_Light](Items-Weeder_Light) waiting contributions  |
+| Wink | [Wink](Items-Wink) waiting contributions  |
 | X10_BX24 | [X10_BX24](Items-X10_BX24) |
 | X10_CMxx | [X10_CMxx](Items-X10_CMxx) |
 | X10_Interface | [X10_Interface](Items-X10_Interface) |
