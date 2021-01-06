@@ -218,7 +218,7 @@ Supports the OTE X10 thermostat from Ouellet Canada.
   $work_room_bright = new X10_Sensor('CB', 'work_room_bright', 'brightness');
 ```
 
-.## Items.mht
+## Items.mht
 Defined in `items.mht` as
 ```perl
   X10MS,      XA2AJ,  sensor_bathroom,       Sensors|Upstairs
