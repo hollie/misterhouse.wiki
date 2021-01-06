@@ -14,35 +14,23 @@ The `SCHEDULE_Generic` objects are for scheduling state changes for any object i
 The `SCHEDULE_Temp` objects are for scheduling thermostat temp changes throughout the day. Its linked to sets of object which hold the schedule temps and can be changed in the MH web UI in real time. It also has several overrides such as occupancy checking and outdoor temp. 
 See [`SCHEDULE_Temp`](SCHEDULE_Temp)
 
-Interface Configuration
-This object has no mh.private.ini configuration.
+## INI PARAMETERS
+
 
 ## Items.mht
-Defined in `items.mht` as
-```perl
-#
-
-
-```
-And in code as
-```
-
-```
-Defining the Interface Object
 The object must be defined in the user code.
-
-In user code:
-
+```perl
 $Night = new SCHEDULE('THERMO1');
-
+```
 Wherein the format for the definition is:
-
+```perl
    $Night = new SCHEDULE(INSTANCE);
-NOTES
+```
+### NOTES
 The instance is only needed when multiple schedule object are used together for a thermostat schedule.
 
-An example user code for a SCHEDULE_Generic:
-
+An example user code for a `SCHEDULE_Generic`:
+```perl
         #noloop=start
         use SCHEDULE;
         $SCHEDULE_LIGHT1 = new SCHEDULE();
@@ -50,10 +38,10 @@ An example user code for a SCHEDULE_Generic:
         $SCHEDULE2->set_schedule_default(1,'00 1 * * 1-5','off');  #Optionally sets 1st the default schedule. 
         $SCHEDULE2->set_schedule_default(2,'00 5 * * 1-5','on');   #Optionally sets 2nd the default schedule. 
         #noloop=stop
-
+```
         
-An example user code for a SCHEDULE_Temp:
-
+An example user code for a `SCHEDULE_Temp`:
+```perl
         #noloop=start
         $Night = new SCHEDULE('THERMO1');
         $Normal = new SCHEDULE('THERMO1');
@@ -90,34 +78,29 @@ An example user code for a SCHEDULE_Temp:
         $Night->set_vacation($Conserve,'vacation');
         $Conserve->set_vacation($Conserve,'vacation');
         #noloop=stop
+```
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-Generic_Item
 
 ## METHODS
 
 | Method | Description |
 |-------|-------|
-|
-register()
-Used to associate child objects with the interface.
+| `register()` | Used to associate child objects with the interface. |
 
 # SCHEDULE_Generic
 ## SYNOPSIS
-```perl 
-
- ```
-
-
 User code:
-
+```perl
     $SCHEDULE_SG_LIGHT1 = new SCHEDULE_Generic($SCHEDULE_LIGHT1,$light1,'on','off'); 
-
+```
      Wherein the format for the definition is:
+```perl
     $SCHEDULE_SG_LIGHT1 = new SCHEDULE_Generic(MASTER_SCHEDULE_OBJECT,CONTROLLED_OBJECT,STATES);
-NOTES
-The master schedule object (SCHEDULE object) holds the scheduling data which is set using the MH web UI. The SCHEDULE_Generic object links the master schedule object to the controlled object and optionally allows the user to set custom states to be used in the schedules in the MH web. The controlled object can be any MH object such as a light.
+```
+### NOTES
+The master schedule object (SCHEDULE object) holds the scheduling data which is set using the MH web UI. The `SCHEDULE_Generic` object links the master schedule object to the controlled object and optionally allows the user to set custom states to be used in the schedules in the MH web. The controlled object can be any MH object such as a light.
 
 ## DESCRIPTION
 Links the master schedule object to the controlled object and optionally allows the user to set custom states to be used in the schedules in the MH web.
@@ -125,37 +108,34 @@ Links the master schedule object to the controlled object and optionally allows 
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-Generic_Item
-
 ## METHODS
 
 | Method | Description |
 |-------|-------|
-|
-set_sub()
-Allows the user to change the sub used to set the state of the controlled object. By default 'set' is used.
+| `set_sub()` | Allows the user to change the sub used to set the state of the controlled object. By default 'set' is used. |
 
 User code:
-
+```perl
     $SCHEDULE_SG_LIGHT1->set_sub('set_cool')
-        
-         Wherein the format for the definition is:
-        $SCHEDULE_SG_LIGHT1->set_sub(SUB)
-SCHEDULE_Temp
-## SYNOPSIS
+```      
+Wherein the format for the definition is:
 ```perl 
+       $SCHEDULE_SG_LIGHT1->set_sub(SUB)
+```
 
- ```
 
-
+# SCHEDULE_Temp
+## SYNOPSIS
 User code:
-
+```perl
     $NormalCool = new SCHEDULE_Temp($Normal,'cool',$thermostat,'cool_setpoint'); 
-
-     Wherein the format for the definition is:
+```
+Wherein the format for the definition is:
+```perl
     $NormalCool = new SCHEDULE_Temp(MASTER_SCHEDULE_OBJECT,cool/heat,CONTROLLED_THERMOSTAT_OBJECT,SUB);
-NOTES
-The master schedule object (SCHEDULE object) holds the scheduling data which is set using the MH web UI. The SCHEDULE_Temp object holds the temp setting for the schedule and links the master schedule object to the controlled object. The controlled object is the thermostat object used to change your thermostat set points. cool/heat is literally 'heat' or 'cool', you should have 1 SCHEDULE_Temp object set to 'cool' and 1 set to 'heat'.
+```
+### NOTES
+The master schedule object (`SCHEDULE` object) holds the scheduling data which is set using the MH web UI. The `SCHEDULE_Temp` object holds the temp setting for the schedule and links the master schedule object to the controlled object. The controlled object is the thermostat object used to change your thermostat set points. cool/heat is literally 'heat' or 'cool', you should have 1 `SCHEDULE_Temp` object set to 'cool' and 1 set to 'heat'.
 
 ## DESCRIPTION
 This object holds the temp setting and links the master schedule object to the controlled thermostat object, its also where the user can easily change the temp settings for the schedule in the MH web UI.
@@ -163,50 +143,42 @@ This object holds the temp setting and links the master schedule object to the c
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-Generic_Item
 
 ## METHODS
 
 | Method | Description |
 |-------|-------|
-|
-set_sub()
-Allows the user to change the sub used to set the state of the controlled object. By default 'set' is used. This can also be set in the SCHEDULE_Temp definition.
+| `set_sub()` | Allows the user to change the sub used to set the state of the controlled object. By default 'set' is used. This can also be set in the `SCHEDULE_Temp` definition. |
 
 User code:
-
+```perl
         $NormalCool->set_sub('set_cool');
-
-        Wherein the format for the definition is:
+```
+Wherein the format for the definition is:
+```perl
         $NormalCool->set_sub(SUB)
-SCHEDULE_Temp_Active
+```
+
+# SCHEDULE_Temp_Active
 ## SYNOPSIS
-```perl 
-
- ```
-
-
 User code:
-
+```perl
     $TEMP1_ACTIVE = new SCHEDULE_Temp_Active('THERMO1');
-
-     Wherein the format for the definition is:
-    $TEMP1_ACTIVE = new SCHEDULE_Temp_Active(INSTANCE);
-NOTES
-The SCHEDULE_Temp_Active object is used to track the active temp schedule for the defined instance.
+```
+Wherein the format for the definition is:
+ ```perl
+   $TEMP1_ACTIVE = new SCHEDULE_Temp_Active(INSTANCE);
+```
+### NOTES
+The `SCHEDULE_Temp_Active` object is used to track the active temp schedule for the defined instance.
 
 ## DESCRIPTION
+
 ## INHERITS
 [Generic_Item](Items-Generic_Item)
 
-Generic_Item
-
 ## METHODS
 
-| Method | Description |
-|-------|-------|
-|
-NOTES
 ## AUTHOR
 Wayne Gatlin <wayne@razorcla.ws>
 
