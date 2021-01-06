@@ -117,7 +117,7 @@ Here is some examples on how to use the module
 
  
 ## AUTHOR
-Gaetan lord email@gaetanlord.ca
+Gaetan Lord email@gaetanlord.ca
 
 
 ## SEE ALSO
