@@ -30,7 +30,7 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Customising the Tk Interface](Customising-Tk)
 * [Customising the Web Interface](Customising-Web)
 * [Voice Recognition (VR) and Text To Speech (TTS)](Voice-Recognition-and-Text-To-Speech)
-* [Miscellaneous notes](Miscellaneous-notes)
+* [Hooks and noloop](Hooks-and-noloop)
 * [Distributed proxies](Distributed-proxies)
 * [Best practice, hints and tips](Hints-and-tips)
 ## Contributing
