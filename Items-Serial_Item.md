@@ -29,7 +29,7 @@ Used to read or write serial port data
 
 ## INI PARAMETERS
 ``` 
-# serial#_datatype=raw For waw comms 
+# serial#_datatype=raw For raw comms 
 serial1_datatype=raw
 
 ```
