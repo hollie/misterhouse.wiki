@@ -151,7 +151,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | Video_Inline | [Video_Inline](Items-Video_Inline)  Awaiting contributions  |
 | VirtualAudio::Router, <br/>VirtualAudio::Source | [VirtualAudio](Items-VirtualAudio)  Awaiting contributions  |
 | Voice_Cmd | [Voice_Cmd](Items-Voice_Cmd) |
-| Voice_Text | [Voice_Text](Items-Voice_Text) |
+| Voice_Text | [Voice_Text](Items-Voice_Text) waiting contributions |
 | vsDB | [vsDB](Items-vsDB) |
 | vsEmail | [vsEmail](Items-vsEmail) |
 | vsLock | [vsLock](Items-vsLock) |
