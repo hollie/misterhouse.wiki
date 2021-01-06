@@ -54,7 +54,7 @@ Each "device" is sub-addressed using the convention: :<type>.<item> where <type>
 None
 
 ## AUTHOR
-Gregg Liming / Howard Plato gregg@limings.net hplato@gmail.com
+Gregg Liming gregg@limings.net<br/>Howard Plato  hplato@gmail.com
 
 ## SEE ALSO
 None
