@@ -176,9 +176,9 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | X10_MR26 | [X10_MR26](Items-X10_MR26) waiting contributions  |
 | X10_RedRat | [X10_RedRat](Items-X10_RedRat) |
 | X10_RF |  Awaiting contributions<br/> [X10_RF](Items-X10_RF) <br/>[X10_RF_digimax](Items-X10_RF_digimax) <br/>[X10_RF_powerline](Items-X10_RF_powerline) <br/>[X10_RF_rfxsensor](Items-X10_RF_rfxsensor) <br/>[X10_RF_security](Items-X10_RF_security)<br/>[X10_RF_tv_remote](Items-X10_RF_tv_remote)|
-| X10_Scene | [X10_Scene](Items-X10_Scene) |
-| X10_W800 | [X10_W800](Items-X10_W800) |
-| X10_Wish | [X10_Wish](Items-X10_Wish) |
+| X10_Scene | [X10_Scene](Items-X10_Scene) Awaiting contributions |
+| X10_W800 | [X10_W800](Items-X10_W800) Awaiting contributions |
+| X10_Wish | [X10_Wish](Items-X10_Wish) Awaiting contributions |
 | Xantech | [Xantech](Items-Xantech) |
 | xAP_Items | [xAP_Items](Items-xAP_Items) |
 | xml_server | [xml_server](Items-xml_server) |
