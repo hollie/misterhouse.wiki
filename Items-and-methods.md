@@ -143,7 +143,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | tk_widgets | [tk_widgets](Items-tk_widgets) Awaiting contributions  |
 | trigger_code | [trigger_code](Items-trigger_code) |
 | UIR | [UIR](Items-UIR) Awaiting contributions |
-| UIRT2 | [UIRT2](Items-UIRT2) |
+| UIRT2 | [UIRT2](Items-UIRT2) Awaiting contributions |
 | Ultimeter | [Ultimeter](Items-Ultimeter) |
 | UPBPIM, <br/>UPB_Device, <br/>UPB_Link, <br/>UPB_Rain8, <br/>UPB_Thermostat | [UPB_Device](Items-UPB_Device)<br/>[UPB_Link](Items-UPB_Link)<br/>[UPB_Rain8](Items-UPB_Rain8) <br/>[UPB_Thermostat](Items-UPB_Thermostat)<br/>[UPBPIM](Items-UPBPIM)|
 | USB_UIRT | [USB_UIRT](Items-USB_UIRT) |
