@@ -144,7 +144,7 @@ Most items are inherited from the Generic_item, so the novice is advised to star
 | trigger_code | [trigger_code](Items-trigger_code) |
 | UIR | [UIR](Items-UIR) Awaiting contributions |
 | UIRT2 | [UIRT2](Items-UIRT2) Awaiting contributions |
-| Ultimeter | [Ultimeter](Items-Ultimeter) |
+| Ultimeter | [Ultimeter](Items-Ultimeter) Awaiting contributions |
 | UPBPIM, <br/>UPB_Device, <br/>UPB_Link, <br/>UPB_Rain8, <br/>UPB_Thermostat | [UPB_Device](Items-UPB_Device)<br/>[UPB_Link](Items-UPB_Link)<br/>[UPB_Rain8](Items-UPB_Rain8) <br/>[UPB_Thermostat](Items-UPB_Thermostat)<br/>[UPBPIM](Items-UPBPIM)|
 | USB_UIRT | [USB_UIRT](Items-USB_UIRT) |
 | Venstar_Colortouch, <br/>Venstar_Colortouch_Comm, <br/>Venstar_Colortouch_Cool_sp, <br/>Venstar_Colortouch_Fan, <br/>Venstar_Colortouch_Heat_sp, <br/>Venstar_Colortouch_Humidity, <br/>Venstar_Colortouch_Humidity_sp, <br/>Venstar_Colortouch_Mode, <br/>Venstar_Colortouch_Schedule, <br/>Venstar_Colortouch_Temp | [Venstar_Colortouch](Items-Venstar_Colortouch) |
