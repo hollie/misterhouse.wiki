@@ -318,7 +318,7 @@ Then create a scheduled task in MisterHouse
 "Update TV Grid", time_cron '0 2 * * 3,6', run_voice_cmd 'Get all TV XML data'
 ```
 
-You need a source for your TV listings in XML. One source is SchedulesDirect (https://schedulesdirect.org). Once that's configured, you will need to set up the XML using [XMLTV](http://wiki.xmltv.org/index.php/Main_Page) to create the `tv.xml` file.
+You need a source for your TV listings in XML. One source is [SchedulesDirect](https://schedulesdirect.org). Once that's configured, you will need to set up the XML using [XMLTV](http://wiki.xmltv.org/index.php/Main_Page) to create the `tv.xml` file.
 
 ### `get_tv_info`
 Returns info about tv programs that match the requested parms. It uses a database created by the get_tv_grid program. See mh/code/bruce/tv_info.pl for examples on how to use this from mh.
