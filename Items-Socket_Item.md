@@ -52,8 +52,25 @@ Server socket ports are specified with mh.ini parms (see 'server options' in mh.
 | `handle` | Returns the socket handle, so you can loop on reading/writing data to it directly. |
 | `set_echo` | Use this to control echoing of incoming characters: - `set_echo $my_socket 0 -> Do not echo incoming characters - set_echo $my_socket 1 -> echo incoming characters - set_echo $my_socket '*' -> echo incoming characters with *`|
 | `set` | Sets the item to the specified state. - If the specified state has not been defined with 'new' or 'add', the state data is sent. Otherwise the data_stream associated with that state is sent. - If there is more than one client connected to this port, an optional 2nd parm can be used to pick which client set to. Values are: - 'all' (send to all connected clients), - ip_address (a regular expresion of the ip address(s) you want to send to - `client_number` (which client to send to, 0 .. #). Note this can change as clients are added and dropped. - socket hash name, which can be captured when reading data from the port with this: `$client = $Socket_Ports{$port_name}{socka};` |
-| `set_expect` | Used to send a series of strings to the port, waiting for a specified prompt for each string. This is useful for walking through menus. The arguments passed to `set_expect` are pairs of `'prompt' => 'response' strings`. See example below.<br/>`  sub set_expect {`<br/>`    my ($self, @set_expect_cmds) = @_;<br/>`    if (active $self) {<br/>`        &main::print_log("set_expect: $$self{port_name} is already active");<br/>`    }`<br/>`    
- else {`<br/>`        &main::print_log("set_expect: $$self{port_name} start");<br/>`        $self->start;<br/>`        @{$$self{set_expect_cmds}}  = @set_expect_cmds;<br/>`        $$self{set_expect_timer} = new Timer;<br/>`        $$self{set_expect_timer}-> set(10);<br/>`        &::MainLoop_pre_add_hook( \&Socket_Item::set_expect_check, 0, $self );<br/>`    }<br/>`  }` |
+| `set_expect` | Used to send a series of strings to the port, waiting for a specified prompt for each string. This is useful for walking through menus. The arguments passed to `set_expect` are pairs of `'prompt' => 'response' strings`. See example below. |
+
+Example;
+```perl
+sub set_expect {
+    my ($self, @set_expect_cmds) = @_;
+    if (active $self) {
+        &main::print_log("set_expect: $$self{port_name} is already active");
+    }
+    else {
+        &main::print_log("set_expect: $$self{port_name} start");
+        $self->start;
+        @{$$self{set_expect_cmds}}  = @set_expect_cmds;
+        $$self{set_expect_timer} = new Timer;
+        $$self{set_expect_timer}-> set(10);
+        &::MainLoop_pre_add_hook( \&Socket_Item::set_expect_check, 0, $self );
+    }
+  }
+```
 
 ## INHERITED METHODS
 | Method | Description |
