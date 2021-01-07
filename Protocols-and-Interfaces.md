@@ -3,7 +3,7 @@ MisterHouse has support for the following interfaces and protocols.
 
 | Protocol or Interface | How-to guide | Items and Modules | Comment |
 |-----------------------|--------------|-------------------|---------|
-| [1-wire](https://en.wikipedia.org/wiki/1-Wire) | [1-Wire Examples](1-Wire-Examples)<br/>[1-Wire-Pressure-Gauge](1-Wire-Pressure-Gauge)<br/>[1-Wire-Reliability](1-Wire-Reliability)<br/>[1-wire temperature](1-wire-temperature)| (OneWire xAP](Items-Items-OneWire_xAP) | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
+| [1-wire](https://en.wikipedia.org/wiki/1-Wire) | [1-Wire Examples](1-Wire-Examples)<br/>[1-Wire-Pressure-Gauge](1-Wire-Pressure-Gauge)<br/>[1-Wire-Reliability](1-Wire-Reliability)<br/>[1-wire temperature](1-wire-temperature)<br/>[1-Wire iButton](One-Wire---iButton) | [OneWire xAP](Items-Items-OneWire_xAP) | Sensors and i/o devices (via xAP, owfs, and directly. Example: temperature sensors like DS1820 DS18S20 DS18B20, 1-wire weather station (via OWW daemon) | 
 | ACID client | | [Audrey CID](Items-Audrey_CID)<br/>[Audrey Play](Items-Audrey_Play) | Audrey, phone | 
 | ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
 | [Applied Digital](http://www.appdig.com/adicon_new/ocelot.htm) | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
