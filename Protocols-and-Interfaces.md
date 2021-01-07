@@ -42,7 +42,7 @@ MisterHouse has support for the following interfaces and protocols.
 | Netstreams Musica | |[Musica](Items-Musica) | Whole-house audio system |
 | OWW | | | 1-wire weather station software |
 | RCS_HVAC | [RCS_HVAC](RCS_HVAC) |[RCS_Item](Items-RCS_Item)<br/>[RCSs](Items-RCSs)<br/>[RCSsTR40](Items-RCSsTR40) | RCS TR16/TR40/TX15-B/TXB16 thermostats |
-| [RedRat](https://www.redrat.co.uk/) | | | RedRat2 and RedRat3 IR transmitter/receivers |
+| [RedRat](https://www.redrat.co.uk/) | |[RedRat](Items-RedRat)<br/>[X10 RedRat](Items-X10_RedRat) | RedRat2 and RedRat3 IR transmitter/receivers |
 | [Robodyssey ESRA](https://www.robodyssey.com/) | | | robot head |
 | [RoboSapien](https://wowwee.com/robosapien-x) | | |  robot |
 | Serial  | | | RS232 and Serial USB to RS232/RS485  |
