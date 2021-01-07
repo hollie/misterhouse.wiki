@@ -30,6 +30,7 @@ MisterHouse has support for the following interfaces and protocols.
 | Http | [Customising the Web interface](Customising-Web)<br/>[ia5 customization](ia5-web-interface-customization)<br/>[IA7](Modern-Web-Interface---IA7)<br/>[(Web Cameras]((web)Cameras)<br/>[Thorsten's Web Interface](Thorsten's-HA-Webinterface)<BR/>[Web interface authentication](Web-interface-authentication)<BR/>[WebControl-CIA](WebControl-CIA)<BR/>[Web Pages](WebPages) |[Http server](Items-http_server)<br/>[Http server aog](Items-http_server_aog)<br/>[Http Utilities](Items-http_utils)<br/> [Web Services](Items-WebServices) | |
 | [iButton](https://www.maximintegrated.com/en/products/ibutton-one-wire/ibutton.html) | [iButton](iButton)<br/>[One-Wire iButton](One-Wire---iButton) |  [iButton](Items-iButton)| iButton interface e.g. Phanderson K256 |
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | 2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be |
+| Infra red | | [IR_Item](Items-IR_Item) | |
 | Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
 | IRTrans | | | IR transmitter/receiver (via xAP) |
 | [JDS Stargate](http://www.jdstechnologies.com/stargate.html) | |[Stargate](Items-Stargate)<br/>[Stargate 485](Items-Stargate485)<br/>[Stargate JTelephone](Items-StargateJTelephone) | Powerline, IR, and I/O interface |
@@ -56,21 +57,21 @@ MisterHouse has support for the following interfaces and protocols.
 | UIRT2 | [USB UIRT](USB-UIRT) | | USB IR transmitter/receiver |
 | [Ultimeter 2000](https://www.peetbros.com/shop/item.aspx?itemid=2) | | | Peet Bros. weather station |
 | [Universal Powerline Bus](https://en.wikipedia.org/wiki/Universal_powerline_bus) | [UPB](UPB) | |  e.g. [UMC-DB9-W](http://www.simply-automated.com/products/sa_UMC.htm) Powerline Interface Module (RS232)  |
-| USB-UIRT | [USB-UIRT](USB-UIRT)| | IR transmitter/receiver |
+| USB-UIRT | [USB-UIRT](USB-UIRT)| [IR_Item](Items-IR_Item)<br>[Items-UIR](Items-UIR) | IR transmitter/receiver |
 | [Velleman K8055](https://www.velleman.eu/products/view/?country=ot&lang=en&id=351346) | [K8055](K8055) | [K8055](Items-K8055) | I/O interface |
 | [VIOM](http://www.phaedrusltd.com/acatalog/VIOM.html) | | | I/O modules by Phaedrus Ltd |
 | [VSCP](https://en.wikipedia.org/wiki/Very_Simple_Control_Protocol) | [VSCP](VSCP) | | |
-| [Weeder Boards](https://homechip.com/collections/serial-boards/weeder) | [WeederBoards](WeederBoards)| | Homechip Weeder I/O interface |
-| [WinAMP](https://en.wikipedia.org/wiki/Winamp) | | | mp3 |
-| [X10](https://en.wikipedia.org/wiki/X10_(industry_standard)) | [X10](X10)| | Powerline, Wireless and IR. 1-wire sensor transmitter (via rfxcom receiver or W800 RF receiver, RF receiver (AKA W800RF32, W800RF32A, W800RF32AE, W800USB) both US 310Mhz and Europe 433.92Mhz |
+| [Weeder Boards](https://homechip.com/collections/serial-boards/weeder) | [WeederBoards](WeederBoards)| [Weeder Light](Items-Weeder_Light) | Homechip Weeder I/O interface |
+| [WinAMP](https://en.wikipedia.org/wiki/Winamp) | | [Mp3Player](Items-Mp3Player) | mp3 |
+| [X10](https://en.wikipedia.org/wiki/X10_(industry_standard)) | [X10](X10)<br/>[ubuntuX10](ubuntuX10)<br/>[X10-CM15A](X10-CM15A)<br/>[x10-dimming](x10-dimming)<br/>[X10-Homebuilt-signal-analyzer](X10-Homebuilt-signal-analyzer)<br/>[X10-Phase-Coupler-Homebuilt](X10-Phase-Coupler-Homebuilt)<br/>[X10-Signal-Path-Design](X10-Signal-Path-Design)<br/>[X10-Signal-Suckers](X10-Signal-Suckers)<br/>[X10Reliability](X10Reliability)<br/>[X10RFX10SecRFXCOM](X10RFX10SecRFXCOM) | [Insteon-for-X10](Insteon-for-X10)<br/>[Lynx10PLC](Items-Lynx10PLC)<br/>[X10_BX24](Items-X10_BX24)<br/>[X10_CMxx](Items-X10_CMxx)<br/>[X10_Interface](X10_Interface)<br/>[X10_iplcs](X10_iplcs)<br/>[X10_Items](Items-X10_Items)<br/>[X10_JR21A](Items-X10_JR21A)<br/>[X10_MR26](Items-X10_MR26)<br/>[X10_RedRat](Items-X10_RedRat)<br/>[X10_RF](Items-X10_RF)<br/>[X10_RF_digimax](Items-X10_RF_digimax)<br/>[X10_RF_powerline](Items-X10_RF_powerline)<br/>[X10_RF_rfxsensor](Items-X10_RF_rfxsensor)<br/>[X10_RF_security](Items-X10_RF_security)<br/>[X10_RF_tv_remote](Items-X10_RF_tv_remote)<br/>[X10_Scene](Items-X10_Scene)<br/>[X10_W800](Items-X10_W800)<br/>[X10_Wish](Items-X10_Wish)<br/>[xPL_X10Basic](Items-xPL_X10Basic)| Powerline, Wireless and IR. 1-wire sensor transmitter (via rfxcom receiver or W800 RF receiver, RF receiver (AKA W800RF32, W800RF32A, W800RF32AE, W800USB) both US 310Mhz and Europe 433.92Mhz |
 | X10 CM11 | [CM11](CM11) | | Powerline interface (CM12 is 220-240V equivalent for Europe, Australia, etc) |
 | X10 CM15 | [CM15](/X10-CM15A) | | powerline interface limited support with Neil's linux kernel driver |
 | X10 CM17A | | | RF transmitter |
-| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[xAP getting started](xAP-and-xPL---Getting-started) | | Display ,speak, CID, and weather clients |
+| [xAP](http://xapautomation.org) | [xAP](xAP)<br/>[Using-xAP-and-xPL-Displays](Using-xAP-and-xPL-Displays)<br/>[xAP---Zoneminder-Integration](xAP---Zoneminder-Integration)<br/>[xAP-and-xPL---Getting-started](xAP-and-xPL---Getting-started) | [OneWire_xAP](Items-OneWire_xAP)<br/>[SysDiag_xAP](Items-SysDiag_xAP)<br/>[Telephony_xAP](Items-Telephony_xAP)<br/>[xAP_Items](Items-xAP_Items)<br/>[ZoneMinder_xAP](Items-ZoneMinder_xAP) | Display ,speak, CID, and weather clients |
 | [XINE](http://xinehq.de/) | | | multimedia |
 | [xPL](http://wiki.xplproject.org.uk) | [xPL getting started](xAP-and-xPL---Getting-started) |  Display and CID clients| |
 | [XMMS](https://www.xmms.org/) | [Xmms Setup](Xmms-Setup)| | mp3 |
 | [YAC](https://www.yac.com/) | | | Telephony client |
-| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | | |
+| [Z-Wave](https://www.z-wave.com/) | [Z-Wave](Z-Wave) | [ZWave_Items](Items-ZWave_Items)<br/>[ZWave_RZC0P](Items-ZWave_RZC0P) | |
 | [Zigbee](https://zigbeealliance.org/) | | | e.g. [Plugwise](http://www.plugwise.com/en) USB Zigbee interface and devices (via xPL) | 
 
