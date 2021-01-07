@@ -22,7 +22,7 @@ MisterHouse has support for the following interfaces and protocols.
 | DSC alarm panel | [DSC5401 PC interface](DSC5401-PC-interface) | [DSC](Items-DSC)<br/>[DSC5401](Items-DSC5401)<br/>[DSC_Alarm](Items-DSC_Alarm)| via PC5400 or PC interface interface|
 | [EIB](https://www.kunbus.com/european-installation-bus.html) | [EIB HowTo](EIBHowTo) | [EIB_Device](Items-EIB_Device)<br/>[EIB_Items](Items-EIB_Items) | European Installation Bus Powerline interface |
 | EIO  | | | Ethernet I/O board by Hugh Duff |
-| ELK-924 | (Elk-M1](Elk-M1]| | I/O interface |
+| ELK-924 | [Elk M1](Elk-M1)| | I/O interface |
 | [ER1](https://en.wikipedia.org/wiki/Evolution_Robotics) | | | Evolution Robotics robot |
 | HAI Omnistats | [Omnistat](Omnistat)<br\>[hai_stats](hai_stats)| | Wired programmable thermostats RC-80, RC-90 and the newer Omnistat2 |
 | HomeBase | | [HomeBase](Items-HomeBase)| Powerline, IR, and I/O interface |
