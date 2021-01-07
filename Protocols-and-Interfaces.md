@@ -37,7 +37,7 @@ MisterHouse has support for the following interfaces and protocols.
 | Mini SSC II  | [RC Servos](RcServos) | [Servo_Item](Items-Servo_Item) | serial servo control board |
 | [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) |[MQTT](Items-mqtt) | |
 | [MythTV](https://www.mythtv.org/) | | | PVR |
-| NCID server | | | | phone |
+| NCID server | | |[CID_Server](Items-CID_Server) | phone |
 | NetCallerID | | | Serial Caller ID interface |
 | Netstreams Musica | | | Whole-house audio system |
 | OWW | | | 1-wire weather station software |
