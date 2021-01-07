@@ -10,7 +10,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [Asterisk](https://www.asterisk.org/) | | | |
 | [AudioTron](https://en.wikipedia.org/wiki/AudioTron) | | [Audiotron Player](Items-AudiotronPlayer) | Turtle Beach whole-house audio system |
 | BetaBrite | | | |LED display |
-| BH24 | [BH24](BH24) | | RF transmitter/receiver (AKA BX24-AHT) |
+| BH24 | [BH24](BH24) | [X10 BX24](Items-X10_BX24)| RF transmitter/receiver (AKA BX24-AHT) |
 | Bluetooth | | | via xAP |
 | [CADDX nx8e](https://www.cunninghamsecurity.com/nx-8/) | | [Caddx](Items-caddx) | Alarm panel |
 | [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | [c-bus](Items-Clipsal_CBus)| Clipsal CGATE powerline interface |
