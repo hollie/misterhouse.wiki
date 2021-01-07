@@ -9,9 +9,9 @@ This solution uses a capacitive touch switch mounted to a blank plate to toggle 
 The example below is for a 1 gang switch, but it is also possible to wire a second touch sensor to the "OTA" pins inside the case.
 
 # Parts list
-* Sonoff Mini (4 for 3 CAD on Amazon.ca)
-* TTP223 touch sensor (20 for 2 CAD on Amazon.ca)
-* Blank wall plate inserts (10 6 CAD for Decora on Amazon.ca, standard plates also work and are cheaper at about 10 3 CAD)
+* Sonoff Mini (4 for $43 CAD on Amazon.ca)
+* TTP223 touch sensor (20 for $12 CAD on Amazon.ca)
+* Blank wall plate inserts (10 for $26 CAD for Decora on Amazon.ca, standard plates also work and are cheaper at about 10 for $13 CAD)
 * Small signal diodes (ex: 1N914, almost any will work, pennies each)
 * 47 uF+ 6.3V+ capacitors (any type, smaller will probably work, I just had these on hand, pennies each)
 * 5" 1-pair wire (any kind)
