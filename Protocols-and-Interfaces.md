@@ -26,8 +26,8 @@ MisterHouse has support for the following interfaces and protocols.
 | [ER1](https://en.wikipedia.org/wiki/Evolution_Robotics) | | | Evolution Robotics robot |
 | HAI Omnistats | [Omnistat](Omnistat)<br/>[hai_stats](hai_stats)| | Wired programmable thermostats RC-80, RC-90 and the newer Omnistat2 |
 | HomeBase | | [HomeBase](Items-HomeBase)| Powerline, IR, and I/O interface |
-| [HomeVision](https://homevisiontech.com) | | [Homevision](Items-Homevision)| Powerline, IR, and I/O interface |
-| Http | | | |
+| [HomeVision](https://homevisiontech.com) | | [Homevision](Items-Homevision)<BR/>[Homevision Web_Item](Items-HVweb_Item) | Powerline, IR, and I/O interface |
+| Http | [Customising the Web interface](Customising-Web)<br/>[ia5 customization](ia5-web-interface-customization)<br/>[IA7](Modern-Web-Interface---IA7)<br/>[(Web Cameras]((web)Cameras)<br/>[Thorsten's Web Interface](Thorsten's-HA-Webinterface)<BR/>[Web interface authentication](Web-interface-authentication)<BR/>[WebControl-CIA](WebControl-CIA)<BR/>[Web Pages](WebPages) |[Http server](Items-http_server)<br/>[Http server aog](Items-http_server_aog)<br/>[Http Utilities](Items-http_utils)<br/> [Web Services](Items-WebServices) | |
 | [iButton](https://www.maximintegrated.com/en/products/ibutton-one-wire/ibutton.html) | [iButton](iButton)<br/>[One-Wire iButton](One-Wire---iButton) |  [iButton](Items-iButton)| iButton interface e.g. Phanderson K256 |
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | 2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be |
 | Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
