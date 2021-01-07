@@ -32,7 +32,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [Insteon](http://www.insteon.net/) | [Insteon](Insteon) | [Insteon](Items-Insteon)<br/>[Insteon PLM](Items-Insteon_PLM) | 2412S, 2412U, 2413S, and 2413U Insteon Power Line Modems Note: the 2414S and 2414U Power Line Controllers (PLC) are not supported and probably never will be |
 | Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
 | IRTrans | | | IR transmitter/receiver (via xAP) |
-| [JDS Stargate](http://www.jdstechnologies.com/stargate.html) | | | Powerline, IR, and I/O interface |
+| [JDS Stargate](http://www.jdstechnologies.com/stargate.html) | |[Stargate](Items-Stargate)<br/>[Stargate 485](Items-Stargate485)<br/>[Stargate JTelephone](Items-StargateJTelephone) | Powerline, IR, and I/O interface |
 | Lynx10-PLC | | | Marrick powerline interface |
 | Mini SSC II  | | | serial servo control board |
 | [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | | |
