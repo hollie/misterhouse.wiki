@@ -33,7 +33,7 @@ MisterHouse has support for the following interfaces and protocols.
 | Intuitive Circuits | | [Display_osd232](Items-Display_osd232)| OSD-232 on-screen video overlay interface |
 | IRTrans | | | IR transmitter/receiver (via xAP) |
 | [JDS Stargate](http://www.jdstechnologies.com/stargate.html) | |[Stargate](Items-Stargate)<br/>[Stargate 485](Items-Stargate485)<br/>[Stargate JTelephone](Items-StargateJTelephone) | Powerline, IR, and I/O interface |
-| Lynx10-PLC | | [Lynx 10 PLC](Items-Lynx10PLC) | Marrick powerline interface |
+| Lynx10-PLC | | [Lynx 10 PLC](Items-Lynx10PLC)<br/>[Marrick](Items-Marrick) | Marrick powerline interface |
 | Mini SSC II  | | | serial servo control board |
 | [MQTT](https://mqtt.org/) | [mqtt](MQTT-interface) | | |
 | [MythTV](https://www.mythtv.org/) | | | PVR |
