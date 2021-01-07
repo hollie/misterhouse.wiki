@@ -2,7 +2,7 @@ For anyone looking for an inexpensive touchpad wall switch running Tasmota, here
 
 Sonoff Minis are designed to mount inside an electrical box, but that leaves the issue of how to locally control the switch.  An obvious solution is to use a standard toggle wall switch, which works but has the same issue that a multi-way setup does: the local switch position might not reflect the actual output state when controlled remotely.
 
-A more desirable solution is to use a pushbutton that toggles the state of the state of the relay, but these type of devices, designed for mounting in North American household electrical boxes, are not readily available.
+A more desirable solution is to use a pushbutton that toggles the state of the relay, but these type of devices, designed for mounting in North American household electrical boxes, are not readily available.
 
 This solution uses a capacitive touch switch mounted to a blank plate to toggle the Tasmota state.  The touch sensor itself is powered from the Sonoff Mini switch input, so no hardware modification is required to provide power.
 
