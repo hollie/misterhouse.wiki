@@ -13,7 +13,7 @@ MisterHouse has support for the following interfaces and protocols.
 | BH24 | [BH24](BH24) | [X10 BX24](Items-X10_BX24)| RF transmitter/receiver (AKA BX24-AHT) |
 | Bluetooth | | | via xAP |
 | [CADDX nx8e](https://www.cunninghamsecurity.com/nx-8/) | | [Caddx](Items-caddx) | Alarm panel |
-| [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | [c-bus](Items-Clipsal_CBus)| Clipsal CGATE powerline interface |
+| [C-bus](https://www.se.com/uk/en/product-range-presentation/2216-c-bus/) | [c-bus](c-bus) | [c-bus](Items-Clipsal_CBus)<br/>(PLCBUS)[Items-PLCBUS)| Clipsal CGATE powerline interface |
 | [Concept 4000](http://assetcloud.innerrange.com/ProductFiles/1678-630026_C4000User-V8_0-Full.pdf) | | [ConceptZone](Items-ConceptZone) | Alarm Panel |
 | [Crystalfontz](https://www.crystalfontz.com/) | | | LCD display |
 | Cue Kat | | | Barcode scanner |
