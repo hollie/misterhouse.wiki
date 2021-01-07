@@ -45,7 +45,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [RedRat](https://www.redrat.co.uk/) | |[RedRat](Items-RedRat)<br/>[X10 RedRat](Items-X10_RedRat) | RedRat2 and RedRat3 IR transmitter/receivers |
 | [Robodyssey ESRA](https://www.robodyssey.com/) | | | robot head |
 | [RoboSapien](https://wowwee.com/robosapien-x) | | |  robot |
-| Serial  | | | RS232 and Serial USB to RS232/RS485  |
+| Serial  |[Serial Port Setup](SerialPortSetup)<br/>[Serial device access](Serial-device-access) | [Serial_Item](Items-Serial_Item)| RS232 and Serial USB to RS232/RS485  |
 | SitePlayer | [SitePlayer Telnet](SitePlayer_Telnet)| | Whole-house audio system |
 | [Sonoff Mini](https://sonoff.tech/) | [Sonoff Mini](Sonoff-Mini) | | [Tasmota](Tasmota) device|
 | [SMA SunnyBoy](https://www.sma-uk.com/products/overview.html) | | | Inverter |
