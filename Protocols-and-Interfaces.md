@@ -18,7 +18,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [Crystalfontz](https://www.crystalfontz.com/) | | | LCD display |
 | Cue Kat | | | Barcode scanner |
 | [Cybiko](https://en.wikipedia.org/wiki/Cybiko) | [Cybiko](Cybiko) | | Wireless messenger |
-| [Davis Weather Master II](https://www.davisinstruments.com/) | | | Weather Stations |
+| [Davis Weather Master II](https://www.davisinstruments.com/) | | [Davis Vantage Pro 2](Items-Weather_davisvantageproii)<br/>[Davis WM2](Items-Weather_daviswm2)  | Weather Stations |
 | DSC alarm panel | [DSC5401 PC interface](DSC5401-PC-interface) | [DSC](Items-DSC)<br/>[DSC5401](Items-DSC5401)<br/>[DSC_Alarm](Items-DSC_Alarm)| via PC5400 or PC interface interface|
 | [EIB](https://www.kunbus.com/european-installation-bus.html) | [EIB HowTo](EIBHowTo) | [EIB_Device](Items-EIB_Device)<br/>[EIB_Items](Items-EIB_Items) | European Installation Bus Powerline interface |
 | EIO  | | | Ethernet I/O board by Hugh Duff |
