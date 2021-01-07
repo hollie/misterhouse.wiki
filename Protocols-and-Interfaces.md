@@ -39,7 +39,7 @@ MisterHouse has support for the following interfaces and protocols.
 | [MythTV](https://www.mythtv.org/) | | | PVR |
 | NCID server | | [CID_Server](Items-CID_Server) | phone |
 | NetCallerID | |[Caller_ID](Items-Caller_ID) | Serial Caller ID interface |
-| Netstreams Musica | | | Whole-house audio system |
+| Netstreams Musica | |[Musica](Items-Musica) | Whole-house audio system |
 | OWW | | | 1-wire weather station software |
 | RCS_HVAC | [RCS_HVAC](RCS_HVAC) | | RCS TR16/TR40/TX15-B/TXB16 thermostats |
 | [RedRat](https://www.redrat.co.uk/) | | | RedRat2 and RedRat3 IR transmitter/receivers |
