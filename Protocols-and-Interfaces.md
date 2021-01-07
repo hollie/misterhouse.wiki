@@ -24,7 +24,7 @@ MisterHouse has support for the following interfaces and protocols.
 | EIO  | | | Ethernet I/O board by Hugh Duff |
 | ELK-924 | [Elk M1](Elk-M1)| | I/O interface |
 | [ER1](https://en.wikipedia.org/wiki/Evolution_Robotics) | | | Evolution Robotics robot |
-| HAI Omnistats | [Omnistat](Omnistat)<br\>[hai_stats](hai_stats)| | Wired programmable thermostats RC-80, RC-90 and the newer Omnistat2 |
+| HAI Omnistats | [Omnistat](Omnistat)<br/>[hai_stats](hai_stats)| | Wired programmable thermostats RC-80, RC-90 and the newer Omnistat2 |
 | HomeBase | | [HomeBase](Items-HomeBase)| Powerline, IR, and I/O interface |
 | [HomeVision](https://homevisiontech.com) | | [Homevision](Items-Homevision)| Powerline, IR, and I/O interface |
 | Http | | | |
