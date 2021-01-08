@@ -296,6 +296,9 @@ The following tools are also handy;
 | Managing multiple tasmota devices  | [TDM](https://github.com/jziolkowski/tdm)  |
 | Monitoring MQTT traffic | [MQTT.fx](https://mqttfx.jensd.de/) |
 
+# Other Implementations
+* Jeff Siddalls [DIY-Tasmota-touchpad-wall-switch](DIY-Tasmota-touchpad-wall-switch)
+
 # Acknowledgements
 Thanks to;\
 Dave Neudoerffer for spottinf the subscribe to all topics\
