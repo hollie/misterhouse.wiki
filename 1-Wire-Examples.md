@@ -1,13 +1,13 @@
-# Some examples of 1-wire devices usage in Misterhouse
+# Some examples of 1-wire devices usage in MisterHouse
 
-There are several methods available in Misterhouse for talking to 1-wire devices. These are::
+There are several methods available in MisterHouse for talking to 1-wire devices. These are::
 * [AnalogSensor_Item, oxc, and digitemp or owfs](1-wire temperature)
-* [[iButton]] item
+* [i Button items](iButton)
 * Owfs_Item, owfs
 * RF_Item, W800, RFXSensor
 * weather_iB_OWW_client script, oww
 * xPL_Sensor_Item, xpl-owfs, and owfs
-* Using Tasmota as a data collector
+* Using [Tasmota as a data collector](Tasmota#other-sensors)
 
 # 1-wire primer
 1-wire can be a bit daunting at first, there are lots of interfaces, sensors and multiple ways to read them. The following page from Marc gives an example of what can be done, where to buy some of this, and what is recommended for use.
@@ -17,7 +17,7 @@ more specifically, refer to the [1 wire setup and details](http://marc.merlins.o
 
 # Software comparison
 
-Here is a comparison of the various methods of using 1-wire devices in misterhouse:
+Here is a comparison of the various methods of using 1-wire devices in MisterHouse:
 
 | **Module, Program, or Script Names** | **Adaptors** | **Hubs** | **Temperature Sensors** | **Other Sensors** | **Digital Output** | **Notes** |
 |--------------------------------------|--------------|----------|-------------------------|-------------------|--------------------|-----------|
@@ -34,5 +34,8 @@ Here is a comparison of the various methods of using 1-wire devices in misterhou
 [Tasmota](Tasmota) is a firmware that can be downloaded to most EST8266 based wifi modules and comes with drivers that support the [DS18B20 temperature sensor](https://tasmota.github.io/docs/DS18x20/). The standard build supports up to 8 sensors connected to each of its GPIO pins.  MisterHouse can then receive these readings via HTTP or MQTT as described [here](Tasmota#other-sensors).
 ## 1- Wire Reliability
 [[1-Wire Reliability]]
-### Pool Sensors
-[[1-Wire Pressure Gauge]] Home Built Pool Filter Pressure Gauge
+
+## Other contributions and Examples
+* Rick Stevens [1-wire temperature implementation](https://www.sinister.net/1wire/1wiretemp.htm)
+* [Home Built Pool Filter Pressure Gauge](1-Wire-Pressure-Gauge)
+
