@@ -50,7 +50,7 @@ MisterHouse has support for the following interfaces and protocols.
 | SitePlayer | [SitePlayer Telnet](SitePlayer_Telnet)<br/>[SitePlayer](SitePlayer) | | Whole-house audio system |
 | [Sonoff Mini](https://sonoff.tech/) | [Sonoff Mini](Sonoff-Mini)<br/>[MQTT-interface](MQTT-interface) | [Mqtt](Items-mqtt) | [Tasmota](Tasmota) device|
 | [SMA SunnyBoy](https://www.sma-uk.com/products/overview.html) | | | Inverter |
-| [Tasmota](https://tasmota.github.io/docs/) | [Tasmota](Tasmota)<br/>[MQTT-interface](MQTT-interface) | [Mqtt](Items-mqtt) | Open source firmware for ESP8266 devices |
+| [Tasmota](https://tasmota.github.io/docs/) | [Tasmota](Tasmota)<br/>[MQTT-interface](MQTT-interface)<br/>[DIY Tasmota touchpad wall switch](DIY-Tasmota-touchpad-wall-switch) | [Mqtt](Items-mqtt) | Open source firmware for ESP8266 devices |
 | [Tivo](https://www.tivo.com/) | | [Tivo_Control](Items-Tivo_Control) | PVR |
 | TOM10 | | | Temperature monitoring module by GadgetJunkie |
 | UIR IR receiver | | | AKA Irman|
