@@ -24,7 +24,7 @@ fi
 
 Regarding the above if you do not use Cepstral's voice engine but another, you might be able to accomplish the same using `padsp` by substituting the appropriate binary in the file above. Of course  you would want to name something other than "swift".
 
-##INI PARAMETERS
+## INI PARAMETERS
 
 comment out the `voice_text_card` parameter as noted below.
 ```
