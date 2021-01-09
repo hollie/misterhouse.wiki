@@ -1,5 +1,7 @@
 # Introduction
 Many of the original text to speech engines are no longer maintained as the technology has moved almost completely to cloud implementations. Instructions provided here are for guidance only as few people have installed them recently.  If you find any errors, please let us know.
+### Microsft Voice
+See [here](Microsoft-Voice) for notes on Microsoft voice
 
 ### Flite
 The simplest and fastest TTS engine is flite, available from [here](http://www.speech.cs.cmu.edu/flite) . After compiling, point to where the flite binary is with the `voice_text_file` and `voice_text = flite` parameters in `mh.ini` . See [here](https://learn.adafruit.com/speech-synthesis-on-the-raspberry-pi/speak-easier-flite) for how to install flite on Raspberry Pi.
@@ -53,6 +55,7 @@ Ricky Buchanan reports ESD and festival --server does not work, and suggests to 
  (Parameter.set 'Audio_Command "/usr/bin/esdcat -m -r $SR $FILE")
 ```
 Making sure that `/usr/bin/esdcat` points to the right spot for the `esdcat` program.
-
+# See also
+* [Running a voice command from user code](Running-a-voice-command-from-user-code)
 
 
