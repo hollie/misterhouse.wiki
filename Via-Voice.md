@@ -44,5 +44,5 @@ For Apple OS X users, here are some hints from Jon Boehm:
     will need to do Goggle searches like: "OSX GD" to get some help.
 Specifically for GD get the translated version of this page "Installazione di php+apache+mysql su OSX" and note the packages that need to be installed before GD. Note: make sure XDarwin is running before you run "make test' for GD
 
-
-
+# See also
+`mh/code/bruce/viavoice_control.pl`
