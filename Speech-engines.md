@@ -45,7 +45,7 @@ wine_path=path_to_wine
 * [MBROLA](https://github.com/numediart/MBROLA) has a very nice US english male and female voice.
 * [Festival voices](http://festvox.org/contrib.html)
 ### Paid for Speech Engines
-* [Cepstral](http://www.cepstral.com).  see this [Cepstralinstall guide](FC-14-64-bit-Cepstral-voice-installation).
+* [Cepstral](http://www.cepstral.com).  see this [Cepstral install guide](FC-14-64-bit-Cepstral-voice-installation).
 * IBM ViaVoice is no longer available, however instructions can be found [here](Via-Voice) for legacy implementations.
 
 ## Tips and known bugs
