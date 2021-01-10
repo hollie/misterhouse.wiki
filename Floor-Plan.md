@@ -3,24 +3,20 @@
 **Note:** The floor plan software works best with Firefox and Mozilla. IE, Safari and Opera have various issues with displaying the floor plan as intended. Also this page documents the default floor plan software. There appears to also be an SVG version of MisterHouse's floor plan and it appears to be broken. Further work needs to be done for that software.
 
 ## Introduction 
-MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _`.mht`_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface. The file must start with: 
+MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a `.mht` file (a MisterHouse Table-A file ending in `.mht`) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 `.mht` file with all your definitions for a single interface. The file must start with: 
 ```
     Format = A
 ```
-**Note:** There is also an XML version of the MHT file also but that won't be documented here.
+**Note:** There is also an XML version of the `.mht` file also but that won't be documented here.
 
-In the grey box below is the format for creating the floor plan. You will need to modify your `items.mht` directly. There is no way to add these group definitions with the MisterHouse web interface. Also I had trouble modifying my existing GROUP definitions, so edit them directly in the `items.mht`.
+In the grey box below is the format for creating the floor plan. You will need to modify your `.mht` directly. There is no way to add these group definitions with the MisterHouse web interface. Also I had trouble modifying my existing GROUP definitions, so edit them directly in the `items.mht`.
 
-Simply add the GROUP definitions to the beginning (after the **Format = A** line above).
+Simply add the GROUP definitions to the beginning (after the **Format = A** line above). For Example:
 ```
 #...existing _items.mht_. (with GROUP already added):
 
     Format = A
-    # -*- mode: perl-mode; -*-
-    #
-    # See mh/lib/read_table_A.pl  for definition of Format=A items
-    #
-    
+   
     # Floor planing info:
     #  - If you include x,y data, you can monitor and control these items
     #    with the web floorplan page:  http:_localhost:8080/bin/floorplan.pl
@@ -52,26 +48,23 @@ Simply add the GROUP definitions to the beginning (after the **Format = A** line
 
 **New section under edit:**
 
-MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _.mht_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface.
+MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a `.mht` file (A MisterHouse table-A file ending in `.mht`) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 `.mht` file with all your definitions for a single interface.
 
 ## items.mht
 The MHT file contains definitions for various devices and attribute that MisterHouse uses. Things like the device interface, the rooms for the floor layout, the devices controlled by MisterHouse. Further information on the MHT file can be found on the [[@MHT File|MHT File Page]].
 
 The file must start with:
-
+```
 Format = A
-
+```
 Next it is recommended that you put your interface near the start of the file but only if you need to define your interface in the MHT file. This example uses an Insteon Interface so it looks like this:
-
+```
     Format = A
-    # -*- mode: perl-mode; -*-
-    #
-    # See mh/lib/read_table_A.pl  for definition of Format=A items
-    #
+   
     # Define the Communication interface at the from (to avoid getting a Dummy Interface instead!)
     # <Interface>,  <ObjectName>, <options - if needed>
     Insteon_PLM,    myPLM,
-
+```
 Note the lines that begin with **#**, those are comments and they are ignored by MisterHouse. Not all interfaces use the same syntax so check the documentation for your interface.
 
 The next recommendation is to add your **GROUPS**. These are the rooms of your home's floor plan. I've made up a floor plan for a Cape Cod (close enough for government work ... ;-) which looks like this:
@@ -79,12 +72,8 @@ The next recommendation is to add your **GROUPS**. These are the rooms of your h
 ![The Cape Cod floor plan](MH-floorplan.png)
 
 The MHT entries look like this:
-
+```
     Format = A
-    # -*- mode: perl-mode; -*-
-    #
-    # See mh/lib/read_table_A.pl  for definition of Format=A items
-    #
     
     # Define the Communication interface at the from (to avoid getting a Dummy Interface instead!)
     # <Interface>,  <ObjectName>, <options - if needed>
@@ -102,8 +91,7 @@ The MHT entries look like this:
     
     # Define Room groups for floorplan
     #GROUP, GroupName,  LayoutName(X;Y;h;w)
-    GROUP,    PA,    CapeCod(0;1;16;10)
-    
+    GROUP,    PA,    CapeCod(0;1;16;10)    
     GROUP,    KI,    CapeCod(0;11;16;11)
     GROUP,    BA,    CapeCod(11;11;6;11)
     GROUP,    B1,    CapeCod(17;11;10;11)
@@ -111,14 +99,13 @@ The MHT entries look like this:
     GROUP,    CL,    CapeCod(20;22;6;3)
     GROUP,    LR,    CapeCod(0;22;17;14)
     GROUP,    ST,    CapeCod(16;25;3;11)
-    GROUP,    B2,    CapeCod(19;25;12;11)
-    
+    GROUP,    B2,    CapeCod(19;25;12;11)   
     GROUP,    PO,    CapeCod(0;36;32;4)
-
+```
 The current version of floorplan can only handle basic squares and rectangles shapes. Groups should not overlap, otherwise the layout will come out wrong. I've chosen two and 3 letter Group names only because some of the rooms are narrow and barely fit the names. If the room is large enough then you may use longer names (experiment a bit).
 
 Next add your devices to be controlled (the Insteon interface supports both X10 and Insteon devices).
-
+```
     # Type    Address   Name     Groups             Other Info
     #
     X10I,     J1,       DadsLamp,    J|LR(0;7),    myPLM
@@ -129,8 +116,8 @@ Next add your devices to be controlled (the Insteon interface supports both X10 
     X10I,     J5,       PatioLight2, J|PO(12;0),   myPLM
     X10I,     J4,       PatioLight3, J|PO(20;0),   myPLM
     X10I,     J6,       PatioLight,  J|PA,         myPLM
-
-This X10 device (DadsLamp) will be added to the J, and LR groups. Not the 0:7 are coordinates are a relative offset from within the room. If you don't assign and offset the device is added to the bottom right of the room and the next device will be placed next to it. The previous devices look like this:
+```
+This X10 device (`DadsLamp`) will be added to the `J`, and `LR` groups. Note the `0:7` are coordinates are a relative offset from within the room. If you don't assign and offset the device is added to the bottom right of the room and the next device will be placed next to it. The previous devices look like this:
 
 ![Cape Cod floor plan with devices](floorplanA.png)
 
@@ -138,40 +125,29 @@ One thing to remember is that you can't put the icons exactly where you want the
 
 ## Adding Icons to objects
 Flooplan.pl uses a default set of icons for its objects (devices) in a room. This tends to be a lamp for most objects. Sometimes it's helpful to use different icons for the object being controlled.
-
+```
     X10O,     J6,       CR_Therm,  J|CR,         myPLM
-
+```
 In this example the device is a X10 thermostat who MisterHouse object is CR_Therm. To change the icons used by various states (such as on and off) add this code to a file in you code directory. My preference is for a file called icons.pl.
-
+```
     # $object->set_fp_icons( on => '<path to on icon>', off  => '<path to off icon>');
     $object->set_fp_icons( on => 'fp-therm-off.png', off  => 'fp-therm-off.png');
-
-The images should be stored in the **_${MH_HOME}/web/graphics_** directory in the main MisterHouse directory. Other devices may support addition or different states (such as still, motion or complete). Check the modules Perl Module to determine the supported states.
+```
+The images should be stored in the `${MH_HOME}/web/graphics` directory in the main MisterHouse directory. Other devices may support addition or different states (such as still, motion or complete). Check the modules Perl Module to determine the supported states.
 
 # Floor Plan SVG
-The latest SVG Floorplan software works with Firefox, Opera and Safari properly. IE up to version 8 does not natively support SVG. A plugin from Adobe does work well enough. It can be found here:
-
-[[@http://www.adobe.com/svg/viewer/install/|Adobe SVG IE Plugin]]
-
-Adobe says the plugin works with Win 95 through Win XP. It has been tested with XP and IE8. IE9 Beta is reported to support SVG.
-
-If you use Firefox you'll need at least Firefox 3.6.
+The latest SVG software works with most modern browsers see [here](https://www.hongkiat.com/blog/test-svg-format-browser-engines/)
 
 ## Floor Plan SVG Requirements:
-* [[Subversion|SVN]] version of MisterHouse (r1785 or later)
+* MisterHouse r1785 or later
 * SVG.pm installed
-* Browser with SVG support (Firefox 3.6 or later, Opera 10, Safari, IE 9 beta or later, or IE6 or later with the Adobe SVG plugin)
+* Browser with SVG support 
 ## Introduction
-The SVG ([[http://en.wikipedia.org/wiki/Svg|Scalable Vector Graphics]]) version of the Floor Plan software is similar to the look and feel of the original Floor Plan software. Every 10 seconds the page is refreshed and any changes in device state is reflected on the we page.
+The Scalable Vector Graphics [SVG](http://en.wikipedia.org/wiki/Svg) version of the Floor Plan software is similar to the look and feel of the original Floor Plan software. Every 10 seconds the page is refreshed and any changes in device state is reflected on the we page.
 
 ## Code Examples
-
-    Format = A
-    # -*- mode: perl-mode; -*-
-    #
-    # See mh/lib/read_table_A.pl  for definition of Format=A items
-    #
-    
+```
+    Format = A   
     # Define the Communication interface at the from (to avoid getting a Dummy Interface instead!)
     # <Interface>,  <ObjectName>, <options - if needed>
     Insteon_PLM,    myPLM,
@@ -200,7 +176,7 @@ The SVG ([[http://en.wikipedia.org/wiki/Svg|Scalable Vector Graphics]]) version 
     GROUP,    B2,    CapeCod(19;25;12;11)
     
     GROUP,    PO,    CapeCod(0;36;32;4)
-
+```
 
 **Still needs the devices and additional information added**
 
