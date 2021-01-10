@@ -11,7 +11,7 @@ Service access configuration
 ----------------------------
 
 * Installing the native [Android control app](AndroidApp).
-* Setup [authentication to the main web interface](Web interface authentication).
+* Setup [authentication to the main web interface](Web-interface-authentication).
 
 Feature configuration
 ---------------------
