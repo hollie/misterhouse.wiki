@@ -3,17 +3,17 @@
 **Note:** The floor plan software works best with Firefox and Mozilla. IE, Safari and Opera have various issues with displaying the floor plan as intended. Also this page documents the default floor plan software. There appears to also be an SVG version of MisterHouse's floor plan and it appears to be broken. Further work needs to be done for that software.
 
 ## Introduction 
-MisterHouse (MH) has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _.mht_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface. The file must start with: 
-
+MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _`.mht`_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface. The file must start with: 
+```
     Format = A
-
+```
 **Note:** There is also an XML version of the MHT file also but that won't be documented here.
 
-In the gray box below is the format for creating the floor plan. You will need to modify your _items.mht_ directly. There is no way to add these group definitions with the MH web interface. Also I had trouble modifying my existing GROUP definitions, so edit them directly in the _items.mht_
+In the grey box below is the format for creating the floor plan. You will need to modify your `items.mht` directly. There is no way to add these group definitions with the MisterHouse web interface. Also I had trouble modifying my existing GROUP definitions, so edit them directly in the `items.mht`.
 
 Simply add the GROUP definitions to the beginning (after the **Format = A** line above).
-
-...existing _items.mht_. (with GROUP already added):
+```
+#...existing _items.mht_. (with GROUP already added):
 
     Format = A
     # -*- mode: perl-mode; -*-
@@ -47,15 +47,15 @@ Simply add the GROUP definitions to the beginning (after the **Format = A** line
     GROUP, MasterBath,   Property(36;0;10;10)
     GROUP, MasterCloset, Property(36;10;10;7)
 
-
+```
 **Note:** I need to integrate the above into the updates below
 
 **New section under edit:**
 
-Misterhouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _.mht_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface.
+MisterHouse has a relatively simple way to create a layout out of the floor plan for your home. By creating a _MHT_ file (MisterHouse Table - a file ending in _.mht_) in your user code directory you can create a floor plan (from the [main] web page -> [Lights Appliances] -> [Floorplan view]).To simplify and avoid coding errors I recommend that you create 1 _MHT_ file with all your definitions for a single interface.
 
-## The MHT file
-The MHT file contains definitions for various devices and attribute that MH uses. Things like the device interface, the rooms for the floor layout, the devices controlled by MH. Further information on the MHT file can be found on the [[@MHT File|MHT File Page]].
+## items.mht
+The MHT file contains definitions for various devices and attribute that MisterHouse uses. Things like the device interface, the rooms for the floor layout, the devices controlled by MisterHouse. Further information on the MHT file can be found on the [[@MHT File|MHT File Page]].
 
 The file must start with:
 
@@ -141,12 +141,12 @@ Flooplan.pl uses a default set of icons for its objects (devices) in a room. Thi
 
     X10O,     J6,       CR_Therm,  J|CR,         myPLM
 
-In this example the device is a X10 thermostat who MH object is CR_Therm. To change the icons used by various states (such as on and off) add this code to a file in you code directory. My preference is for a file called icons.pl.
+In this example the device is a X10 thermostat who MisterHouse object is CR_Therm. To change the icons used by various states (such as on and off) add this code to a file in you code directory. My preference is for a file called icons.pl.
 
     # $object->set_fp_icons( on => '<path to on icon>', off  => '<path to off icon>');
     $object->set_fp_icons( on => 'fp-therm-off.png', off  => 'fp-therm-off.png');
 
-The images should be stored in the **_${MH_HOME}/web/graphics_** directory in the main MH directory. Other devices may support addition or different states (such as still, motion or complete). Check the modules Perl Module to determine the supported states.
+The images should be stored in the **_${MH_HOME}/web/graphics_** directory in the main MisterHouse directory. Other devices may support addition or different states (such as still, motion or complete). Check the modules Perl Module to determine the supported states.
 
 # Floor Plan SVG
 The latest SVG Floorplan software works with Firefox, Opera and Safari properly. IE up to version 8 does not natively support SVG. A plugin from Adobe does work well enough. It can be found here:
