@@ -118,7 +118,8 @@ if ($New_Second) {
 
 ## Floorplan
 
-Still a WIP, general usage
+Please see [here](Floor-Plan) for how to set up Floorplan. Below is a summary of the main steps involved.
+
 * Add all the relevant objects to a specific group (say Floor1)
 * Add a `fp_location` property to the `_item_`. In order for this to scale, it needs to be a percentage location, so `$object->fp_location(10,20)` means draw this object at 10% down from the top of the image, and 20% from the left side of the image
 * IA7 Floorplan supports multiple icons per object, (ie a switch can control multiple lights), additional icons can be created by adding more coordinates (i.e. `$object->fp_location(10,20,10,30,10,40)` will draw 3 icons
