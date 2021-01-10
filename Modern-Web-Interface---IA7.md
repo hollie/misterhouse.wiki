@@ -4,7 +4,7 @@ Get the master branch from hollie/misterhouse.git, start MisterHouse and navigat
 
 IA7 is now the default, however other releases are still included. The default interface is defined in `mh.ini`.
 
-#INI PARAMETERS
+# INI PARAMETERS
 For example to enable IA7 as a default, put the following in your `mh.ini`
 ```
 #ia7_enable=all|mobile|none
