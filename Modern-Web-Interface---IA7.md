@@ -2,15 +2,15 @@
 
 Get the master branch from hollie/misterhouse.git, start MisterHouse and navigate to ```http://<ip>/IA7/```
 
-For v4, IA7 will be the default, use a local mh.ini setting to override.
+IA7 is now the default, however other releases are still included. The default interface is defined in `mh.ini`.
 
-# Change IA7 as the default web interface
-
-To enable IA7 as a default, put the following in your MH.ini
-
-`ia7_enable=all|mobile|none`
-
- * `mobile` - if using an iPhone or android, open the IA7 interface by default. Since MH doesn't have a good mobile interface, this might be a good option for some
+#INI PARAMETERS
+For example to enable IA7 as a default, put the following in your `mh.ini`
+```
+#ia7_enable=all|mobile|none
+ia7_enable=all
+```
+ * `mobile` - if using an iPhone or android, open the IA7 interface by default. Since MisterHouse doesn't have a good mobile interface, this might be a good option for some
  * `all` - enable mobile and if the browser is 'modern' then by default go to IA7.
  * `none` - disable the IA7 as default. It can still be accessed via the direct URL.
 
@@ -18,7 +18,7 @@ To enable IA7 as a default, put the following in your MH.ini
 - dynamically updating print and speak logs
 - buttons change color and state dynamically and in real time
 - If you want to set an object to one of the less common states, press the gear button on the states modal dialog box. All the possible states will be displayed.
-- MH is now a webapp on an iPad! create a shortcut on the home screen, and if MH/IA7 is launched from that location it should start full screen.
+- MisterHouse is now a webapp on an iPad! create a shortcut on the home screen, and if MisterHouse/IA7 is launched from that location it should start full screen.
 - Responsive Dynamic Tables! display information in real-time, with the interface shrinking automatically for mobile devices.
 - Real-time floorplans! Still a bit in progress, and different from IA5 floorplan. Needs a picture (png) for your floorplan, and dynamically show the status of lights, motion sensors, and doors. Image and location scale with the window, so it seems to work on the mobile devices as well.
 
@@ -32,12 +32,11 @@ The search path for those files is, in descending order of priority:
  * Path declared in ```$data_dir/web``` in mh.private.ini
  * /data/web
 
-It is recommended to make a local copy of the files with your changes. This way you don't loose your custom interface when updating MisterHouse to a new version in the future. See [here](Getting-started#recommended-way-to-install-misterhouse) on how to set this up. 
-
+It is recommended to make a local copy of the files with your changes. This way you don't loose your custom interface when updating MisterHouse to a new version in the future. See [here](Installation#recommended-misterhouse-directory-structure) on how to set this up. 
 
 ## Web page structure
 
-The file ```collections.json``` should be somewhat self explanatory;
+The file `collections.json` should be somewhat self explanatory;
 * "name" : "text",   This is the text that is displayed on the button
 * "icon" : "fa-<icon>" or "wi-<icon>",  fa = font-awesome, can be found here. http://fortawesome.github.io/Font-Awesome/icons/  wi = weather-icons, can be found here. http://erikflowers.github.io/weather-icons/
 * "mode" : "advanced",   This hides elements from the general display. To view, click the upper right gear, and select 'advanced' mode. 'Simple' mode hides them again
@@ -47,19 +46,19 @@ Each entity needs its own ID number. pretty much all of them could be reused / r
 
 * 0 : This is the root
 * 500:  This collection ID is used to populate the buttons in the gear display. Useful to consolidate all the settings.
-* 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MH object called ia7_status is set to. [Example code](https://gist.github.com/hollie/1a852fa6d1c17cdb3ac6).
+* 600:  This entity controls where the 'checking' button is linked to. the checking button will reflect whatever state a MisterHouse object called ia7_status is set to. [Example code](https://gist.github.com/hollie/1a852fa6d1c17cdb3ac6).
 
-To create 'mixed content' look at sample.shtml in the MisterHouse directory. Future enhancements, be nice to just specify <button entity="MH object name"> and not worry about the formatting. 
+To create 'mixed content' look at `sample.shtml` in the MisterHouse directory. Future enhancements, be nice to just specify `<button entity="MisterHouse object name">` and not worry about the formatting. 
 
-After making a change to collections.json you will need to click Refresh (it is not sufficient just to navigate to a new location within ia7).
+After making a change to `collections.json` you will need to click Refresh (it is not sufficient just to navigate to a new location within ia7).
 
-## Web page behavior and general configuration
+## Web page behaviour and general configuration
 
-See [settings and behavior](IA7-config-settings-file).
+See [settings and behaviour](IA7-config-settings-file).
 
 ## Responsive data tables
 
-You can create dynamically updating tables with the example code below. To see the table: ```http://<MHIP>/ia7/#path=/display_table?hvac_temps```
+You can create dynamically updating tables with the example code below. To see the table: `http://<MHIP>/ia7/#path=/display_table?hvac_temps`
 
 ```perl
 if ($Startup or $Reload) {
@@ -121,6 +120,6 @@ if ($New_Second) {
 
 Still a WIP, general usage
 * Add all the relevant objects to a specific group (say Floor1)
-* Add a fp_location property to the _item_. In order for this to scale, it needs to be a percentage location, so $object->fp_location(10,20) means draw this object at 10% down from the top of the image, and 20% from the left side of the image
-* IA7 Floorplan supports multiple icons per object, (ie a switch can control multiple lights), additional icons can be created by adding more coordinates (i.e. $object->fp_location(10,20,10,30,10,40) will draw 3 icons
+* Add a `fp_location` property to the `_item_`. In order for this to scale, it needs to be a percentage location, so `$object->fp_location(10,20)` means draw this object at 10% down from the top of the image, and 20% from the left side of the image
+* IA7 Floorplan supports multiple icons per object, (ie a switch can control multiple lights), additional icons can be created by adding more coordinates (i.e. `$object->fp_location(10,20,10,30,10,40)` will draw 3 icons
 * each icon is controllable, so clicking or touching it will bring up the object modal screen.
