@@ -6,6 +6,7 @@
 * [Time controls](Example-Time-controlled-lights)
 * [Timers](Example-Timers)
 * [Process Item](Example-Process-item)
+* [Idle times](Examples-Idle-times)
 * [Door monitor](Example-Door-monitor)
 * [Wake up call](Example-Wake-up-call)
 * [Use Phone data](Example-Process-phone-data)
