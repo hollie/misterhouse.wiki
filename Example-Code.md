@@ -5,6 +5,9 @@
 * [Voice commands](Example-voice-command)
 * [Time controls](Example-Time-controlled-lights)
 * [Timers](Example-Timers)
+* [Door monitor](Example-Door-monitor)
+* [Wake up call](Example-Wake-up-call)
+* [Process phone data](Example-Process-phone-data)
 
 ## Interfaces
 
