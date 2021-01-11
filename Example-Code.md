@@ -3,6 +3,7 @@
 ## HowTo
 
 * [[Running a voice command from user code]]
+* [Time controlled lights](Example-Time-controlled-lights)
 
 ## Interfaces
 
