@@ -35,6 +35,8 @@ Functionality can be added to the core of MisterHouse by adding perl scripts whi
 * [Hooks and noloop](Hooks-and-noloop)
 * [Distributed proxies](Distributed-proxies)
 * [Best practice, hints and tips](Hints-and-tips)
+# Links
+Click [here](Articles-and-websites) for articles and websites about MisterHouse.
 ## Contributing
 This is a volunteer project, no money is collected, raised, or paid for any work contributed to this project. In order to survive, MisterHouse relies on the generosity of its users. Please see [here](Project-Governance) for the project governance.
 
