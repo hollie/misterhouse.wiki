@@ -2,8 +2,9 @@
 
 ## HowTo
 
-* [Running a voice command from user code](Example-voice-command)
-* [Time controlled lights](Example-Time-controlled-lights)
+* [Voice commands](Example-voice-command)
+* [Time controls](Example-Time-controlled-lights)
+* [Timers](Example-Timers)
 
 ## Interfaces
 
