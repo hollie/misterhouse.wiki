@@ -3,7 +3,7 @@
 ```perl
 #-----------------------------------------------------------------------
 # create the process item and a voice command to run it
-# only needs to be run once so wrap in mnoloop
+# only needs to be run once so wrap in noloop
 #-----------------------------------------------------------------------
 #noloop=start
 $v_backup_data        = new Voice_Cmd('{run, } backup');
