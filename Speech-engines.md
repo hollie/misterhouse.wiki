@@ -1,8 +1,9 @@
 # Introduction
 Many of the original text to speech engines are no longer maintained as the technology has moved almost completely to cloud implementations. Instructions provided here are for guidance only as few people have installed them recently.  If you find any errors, please let us know.
-### Microsft 
+### Microsoft 
 * See [here](Microsoft-Voice) for notes on Microsoft voice
 * See [here](Microsoft-Mary-ini-parameters) for sample Microsoft Mary `mh.ini` parameters.
+* See [here](Microsoft-Speech-SDK-SAPI) 
 
 ### Flite
 The simplest and fastest TTS engine is flite, available from [here](http://www.speech.cs.cmu.edu/flite) . After compiling, point to where the flite binary is with the `voice_text_file` and `voice_text = flite` parameters in `mh.ini` . See [here](https://learn.adafruit.com/speech-synthesis-on-the-raspberry-pi/speak-easier-flite) for how to install flite on Raspberry Pi.
