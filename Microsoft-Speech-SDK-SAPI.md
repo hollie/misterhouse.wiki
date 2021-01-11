@@ -4,7 +4,7 @@ SAPI text-to-speech (TTS) extensible markup language (XML) tags fall into severa
 * [Voice state control](#Voice-state-control-tags)
 * [Direct item insertion](#Direct-item-insertion-tags)
 * [Voice context control](#Voice-context=control-tags)
-* [Voice selection](#Voice Selection Tags)
+* [Voice selection](#Voice-Selection-Tags)
 * [Custom Pronunciation](#Custom-Pronunciation)
 
 ## Voice state control tags
