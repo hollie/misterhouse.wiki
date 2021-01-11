@@ -1,7 +1,8 @@
 This page is intended to provide hints and tips for developers.
 
 # Index
-* [Why is my code not working](#Why is my code not working)
+* [Why is my code not working](#Why-is-my-code-not-working)
+* [INI PARAMETERS](#INI-PARAMETERS)
 
 
 ## Why is my code not working
@@ -36,7 +37,7 @@ Here is a list of common errors in Perl code which you can check for.
 This is a vital point which applies only to MisterHouse, not to Perl generally.
 
 A new variable in a loop module is taken out of the loop if it is typed in the first column on the left of the screen.  This is not a problem if the value of the variable is fixed from the outset (eg `my $sky_color = 'blue'`), but will cause an error if the value of the variable is based on the value of another variable, `my $circumference = $radius * 3.14`. A line like this must be indented by at least one space.
-
+## INI PARAMETERS
 All the entries in` mh.ini` are read on MisterHouse Startup and on a Reload. They are stored in the `%config_parms` array. So, for example, if you added:
 ```
   myparm1=a b c
