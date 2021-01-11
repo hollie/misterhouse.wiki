@@ -13,13 +13,13 @@ $p_backup_data        = new Process_Item;
 #-----------------------------------------------------------------------
 # voice command handler to launch the backup
 #-----------------------------------------------------------------------
-if ( $state = said $v_backup) {
-	print_log("Backup launched");
+if ( $state = said $v_backup_data) {
+	print_log("Backup data launched");
         # set up the process and start it
 	set $p_backup_data $config_parms{"code_dir"} . "/backup.sh";
 	$p_backup_data->set_output(
 		$config_parms{data_dir} . "/logs/backup.txt" );
-	$p_backup_data->set_timeout(600);
+	$p_backup_data->set_timeout(600);     # time out after 5 minutes
 	start $p_backup_data;
 }
 
@@ -28,9 +28,9 @@ if ( $state = said $v_backup) {
 #-----------------------------------------------------------------------
 if ( done_now $p_backup_data) {
 	if ( timed_out $p_backup_data) {
-		print_log('ERROR: backup.sh - timed out');
+		print_log('ERROR: backup.sh - timed out after 5 minutes');
 	}
-	print_process_log( "backup.txt", "backup to ipage" );
+	print_process_log( "backup.txt", "backup data" );
 }
 
 #-----------------------------------------------------------------------
