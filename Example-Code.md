@@ -2,7 +2,7 @@
 
 ## HowTo
 
-* [[Running a voice command from user code]]
+* [Running a voice command from user code](Example_vice_command)
 * [Time controlled lights](Example-Time-controlled-lights)
 
 ## Interfaces
