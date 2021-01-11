@@ -13,6 +13,7 @@ MisterHouse has a very active support community who have created interfaces for 
 * [Adding devices](Adding-Items-and-devices)
 * [Accessing the web pages](Modern-Web-Interface---IA7)
 * [Examples](Example-Code)
+* [Developer help](Developer-help)
 # Extending MisterHouse	
 Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
 ## MisterHouse Documentation
