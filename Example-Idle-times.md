@@ -1,5 +1,6 @@
 # Idle times
-Items that are derived from the [Generic_Item](Items-Generic_Item) inherit the `get_idle_time` method which returns the number of seconds since the last state change however if you are in a state change handler, then the idle time will be zero because you only got into the state change handler because the item just changed state. This is often used when debouncing an item. In this circumstance you need the last idle time, i.e. how long was it in the previous state before it changed to this one. Here is how to achieve this.
+Items that are derived from the [Generic_Item](Items-Generic_Item) inherit the `get_idle_time` method which returns the number of seconds since the last state change however if you are in a state change handler, then the idle time will be zero because you only got into the state change handler because the item just changed state. In this circumstance you need the last idle time, i.e. how long was it in the previous state before it changed to this one. This is often needed when debouncing an item. 
+Here is how to achieve this.
 ```perl
 #-----------------------------------------------------------------------
 # $Driveway_PIR is defined in items.mht
