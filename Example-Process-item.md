@@ -24,7 +24,7 @@ if ( $state = said $v_backup_data) {
 }
 
 #-----------------------------------------------------------------------
-# handler to launch run after the backup process ands
+# handler to run after the backup process ands
 #-----------------------------------------------------------------------
 if ( done_now $p_backup_data) {
 	if ( timed_out $p_backup_data) {
