@@ -27,12 +27,13 @@ MisterHouse support for a Tasmota switch.
 Make sure your `read_table_A.pl` file contains:
 ```perl
  elsif ( $type eq "TASMOTA_HTTP_SWITCH" ) {
-     require Tasmota_HTTP_Item;
-     ( $address, $name, $grouplist ) = @item_info;
-     $object = "Tasmota_HTTP::Switch('$address')";
+        require Tasmota_HTTP_Item;
+        my ( $output );
+        ( $address, $name, $output, $grouplist ) = @item_info;
+        $object = "Tasmota_HTTP::Switch('$address', '$output')";
  }
 ```
-This was incorporated into the master branch of MisterHouse #803
+This was incorporated into the master branch of MisterHouse TBE
 
 ## INHERITS
 [Tasmota_HTTP_Item](#Tasmota-HTTP-Item)
