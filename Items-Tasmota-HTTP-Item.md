@@ -22,9 +22,9 @@ The Tasmota device needs to be setup with a rule to send HTTP requests to Mister
 ## SYNOPSIS
 
 ## DESCRIPTION
-Tasmota support for a Tasmota switch
+Tasmota support for a Tasmota switch.
 
-To add `table_A` support, add these lines to the `read_table_A.pl` file:
+Make sure your `read_table_A.pl` file contains:
 ```perl
  elsif ( $type eq "TASMOTA_HTTP_SWITCH" ) {
      require Tasmota_HTTP_Item;
@@ -32,6 +32,7 @@ To add `table_A` support, add these lines to the `read_table_A.pl` file:
      $object = "Tasmota_HTTP::Switch('$address')";
  }
 ```
+This was incorporated into the master branch of MisterHouse #803
 
 ## INHERITS
 [Tasmota_HTTP_Item](#Tasmota-HTTP-Item)
