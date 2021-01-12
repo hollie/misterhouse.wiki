@@ -10,6 +10,7 @@ MisterHouse has a very active support community who have created interfaces for 
 * [MisterHouse Overview](MisterHouse-Overview)
 * [Installation](Installation)
 * [Configuration](Configuration)
+* [The .mht file](MhtFile)
 * [Adding devices](Adding-Items-and-devices)
 * [Accessing the web pages](Modern-Web-Interface---IA7)
 * [Examples](Example-Code)
