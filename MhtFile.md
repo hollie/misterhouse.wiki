@@ -74,7 +74,7 @@ if ($v_Humidifier_state = said $v_Humidifier) {
 ```
 
 ## The noloop=start and noloop=stop Tags
-MisterHouse is pretty much one great big loop which runs house-keeping and user code over and over and over again. Some things are best done once and not repeated in main loop. So a `# noloop=start` and '`# noloop=stop` was added to MisterHouse. Any code that only needs to be run once is handle between these two tags. Any code outside this loop will be run in the main loop.
+MisterHouse is pretty much one great big loop which runs house-keeping and user code over and over and over again. Some things are best done once and not repeated in main loop. So a `# noloop=start` and `# noloop=stop` was added to MisterHouse. Any code that only needs to be run once is handle between these two tags. Any code outside this loop will be run in the main loop.
 
 In the MHT file, almost everything belongs between these two tags. That is except the `VOICE` tag. When the Perl code is generated from the MHT file the generated Voice code needs to be in the main loop. It is there for recommended to add VOICE commands at the end of the MHT file after the closing `# noloop=stop<` tag.
 
@@ -91,7 +91,7 @@ TYPE, Address, Name, GroupList, Other
 ```
 ## List of MHT Types
 You can find a list of Item types [here](Items-and-methods) and protocols, interfaces and how to guides [here](Protocols-and-Interfaces).
-In addition to this you can use the `CODE` to include one line of Perl code in the MHT file. This can be useful when you want to change an objects attributes. Use this tag with caution, it is not meant to replace user code files.
+In addition to this you can use `CODE` to include one line of Perl code in the MHT file. This can be useful when you want to change an objects attributes. Use this tag with caution, it is not meant to replace user code files.
 ```perl
 #
 X10I, M11, HutchLights, M|LivingRoom(0;3), PLM
@@ -100,7 +100,7 @@ CODE, $HutchLights->set_fp_icons(on => 'fp-hutch-on.png', off => 'fp-hutch-off.p
 CODE, $HutchLights->{fp_icon_w} = 20;  # px
 CODE, $HutchLights->{fp_icon_h} = 100; # px
 ```
-See (Floor Plan)[Floor-Plan) for details on what the above means.
+See [Floor Plan](Floor-Plan) for details on what the above means.
 
 
 ## Reverse Engineering MHT Support
