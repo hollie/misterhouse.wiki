@@ -42,7 +42,7 @@ This was incorporated into the master branch of MisterHouse TBE
 Defined in `items.mht` as
 ```perl
 # TASMOTA_HTTP_SWITCH,   IP_address,  name,   POWER1,   groups
-TASMOTA_HTTP_SWITCH,   192.168.1.10,   Kitchen_Light,    Kitchen
+TASMOTA_HTTP_SWITCH,   192.168.1.10,   Kitchen_Light, POWER1,   Kitchen
 ```
 Or in code as
 ```perl
