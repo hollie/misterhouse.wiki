@@ -54,8 +54,9 @@ Will produce an entry in `print.log` like this;
 ```
 The second parameter severity should be one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, NONE or DEBUG, if NONE is set, the `print_log_private()` should just return and not print anything.
 
-If MisterHouse cannot find a `print_log_private()` subroutine, it will pass the message concatenated with the severity and source to print_log_simple.
-If you have created a `print_log_private()` subroutine, then your subroutine will be called instead of just passing the message to `print_log_simple`.  You can then decide on the destination of the message (email, SMS, twitter, whatever) or even the `print_log_simple()` subroutine.  
+If MisterHouse cannot find a `print_log_private()` subroutine, it will pass the message concatenated with the severity and source to `print_log_simple`.
+
+If you have created a `print_log_private()` subroutine, then your subroutine will be called instead of passing the message to `print_log_simple`.  You can then decide on the destination of the message (email, SMS, twitter, whatever) or even the `print_log_simple()` subroutine.  
 
 A sample `print_log_private()` is provided in `mh/code/examples/print_log_private.pl`. 
 
