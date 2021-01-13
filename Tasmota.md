@@ -286,22 +286,22 @@ $mqtt_1->pub_msg(
 To handle LWT messages sent by your other devices, simply add the wildcard device as described above and in the handler use the `{set_by_topic}` field to identify which device failed.
 
 ## The hybrid MQTT and HTML solution
-This section describes how to use html for control and mqtt to detect if a Tasmota device is available.
+This section describes how to use HTML for control and MQTT to detect if a Tasmota device is available.
 ### use MQTT to detect when a device goes offline
-Have a MisterHouse item looking at wildcard LWT messages e.g. in items.mht 
+Have a MisterHouse item looking at wildcard LWT messages e.g. in `items.mht` 
 ```
 MQTT_DEVICE, MQTT_LWT, , mqtt_1, tele/+/LWT
 ```
-If this detects that a device goes offline i.e. it gets a 'tele/devicename/LWT' topic with payload 'offline' it sets a new parameter `$device->{active} = "o"` or `$device->{active} = "y"` when it gets the online message.  We can then use this to decide if a device is contactable.
+If this detects that a device goes offline i.e. it gets a `tele/devicename/LWT` topic with payload `offline`, it sets a new parameter `$devicename->{active} = "o"` or `$devicename->{active} = "y"` when it gets the online message.  We can then use this to decide if a device is contactable or not.
 
-### Set MisterHouse to recognise if a device is active
-This section makes changes to  `Tasmota_HTTP_items.pm` so that if `$device->{active} = "o"`, we know the device is offline, so there is no point in trying to contact if and run the risk of a pause while it waits for http to time out.
+### Set MisterHouse to recognise when a device is inactive
+This section makes changes to  `Tasmota_HTTP_items.pm` so that if `$devicename->{active} = "o"`, we know the device is offline, so there is no point in trying to contact if and run the risk of a pause while it waits for http to time out.
 
 edit `Tasmota_HTTP_items.pm` to add this just at the start of the set routine;
 ```perl
 if (defined($self->{active}) && $self->{active} ne "y") {
-        ::handle_errors_and_warnings ("WARNING","Tasmota_HTTP",substr($self->{object_name},1) .
-            " is offline (" . $self->{active} . ")");
+        &main::print_log(substr($self->{object_name},1) .
+            " is offline (" . $self->{active} . ")","DEBUG","Tasmota_HTTP");
         return;
     }
 ```
@@ -311,14 +311,14 @@ $self->{active} = "y";
         # Log request failures
         if ( !$response->is_success ) {
             ::handle_errors_and_warnings ("ERROR","Tasmota_HTTP","Received HTTP response code $self->{last_http_status}");
-            &main::print_log("[Tasmota_HTTP::Item] : Received HTTP response code $self->{last_http_status} from last command)");
+            &main::print_log("Received HTTP response code $self->{last_http_status} from last command)","WARNING","Tasmota_HTTP" );
             $self->{active} = "o";
         }
 ```
 
 Thus it doesn't even try to send the message if it knows the device is offline.
 ### Belt and braces
-For belt and braces,  have a `process_item` that runs every few minutes and goes through each of the Tasmotas and checks if their status (ON/OFF/not active) match the MisterHouse status, if the device responds at all it sets `$device->{active} = "y"`. Being out of the main MisterHouse loop, it doesn't matter if it takes some time over these checks.
+For belt and braces, have a `process_item` that runs every few minutes and goes through each of the Tasmotas and checks if their status (ON/OFF/not active) match the MisterHouse status, if the device responds at all it sets `$device->{active} = "y"`. Being out of the main MisterHouse loop, it doesn't matter if it takes some time over these checks.
 
 # Useful MQTT utilities
 The Tasmota web Console is extremely useful for finding out whats going on with a device, simply point your browser at `http://device_ip_addres/cs`.
