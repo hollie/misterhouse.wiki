@@ -46,9 +46,13 @@ This will be available as `$config_parms{myparm1}`
 ## Logging
 The latest version of MisterHouse (where `print_log` was renamed to `print_log_simple` and the new `print_log` was created ) allows the developer to call `print_log` with 3 parameters e.g.
 ```perl
-print_log("this is a message","WARNING","my subroutine")
+print_log("this is my message","WARNING","my subroutine")
 ```
-The second parameter severity should be one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, NONE or DEBUG, if NONE is set, the print_log_private should just return and not print anything.
+Will produce an entry in `print.log` like this;
+```
+13/01/2021 17:08:06 [my subroutine] INFO WARNING: this is my message
+```
+The second parameter severity should be one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, NONE or DEBUG, if NONE is set, the `print_log_private()` should just return and not print anything.
 
 If MisterHouse cannot find a `print_log_private()` subroutine, it will pass the message concatenated with the severity and source to print_log_simple.
 If you have created a `print_log_private()` subroutine, then your subroutine will be called instead of just passing the message to `print_log_simple`.  You can then decide on the destination of the message (email, SMS, twitter, whatever) or even the `print_log_simple()` subroutine.  
