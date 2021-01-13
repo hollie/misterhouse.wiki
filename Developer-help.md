@@ -43,3 +43,10 @@ All the entries in` mh.ini` are read on MisterHouse Startup and on a Reload. The
   myparm1=a b c
 ```
 This will be available as `$config_parms{myparm1}`
+## Logging
+The latest version of MisterHouse (where `print_log` was renamed to `print_log_simple` and the new `print_log` was created ) allows the developer to call print log with 3 parameters e.g.
+```perl
+print_log("this is a message","WARNING","my subroutine")
+```
+If MisterHouse cannot find a `print_log_private()` subroutine, it will pass the message concatenated with the severity and source to print_log_simple.
+If you have created a `print_log_private()` subroutine and the severity is set, then your subroutine will be called instead of just passing the message to `print_log_simple`.  You can then decide on the destination of the message (email, SMS, twitter, whatever) or even the `print_log_private()` subroutine.  A sample `print_log_private()` is provided in `mh/code/examples/print_log_private.pl`. see 
