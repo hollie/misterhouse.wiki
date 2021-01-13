@@ -338,8 +338,8 @@ and in the http handle error section
      $self->{active} = 1;
      # Log request failures
      if ( !$response->is_success ) {
-         ::handle_errors_and_warnings ("ERROR","Tasmota_HTTP","Received HTTP response code $self->{last_http_status}");
-         &main::print_log("Received HTTP response code $self->{last_http_status} from last command)","WARNING","Tasmota_HTTP" );
+         &main::print_log("Received HTTP response code $self->{last_http_status}",
+             "WARNING","Tasmota_HTTP" );
          $self->{active} = 0;
      }
 ```
