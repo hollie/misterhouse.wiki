@@ -24,7 +24,7 @@
 * [logit](#logit)
 * [mht_item_add, mht_item_delete, mht_item_copy, mht_item_write](#mht_item_add-mht_item_delete-mht_item_copy-mht_item_write)
 * [play](#play)
-* [print_log, print_msg, print_speaklog](#print_log-print_msg-print_speaklog)
+* [print_log, print_log_simple, print_log_simple, print_msg, print_speaklog](#print_log-print_log_simple-print_msg-print_speaklog)
 * [round](#round)
 * [run](#run)
 * [run_after_delay](#run_after_delay)
@@ -447,9 +447,11 @@ Here are the names of some of the Windows System sounds. Use the Control Panel S
 ### `print_log`, `print_log_simple`, `print_msg`, `print_speaklog`
 Use these to print to the various logs. These logs are listed in Tk and web frames.
 
+NOTE: these docs refer to the latest version of MisterHouse where print_log was renamed to print_log_simple and a new print_log was created with the overloaded functionality to provide the ability to substitute your own `print_log_private()` and provide a severity and a source (see `code/examples/print_log_private.pl`).
+
 | Function | Description |
 |--------|------------|
-| `print_log(message, severity, source)`  | `message`  the message to print,<br/>`severity` (optional) one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, or DEBUG<br/>`source` (optional) where was the message generated, e.g. `my_subroutine`<br/>If `severity` is defined and the user has defined a `print_log_private()` subroutine, this will be called with the `message, severity, source' parameters, if not print_log_simple is called message concatenated with the message concatenated with the severity and source.|
+| `print_log(message, severity, source)`  | `message`  the message to print,<br/>`severity` (optional) one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, or DEBUG<br/>`source` (optional) where was the message generated, e.g. `my_subroutine`<br/>If `severity` is defined and the user has defined a `print_log_private()` subroutine, this will be called with the `message, severity, source' parameters, if not print_log_simple is called message concatenated with the severity and source.|
 |`print_log_simple(message)` | Typically used for fairly frequent, not too important messages. If you want the message logged to a specific file (in the directory pointed to by `mh.ini` parm `data_dir`), you can prefix the text with `log=my_logfile`. For example: `print_log_simple 'log=test1.log This message is logged in test1.log';`<br/>If you pass multiple arguments to this function, it will print them with a space between, just as the perl print function does.|
 |`print_msg(message)` | Typically used for less frequent, more important messages. This is not currently shown on the default web windows. <br/>If you pass multiple arguments to this function, it will print them with a space between, just as the perl print function does.|
 |`print_speaklog(message)` | Called by the speak and play functions, so should not be normally used in user code.<br/>If you pass multiple arguments to this function, it will print them with a space between, just as the perl print function does. |
