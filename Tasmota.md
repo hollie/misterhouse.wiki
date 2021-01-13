@@ -366,7 +366,7 @@ The following tools are also handy;
 
 # Acknowledgements
 Thanks to;\
-Dave Neudoerffer for spottinf the subscribe to all topics\
+Dave Neudoerffer for spotting the subscribe to all topics\
 Neil Cherry for creating the Misterhouse MQTT interface\
 Jeff Siddall for his work on the HTML interface and dealing with Git\
 Theo Arends for starting the Tasmota project\
