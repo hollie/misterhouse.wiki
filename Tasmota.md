@@ -289,11 +289,12 @@ To handle LWT messages sent by your other devices, simply add the wildcard devic
 This section describes how to use html for control and mqtt to detect if a Tasmota device is available.
 ### use MQTT to detect when a device goes offline
 Have a MisterHouse item looking at wildcard LWT messages e.g. in items.mht 
-```MQTT_DEVICE, MQTT_LWT, , mqtt_1, tele/+/LWT
+```
+MQTT_DEVICE, MQTT_LWT, , mqtt_1, tele/+/LWT
 ```
 If this detects that a device goes offline i.e. it gets a 'tele/devicename/LWT' topic with payload 'offline' it sets a new parameter `$device->{active} = "o"` or `$device->{active} = "y"` when it gets the online message.  We can then use this to decide if a device is contactable.
 
-### set MisterHouse to recognise if a device is active
+### Set MisterHouse to recognise if a device is active
 This section makes changes to  `Tasmota_HTTP_items.pm` so that if `$device->{active} = "o"`, we know the device is offline, so there is no point in trying to contact if and run the risk of a pause while it waits for http to time out.
 
 edit `Tasmota_HTTP_items.pm` to add this just at the start of the set routine;
