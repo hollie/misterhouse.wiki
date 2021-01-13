@@ -50,7 +50,7 @@ print_log("this is my message","WARNING","my subroutine")
 ```
 Will produce an entry in `print.log` like this;
 ```
-13/01/2021 17:08:06 [my subroutine] INFO WARNING: this is my message
+13/01/2021 17:08:06 [my subroutine] WARNING: this is my message
 ```
 The second parameter severity should be one of EMERGENCY, ALERT, CRITICAL, ERROR, WARNING, NOTICE, INFORMATIONAL, NONE or DEBUG, if NONE is set, the `print_log_private()` should just return and not print anything.
 
