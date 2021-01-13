@@ -6,6 +6,8 @@ MisterHouse has a very active support community who have created interfaces for 
 * These pages are being developed, please let us know what you think
 * Following changes with the Amazon Echo, we have revised the [advice for discovering devices](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation#device-scan-and-multiple-accounts-in-household-echo)
 * We have added a page on  [Resilience](Resilience)
+* new pages on [Tasmota](Tasmota)
+* WIP documents on the new [Logging sub system](Developer-help#logging)
 # Getting started with MisterHouse
 * [MisterHouse Overview](MisterHouse-Overview)
 * [Installation](Installation)
