@@ -44,7 +44,7 @@ All the entries in` mh.ini` are read on MisterHouse Startup and on a Reload. The
 ```
 This will be available as `$config_parms{myparm1}`
 ## Logging
-The latest version of MisterHouse (where `print_log` was renamed to `print_log_simple` and the new `print_log` was created ) allows the developer to call print log with 3 parameters e.g.
+The latest version of MisterHouse (where `print_log` was renamed to `print_log_simple` and the new `print_log` was created ) allows the developer to call `print_log` with 3 parameters e.g.
 ```perl
 print_log("this is a message","WARNING","my subroutine")
 ```
