@@ -1,10 +1,5 @@
 This page is intended to provide hints and tips for developers.
 
-# Index
-* [Why is my code not working](#Why-is-my-code-not-working)
-* [INI PARAMETERS](#INI-PARAMETERS)
-
-
 ## Why is my code not working
 Many errors are flagged by MisterHouse on a Reload, but some can be difficult to spot. 
 
