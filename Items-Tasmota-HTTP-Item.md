@@ -24,16 +24,9 @@ The Tasmota device needs to be setup with a rule to send HTTP requests to Mister
 ## DESCRIPTION
 MisterHouse support for a Tasmota switch.
 
-Make sure your `read_table_A.pl` file contains:
-```perl
- elsif ( $type eq "TASMOTA_HTTP_SWITCH" ) {
-        require Tasmota_HTTP_Item;
-        my ( $output );
-        ( $address, $name, $output, $grouplist ) = @item_info;
-        $object = "Tasmota_HTTP::Switch('$address', '$output')";
- }
-```
-This was incorporated into the master branch of MisterHouse TBE
+Make sure your `read_table_A.pl` file contains the entry for `TASMOTA_HTTP_SWITCH`
+
+This was incorporated into the Master branch of MisterHouse in December 2020
 
 ## INHERITS
 [Tasmota_HTTP_Item](#Tasmota-HTTP-Item)
@@ -59,14 +52,7 @@ Where:
 ## DESCRIPTION
 MisterHouse support for a Tasmota fan.
 
-Make sure your `read_table_A.pl` file contains:
-```perl
- elsif ( $type eq "TASMOTA_HTTP_FAN" ) {
-     require Tasmota_HTTP_Item;
-     ( $address, $name, $grouplist ) = @item_info;
-     $object = "Tasmota_HTTP::Fan('$address')";
- }
-```
+Make sure your `read_table_A.pl` file contains the entry for `TASMOTA_HTTP_FAN`
 
 ## INHERITS
 [Tasmota_HTTP_Item](#Tasmota-HTTP-Item)
@@ -74,8 +60,8 @@ Make sure your `read_table_A.pl` file contains:
 ## items.mht
 Defined in `items.mht` as
 ```perl
-#TASMOTA_HTTP_SWITCH,  IP_asddress,   name,    groups
-TASMOTA_HTTP_SWITCH,   192.168.1.10,   Kitchen_fan,    Kitchen
+#TASMOTA_HTTP_FAN,  IP_asddress,   name,    groups
+TASMOTA_HTTP_FAN,   192.168.1.10,   Kitchen_fan,    Kitchen
 ```
 Or in code as
 ```perl
