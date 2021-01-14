@@ -447,7 +447,7 @@ Here are the names of some of the Windows System sounds. Use the Control Panel S
 ### `print_log`, `print_log_simple`, `print_msg`, `print_speaklog`
 Use these to print to the various logs. These logs are listed in Tk and web frames.
 
-NOTE: these docs refer to the latest version of MisterHouse where `print_log` was renamed to `print_log_simple` and the new `print_log` was created with the overloaded functionality to provide the ability to substitute your own `print_log_private()` subroutine and provide a `severity` and a `source` (see `mh/code/examples/print_log_private.pl`).  See [here](Developer-help#logging) for more on logging.
+NOTE: These docs refer to MisterHouse versions after pull request #820 when `print_log` was renamed to `print_log_simple` and the new `print_log` was created with the overloaded functionality to provide the ability to substitute your own `print_log_private()` subroutine and provide a `severity` and a `source` (see `mh/code/examples/print_log_private.pl`).  See [here](Developer-help#logging) for more on logging.
 
 | Function | Description |
 |--------|------------|
