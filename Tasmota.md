@@ -58,19 +58,23 @@ Rule1 1
 ### Adding Tasmota HTTP devices in Misterhouse
 If you have a version of Misterhouse with Tasmota_HTTP_Item.pm (ex: master branch on or after 2020-12-17) you can define use the following configuration, in either an MHT file or a code file.
 
-Define a TASMOTA_HTTP_SWITCH in an MHT:  
+Define a TASMOTA_HTTP_SWITCH or a TASMOTA_HTTP_FAN in an MHT:  
 ```
-TASMOTA_HTTP_SWITCH,   192.168.x.y,   Kitchen_Light,    Kitchen
+# TASMOTA_HTTP_SWITCH,   IP_address,  name,   POWER1,   groups
+TASMOTA_HTTP_SWITCH,   192.168.1.10,   Kitchen_Light, POWER1,   Kitchen
+#TASMOTA_HTTP_FAN,  IP_asddress,   name,    groups
+TASMOTA_HTTP_FAN,   192.168.1.10,   Kitchen_fan,    Kitchen
 ```
 
 Or a Tasmota_HTTP:Switch in a code file:  
 ```
-$Kitchen_Light = new Tasmota_HTTP::Switch("192.168.x.y");
+$Kitchen_Light = new Tasmota_HTTP::Switch("192.168.x.y","POWER1");
 ```
 
 Where:  
 `192.168.x.y` is the IPv4 address or hostname of the Tasmota device
 `Kitchen_Light` is the name of the Misterhouse item
+`POWER1` is the name of the Tasmota output to control (POWER1 if not specified)
 `Kitchen` is the group the item belongs to
 
 Reload the code and the Tasmota device can be controlled like any other device.  Ex:  
