@@ -193,62 +193,12 @@ The Misterhouse implementation uses the perl modules `IO::Socket::INET`, `Net::M
 ## MQTT Wildcards
 When a client subscribes to a topic, it can subscribe to the exact topic of a published message or it can use wildcards to subscribe to multiple topics simultaneously. A wildcard can only be used to subscribe to topics, not to publish a message. There are two types of wildcard, a single-level wildcard e.g. `tele/+/LWT` or a multi-level wildcard e.g. `stat/#`. This is how to implement wildcards in Misterhouse;\
 Add your wildcard entry as a normal MQTT device e.g. `MQTT_DEVICE, MQTT_test_wildcard, , mqtt_1, tele/+/LWT` making sure your `mqtt_topic` in you mh.ini includes the topic you want to monitor e.g. `mqtt_topic=#`\
-Next you need to edit ./lib/mqtt.pm as follows.\
-Find the subroutine `parse_data_to_obj` and replace its contents with
-```perl
-sub parse_data_to_obj {
-	my ( $self, $msg, $p_setby ) = @_;
-	# New version by GGB to support wildcard mqtt devices e.g. in tems.mht
-	# MQTT_DEVICE, MQTT_test_wildcard, , mqtt_1, tele/+/LWT
-	# or for a multilevel wildcard
-	# MQTT_DEVICE, MQTT_test_multi_wildcard, , mqtt_1, tele/#
-	# NOTE, use of multi level wildcards can consume a lot of CPU
-	
-	my ( @split_incoming, @split_device, $counter, $device_topic , $message_topic);
-	#
-        $message_topic = "$$msg{topic}";
-	for my $obj ( @{ $$self{objects} } ) {
-		$device_topic = $obj->{topic};
-        # check if this mqtt device is a wildcard, and if so replace the wildcard characters
-        # with the incoming message topic pieces
-		if (   index( $device_topic, "\+" ) > 0
-			|| index( $device_topic, "\#" ) > 0 )
-		{
-			@split_incoming = split( "/", $$msg{topic} );
-			@split_device   = split( "/", $device_topic );
-			$counter        = 0;
-			foreach (@split_device) {
-				if ( $split_device[$counter] eq "+" ) {
-					$device_topic =~ s/\+/$split_incoming[$counter]/;
-				}
-				if ( $split_device[$counter] eq "#" ) {
-					$device_topic =
-					    substr( $device_topic, 0, index( $device_topic, "#" ) )
-					  . substr( $$msg{topic}, index( $device_topic, "#" ) );
-					last;
-				}
-				$counter++;
-			}			
-		}
-        # the device topic is now ready to compare with the incoming message topic
-		if ( $device_topic eq $message_topic ) {
-			$obj->set( $$msg{message}, $self, );
-			$obj->{set_by_topic} = $message_topic;
-			# one we have a match, no need to examine any more devices
-			last;
-		}
-	}
+Next you need to make sure that `./lib/mqtt.pm` contains the changes introduced in the master branch in December 2020, check the subroutine `parse_data_to_obj` contains references to wildcards.
 
-=begin comment
-=cut
-
-}
-
-```
 Finally create a state change handler for your wildcard object e.g.
 ```perl
 if ( $state = state_now $MQTT_test_wildcard ) {
-	print_log("mqtt test wildcard device changed to $state by " . $MQTT_test_wildcard->{set_by_topic});
+	print_log("mqtt wildcard device changed to $state by " . $MQTT_test_wildcard->{set_by_topic},"DEBUG","test_mqtt_wildcard");
 }
 ```
 
@@ -263,17 +213,9 @@ Firstly add the topic and payload to your mh.ini e.g.
 mqtt_LWT_topic=tele/Misterhouse/LWT
 mqtt_LWT_payload=offine
 ```
-Next change /lib/mqtt.pm to include the LWT when it connects. Look for MQTT_CONNECT and add the 2 extra parameters e.g.
-```
-$self->send_mqtt_msg(
-        message_type     => MQTT_CONNECT,
-        keep_alive_timer => $self->{keep_alive_timer},
-        user_name        => $self->{user_name},
-        password         => $self->{password},
-        will_topic       => $::config_parms{mqtt_LWT_topic},
-	will_message     => $::config_parms{mqtt_LWT_payload}
-);
-```
+Next check `/lib/mqtt.pm` contains the changes introduced into Master branch in December 2020, look for `MQTT_CONNECT` and check it has the 2 extra parameters `will_topic       => $::config_parms{mqtt_LWT_topic}` and `will_message     => $::config_parms{mqtt_LWT_payload}`.
+
+
 Next you need to transmit the online message as soon as it starts e.g. place the following code in you initilisation scripts
 ```
 print_log( "sending LWT online message topic="
@@ -287,7 +229,7 @@ $mqtt_1->pub_msg(
     message      => "online"
 );
 ```
-To handle LWT messages sent by your other devices, simply add the wildcard device as described above and in the handler use the `{set_by_topic}` field to identify which device failed.
+To handle LWT messages sent by your other devices, simply add the wildcard device as described above and in the handler use the `{set_by_topic}` field to identify which device failed or recovered.
 
 ## The hybrid MQTT and HTML solution
 This section describes how to use HTML for control and MQTT to detect if a Tasmota device is available.
