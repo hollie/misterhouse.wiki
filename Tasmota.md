@@ -12,6 +12,7 @@ Please be patient as it is currently a work-in-progress.  The changes described 
 Flashing your device with Tasmota is well documented on the internet:  
 * [Flashing via USB](https://www.superhouse.tv/31-sonoff-tasmota-installation-and-configuration/)
 * [OTA flash](https://tasmota.github.io/docs/Sonoff-DIY/)
+* [Sonoff S31](https://www.adventurousway.com/blog/sonoff-s31#tasmota)
 
 The procedures above require GUI tools.  It is also possible to install Tasmota on Sonoff DIY OTA devices (as of 2020-12 this includes Basic R3，RFR3 and Mini) with only the CLI using this procedure:  
 
