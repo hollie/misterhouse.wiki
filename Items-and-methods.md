@@ -1,4 +1,4 @@
-Most items are inherited from the Generic_item, so the novice is advised to start there.
+Most items are inherited from the [Generic_item](Items-Generic_item), so the novice is advised to start there.
 
 
 | Items| Description and link|
