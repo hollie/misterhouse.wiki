@@ -70,9 +70,7 @@ The most flexible way to do this is to call MiterHouse print_log via an http cal
 ########################################################################
 use strict;
 my (
-	@t,       $message, $severity,    $source
-        $object_name, $object, $state,
-	$returnPage, 
+	@t,       $message, $severity,    $source,	$returnPage, 
 );
 # get message, severity and source
 my m$arg1     = shift;
