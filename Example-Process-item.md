@@ -5,7 +5,7 @@ The following are good practice and described in the code below;
 * Always define a timeout to trap runaway tasks e.g. `$p_backup_data->set_timeout(600); # time out after 5 minutes`
 * Always redirect output to a log file so you can tell what happened e.g. `$p_backup_data->set_output($config_parms{data_dir} . "/logs/backup.txt" );`
 * Always have a `done_now` handler to check if it timed out or successfully finished
-* It is a good idea to have a general purpose process logging routine as in the example below, the downside of this example is that the print log is only updated AFTER the process finished and your log may thus have out-of-sequence entries.  If you need real-time logging, please see (below)[#Real-Time-Process-Logging]
+* It is a good idea to have a general purpose process logging routine as in the example below, the downside of this example is that the print log is only updated AFTER the process finished and your log may thus have out-of-sequence entries.  If you need real-time logging, please see [below](#Real-Time-Process-Logging)
 
 ```perl
 #-----------------------------------------------------------------------
