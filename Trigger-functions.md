@@ -1,4 +1,4 @@
-MisterHouse's trigger functionality specifies events that trigger actions, is used by code like `tv_grid` and the web alarm page. 
+MisterHouse's trigger functionality specifies events that trigger actions. It is used by code like `tv_grid` and the web alarm page. 
 
 View, add, modify, or delete triggers with `http://localhost:8080/bin/triggers.pl` (also under the ia7 MisterHouse Home button).
 
