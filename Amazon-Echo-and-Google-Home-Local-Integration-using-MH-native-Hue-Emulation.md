@@ -50,7 +50,7 @@ Notes:
     #debug                 = alexa:5
     alexaForceLongFormat = 1
 
-For Echo (Multi-port method):
+# For Echo (Multi-port method):
 This method should not be used.
 
     alexa_enable       = 1
