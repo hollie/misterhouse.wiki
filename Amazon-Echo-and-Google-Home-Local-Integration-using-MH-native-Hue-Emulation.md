@@ -45,11 +45,17 @@ Notes:
 
     alexa_enable           = 1
     alexaEnableChunked     = 1
-    alexaHttpIp            = 192.168.100.57      <this is the LAN IP of MH, NOT the Alexa device)
-    alexaHttpPortCount = 0
-    alexaHttpPort = 80
-    #debug=alexa:5
+    alexaHttpIp            = 192.168.100.57   # This is the IP of the local MH server, We discover it so it does not need to be defined unless something goes wrong
+                                              #this is the LAN IP of MH, NOT the Alexa device                                                
+    #debug                 = alexa:5
     alexaForceLongFormat = 1
+
+For Echo (Multi-port method):
+This method should not be used.
+
+    alexa_enable       = 1
+    alexaHttpPortCount = 1    # Open 1 proxy port for a total of 2 ports including the default MH web port. We only support 1 for now unless I see a need for more.
+    alexaHttpPort      = 8085 # The proxy port will be on port 8085, this port should be higher than the MH web port so it is used first.
 
 
 # Items.MHT configuration 
