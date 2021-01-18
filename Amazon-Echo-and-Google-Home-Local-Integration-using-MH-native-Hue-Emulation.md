@@ -4,6 +4,10 @@ Hue emulation uses /mh/lib/AlexaBridge.pm. The dev version can be found here: ht
 
 Currently the only things that have been tested is Google Home and Amazon Alexa Echo.
 
+PreReqs:
+Net::Address::Ethernet (dependency on Regexp::Common, Net::Ifconfig::Wrapper)
+UPnP/SSDP broadcasts between MH and the Echo/Home device (should be true if on the same subnet)
+
 # mh.private.ini Configuration
 
 Note: You must use port 80 for Google Home, it is locked down to port 80. The user running MH must be root to run on port 80 or you have to give the MH user rights to use the port.
