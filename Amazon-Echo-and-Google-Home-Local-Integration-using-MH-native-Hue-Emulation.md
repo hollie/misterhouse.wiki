@@ -1,6 +1,6 @@
 Misterhouse now natively supports Philips Hue emulation, so in theory any thing that supports the Hue is supported by the Misterhouse Hue emulation module. 
 
-Hue emulation uses /mh/lib/AlexaBridge.pm. The dev version can be found here: https://raw.githubusercontent.com/waynieack/misterhouse/AlexaBridge/lib/AlexaBridge.pm
+Hue emulation uses [/mh/lib/AlexaBridge.pm](https://github.com/hollie/misterhouse/blob/stable/lib/AlexaBridge.pm). The dev version can be found here: https://raw.githubusercontent.com/waynieack/misterhouse/AlexaBridge/lib/AlexaBridge.pm
 
 Currently the only things that have been tested is Google Home and Amazon Alexa Echo.
 
