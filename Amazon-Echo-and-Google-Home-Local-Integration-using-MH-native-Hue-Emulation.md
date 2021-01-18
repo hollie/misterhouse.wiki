@@ -1,5 +1,7 @@
 Misterhouse now natively supports Philips Hue emulation, so in theory any thing that supports the Hue is supported by the Misterhouse Hue emulation module. 
 
+Hue emulation uses /mh/lib/AlexaBridge.pm. The dev version can be found here: https://raw.githubusercontent.com/waynieack/misterhouse/AlexaBridge/lib/AlexaBridge.pm
+
 Currently the only things that have been tested is Google Home and Amazon Alexa Echo.
 
 # mh.private.ini Configuration
@@ -44,7 +46,7 @@ Notes:
     alexaForceLongFormat=1
 
 
-# MHT configuration 
+# Items.MHT configuration 
 
     ALEXA_BRIDGE, Alexa
     ALEXABRIDGE_ITEM, AlexaItems, Alexa
@@ -79,7 +81,8 @@ This was one of the harder things to get working in Misterhouse, for me in some 
 ## password_allow_clients
 In order for Alexa to access your devices, she needs access.  You must edit you mh.private.ini and at a minimum add your Echo devices IP to the list of allowed clients.  It is common to configure this parameter to allow access for all local LAN clients.
 
-THe syntax for password_allow_clients will not be explained here as it is not completely intuitive. A quick google of password_allow_clients will get you what you need
+password_allow_clients uses regexp and as it is not completely intuitive. A quick google of password_allow_clients will get you what you need. Quick example:
+password_allow_clients = 127\.0\.0\.1,192\.168\.2\..+,239.255.255.250 
 
 
 
