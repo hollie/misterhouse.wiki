@@ -1,6 +1,6 @@
 Misterhouse now natively supports Philips Hue emulation, so in theory any thing that supports the Hue is supported by the Misterhouse Hue emulation module. 
 
-Currently the only things that have been tested is Google Home and Amazon Echo.
+Currently the only things that have been tested is Google Home and Amazon Alexa Echo.
 
 # mh.private.ini Configuration
 
@@ -33,7 +33,7 @@ Notes:
     alexaNoDefaultHttp = 1   # Disable responding on the default MH web port because Google Home will not use it any way.
     alexaObjectsPerGet = 300 # Google Home can handle us returning all objects in a single response
 
-# For Echo (Chunked method):
+# For Alexa Echo (Chunked method):
 
     alexa_enable = 1
     alexaEnableChunked = 1
