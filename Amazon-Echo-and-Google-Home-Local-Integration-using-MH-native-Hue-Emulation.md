@@ -5,8 +5,9 @@ Hue emulation uses [/mh/lib/AlexaBridge.pm](https://github.com/hollie/misterhous
 Currently the only things that have been tested is Google Home and Amazon Alexa Echo.
 
 PreReqs:
-Net::Address::Ethernet (dependency on Regexp::Common, Net::Ifconfig::Wrapper)
-UPnP/SSDP broadcasts between MH and the Echo/Home device (should be true if on the same subnet)
+
+* Net::Address::Ethernet (dependency on Regexp::Common, Net::Ifconfig::Wrapper)
+* UPnP/SSDP broadcasts between MH and the Echo/Home device (should be true if on the same subnet)
 
 # mh.private.ini Configuration
 
