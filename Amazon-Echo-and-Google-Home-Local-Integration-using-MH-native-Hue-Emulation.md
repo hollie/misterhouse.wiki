@@ -35,8 +35,13 @@ Notes:
 
 # For Alexa Echo (Chunked method):
 
-    alexa_enable = 1
-    alexaEnableChunked = 1
+    alexa_enable           = 1
+    alexaEnableChunked     = 1
+    alexaHttpIp            = 192.168.100.57
+    alexaHttpPortCount = 0
+    alexaHttpPort = 80
+    #debug=alexa:5
+    alexaForceLongFormat=1
 
 
 # MHT configuration 
