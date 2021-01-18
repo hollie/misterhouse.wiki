@@ -39,11 +39,11 @@ Notes:
 
     alexa_enable           = 1
     alexaEnableChunked     = 1
-    alexaHttpIp            = 192.168.100.57
+    alexaHttpIp            = 192.168.100.57      <this is the LAN IP of MH, NOT the Alexa device)
     alexaHttpPortCount = 0
     alexaHttpPort = 80
     #debug=alexa:5
-    alexaForceLongFormat=1
+    alexaForceLongFormat = 1
 
 
 # Items.MHT configuration 
@@ -131,7 +131,7 @@ NOTE: Be especially careful if you have more than one account registered as hous
 
 ## alexaHttpIp
 * Part1 - Depending on if Net::Address::Ethernet is installed, AlexaBridge.pm may not divine the address for alexaHttpIp correctly.  You can specify alexaHttpIp in mh.private.ini.  Without it mh doesn't broadcast its URL to Alexa correctly.
-* Part2 - (Oh duh! level) The name of alexaHttpIp is a bit confusing.  This is parameter is you LAN IP of you misterhouse box NOT the IP of you Echo.
+* Part2 - (Oh duh! level) The name of alexaHttpIp is a bit confusing.  This is parameter is the LAN IP of your misterhouse box NOT the IP of your Echo.
 
 ## debug=alexa:5
 If you have trouble add 'debug=alexa:5' to your ini file.  That will expose a lot of details to assist in the debug.
