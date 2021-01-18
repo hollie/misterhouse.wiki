@@ -138,5 +138,5 @@ If you have trouble add 'debug=alexa:5' to your ini file.  That will expose a lo
 
 
 
-For more see the MisterHouse local documentation by navigating to the following on your local MisterHouse instillation:
+For more see the MisterHouse local documentation by navigating to the following on your local MisterHouse installation:
 Home > Mr. House Home > Browse Categories > MisterHouse > Update the Documentation 
