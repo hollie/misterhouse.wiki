@@ -7,7 +7,7 @@ MisterHouse has support for the following interfaces and protocols.
 | ACID client | | [Audrey CID](Items-Audrey_CID)<br/>[Audrey Play](Items-Audrey_Play) | Audrey, phone | 
 | ACT TI103 | [ACT TI103](act-ti103) | | Powerline interface |
 | [Applied Digital](http://www.appdig.com/adicon_new/ocelot.htm) | [Ocelot](OcelotWindows)| | Inc CPU-XA, Ocelot, and Leopard Powerline, IR, and I/O interface |
-| Amazon Alexa |[Native Hue emulation](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation)<br/>[With HA-Bridge](Echo-integration-using-amazon-echo-ha-bridge) |([Native Hue emulation](Items-AlexaBridge) | Note the 2 techniques, one only uses MisterHouse, the other requires HA-Bridge to be installed |
+| Amazon Alexa |[Native Hue emulation](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation)<br/>[Integrating with HA-Bridge](Echo-integration-using-amazon-echo-ha-bridge) |[Native Hue emulation](Items-AlexaBridge) | Note the 2 techniques, one only uses MisterHouse, the other requires HA-Bridge to be installed |
 | [Asterisk](https://www.asterisk.org/) | | | |
 | [AudioTron](https://en.wikipedia.org/wiki/AudioTron) | | [Audiotron Player](Items-AudiotronPlayer) | Turtle Beach whole-house audio system |
 | BetaBrite | | | |LED display |
