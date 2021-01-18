@@ -8,6 +8,7 @@ PreReqs:
 
 * Net::Address::Ethernet (dependency on Regexp::Common, Net::Ifconfig::Wrapper)
 * UPnP/SSDP broadcasts between MH and the Echo/Home device (should be true if on the same subnet)
+* Current read_table_A.pl
 
 # mh.private.ini Configuration
 
@@ -77,6 +78,11 @@ The most important part of the configuration is mapping the MisterHouse objects/
 
 - The dim % is the actual number you say to Alexa, so if you say "Alexa,Set Light 1 to 75 %" then the dim % value will be 75.
 
+# Implementation:
+
+Once you have set mh up, you need to go to the Alexa app on your phone or the web page and add ‘other’ devices there, that launches the discovery. You can then test it in the app.
+
+Voice syntax is Alexa turn xxx on 
 
 # Installation and Enabling Hints:
 This was one of the harder things to get working in Misterhouse, for me in some time, so I thought I would add some hints.  Some maybe only relevant to mh-rev-4.2.
