@@ -36,6 +36,6 @@ Here is a comparison of the various methods of using 1-wire devices in MisterHou
 [[1-Wire Reliability]]
 
 ## Other contributions and Examples
-* Rick Stevens [1-wire temperature implementation](https://www.sinister.net/1wire/1wiretemp.htm)
+* Rick Steeves [1-wire temperature implementation](https://www.sinister.net/1wire/1wiretemp.htm)
 * [Home Built Pool Filter Pressure Gauge](1-Wire-Pressure-Gauge)
 
