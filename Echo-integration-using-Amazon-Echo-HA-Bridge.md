@@ -1,31 +1,23 @@
-the updated version now a nicer UI for editing existing devices.
+The updated version now a nicer UI for editing existing devices.
 
 All versions can be found here:   https://github.com/armzilla/amazon-echo-ha-bridge/releases
 
-I found the following bridge which allows the echo to control pretty much any device.
-
-It works with the on off commands..
-
-ie:
+I found the following bridge which allows the Echo to control pretty much any device. It works with the on/off commands, e.g.:
 Alexa turn on my kitchen lights
 Alexa turn off my kitchen lights
 
 She simply responds with "OK" and since it's handled locally, it is fast.  In most cases, my lights are on/off before she finishes saying OK
 
-
-You need to include the URL for the on/off commands.. the URL could be a Perl script to kick off more than a simple lights on/off command
-
+You need to include the URL for the on/off commands. Tthe URL could be a Perl script to kick off more than a simple lights on/off command.
 
 https://github.com/armzilla/amazon-echo-ha-bridge
 
-the requires Java 8
-
-here's a description from the github page:
+This requires Java 8. Here's a description from the github page:
 
 -----------
-emulates philips hue api to other home automation gateways. The Amazon echo now supports wemo and philip hue... great news if you own any of those devices! My house is pretty heavily invested in the z-wave using the Vera as the gateway and thought it would be nice bridge the Amazon Echo to it.
+Emulates philips hue api to other home automation gateways. The Amazon Echo now supports Wemo and Philip Hue - great news if you own any of those devices! My house is pretty heavily invested in the Z-Wave using the Vera as the gateway and thought it would be nice to bridge the Amazon Echo.
 
-Register a device, bind to some sort of on/off (vera style) url
+Register a device, bind to some sort of on/off (Vera-style) URL
 -----------
 
 
@@ -40,7 +32,7 @@ Amazon Echo HA Bridge install on Synology  (it can be run on pretty much anythin
     curl -L https://github.com/armzilla/amazon-echo-ha-bridge/releases/download/v0.2.1/amazon-echo-bridge-0.2.1.jar >amazon-echo-bridge.jar
     vi listen.sh
 
-insert this
+Insert this:
 
     #!/bin/sh
     SYNOIP=$(ifconfig eth0|grep -oP "inet addr:\K[0-9.]+")
@@ -67,7 +59,7 @@ insert this
 logs are in /volume1/@appstore/Amazon_Echo_HA_Bridge/log/amazon_bridge.log
 Be patient - start takes quite a while.
 
-add/remove devices:
+Add/remove devices:
 http://synology:8080/configurator.html
 
 -----------
@@ -76,14 +68,14 @@ Bridge server:   update the address with your server IP i.e.:  http://synology:8
 
 Add a new device
 
-Name:  ie: Kitchen
+Name (i.e., Kitchen):
 
 On URL:     http://synology:8080/ia5/set?$kitchen_light=on
 Off URL:     http://synology:8080/ia5/set?$kitchen_light=off
 
 ---------
 
-go to echo settings
+Go to Echo Settings
 http://echo.amazon.com/#settings/connected-home
 and have her Discover Devices
 
