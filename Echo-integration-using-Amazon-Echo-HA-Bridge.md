@@ -15,7 +15,7 @@ https://github.com/armzilla/amazon-echo-ha-bridge
 This requires Java 8. Here's a description from the github page:
 
 -----------
-Emulates philips hue api to other home automation gateways. The Amazon Echo now supports Wemo and Philip Hue - great news if you own any of those devices! My house is pretty heavily invested in the Z-Wave using the Vera as the gateway and thought it would be nice to bridge the Amazon Echo.
+Emulates Philips Hue API to other home automation gateways. The Amazon Echo now supports Wemo and Philip Hue - great news if you own any of those devices! My house is pretty heavily invested in the Z-Wave using the Vera as the gateway and thought it would be nice to bridge the Amazon Echo.
 
 Register a device, bind to some sort of on/off (Vera-style) URL
 -----------
