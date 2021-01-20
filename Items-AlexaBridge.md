@@ -2,7 +2,7 @@
 See [original](http://misterhouse.sourceforge.net/lib/AlexaBridge.html)
 
 ## DESCRIPTION
-Module emulates the HUE to allow for direct connectivity from the Amazon Echo, Google Home, and any other devices that support the HUE bridge.
+Module emulates the Phillips Hue to allow for direct connectivity from the Amazon Echo, Google Home, and any other devices that support the Phillips Hue Bridge.
 
 ## CONFIGURATION
 The AlexaBridge_Item object holds the configured MisterHouse objects that are presented to the Amazon Echo or Google Home. See [AlexaBridge_Item](#AlexaBridge_Item)
