@@ -42,7 +42,7 @@ sudo chown pi:pi /opt/misterhouse/mh.log
 touch /opt/misterhouse/mh.log
 ```
 
-Make this `/opt/misterhouse/mh.sh` and check that it starts MisterHouse correctly for your environment;
+Make `/opt/misterhouse/mh.sh` executable and check that it starts MisterHouse correctly for your environment;
 ```
 sudo chmod +x /opt/misterhouse/mh.sh
 /opt/misterhouse/mh.sh
