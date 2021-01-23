@@ -63,7 +63,7 @@ Some installs did not include `nslookup`, if this command fails, you need to ```
 ### set up the hardware watchdog
 See [here](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog) for how to set up the hardware watchdog.
 ### Sound
-First you need to set up the pi to use your chose sound output see [here](https://www.raspberrypi.org/documentation/configuration/audio-config.md)
+First you need to set up the pi to use your chosen sound output (HDMI or 3.3mm jack) see [here](https://www.raspberrypi.org/documentation/configuration/audio-config.md)
 The `alsa-utils` package comes ready installed on the default Pi distribution.  [This page](https://www.raspberrypi.org/blog/how-to-play-sound-and-make-noise-with-your-raspberry-pi/) has good instructions on the sound options for Raspberry Pi
 ### Final checks;
 * check the hostname (this will allow you to `ssh hostname.local` instead of remembering the IP address) by entering `hostname`, if its wrong, change it using sudo `raspi-config`
