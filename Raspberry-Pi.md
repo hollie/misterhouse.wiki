@@ -3,8 +3,9 @@ This page will describe how to set up a Raspberry Pi mini computer to run Mister
 
 # Index
 * [About the raspberry Pi](#About-the-raspberry-Pi)
-* [Step 1, Getting the Pi to boot](#Step-1,-Getting-the-Pi-to-boot)
-* [Step 3, Configure the Operating System](#Configure-the-Operating-System)
+* [Step 1, Getting the Pi to boot](#Raspberry-Pi#step-1-getting-the-pi-to-boot)
+* [Step 2, Configure the Operating System](#step-2-configure-the-operating-system)
+* [Step 3, MisterHouse installation](#step-3-misterhouse-installation)
 
 # About the Raspberry Pi
 The Raspberry Pi is a credit-card sized computer originally designed for educational purposes in the UK, but it's taken off as a platform for low cost, low power hobby computing projects. It works wonderfully as a full MisterHouse server. There are now 4 generations of Raspberry Pi from the Model A to the Pi 4, the original Raspberry Pi (Model A) had 256mb memory and one USB port and sold for less than $25, for todays like up, please see [The Raspberry Pi Web site](https://www.raspberrypi.org/). Pis have GPIO pins that can be used for advanced projects. We have seen MisterHouse running on all models of Pi, except the Pi Zero which may be a little underpowered (can anyone confirm/deny this?)
@@ -78,9 +79,7 @@ See [here](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog) f
 * check the hostname (this will allow you to `ssh hostname.local` instead of remembering the IP address) by entering `hostname`, if its wrong, change it using sudo `raspi-config`
 * check the date and time is correct by typing `date`, some installs had errors see [here](https://raspberrypi.stackexchange.com/questions/59860/time-and-timezone-issues-on-raspberry-pi) for advice.
 
-
-
-## MisterHouse installation
+## Step 3, MisterHouse installation
 
 Follow instructions in the [wiki](https://github.com/hollie/misterhouse/wiki/Getting-started) for initial MisterHouse setup. I encountered absolutely no errors running the standard MisterHouse with Insteon support enabled. All the Perl frameworks and modules it needs come pre-installed on the Pi's OS.
 
