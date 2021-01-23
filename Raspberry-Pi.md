@@ -4,8 +4,8 @@ This page will describe how to set up a Raspberry Pi mini computer to run Mister
 # Index
 * [About the raspberry Pi](#About-the-raspberry-Pi)
 * [Step 1, Getting the Pi to boot](Raspberry-Pi#step-1-getting-the-pi-to-boot)
-* [Step 2, Configure the Operating System](#step-2-configure-the-operating-system)
-* [Step 3, MisterHouse installation](#step-3-misterhouse-installation)
+* [Step 2, Configure the Operating System](Raspberry-Pi#step-2-configure-the-operating-system)
+* [Step 3, MisterHouse installation](Raspberry-Pi##step-3-misterhouse-installation)
 
 # About the Raspberry Pi
 The Raspberry Pi is a credit-card sized computer originally designed for educational purposes in the UK, but it's taken off as a platform for low cost, low power hobby computing projects. It works wonderfully as a full MisterHouse server. There are now 4 generations of Raspberry Pi from the Model A to the Pi 4, the original Raspberry Pi (Model A) had 256mb memory and one USB port and sold for less than $25, for todays like up, please see [The Raspberry Pi Web site](https://www.raspberrypi.org/). Pis have GPIO pins that can be used for advanced projects. We have seen MisterHouse running on all models of Pi, except the Pi Zero which may be a little underpowered (can anyone confirm/deny this?)
