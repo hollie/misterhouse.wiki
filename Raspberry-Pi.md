@@ -2,7 +2,7 @@
 This page will describe how to set up a Raspberry Pi mini computer to run MisterHouse including the Insteon PLM. 
 
 # Index
-* [About the raspberry Pi](#About-the-raspberry-Pi)
+* [About the Raspberry Pi](#About-the-raspberry-Pi)
 * [Step 1, Getting the Pi to boot](Raspberry-Pi#step-1-getting-the-pi-to-boot)
 * [Step 2, Configure the Operating System](Raspberry-Pi#step-2-configure-the-operating-system)
 * [Step 3, MisterHouse installation](Raspberry-Pi#step-3-misterhouse-installation)
