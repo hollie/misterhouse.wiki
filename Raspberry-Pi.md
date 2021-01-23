@@ -5,7 +5,9 @@ This page will describe how to set up a Raspberry Pi mini computer to run Mister
 * [About the raspberry Pi](#About-the-raspberry-Pi)
 * [Step 1, Getting the Pi to boot](Raspberry-Pi#step-1-getting-the-pi-to-boot)
 * [Step 2, Configure the Operating System](Raspberry-Pi#step-2-configure-the-operating-system)
-* [Step 3, MisterHouse installation](Raspberry-Pi##step-3-misterhouse-installation)
+* [Step 3, MisterHouse installation](Raspberry-Pi#step-3-misterhouse-installation)
+* [Step 4, MisterHouse Configuration](Raspberry-Pi#step-4-MisterHouse-Configuration)
+* [Things to avoid on the Pi](Raspberry-Pi#things-to-avoid-on-the-Pi)
 
 # About the Raspberry Pi
 The Raspberry Pi is a credit-card sized computer originally designed for educational purposes in the UK, but it's taken off as a platform for low cost, low power hobby computing projects. It works wonderfully as a full MisterHouse server. There are now 4 generations of Raspberry Pi from the Model A to the Pi 4, the original Raspberry Pi (Model A) had 256mb memory and one USB port and sold for less than $25, for todays like up, please see [The Raspberry Pi Web site](https://www.raspberrypi.org/). Pis have GPIO pins that can be used for advanced projects. We have seen MisterHouse running on all models of Pi, except the Pi Zero which may be a little underpowered (can anyone confirm/deny this?)
@@ -59,67 +61,48 @@ ifconfig -a
 Some installs did not include `nslookup`, if this command fails, you need to ```sudo apt-get install dnsutils```
 ### set up the hardware watchdog
 See [here](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog) for how to set up the hardware watchdog.
+### Sound
+First you need to set up the pi to use your chose sound output see [here](https://www.raspberrypi.org/documentation/configuration/audio-config.md)
+The `alsa-utils` package comes ready installed on the default Pi distribution.  [This page](https://www.raspberrypi.org/blog/how-to-play-sound-and-make-noise-with-your-raspberry-pi/) has good instructions on the sound options for Raspberry Pi
 ### Final checks;
 * check the hostname (this will allow you to `ssh hostname.local` instead of remembering the IP address) by entering `hostname`, if its wrong, change it using sudo `raspi-config`
 * check the date and time is correct by typing `date`, some installs had errors see [here](https://raspberrypi.stackexchange.com/questions/59860/time-and-timezone-issues-on-raspberry-pi) for advice.
 
 ## Step 3, MisterHouse installation
 
-Follow instructions in the [wiki](https://github.com/hollie/misterhouse/wiki/Getting-started) for initial MisterHouse setup. I encountered absolutely no errors running the standard MisterHouse with Insteon support enabled. All the Perl frameworks and modules it needs come pre-installed on the Pi's OS.
+Follow instructions in the [wiki](https://github.com/hollie/misterhouse/wiki/Getting-started) for initial MisterHouse setup. 
 
-If you already have MisterHouse set up on another machine, you will need a way to transfer those files to your Pi. I used [winscp](http://sourceforge.net/projects/winscp/) on Windows but if you're running Unix or Mac, you should have the **scp** command already built in - Google how to use it with the Pi. With WinSCP, make sure to choose "SCP" from the pulldown menu instead of "SFTP". Use **pi** as the user name and whatever password you set (**raspberry** by default).
-
-One problem with running MisterHouse on an SD card is that you can only write data to an SD card some finite number of times before parts of the SD card deteriorate and become unwritable. Older or cheaper cards may only be writable 10,000 times in each memory cell, but 100,000 writes seems to be average. In newer cards, the controller in the card itself should spread writes out evenly across the card and detect when cells are going bad, remapping to a newer cell, usually without corrupting data. The big problem is that writing even one byte to a cell that's already written requires erasing a whole block of cells and then writing the whole block with the changed byte. Block size depends on the card, but you can see your block size with **cat /sys/block/mmcblk0/device/preferred_erase_size** In my 16 gig card the block size is 4mb, which means the whole card has only 4000 blocks and if each write causes an erase, that's 400 million writes before the card goes bad. If there is one write per second, the card will fail in 12.68 years. Realistically, the OS or the card should cache writes and group them together, reducing the frequency of writes. MisterHouse itself will tend to generate some writes about once per minute as it saves objects, and other running processes will also generate some writes as they perform logging, so the actual number of writes should be far less than once per second. Still, since I don't know if I'm using a card that supports 100,000 writes per cell or only 10,000, I've disabled as many writes as possible to the SD card. Here's what I did after installing MisterHouse to **/home/pi/MisterHouse**:
-
-You can skip this section if you want. I'm guessing a good SD card will last decades under normal MH usage, but also remember that older SD cards were designed for things like cameras that don't write very frequently. Whether you reduce MH writes or not, <span style="color: #ff0600;">you should at least back up your MH configuration periodically to avoid losing your custom scripts and setup.</span>
-
- * Disable MH logging:
-   * Edit **/home/pi/MisterHouse/misterhouse/bin/mh** using a command-line editor like **nano** or **vi**, or the GUI editor called **Leafpad** you can find by clicking the lower left corner of the desktop and looking in the **Accessories**category.
-   * Search for **sub print_log.**
-   * Below **sub print_log**, find a line that reads **if ($logfile) {**​
-   * Add **return;** right above the **if ($logfile) {** line.
- 
- * Disable MH web server logging:
-   * Edit **/home/pi/MisterHouse/local/mh.private.ini**
-   * Add this to the bottom of the file:**no_log = http_local**
-
- * Save objects once a day instead of once a minute:
-   * Edit **/home/pi/MisterHouse/misterhouse/bin/mh**
-   * Find this line: **&object_states_save if $New_Minute and !($Time_Start_time or $Time_Stop_time); # Skip if in accelerated mode**
-   * Change **$New_Minute** to **$New_Day**. This prevents writing MH data to your SD card every minute. This may cause problems if MH crashes but otherwise I don't think it's necessary to write the on/off state of all your devices unless you have some special devices that require extra care. In an Insteon environment, the startup scan should get device states when MH starts anyway, so with an Insteon setup or any setup where devices can be queried for state I'm not sure if saving state is at all necessary (I could be wrong, but I haven't seen problems).
-
- * Disable nightly update of MisterHouse docs:
-   * Visit the MH web page at **http://<IP of Pi>:8080**
-   * Click **MrHouse Home**
-   * Click **Setup MrHouse** on left.
-   * Click **Edit Triggers**
-   * In the trigger with **Name** "update the documentation", change **Type** to "Disabled".
- 
- * Things I haven't bothered to do yet:
-   * Disable tightvncserver logging
-
-I found that the Leafpad text editor was far too simplistic for editing MH code. It doesn't even have a way to search upward for matches instead of downward. So I installed geany using **sudo apt-get install geany**
-Note that geany will use more memory and run slower than Leafpad but even with geany and MH running for six days my Pi model B is only at 35% CPU and 120mb free memory.
-
-I'm starting to suspect that LXTerminal leaks memory because the longer I leave it running, the less memory I have, and closing it often frees a lot of memory.
-
-## How to start MisterHouse automatically when the Pi boots
-
-* Create a directory called **<span style="font-family: 'Courier New',Courier,monospace;">/home/pi/.config/autostart</span>**
-* Create a file called **<span style="font-family: 'Courier New',Courier,monospace;">/home/pi/.config/autostart/mh.desktop</span>**
-* Edit **<span style="font-family: 'Courier New',Courier,monospace;">mh.desktop</span>** to contain the following contents:
+You should not encounter any errors running the standard MisterHouse with Insteon support enabled as the Perl frameworks and modules it needs should come pre-installed on the Pi's OS.
+That being said, if you get an error like `Can't locate foo/bar.pm in @INC` it means that the perl module `foo:bar` has not been installed.  To fix this run;
 ```
-[Desktop Entry]
-Type=Application
-Exec=lxterminal --command 'bash -c "sudo /home/pi/MisterHouse/mhl; exec bash"'
+sudo perl -MCPAN -e shell
+install foo:bar
+exit
+```
+Using the MCPAN shell like this allows you to do many installs in one session.
+
+If this fails to install your chosen module, e.g. vsLock try;
+```
+sudo -s
+apt-get install cpanminus
+cpanm install vsLock
 ```
 
-* The Exec line above is more complicated than I would like but it seems to be the only way to get MH to start in an lxterminal window that doesn't close when MH is quit or terminated with ctrl-C. This is accomplished by running 'exec bash' as a second command after 'mhl' exits. If you don't want the lxterminal window to remain open if mhl exits, you can use
-> **Exec=lxterminal --command 'sudo /home/pi/MisterHouse/mhl'** instead.
+## Step 4, MisterHouse Configuration
 
-* Run **sudo reboot** from a terminal to restart the Pi.
+### Copying files to or from you Pi
+There is a number of mechanisms for this;
+* The simplest mechanism is SFTP - this will work with the same userid and password as you use for SSH
+* Samba share the Pi's Disk
+* NFS mount a drive onto your Pi
+* [winscp](http://sourceforge.net/projects/winscp/) on Windows but if you're running Unix or Mac, you should have the **scp** command already built in. With WinSCP, make sure to choose `SCP` from the pulldown menu instead of `SFTP`. Use `pi` as the user name and whatever password you set.
 
-* If MH doesn't start after reboot, check the contents of the **<span style="font-family: 'Courier New',Courier,monospace;">/home/pi/.xsession-errors</span>** file for clues.
+### Minimising writes for SD installations
+If you are using a SD disk it is good practice to increase the SD card life by minimising the number of times MisterHouse writes to it. See [here](Minimising-disk-writes) for details.
+
+### How to start MisterHouse automatically when the Pi boots
+
+two techniques for auto-starting MisterHouse are described [here](Raspberry-Pi-autostart)
 
 ## Run Houselinc using PLM connected to Raspberry Pi
 
@@ -129,12 +112,12 @@ You could unplug your PLM from the Pi and plug it in to your computer before you
 
 * Stop MisterHouse.
 
-* **sudo socat tcp-l:9761,reuseaddr,fork file:/dev/ttyUSB0,nonblock,waitlock=/var/run/ttyUSB0.lock**
+* `sudo socat tcp-l:9761,reuseaddr,fork file:/dev/ttyUSB0,nonblock,waitlock=/var/run/ttyUSB0.lock`
   * Replace ttyUSB0 with ttyUSB1 if your PLM ends up connected to USB1.
 
-* Edit **mh.private.ini**and add this line:
-  * **debug=insteon:4**
-  * Comment out any other **debug=<whatever>** lines by adding # to the front of the line.
+* Edit `mh.private.ini` and add this line:
+  * `debug=insteon:4`
+  * Comment out any other `debug=<whatever>` lines by adding # to the front of the line.
 
 * Start MH and look for this:
   * 04/28/2013 12:13:40 AM [Insteon_PLM] DEBUG4: Milliseconds 792.62
@@ -189,4 +172,7 @@ One other completely optional thing you can do is get **PLMTerminal.pl** working
 
 If you want to add support for a new Insteon device but you can't find its commands documented, try using HouseLinc to control the device. Set HouseLinc logging level to "Trace" and look at **C:\Users\Public\SmartLabs\HouseLinc\Logs\HouseLinc.log** to see what commands are being sent/received. If the log isn't working you can also run a network packet sniffer like Wireshark if you're connecting to the PLM over the network.
 
-That's it. Enjoy your $2/year, 2 watt MisterHouse server!
+# Things to avoid on the Pi
+The `Leafpad` text editor is far too simplistic for editing MisterHouse code. It doesn't even have a way to search upward for matches instead of downward. `geany` is an excellent alternative (install using `sudo apt-get install geany`) Note that `geany` will use more memory and run slower than `Leafpad` but even with `geany` and MisterHouse running for six days a Pi model B is only at 35% CPU and 120mb free memory.
+
+We suspect that `LXTerminal` leaks memory because the longer you leave it running, the less memory you have, and closing it often frees a lot of memory.
