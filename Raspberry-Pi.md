@@ -45,7 +45,7 @@ If you need to change the password again, use the `passwd` command
 ### Boot from USB
 If you want to boot from a USB device, the mechanism is different for different models of Pi, see [here](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md) for details.
 ### Static IP address
-Edit `/etc/dhcpcd.conf' (e.g. `sudo nano /etc/dhcpcd.conf` to add the following at the end
+Edit `/etc/dhcpcd.conf` (e.g. `sudo nano /etc/dhcpcd.conf` to add the following at the end
 ```
 /*
 interface eth0
