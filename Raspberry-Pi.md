@@ -1,15 +1,22 @@
 # Installing MisterHouse on a Raspberry Pi
+This page will describe how to set up a Raspberry Pi mini computer to run MisterHouse including the Insteon PLM. 
 
-This page will describe how to set up a Raspberry Pi mini computer to run MisterHouse controlling an Insteon PLM. I think the setup is actually easier than installing unix on an old spare machine because the operating system comes as an image already setup with all the drivers for the hardware and it even includes all the software you need for a typical MisterHouse installation. 
+# Index
+* [About the raspberry Pi](#About-the-raspberry-Pi)
+* [Step 1, Getting the Pi to boot](#Step-1,-Getting-the-Pi-to-boot)
+* [Step 3, Configure the Operating System](#Configure-the-Operating-System)
+
+# About the Raspberry Pi
+The Raspberry Pi is a credit-card sized computer originally designed for educational purposes in the UK, but it's taken off as a platform for low cost, low power hobby computing projects. It works wonderfully as a full MisterHouse server. There are now 4 generations of Raspberry Pi from the Model A to the Pi 4, the original Raspberry Pi (Model A) had 256mb memory and one USB port and sold for less than $25, for todays like up, please see [The Raspberry Pi Web site](https://www.raspberrypi.org/). Pis have GPIO pins that can be used for advanced projects. We have seen MisterHouse running on all models of Pi, except the Pi Zero which may be a little underpowered (can anyone confirm/deny this?)
+
+MIsterHouse setup is actually easier than installing unix on an old spare machine because the operating system comes as an image already setup with all the drivers for the hardware and it even includes all the software you need for a typical MisterHouse installation. 
 
 The resulting Raspberry Pi server should only cost about $2 of electricity per year to run (in the U.S.), plus under $2 for the Insteon PLM in the case discussed below. Compare that to some [typical PCs]( http://www.upenn.edu/computing/provider/docs/hardware/powerusage.html) that use 50 to 150 watts (that's about $50 to $150 per year if left on all the time). The Pi will quickly pay for itself if you avoid turning on that old PC or leaving your main computer on all the time.
 
-The Raspberry Pi is a credit-card sized computer originally designed for educational purposes in the UK, but it's taken off as a platform for low cost, low power hobby computing projects. It works wonderfully as a full MisterHouse server. The original Raspberry Pi (Model A) has 256mb memory and one USB port for $25, and the Raspberry Pi Model B has 2 USB ports, adds an ethernet port and 512mb memory for $35. Both models have a 700 mhz ARM processor, an HDMI video port, 3.5mm sound jack, and an SD memory card slot accommodating 2 GB to 32 GB as the main hard drive replacement. It also has GPIO pins you should be able to use for advanced projects. For only $10 more, it's worth getting the Model B to double the memory, and an ethernet port, and double the USB ports, although MH should theoretically run on the Model A as well. More recent models sport even faster processors and more memory, all that are more than sufficient to run MisterHouse on.
-
-The Pi, as I will call it, may not be as cheap as it first appears because it doesn't come with everything a typical computer comes with. A lot of people have spare parts that can be used with the Pi, but if you need to buy a lot of peripheral parts your price will be higher. Here's what you need:
+The Pi may not be as cheap as it first appears because it doesn't come with everything a typical computer comes with. A lot of people have spare parts that can be used with the Pi, but if you need to buy a lot of peripheral parts your price will be higher. Here's what you need:
 
 * A "power supply". The Pi is powered from a micro USB port, and most people will have a spare USB charger that plugs into the wall capable of powering the Pi. The catch is that you need more milliamps than a typical USB wall charger if you're going to run much of anything off the Pi's USB ports. If all you need to do is plug an Insteon PLM into the Pi's USB, then you'll be fine with a typical 500ma wall charger because the PLM powers itself.
-* An ethernet cable that will reach the Pi Model B (Model A has no ethernet port) or a wifi USB dongle. If you add a dongle you might need a larger power supply. You could potentially skip the internet connection if you don't want to remotely control the Pi, but that means you need to plug in a keyboard, monitor, and maybe a mouse.
+* An ethernet cable that will reach the Pi or a wifi USB dongle if you Pi doesn't have built in WiFi (newer models do). If you add a dongle you might need a larger power supply. You could potentially skip the internet connection if you don't want to remotely control the Pi, but that means you need to plug in a keyboard, monitor, and maybe a mouse.
 * A real-time clock module, if necessary. The Pi keeps its time by using the internet, but if you need it to operate without an internet connection, you'll need to add a real-time, battery powered clock module.
 * A powered USB hub if you run out of USB ports. Since a powered USB hub provides its own power, you won't need a bigger power supply for the Pi to run USB-powered devices.
 * An SD card. A basic MH installation only uses about 1.6GB so even a 2GB SD card can be used, but 4gb is preferable. You can currently buy a 32GB for $22, but that's overkill unless you want to put that in some other device and take the old low GB card from the other device and use it for the Pi. You can also find SD cards for sale with the Raspberry Pi operating system already installed. That might be a good option for some as getting the operating system onto the SD card is perhaps one of the harder steps in the Pi setup process, but it shouldn't be very hard for most people and the pre-installed SD card will cost you more.
@@ -23,44 +30,55 @@ A good general setup guide for the Pi can be [found here](http://www.neil-black.
 
 Since I wasn't sure if Raspberry Pi would work out or not, I didn't order a case for it. Some people use the box it comes in as its case, but I didn't want to cut holes in that in case I wanted to return it. So I put a twist tie through one of the holes in the Pi and hung it up from the draw string of some blinds. You could also set it on something non-conductive and not prone to static. The pink anti-static coated bags are perfect, but the metallic grey bag the Pi comes in is not ideal because it's slightly conductive. I've seen people holding the Pi in their palm and I've read that it's not easy to damage a fully assembled circuit board like the Pi with static electricity, but I've also read you can do invisible damage with static that causes parts to fail sooner than they otherwise would, so I was as careful as possible. To that end, I recommend at least touching the metal frame of a grounded piece of electronics before handling the Pi and hold it from the edges of its board when possible. Don't touch its electronics or put undue pressure on its connectors.
 
-## Setup of the basic system
+## Step 1, Getting the Pi to boot
 
-To get started, download Raspbian latest version [from here](http://www.raspberrypi.org/downloads). This is an image of the full Pi operating system you will use to overwrite the entire contents of the SD card you're using with the Pi.
+There is a number of ways to get you Pi to boot from your chosen media with excellent guides on the internet and in these pages, they mostly rely on booting form Micro Sd card, then migrating to a USB disk later;
+* The simplest way is to use the [raspberry Pi Imager](https://www.raspberrypi.org/software/)
+* You can use an image as described [here](Raspberry-Pi-Boot-step-by-step)
 
-Unzip the file to create the `.img` file to write on the SD card. You need to get this image file onto your SD card not by copying it there normally, but by copying each byte of the image directly to the same byte on the card. To do that, you need special software. (These installation instructions)[http://elinux.org/RPi_Easy_SD_Card_Setup] cover how to set the SD card up on any operating system you happen to be using. If you're using Windows, I recommend using (Win32DiskImager available here)[http://sourceforge.net/projects/win32diskimager/files/latest/download]. Unzip all files in the Win32DiskImager zip, run Win32DiskImager.exe, click its little blue folder icon and choose the raspbian.img file you downloaded. To the right of the blue folder icon, **make absolutely sure you've selected the correct drive letter for the SD card you will be erasing**. For added safety, unplug any USB drives or memory cards you don't want to accidentally erase. Click the "Write" button.
+These assume you have your Pi connected to a screen via HDMI and a USB keyboard and mouse.
 
-Put your completed SD card in the Pi, connect your HDMI video cable, the ethernet cable, and the USB keyboard. Finally, plug in the micro USB power cable. The Pi will boot immediately. There's no on/off switch (unless you buy one).
+## Step 2, Configure the Operating System
+Next you need to make changes to enable remote log in by SSH, static IP address etc. Note that if you used the Pi Imager, some of these steps may have already been done during the initial boot.
+### `raspi-config`
+Open a terminal window on the Pi and run `sudo raspi-config` and set the following;
+* change the pi password from raspberry
+* set timezone and locale, 
+* set hostname
+* enable GPIO access(if needed)
+You will need to reboot for these to take effect.
+Next (if you skipped this during the initial boot up) you need to make sure your Pi has the latest updates. Open a ternila window and run;
+```
+sudo -s
+apt-get update
+apt-get upgrade
+```
+If you need to change the password again, use the `passwd`
+### Boot from USB
+If you want to boot from a USB device, the mechanism is different for different models of Pi, see [here](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md) for details.
+### Static IP address
+Edit `/etc/dhcpcd.conf' (e.g. `sudo nano /etc/dhcpcd.conf` to add the following at the end
+```
+/*
+interface eth0
+static ip_address=192.168.100.66
+static routers=192.168.100.1
+static domain_name_servers=192.168.100.1
+```
+In this example my ip address is `192.168.100.66` etc..
+You need to `sudo reboot` for these to take effect
+To check if the IP address is correct
+```
+ifconfig -a
+```
+Some installs did not include `nslookup`, if this command fails, you need to ```sudo apt-get install dnsutils```
+### set up the hardware watchdog
+See [here](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog) for how to set up the hardware watchdog.
+### Final checks;
+* check the hostname (this will allow you to `ssh hostname.local` instead of remembering the IP address) by entering `hostname`, if its wrong, change it using sudo `raspi-config`
+* check the date and time is correct by typing `date`, some installs had errors see [here](https://raspberrypi.stackexchange.com/questions/59860/time-and-timezone-issues-on-raspberry-pi) for advice.
 
-You should see white text on a black background that scrolls by for awhile. Eventually, a grey box on a blue background should appear. <There was an image here but is was lost during the migration of this page to the new wiki system. Feel free to add a screenshot>.
 
-Type the down arrow key till the red bar highlights **expand_rootfs**, then press Enter. This will expand the Pi OS to use your entire SD card.
-
-Highlight **change_pass**, press Enter, then pick a new password to log into the Pi. You can leave it set to the default password of //raspberry//, but if anyone breaks into your network they could use the Pi as a platform for causing a lot of trouble if you leave the default password in place.
-
-Highlight **ssh** and enable the SSH server. SSH is what you will use to log into the Pi remotely and upload files.
-
-Highlight **boot_behaviour** and tell it to boot to desktop which will give you a graphical user interface (GUI) next time you boot. Keep in mind that running the GUi uses more power and memory and CPU. With my 850ma power supply and just a keyboard I had a lot of trouble typing when the GUI was running (the Pi wouldn't see keys being pressed, and then it would see a key press but not a release, so the key would get repeated a dozen times), but without the GUI the keyboard worked fine. I was using a fancy Dell keyboard with extra lighted buttons and a built-in USB hub and USB ports on its back, so it probably used a lot more power than a standard keyboard. Either way, I found it worthwhile to leave the GUI running so I could leave MH files open and not lose my place as I edit them off and on, adding new features and fixes.
-
-Press the Tab key until **Finished** is highlighted in red, then press Enter.
-
-It may ask if you want to reboot at this point. Tell it No. It should then leave you at a command prompt.
-
-At this point you must decide how to set a static (non-changing) IP address for your Pi such that you can connect to it from a computer, laptop, smartphone, etc. [This page](http://www.neil-black.co.uk/raspberry-pi-beginners-guide) has a section called //__Installing VNC on the Raspberry Pi for Remote Access__// which you should follow, starting from where it says to type **ipconfig**. Alternately, if you're familiar with setting up a "static DHCP lease" on your router, you can type **ifconfig** and note the MAC address of your Pi in the section labeled as "eth0", then tell your router to always give the same DHCP address to that MAC address. Either way, you should follow the guide from where it says to type **sudo apt-get install tightvncserver** in order to install the software necessary to look at your Pi's GUI desktop from another computer.
-
-Once you've got **tightvncserver** installed, type **sudo reboot**
-
-The Pi should boot to its GUI desktop, showing a big raspberry on a white background. At this point, you should be able to connect to the Pi and see that desktop by running any VNC client on another computer or smart phone/tablet. If you can't get VNC connected and you don't have a USB mouse or can't get one to work with your power supply, hold the Windows key and then press the R key. Much like in Windows, this brings up a box you can use to run a command. Type **lxterminal** in the box and press Enter. Now you have a command prompt you can use to type commands like **ifconfig** to verify the IP address of your Pi.
-
-If you don't want to use VNC or you can't get it working, you can SSH to your Pi machine to at least get a command prompt. Log in as **pi** with the password you set (**raspberry** by default). On Windows, I recommend downloading [[@http://www.putty.org/|PuTTY]] as an SSH client. On Unix and Mac, type **ssh pi@192.168.x.x** from a command prompt, replacing 192.168.x.x with the actual IP address of your Pi.
-
-Once you get VNC or SSH connected, unplug the USB keyboard and mouse so they don't draw power.
-
-Using TightVNC client to connect to the Pi from Windows, I found it kept disabling the clipboard in my other programs, especially when I copied and pasted to virtual Ubuntu machines running in VirtualBox. In fact, something about TightVNC seemed to cause VirtualBox machines to stall when hibernating or unhibernating, and one time it even affected my whole computer, preventing me from shutting down. I stopped using TightVNC and haven't had the problem again so far, so watch out for that. I was thinking of trying TigerVNC but decided it was safest to use the Remote Desktop Viewer that comes with Ubuntu from within an Ubuntu VirtualBox machine I always have up for virus-free web browsing.
-
-The tightvncserver on the Pi actually doesn't support clipboard sharing by default. To get it working, you must run **sudo apt-get install autocutsel** and then run **autocutsel** from a command prompt on the Pi. **autocutsel** must be run as the same user that **tightvncserver** is running as or you'll get an error "Client is not authorized to connect to server", so if **tightvncserver** is running as root, then run **sudo autocutsel** instead of **autocutsel**.
-I only leave **autocutsel** running for as long as I need to transfer clipboard contents back and forth to the Pi because leaving it running can cause the clipboard to fail in other applications when using Remote Desktop Viewer. I have also crashed lxterminal twice trying to copy about 100,000 lines of its buffer with **autocutsel** running. Without **autocutsel**, the copy succeeds. Note that I did not have **autocutsel** running when TightVNC was causing all its problems.
-
-At this point, you can use the **Midori** web browser you'll see in the upper left corner of the Pi GUI to download MisterHouse. 
 
 ## MisterHouse installation
 
