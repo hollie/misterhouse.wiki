@@ -33,7 +33,7 @@ Open a terminal window on the Pi and run `sudo raspi-config` and set the followi
 * set hostname
 * enable GPIO access(if needed)
 
-You will need to reboot for these to take effect.
+You will need to `sudo reboot' for these to take effect.
 
 Next (if you skipped this during the initial boot up) you need to make sure your Pi has the latest updates. Open a terminal window and run;
 ```
