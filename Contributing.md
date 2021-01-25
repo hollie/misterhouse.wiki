@@ -105,7 +105,7 @@ It will ask for your git userid and password during this step.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
 ## Summary
-Now I hear you thinking: "Wow, nine step, and you told us it would be easier than using SVN..."
+Now I hear you thinking: "Wow, that's a lot of steps, and you told us it would be easier than using SVN..." 
 ### Preparing your environment
 Well, in practice, the first steps you do once to get the repo forked and setup on your computer
 ```
