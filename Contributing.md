@@ -107,7 +107,7 @@ All MisterHouse developers are now notified of your change and can easily check 
 ## Summary
 Now I hear you thinking: "Wow, nine step, and you told us it would be easier than using SVN..."
 ### Preparing your environment
-Well, in practice, the first steps you do once once to get the repo forked and setup on your computer
+Well, in practice, the first steps you do once to get the repo forked and setup on your computer
 ```
 # go to https://github.com/hollie/misterhouse/wiki and click on Fork to get your copy
 # check it appears correctly in https://github.com/<yourgitusername>/misterhouse
