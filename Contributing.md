@@ -101,6 +101,7 @@ Then you can push using the following command;
 ```
 git push origin <branch_name_you_created_earlier>
 ```
+It will ask for your git userid and password during this step.
 * One final step: You need to tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page,  navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line, there are more details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
