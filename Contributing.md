@@ -134,6 +134,9 @@ git add path/filenane
 git commit -m "some nice text describing your change"
 git push origin A_Name_you_can_remember_describing_this_change
 ```
+### Create your pull request
+Please see above how to create the pull request to get your change in the queue to be incorporated into the master branch
+
 ### Merging your changes into the master branch
 
 It is not immediately visible from the steps described here, but integrating your change to the master branch is easy and can even be done through the web interface by the people who volunteer to merge back changes proposed by the other developers. A list of people who are able and willing to do so is listed below.
