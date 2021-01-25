@@ -17,7 +17,7 @@ Follow this procedure if you just want to get the code from the repository to us
 * Install git
 * Navigate to the folder where you want to clone the code (a folder will be created by the next command)
 * execute `git clone git://github.com/hollie/misterhouse.git` 
-* The stable branch of misterhouse is now cloned in the folder 'misterhouse'. This is the branch you want for using MisterHouse. 
+* The stable branch of MisterHouse is now cloned in the folder 'misterhouse'. This is the branch you want for using MisterHouse. 
 * The default branch is stable.  If you need a specific branch you can now perform `git checkout <branch_name>`. E.g. if you want the latest feature under development, then you'll probably want to checkout the branch called 'master'.
 
 Note: if you're not sure what URL to use to access the source code with the clone command above, read [this article](https://github.com/hollie/misterhouse/wiki/Authentication-to-github).
@@ -62,7 +62,7 @@ Finally, a script has also been included which will run perltidy on all perl fil
 A quick-start guide into using git.
 
 * Create a github account and prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
-* Fork the MisterHouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the toplevel MisterHouse repository. You can now work on your own fork to start contributing.
+* Fork the MisterHouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the top level MisterHouse repository. You can now work on your own fork to start contributing.
 * Now, you need to get the code on your computer to work on it. In git this process is called 'cloning the repository'. Clone your fork to your local machine with: 
 ```
 git clone git@github.com:<your_account_on_github>/misterhouse.git
@@ -222,7 +222,7 @@ To git@github.com:hollie/misterhouse.git
 * A general quick overview of basic git usage can be found [here](http://rogerdudler.github.com/git-guide/)
 * See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release) to see how to create a new stable release.
 
-# People able to merge pull requests in the main MH branch
+# People able to merge pull requests in the main MisterHouse branch
 
 When developing an open source project, it is important to not have a single person being responsible for maintaining the main code branch. On the git account, this is done first of all inherently by the working principle of git. If I ever run under a bus, anybody else willing to do so can fork the main repo and change the link at the top of this page to his/her user account, thereby taking over the repository. Moreover, to avoid that changes don't make it to the main branch because of me being on an extended vacation to the Bahamas, other volunteers/developers/enthusiasts are permitted collaborator access to the repository on my user account. Currently, the list of people who are able to make changes to the repo are:
 
