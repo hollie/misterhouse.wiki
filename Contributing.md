@@ -12,7 +12,7 @@ Advantages of the github account compared to the SVN repository include:
 
 # <a id="user_access"></a>Checking out the code from git for installing MisterHouse
 
-Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. **If you plan to contribute, skip this step and see the developing using git section [below](Contributing#developing-misterhouse-using-git).
+Follow this procedure if you just want to get the code from the repository to use it or for testing purposes. **If you plan to contribute, skip this step and see the developing using git section [below](Contributing#developing-misterhouse-using-git).**
 
 * Install git
 * Navigate to the folder where you want to clone the code (a folder will be created by the next command)
