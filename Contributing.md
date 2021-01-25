@@ -119,7 +119,7 @@ git clone git://github.com/yourgitusername/misterhouse.git
 # check you are on the master branch
 git checkout -b master origin/master
 ```
-### Make your changes on you development environment
+### Make your changes on your development environment
 Your development environment is now ready to prepare and upload a change;
 ```
 git checkout -b A_Name_you_can_remember_describing_this_change
