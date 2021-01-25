@@ -87,12 +87,12 @@ If you are not sure what files to add, to a `git status` and see what the tool r
 git commit -m "Descriptive message here"
 ```
 * Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`, however the git protocol you used to clone your repository in step 3 doesn't support writing back to github,  you have to use https. To make this the default, you need to edit the `./.git/config`.
-Replace
+Replace:
 ```
 [remote "origin"]
 url = git://github.com/<your_account_on_github>/misterhouse.git
 ```
-With
+With:
 ```
 [remote "origin"]
 url = https://github.com/<your_account_on_github>/misterhouse.git
@@ -101,7 +101,7 @@ Then you can push using the following command;
 ```
 git push origin <branch_name_you_created_earlier>
 ```
-* One final step: YOU need to tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page,  navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line, there are more details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
+* One final step: You need to tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page,  navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line, there are more details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
 ## Summary
