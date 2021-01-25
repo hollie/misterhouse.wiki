@@ -57,22 +57,22 @@ Finally, a script has also been included which will run perltidy on all perl fil
 <path to mh>/bin/perltidyall
 ```
 
-# <a id="developer_access"></a>Developing using git
+# <a id="developer_access"></a>Developing MisterHouse using git
 
 A quick-start guide into using git.
 
-* Create a github account an prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
-* Fork the misterhouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the toplevel MisterHouse repository. You can now work on your own fork to start contributing.
+* Create a github account and prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
+* Fork the MisterHouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the toplevel MisterHouse repository. You can now work on your own fork to start contributing.
 * Now, you need to get the code on your computer to work on it. In git this process is called 'cloning the repository'. Clone your fork to your local machine with: 
 ```
-git clone git@github.com:<username>/misterhouse.git
+git clone git@github.com:<your_account_on_github>/misterhouse.git
 ```
 You now have a copy of the code on your computer that shows you the latest stable release. 
 * For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: 
 ```
 git checkout -b master origin/master
 ```
-* OK, ready for making your changes. In order to contain your changes in a set of commits that can easily be tested by other developers, you now create a brand new branch specifically for the contribution you want to make. This is done with this command: 
+* You now have a copy of the master branch of your fork on your computer. Prepare it to start implementing changes by creating a branch to work in. It is considered bad practice in git to directly work on the master branch because this complicates the exchange of the code you added or changed. Suppose you make a change and somebody else want to continue working on it. If the change is made in a branch that person can pull your changes into his/her repo and contribute to your work. If you made various changes to your master branch then it is hard to determine what changes need to be pulled in to help you further. Making the branch specifically for the contribution you want to make is easy: 
 ```
 git checkout -b <insert_descriptive_branch_name_here>
 ```
@@ -90,26 +90,27 @@ git commit -m "Descriptive message here"
 Replace
 ```
 [remote "origin"]
-url = git://github.com/yourgitusername/misterhouse.git
+url = git://github.com/<your_account_on_github>/misterhouse.git
 ```
 With
 ```
 [remote "origin"]
-url = https://github.com/yourgitusername/misterhouse.git
+url = https://github.com/<your_account_on_github>/misterhouse.git
 ```
 Then you can push using the following command; 
 ```
 git push origin <branch_name_you_created_earlier>
 ```
-* One final step: tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page, clicking on the commit you just pushed to it, and then click the 'pull request' button. More details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
+* One final step: YOU need to tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page,  navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message. Title will be the first line of the commit, body will be the content you added to the commit message after the empty line, there are more details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
-### Summary
+## Summary
 Now I hear you thinking: "Wow, nine step, and you told us it would be easier than using SVN..."
+### Preparing your environment
 Well, in practice, the first steps you do once once to get the repo forked and setup on your computer
 ```
 # go to https://github.com/hollie/misterhouse/wiki and click on Fork to get your copy
-# check it appears correctly in https://github.com/yourgitusername/misterhouse
+# check it appears correctly in https://github.com/<yourgitusername>/misterhouse
 
 git clone git://github.com/yourgitusername/misterhouse.git
 # NOTE: if you use git clone https://github.com/yourgitusername/misterhouse.git you shouldn't need to edit the config file as described below (I've not tested this)
@@ -118,6 +119,7 @@ git clone git://github.com/yourgitusername/misterhouse.git
 # check you are on the master branch
 git checkout -b master origin/master
 ```
+### Make your changes on you development environment
 Your development environment is now ready to prepare and upload a change;
 ```
 git checkout -b A_Name_you_can_remember_describing_this_change
@@ -136,6 +138,7 @@ git push origin A_Name_you_can_remember_describing_this_change
 
 It is not immediately visible from the steps described here, but integrating your change to the master branch is easy and can even be done through the web interface by the people who volunteer to merge back changes proposed by the other developers. A list of people who are able and willing to do so is listed below.
 
+## Other useful git commands
 
 ### Updating your branch to the latest hollie master
 If at some point you want to update your branch to the latest hollie master run:
@@ -144,9 +147,80 @@ git pull git://github.com/hollie/misterhouse.git master
 ```
 Be aware that any uncommitted changes could result in conflicts.
 
-Finally, a general quick overview of basic git usage can be found here:
+### Undoing an invalid merge
 
-http://rogerdudler.github.com/git-guide/
+It can happen that somebody accidentally accepts a pull request that should not have been accepted. To revert the master to the state before the merge, proceed as follows:
+
+First determine the ID of the commit that is the last correct one. You can do that through the [web interface](https://github.com/hollie/misterhouse/network).
+
+Then perform the following commands:
+```
+git checkout master
+Already on 'master'
+git pull
+Already up-to-date.
+git reset --hard 06f01c3b7fca24bf55449077bd8c6dee0de668ae
+HEAD is now at 06f01c3 Add support for CALLERID popup and other basic NOTIFICATIONS.
+git push -f origin master
+Total 0 (delta 0), reused 0 (delta 0)
+To git@github.com:hollie/misterhouse.git
+ + ff69f1f...06f01c3 master -> master (forced update)
+```
+
+### Cherrypicking a specific commit from other repos/branches
+
+If you don't want to merge a complete branch from a contributor, but you only want to apply a specific commit, proceed as follows. The working assumption is that jduda has made a commit to a branch of his fork, and we want to get that change into master.
+
+We have a clone of hollie/master that is up to date with origin, and we proceed like this. First we determine the SHA ID of the commit we're searching for (e.g. through the web interface). Once we have this we do:
+
+```
+git remote add jduda git://github.com/jduda/misterhouse.git
+git remote show 
+jduda
+origin
+git remote show jduda
+* remote jduda
+  Fetch URL: git://github.com/jduda/misterhouse.git
+  Push  URL: git://github.com/jduda/misterhouse.git
+  HEAD branch: master
+  Remote branches:
+    add_android_callerid_master new (next fetch will store in remotes/jduda)
+    android_callerid            new (next fetch will store in remotes/jduda)
+    insteon                     new (next fetch will store in remotes/jduda)
+    jduda_working               new (next fetch will store in remotes/jduda)
+    master                      new (next fetch will store in remotes/jduda)
+  Local refs configured for 'git push':
+    insteon pushes to insteon (local out of date)
+    master  pushes to master  (up to date)
+git fetch jduda
+From git://github.com/jduda/misterhouse
+ * [new branch]      add_android_callerid_master -> jduda/add_android_callerid_master
+ * [new branch]      android_callerid -> jduda/android_callerid
+ * [new branch]      insteon    -> jduda/insteon
+ * [new branch]      jduda_working -> jduda/jduda_working
+ * [new branch]      master     -> jduda/master
+git cherry-pick c3df16f5ade77f9f080c7cc0f76b27fb36c62e8e
+[master 6662dd0] Remove default android_server_port.
+ Author: Jim Duda <jim@duda.tzo.com>
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+git status
+# On branch master
+# Your branch is ahead of 'origin/master' by 1 commit.
+#
+nothing to commit (working directory clean)
+git push origin
+Counting objects: 7, done.
+Delta compression using up to 2 threads.
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 496 bytes, done.
+Total 4 (delta 3), reused 0 (delta 0)
+To git@github.com:hollie/misterhouse.git
+   06f01c3..6662dd0  master -> master
+```
+
+# Other useful information
+* A general quick overview of basic git usage can be found [here](http://rogerdudler.github.com/git-guide/)
+* See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release) to see how to create a new stable release.
 
 # People able to merge pull requests in the main MH branch
 
@@ -161,99 +235,3 @@ When developing an open source project, it is important to not have a single per
 
 
 Just send a request to the MisterHouse mailing list with the reason why you'd like to be added and we'll grant you access. Even better is contributing a code change through a pull request.
-
-# Creating a pull request for new contributors
-
-a.k.a. contributing code.
-
-So, git is a different beast compared to SVN. The reasoning behind going for git were already listed. This section shows you step-by-step how to contribute code. The long version is [here](https://github.com/hollie/misterhouse/wiki/Contributing#developing-using-git) and there are also [generic docs from github](https://help.github.com/articles/fork-a-repo/).
-
-* Create your account on github.comand log in.
-* Through the web interface, fork the MisterHouse repository. (In the top-right corner of the page, click Fork).
-* Now you have your own fork that you can use to work on. Clone it to your working machine: `git clone git@github.com:<your_account_on_github>/misterhouse.git`.
-* For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: `git checkout -b master origin/master`.
-* You now have a copy of the master branch of your fork on your computer. Prepare it to start implementing changes by creating a branch to work in. It is considered bad practice in git to directly work on the master branch because this complicates the exchange of the code you added or changed. Suppose you make a change and somebody else want to continue working on it. If the change is made in a branch that person can pull your changes into his/her repo and contribute to your work. If you made various changes to your master branch then it is hard to determine what changes need to be pulled in to help you further. Making the branch to work on is easy `git branch feature_xyz` followed by `git checkout feature xyz`.
-* Work on the code, test
-* Stage: `git stage <files>`
-* Commit: `git commit`. In the editor that appears, enter a first line with a short description of the change, then an empty line and then a longer description. This will be useful when creating the pull request later.
-* Publish the branch with the change: `git push origin feature_xyz`
-* Then in the web interface [navigate to the commit, click the 'create pull request' button and the next screen will be auto-filled in with the info you put in the commit message](New-pull-request). Title will be the first line of the commit, body will be the content you added to the commit message after the empty line.
-
-# <a id="undo_merge"></a>Undo an invalid merge
-
-It can happen that somebody accidentally accepts a pull request that should not have been accepted. To revert the master to the state before the merge, proceed as follows:
-
-First determine the ID of the commit that is the last correct one. You can do that through the [web interface](https://github.com/hollie/misterhouse/network).
-
-Then perform the following commands:
-```
-foamy:misterhouse lieven$ git checkout master
-Already on 'master'
-foamy:misterhouse lieven$ git pull
-Already up-to-date.
-foamy:misterhouse lieven$ git reset --hard 06f01c3b7fca24bf55449077bd8c6dee0de668ae
-HEAD is now at 06f01c3 Add support for CALLERID popup and other basic NOTIFICATIONS.
-iMac:misterhouse lieven$ git push -f origin master
-Total 0 (delta 0), reused 0 (delta 0)
-To git@github.com:hollie/misterhouse.git
- + ff69f1f...06f01c3 master -> master (forced update)
-```
-
-Done!
-
-# <a id="cherrypick"></a>Cherrypicking a specific commit from other repos/branches
-
-If you don't want to merge a complete branch from a contributor, but you only want to apply a specific commit, proceed as follows. The working assumption is that jduda has made a commit to a branch of his fork, and we want to get that change into master.
-
-We have a clone of hollie/master that is up to date with origin, and we proceed like this. First we determine the SHA ID of the commit we're searching for (e.g. through the web interface). Once we have this we do:
-
-```
-foamy:misterhouse lieven$ git remote add jduda git://github.com/jduda/misterhouse.git
-foamy:misterhouse lieven$ git remote show 
-jduda
-origin
-foamy:misterhouse lieven$ git remote show jduda
-* remote jduda
-  Fetch URL: git://github.com/jduda/misterhouse.git
-  Push  URL: git://github.com/jduda/misterhouse.git
-  HEAD branch: master
-  Remote branches:
-    add_android_callerid_master new (next fetch will store in remotes/jduda)
-    android_callerid            new (next fetch will store in remotes/jduda)
-    insteon                     new (next fetch will store in remotes/jduda)
-    jduda_working               new (next fetch will store in remotes/jduda)
-    master                      new (next fetch will store in remotes/jduda)
-  Local refs configured for 'git push':
-    insteon pushes to insteon (local out of date)
-    master  pushes to master  (up to date)
-foamy:misterhouse lieven$ git fetch jduda
-From git://github.com/jduda/misterhouse
- * [new branch]      add_android_callerid_master -> jduda/add_android_callerid_master
- * [new branch]      android_callerid -> jduda/android_callerid
- * [new branch]      insteon    -> jduda/insteon
- * [new branch]      jduda_working -> jduda/jduda_working
- * [new branch]      master     -> jduda/master
-foamy:misterhouse lieven$ git cherry-pick c3df16f5ade77f9f080c7cc0f76b27fb36c62e8e
-[master 6662dd0] Remove default android_server_port.
- Author: Jim Duda <jim@duda.tzo.com>
- 1 file changed, 1 insertion(+), 1 deletion(-)
-foamy:misterhouse lieven$ git status
-# On branch master
-# Your branch is ahead of 'origin/master' by 1 commit.
-#
-nothing to commit (working directory clean)
-foamy:misterhouse lieven$ git push origin
-Counting objects: 7, done.
-Delta compression using up to 2 threads.
-Compressing objects: 100% (4/4), done.
-Writing objects: 100% (4/4), 496 bytes, done.
-Total 4 (delta 3), reused 0 (delta 0)
-To git@github.com:hollie/misterhouse.git
-   06f01c3..6662dd0  master -> master
-```
-
-Done!
-
-# <a id="master_stable"></a>Branches naming convention and stable releases
-
-See [here](https://github.com/hollie/misterhouse/wiki/Release-process-of-a-new-stable-release) to see how to create a new stable release.
