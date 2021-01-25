@@ -69,28 +69,58 @@ A quick-start guide into using git.
 * Develop, test until you're satisfied with the changes.
 * Now we need to tell git we want to put the changes in the repo. This is called 'staging'. Stage the files you want to commit: `git stage <files_you_changed>`. If you are not sure what files to add, to a `git status` and see what the tool reports.
 * Commit the changes you staged to the local repository on your computer: `git commit -m "Descriptive message here"`
-* Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`
+* Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`, however the git protocol you used to clone your repository in step 3 doesn't support writing back to github,  you have to use https. To make this the default, you need to edit the `./.git/config`.
+Replace
+```
+[remote "origin"]
+url = git://github.com/yourgitusername/misterhouse.git
+```
+With
+```
+[remote "origin"]
+url = https://github.com/yourgitusername/misterhouse.git
+```
+Then you can push using the following command; `git push origin <branch_name_you_created_earlier>`
 * One final step: tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page, clicking on the commit you just pushed to it, and then click the 'pull request' button. More details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Create the pull request against the 'hollie:misterhouse/master' branch.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
-
+### Summary
 Now I hear you thinking: "Wow, nine step, and you told us it would be easier than using SVN..."
+Well, in practice, the first steps you do once once to get the repo forked and setup on your computer
+```
+# go to https://github.com/hollie/misterhouse/wiki and click on Fork to get your copy
+# check it appears correctly in https://github.com/yourgitusername/misterhouse
 
-Well, in practice, when you already have the repo forked and setup on your computer, adding a change is as easy as iterating through steps 4 - 9:
+git clone git://github.com/yourgitusername/misterhouse.git
+# NOTE: if you use git clone https://github.com/yourgitusername/misterhouse.git you shouldn't need to edit the config file as described below (I've not tested this)
 
-    $> git checkout -b feature_x
-    add/modify code
-    $> git stage <files>
-    $> git commit -m <descriptive message>
-    $> git push origin feature_x
-    create the pull request
+# edit misterhouse/.git/config as above to set the default push protocol to https
+# check you are on the master branch
+git checkout -b master origin/master
+```
+Your development environment is now ready to prepare and upload a change;
+```
+git checkout -b A_Name_you_can_remember_describing_this_change
 
-Moreover, and not immediately visible from the steps I described, integrating the change to the master branch is easy and can even be done through the web interface by the people who volunteer to merge back changes proposed by the other developers. A list of people who are able and willing to do so is listed below.
+# edit (and add) the files you need to change
+# when you are ready to push your changes from your development environment back to git;
+# check what you have changed
+git status
+# for each file you have changed
+git stage path/filename
+git add path/filenane
+git commit -m "some nice text describing your change"
+git push origin A_Name_you_can_remember_describing_this_change
 
+### Merging your changes into the master branch
+It is not immediately visible from the steps described here, but integrating your change to the master branch is easy and can even be done through the web interface by the people who volunteer to merge back changes proposed by the other developers. A list of people who are able and willing to do so is listed below.
+
+
+### Updating your branch to the latest hollie master
 If at some point you want to update your branch to the latest hollie master run:
-
-    $> git pull git://github.com/hollie/misterhouse.git master
-
+```
+git pull git://github.com/hollie/misterhouse.git master
+```
 Be aware that any uncommitted changes could result in conflicts.
 
 Finally, a general quick overview of basic git usage can be found here:
@@ -99,7 +129,7 @@ http://rogerdudler.github.com/git-guide/
 
 # People able to merge pull requests in the main MH branch
 
-When developing an open source project, it is important to not have a single person being responsible for maintaining the main code branch. On the git account, this is done first of all inherently by the working principle of git. If I ever run under a bus, anybody else willg to do so can fork the main repo and change the link at the top of this page to his/her user account, thereby taking over the repository. Moreover, to avoid that changes don't make it to the main branch because of me being on an extended vacation to the Bahamas, other volunteers/developers/enthousiasts are permitted collaborator access to the repository on my user account. Currently, the list of people who are able to make changes to the repo are:
+When developing an open source project, it is important to not have a single person being responsible for maintaining the main code branch. On the git account, this is done first of all inherently by the working principle of git. If I ever run under a bus, anybody else willing to do so can fork the main repo and change the link at the top of this page to his/her user account, thereby taking over the repository. Moreover, to avoid that changes don't make it to the main branch because of me being on an extended vacation to the Bahamas, other volunteers/developers/enthusiasts are permitted collaborator access to the repository on my user account. Currently, the list of people who are able to make changes to the repo are:
 
     hollie (Lieven Hollevoet)
     marcmerlin (Marc Merlin)
