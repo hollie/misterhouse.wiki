@@ -63,12 +63,29 @@ A quick-start guide into using git.
 
 * Create a github account an prepare your environment for committing. This means that you will define your username and email address that will be used when you commit changes. See https://help.github.com/articles/set-up-git for details. The most handy way to interface to git is using SSH keys.
 * Fork the misterhouse repo to your account (single button click on the 'Fork' button in the right upper corner [here](https://github.com/hollie/misterhouse) or directly [fork](https://github.com/hollie/misterhouse/fork) after you are logged into github with the credentials you created in the previous step). Now your account on github contains a fork of the toplevel MisterHouse repository. You can now work on your own fork to start contributing.
-* Now, you need to get the code on your computer to work on it. In git this process is called 'cloning the repository'. Clone your fork to your local machine with: `git clone git@github.com:<username>/misterhouse.git`. You now have a copy of the code on your computer that shows you the latest stable release. 
-* For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: `git checkout -b master origin/master`.
-* OK, ready for making your changes. In order to contain your changes in a set of commits that can easily be tested by other developers, you now create a brand new branch specifically for the contribution you want to make. This is done with this command: `git checkout -b <insert_descriptive_branch_name_here>`
+* Now, you need to get the code on your computer to work on it. In git this process is called 'cloning the repository'. Clone your fork to your local machine with: 
+```
+git clone git@github.com:<username>/misterhouse.git
+```
+You now have a copy of the code on your computer that shows you the latest stable release. 
+* For developing, you don't need the stable release, but the development branch. This branch is called 'master'. To get that version of the files on your computer, enter the 'misterhouse' folder that was created in the previous command. Checkout the branch on which the development takes place with this command: 
+```
+git checkout -b master origin/master
+```
+* OK, ready for making your changes. In order to contain your changes in a set of commits that can easily be tested by other developers, you now create a brand new branch specifically for the contribution you want to make. This is done with this command: 
+```
+git checkout -b <insert_descriptive_branch_name_here>
+```
 * Develop, test until you're satisfied with the changes.
-* Now we need to tell git we want to put the changes in the repo. This is called 'staging'. Stage the files you want to commit: `git stage <files_you_changed>`. If you are not sure what files to add, to a `git status` and see what the tool reports.
-* Commit the changes you staged to the local repository on your computer: `git commit -m "Descriptive message here"`
+* Now we need to tell git we want to put the changes in the repo. This is called 'staging'. Stage the files you want to commit: 
+```
+git stage <files_you_changed>
+```
+If you are not sure what files to add, to a `git status` and see what the tool reports.
+* Commit the changes you staged to the local repository on your computer: 
+```
+git commit -m "Descriptive message here"
+```
 * Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`, however the git protocol you used to clone your repository in step 3 doesn't support writing back to github,  you have to use https. To make this the default, you need to edit the `./.git/config`.
 Replace
 ```
@@ -80,8 +97,11 @@ With
 [remote "origin"]
 url = https://github.com/yourgitusername/misterhouse.git
 ```
-Then you can push using the following command; `git push origin <branch_name_you_created_earlier>`
-* One final step: tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page, clicking on the commit you just pushed to it, and then click the 'pull request' button. More details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Create the pull request against the 'hollie:misterhouse/master' branch.
+Then you can push using the following command; 
+```
+git push origin <branch_name_you_created_earlier>
+```
+* One final step: tell the others that you want to contribute your changes back to the original MisterHouse repository. This is done by creating a 'pull request'. Create the pull request by navigating to your github web page, clicking on the commit you just pushed to it, and then click the 'pull request' button. More details, see [here](https://github.com/hollie/misterhouse/wiki/New-pull-request) and [here](https://help.github.com/articles/using-pull-requests). Remember to create the pull request against the `hollie:misterhouse/master` branch.
 
 All MisterHouse developers are now notified of your change and can easily check out your changes. If all is well, a single button click by one of the repo maintainers will integrate your changes into the main MisterHouse repo.
 ### Summary
