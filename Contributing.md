@@ -86,8 +86,7 @@ If you are not sure what files to add, to a `git status` and see what the tool r
 ```
 git commit -m "Descriptive message here"
 ```
-* Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`, however the git protocol you used to clone your repository in step 3 doesn't support writing back to github,  you have to use https. To make this the default, you need to edit the `./.git/config`.
-Replace:
+* Publish the changes to the repository on github so that other people can see what you changed. This process is called 'pushing'. Push the branch with your changes to your github repository. The github repository is called 'origin' since you cloned from that repo earlier. The command to do that goes like this: `git push origin <branch_name_you_created_earlier>`, however the git protocol you used to clone your repository in step 3 doesn't support writing back to github,  you have to use https. To make this the default, you may need to edit the `./.git/config` and replace:
 ```
 [remote "origin"]
 url = git://github.com/<your_account_on_github>/misterhouse.git
