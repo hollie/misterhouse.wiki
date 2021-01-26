@@ -18,10 +18,10 @@ You can skip this section if you want. I'm guessing a good SD card will last dec
    * Edit `/home/pi/MisterHouse/local/mh.private.ini`
    * Add this to the bottom of the file:`no_log = http_local`
 
- * Save objects once a day instead of once a minute:
+ * Save objects less frequently than once a minute:
    * Edit `/home/pi/MisterHouse/misterhouse/bin/mh`
    * Find this line: `&object_states_save if $New_Minute and !($Time_Start_time or $Time_Stop_time); # Skip if in accelerated mode`
-   * Change `$New_Minute` to `$New_Day`. This prevents writing MisterHouse data to your SD card every minute. This may cause problems if MisterHouse crashes but otherwise I don't think it's necessary to write the on/off state of all your devices unless you have some special devices that require extra care. In an Insteon environment, the startup scan should get device states when MisterHouse starts anyway, so with an Insteon setup or any setup where devices can be queried for state I'm not sure if saving state is at all necessary (I could be wrong, but I haven't seen problems).
+   * Change `$New_Minute` to `$New_Day` for daily save, or `&new_minute(5)` for every 5 minutes. This prevents writing MisterHouse data to your SD card every minute. This may cause problems if MisterHouse crashes but otherwise I don't think it's necessary to write the on/off state of all your devices unless you have some special devices that require extra care. In an Insteon environment, the startup scan should get device states when MisterHouse starts anyway, so with an Insteon setup or any setup where devices can be queried for state I'm not sure if saving state is at all necessary (I could be wrong, but I haven't seen problems).
 
  * Disable nightly update of MisterHouse docs:
    * Visit the MisterHouse web page at `http://<IP of Pi>:8080`
