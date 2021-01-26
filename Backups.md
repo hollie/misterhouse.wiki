@@ -12,6 +12,8 @@ Also the cost of cloud storage has dropped, so it's a good idea to back up to th
 | your `data_dir/mh_temp.saved_states` | Every few minutes if you are using them to support a slave machine |
 | MisterHouse source (bin.lib etc) | Weekly |
 
+In addition to this you should occasionally clone your entire disk to another device so you can recover quickly in the event of a catastrophic failure.
+There are several guides on the internet on how to do this, e.g. [for Windows](https://computers.tutsplus.com/articles/how-to-clone-your-raspberry-pi-sd-cards-with-windows--mac-59294) and [for Mac](http://pi.bek.no/cloneSDcard/) 
 ## Object Logs
 MisterHouse creates log files for all changes to your items in the following folder structure `$data_dir/object_logs/itemname/year/month/day.log`. These can easily clog up a small disk system if you have a lot of items, so its essential to have a robust archive system if you do not need to keep them online.
 
