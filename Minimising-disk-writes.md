@@ -1,4 +1,5 @@
 # Minimising Disk writes for SD installations
+## Background
 One problem with running MisterHouse on an SD card is that you can only write data to an SD card some finite number of times before parts of the SD card deteriorate and become unwritable. Older or cheaper cards may only be writable 10,000 times in each memory cell, but 100,000 writes seems to be average. In newer cards, the controller in the card itself should spread writes out evenly across the card and detect when cells are going bad, remapping to a newer cell, usually without corrupting data. 
 
 The big problem is that writing even one byte to a cell that's already written requires erasing a whole block of cells and then writing the whole block with the changed byte. Block size depends on the card, but you can see your block size with\
@@ -6,6 +7,11 @@ The big problem is that writing even one byte to a cell that's already written r
 
 Realistically, the OS or the card should cache writes and group them together, reducing the frequency of writes. MisterHouse itself will tend to generate some writes about once per minute as it saves objects, and other running processes will also generate some writes as they perform logging, so the actual number of writes should be far less than once per second. Still, since I don't know if I'm using a card that supports 100,000 writes per cell or only 10,000, I've disabled as many writes as possible to the SD card. Here's what I did after installing MisterHouse to `/home/pi/MisterHouse`:
 
+## General recommendations
+* Don't buy cheap SD cards, stick to branded items such as Sandisk.
+* The larger the disk the more it can spread writes out use 32G or larger.
+* Have a comprehensive [backup and recovery strategy](Backups). Consider having a cloned SD card for a quick recovery.
+## Tips to reduce MisterHouse disk writes
 You can skip this section if you want. I'm guessing a good SD card will last decades under normal MisterHouse usage, but also remember that older SD cards were designed for things like cameras that don't write very frequently. Whether you reduce MisterHouse writes or not, <span style="color: #ff0600;">you should at least back up your MisterHouse configuration periodically to avoid losing your custom scripts and setup.</span>
 
  * Disable MisterHouse logging:
