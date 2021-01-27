@@ -1,5 +1,5 @@
 # Adding Items and devices
-Devices (called items in MisterHouse) are normally added in the items.mht file, however they can also be added in code, but this is not discussed on this page.
+Devices (called items in MisterHouse) are normally added in the `items.mht` file, however they can also be added in code as described in the [items.mht wiki page](MhtFile).
 Links for how to add devices for each type of device are specified in the [Protocols and Interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces) section of this wiki, or if you already know what you want the underlying code is documented on the [Items and Methods](https://github.com/hollie/misterhouse/wiki/Items-and-methods) page.
 
 Here is an `items.mht` example of a simple X10 device
