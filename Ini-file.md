@@ -1,0 +1,49 @@
+# `mh.ini` and `mh.private.ini`
+
+Whenever you read about MisterHouse there will be mention of the `mh.private.ini` file. But before we delve into that, there is another file `mh.ini` that lines in the `/opt/misterhouse/mh/bin` directory. This file hold a lot of default parameters for MisterHouse, such as holiday dates, where the logs are stored, where the photos for the photo frame are stored, etc. Most of these parameters probably won't be used, but as the code available the parameters have to be there.
+
+First things first, DO NOT EDIT the `mh.ini` file! No really! It is very big and you may break something! And it changes over time as new features are added!
+
+The correct way to tell MisterHouse your specific parameters is to put them into your personal `mh.private.ini` file in the `/opt/misterhouse/` directory.
+Any parameters you put in the `mh.private.ini` will override the defaults set in the `mh.ini` file.
+
+All the parameters in the file are generally of the kind:
+```
+# comments start with # e.g.
+# something = value
+tk = 0
+```
+Which we used earlier to tell MusterHouse that we don't want to run with a GUI window, (as we're running on Ubuntu Server without a graphical desktop, this option is a must otherwise MusterHouse will fail to start due to not being able to open a GUI window!)
+
+Let's start with something simple:
+```
+sudo nano /opt/misterhouse/mh.private.ini
+```
+Add these lines:
+```
+latitude =44.0817
+longitude =-92.5038
+time_zone =-6
+```
+and save the file.
+
+For these parameters to take effect you must restart MisterHouse.
+
+These lines tell MusterHouse where on the planet the MusterHouse box and its users are located. You can use Google Maps to determine your specific lat/long values.
+The `time_zone` parameter tells MusterHouse your timezone. Surprise.
+
+Using this info MusterHouse can determine sunrise/sunset times and the correct time, which can for instance, be used to automatically turn on lights.
+The sunrise/sunset times are also shown at the bottom of the MusterHouse  webpage.
+
+Other handy parameters include
+
+| Example | Meaning |
+|---------|---------|
+| `password_allow_clients= 192.168.0.3, 192.168.0.4, 192.168.0.5` |Defines which IP addresses don't have to log into the web service, useful for devices like tablets inside the house. |
+| `seasons=Winter,Spring,Summer,Autumn` | Which way around your seasons run |
+| `wunderground_locality=global/stations/03779.html` | locality for www.wunderground.com look up your location and use the last 5 numeric in that url in this url... |
+
+
+There are many many other parameters that can be set/tweaked to suit your specific installation.
+[More soon]
+
