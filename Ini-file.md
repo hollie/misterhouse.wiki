@@ -1,6 +1,6 @@
 # `mh.ini` and `mh.private.ini`
 
-Whenever you read about MisterHouse there will be mention of the `mh.private.ini` file. But before we delve into that, there is another file `mh.ini` that lines in the `/mh/bin` directory. This file holds all of the default parameters for MisterHouse, such as holiday dates, where the logs are stored, where the photos for the photo frame are stored, etc. Most of these parameters probably won't be used, but as the code available the parameters have to be there.
+Whenever you read about MisterHouse there will be mention of the `mh.private.ini` file. But before we delve into that, there is another file `mh.ini` that lines in the `/mh/bin` directory. This file holds all of the default parameters for MisterHouse, such as holiday dates, where the logs are stored, where the photos for the photo frame are stored, etc. Most of these parameters probably won't be used, but as the code is available the parameters have to be there.
 
 First things first, DO NOT EDIT the `mh.ini` file! No really! It is very big and you may break something! And it changes over time as new features are added!
 
