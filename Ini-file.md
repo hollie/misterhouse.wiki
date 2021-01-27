@@ -4,7 +4,7 @@ Whenever you read about MisterHouse there will be mention of the `mh.private.ini
 
 First things first, DO NOT EDIT the `/bin/mh.ini` file! No really! It is very big and you may break something! And it changes over time as new features are added!
 
-The correct way to tell MisterHouse your specific parameters is to put them into your personal `mh.private.ini` file in the `/opt/misterhouse/` directory.
+The correct way to tell MisterHouse your specific parameters is to put them into your personal `mh.private.ini` file in your MisterHouse root directory.
 Any parameters you put in the `mh.private.ini` will override the defaults set in the `mh.ini` file.
 
 All the parameters in the file are generally of the kind:
