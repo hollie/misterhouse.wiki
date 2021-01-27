@@ -57,7 +57,9 @@ The sunrise/sunset times are also shown at the bottom of the MisterHouse webpage
 
 
 See `/mh/bin/mh.ini` for additional parameters that you  want to override in your `mh.private.ini` 
-Each MisterHouse Item may require additional parameters, see (here)[Items-and-methods] for an index.
+
+Each MisterHouse Item may require additional parameters, see [here][(tems-and-methods) for an index.
+
 You can also add your own parameters e.g. in `mh.private.ini`
 ```
 config_files_directory = /home/pi/mh/Mydata/config/
