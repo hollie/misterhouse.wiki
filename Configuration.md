@@ -4,7 +4,7 @@ _Note to contributors: to add information, please create a 'page' with the infor
 
 The mh.ini file and mh.private.ini
 ----------------------------------
-See [here](Ini-file) for how to customise you .ini files
+See [here](Ini-file) for how to customise your .ini files
 
 Device configuration
 ---------------------
