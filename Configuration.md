@@ -2,6 +2,10 @@ This page details how to configure MisterHouse. This includes setting up support
 
 _Note to contributors: to add information, please create a 'page' with the information and link to that page. This page should be an index page that only contains links._
 
+The mh.ini file and mh.private.ini
+----------------------------------
+See [here](Ini-file) for how to customise you .ini files
+
 Device configuration
 ---------------------
 
