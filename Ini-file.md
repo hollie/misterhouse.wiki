@@ -15,11 +15,7 @@ tk = 0
 ```
 Which we used earlier to tell MisterHouse that we don't want to run with a GUI window, (as we're running on Ubuntu Server without a graphical desktop, this option is a must otherwise MisterHouse will fail to start due to not being able to open a GUI window!)
 
-Let's start with something simple:
-```
-sudo nano /opt/misterhouse/mh.private.ini
-```
-Add these lines:
+Let's start with something simple, edit your `mh.private.ini` in your MisterHouse root directory and these lines:
 ```
 latitude =44.0817
 longitude =-92.5038
