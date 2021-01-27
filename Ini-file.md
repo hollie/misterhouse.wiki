@@ -31,7 +31,7 @@ The `time_zone` parameter tells MisterHouse your timezone. Surprise.
 Using this info MisterHouse can determine sunrise/sunset times and the correct time, which can for instance, be used to automatically turn on lights.
 The sunrise/sunset times are also shown at the bottom of the MisterHouse webpage.
 
-## Useful parameters
+## Commonly used `.ini` parameters
 
 | Area |Example | Meaning |
 |------|---------|---------|
