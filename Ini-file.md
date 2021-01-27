@@ -13,7 +13,7 @@ All the parameters in the file are generally of the kind:
 # something = value
 tk = 0
 ```
-Which we used earlier to tell MusterHouse that we don't want to run with a GUI window, (as we're running on Ubuntu Server without a graphical desktop, this option is a must otherwise MusterHouse will fail to start due to not being able to open a GUI window!)
+Which we used earlier to tell MisterHouse that we don't want to run with a GUI window, (as we're running on Ubuntu Server without a graphical desktop, this option is a must otherwise MisterHouse will fail to start due to not being able to open a GUI window!)
 
 Let's start with something simple:
 ```
@@ -29,11 +29,11 @@ and save the file.
 
 For these parameters to take effect you must restart MisterHouse.
 
-These lines tell MusterHouse where on the planet the MusterHouse box and its users are located. You can use Google Maps to determine your specific lat/long values.
-The `time_zone` parameter tells MusterHouse your timezone. Surprise.
+These lines tell MisterHouse where on the planet the MisterHouse box and its users are located. You can use Google Maps to determine your specific lat/long values.
+The `time_zone` parameter tells MisterHouse your timezone. Surprise.
 
-Using this info MusterHouse can determine sunrise/sunset times and the correct time, which can for instance, be used to automatically turn on lights.
-The sunrise/sunset times are also shown at the bottom of the MusterHouse  webpage.
+Using this info MisterHouse can determine sunrise/sunset times and the correct time, which can for instance, be used to automatically turn on lights.
+The sunrise/sunset times are also shown at the bottom of the MisterHouse webpage.
 
 ## Useful parameters
 
