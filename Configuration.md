@@ -9,8 +9,8 @@ See [here](Ini-file) for how to customise your .ini files
 Device configuration
 ---------------------
 
-e.g. configuring xPL devices in MisterHouse
-
+* See [here](Adding-Items-and-devices) for how to add and test a device
+* see [Items and their Methods](Items-and-methods) for the list of currently supported devices and how to configure MisterHouse to use them.
 Service access configuration
 ----------------------------
 
