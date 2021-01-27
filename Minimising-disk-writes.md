@@ -24,7 +24,7 @@ You can skip this section if you want. I'm guessing a good SD card will last dec
    * Edit `/home/pi/MisterHouse/local/mh.private.ini`
    * Add this to the bottom of the file:`no_log = http_local`
  * Disable object logs
-   * By default (since Version 5) MisterHouse logs all changes to `object_logs`, this can be disabled by adding `object_logger_enable = 0` to your `mh.ini`
+   * By default (since Version 5) MisterHouse logs all object state changes to `object_logs`, this can be disabled by adding `object_logger_enable = 0` to your `mh.ini`
 
  * Save objects less frequently than once a minute:
    * Edit `/home/pi/MisterHouse/misterhouse/bin/mh`
