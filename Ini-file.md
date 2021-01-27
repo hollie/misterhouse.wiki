@@ -68,5 +68,5 @@ And in your code
 ```
 my $config_file = $config_parms{config_files_directory} . "heating.tab";
 ```
-
+Note that MisterHouse trims parameters both left and right.
 
