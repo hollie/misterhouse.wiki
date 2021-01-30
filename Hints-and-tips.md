@@ -1,7 +1,12 @@
 # Hints and tips
 ## Overloading
-In many cases you will want to add more parameters to MisterHouse objects, e.g. `$Dining_room_radiator->{room_name} = "Dining room";`
-Unfortunately these parameters become undefined each time that MisterHouse  starts, so need to be initialised each time. There is a number of ways to do this.  If they are static, then you can do it in your `items.mht` file e.g.
+In many cases you will want to add more parameters to MisterHouse objects, e.g. 
+```
+$Dining_room_radiator->{room_name} = "Dining room";
+```
+Unfortunately these parameters become undefined each time that MisterHouse  starts, so need to be initialised each time. There is a number of ways to do this.  
+
+If they are static, then you can do it in your `items.mht` file e.g.
 ```
 GENERIC, 	 Back_hall_detector,				variable
 CODE, $Back_hall_detector->{address} = "192.168.100.225";
