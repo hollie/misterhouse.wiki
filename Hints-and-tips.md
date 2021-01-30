@@ -9,12 +9,12 @@ Unfortunately these parameters become undefined each time that MisterHouse  star
 If they are static, then you can do it in your `items.mht` file e.g.
 ```
 GENERIC, 	 Back_hall_detector,				variable
-CODE, $Back_hall_detector->{address} = "192.168.100.225";
+CODE, $Back_hall_detector->{room_name} = "Dining room";
 ```
 Or in an initialising perl script e.g.
 ```perl
 if ( $Startup or $Reload ) {
-$Back_hall_detector->{address} = "192.168.100.225";
+$Back_hall_detector->{room_name} = "Dining room";
 }
 ```
 If they are volatile, then each time they change you will have to save this away in a file, then on startup add the routine that reloads the values from this file to your initialisation script above.
