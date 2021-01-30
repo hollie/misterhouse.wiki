@@ -3,10 +3,7 @@ MisterHouse is an open source home automation program, written in Perl, it contr
 MisterHouse has a Web interface 'out of the box', but has been created to be easily extended and modified by adding Perl code.
 MisterHouse has a very active support community who have created interfaces for a very large number of [supported protocols and interfaces](https://github.com/hollie/misterhouse/wiki/Protocols-and-Interfaces)
 # News
-* These pages are being developed, please let us know what you think
-* Following changes with the Amazon Echo, we have revised the [advice for discovering devices](Amazon-Echo-and-Google-Home-Local-Integration-using-MH-native-Hue-Emulation#device-scan-and-multiple-accounts-in-household-echo)
-* We have added a page on  [Resilience](Resilience)
-* new pages on [Tasmota](Tasmota)
+* We have added new pages on  [Resilience](Resilience), [Design Ideas](Design-ideas), [Tasmota](Tasmota)
 * WIP documents on the new [Logging sub system](Developer-help#logging)
 # Getting started with MisterHouse
 * [MisterHouse Overview](MisterHouse-Overview)
@@ -16,6 +13,7 @@ MisterHouse has a very active support community who have created interfaces for 
 * [Accessing the web pages](Modern-Web-Interface---IA7)
 * [Examples](Example-Code)
 * [Developer help](Developer-help)
+* [Design Ideas](Design-ideas)
 * [FAQ](FAQ)
 # Extending MisterHouse	
 Functionality can be added to the core of MisterHouse by adding perl scripts which are 'eval'd at startup time. MisterHouse can be interfaced to other systems by using the web interface.
