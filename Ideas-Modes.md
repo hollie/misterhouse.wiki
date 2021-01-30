@@ -1,4 +1,6 @@
-Smart Homes only become truly smart when individual sub systems co-operate, for example when a burglar alarm is armed, it tells the heating system to lower the temperatures. Key to this co-operation is the concept of modes. Here is a list of example modes;
+Smart Homes only become truly smart when individual sub systems co-operate, for example when a burglar alarm is armed, it tells the heating system to lower the temperatures. 
+
+Key to this co-operation is the concept of modes. Here is a list of example modes;
 
 | Mode | Values | Meaning |
 |------|--------|---------|
