@@ -11,6 +11,7 @@ MisterHouse has a very active support community who have created interfaces for 
 * [Configuration](Configuration)
 * [Adding devices](Adding-Items-and-devices)
 * [Accessing the web pages](Modern-Web-Interface---IA7)
+* [Resilience](Resilience)
 * [Examples](Example-Code)
 * [Developer help](Developer-help)
 * [Design Ideas](Design-ideas)
