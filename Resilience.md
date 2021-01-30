@@ -22,7 +22,7 @@ With the widespread availability of very inexpensive, powerful computers like th
 
 This design has two identical Raspberry Pis with identical software, one with a hostname of `Master` and the other `Slave`. If MisterHouse stops responding on the Master for any reason, the Slave takes over. 
 
-''CAVEAT: This technique only works where the MisterHouse instance is not directly connected to the sensors, so for example it wouldn't work if you have only have one CM11 connected to the serial port of the Master, where once the Master dies, connection to that CM11 stops, you would need a CM11 connected to each MisterHouse instance.''
+*CAVEAT: This technique only works where the MisterHouse instance is not directly connected to the sensors, so for example it wouldn't work if you have only have one CM11 connected to the serial port of the Master, where once the Master dies, connection to that CM11 stops, you would need a CM11 connected to each MisterHouse instance.*
 
 Use the `hostname` in scripts and MisterHouse to decide how to behave so the code on both machines is identical.
 
