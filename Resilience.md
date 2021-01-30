@@ -1,6 +1,6 @@
 It is essential that Smart Home systems are reliable. 
 ## Monolith Vs Distributed
-MisterHouse is perfectly capable of running all of your Smart home on its own as Monolith, however if you have hardwired sensors e.g. wired PIRs, CM11, or 1-wire temperature sensors it becomes the single point of failure and is very difficult to have redundant standby instances to take over automatically in the event of a failure.
+MisterHouse is perfectly capable of running all of your smart home on its own as a Monolith, however if you have hardwired sensors e.g. wired PIRs, CM11, or 1-wire temperature sensors it becomes the single point of failure and is very difficult to have redundant standby instances to take over automatically in the event of a failure.
 
 The resolution to this is to implement a distributed architecture with wireless communications between the sensors and MisterHouse.
 For example the [ESP8266 developer boards](https://www.wemos.cc/en/latest/) cost less than $5, have wifi and up to 5 or 6 usable I/O pins, and when loaded with the [Tasmota](Tasmota) firmware have drivers for many devices (PIR, 1-wire etc..) and MQTT and a web server to communicate with MisterHouse. 
