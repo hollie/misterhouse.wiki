@@ -8,4 +8,4 @@ Key to this co-operation is the concept of modes. Here is a list of example mode
 | `$mode_day_night` | day, night | Used to control lighting, typically triggered by a dawn/dusk sensor or `$Time_Sunrise, $Time_Sunset, $Time_Sunrise_Twilight, $Time_Sunset_Twilight` |
 | `$mode_sleeping` | awake,asleep | Used to lower temperatures and turn off lights when asleep. Difficult to trigger automatically, so usually set by time, or other input e.g. remote control, Alexa voice |
 | `$Season` | spring, summer, autumn, winter | Used to control heating, maintained by MisterHouse |
-| `$room->{mode_occupied}` | in, out | Used in zoned heating systems to allow individual room heating to reduced when it isn't being used e.g. guest bedrooms. See [how to overload items](Hints-and-tips#overloading) |
+| `$room->{mode_occupied}` | in, out | Used in zoned heating systems to allow individual room heating to be reduced when it isn't being used e.g. guest bedrooms. See [how to overload items](Hints-and-tips#overloading) |
