@@ -27,7 +27,7 @@ The first line of a [vsDB](Items-vsDB) data file contains the names of the colum
 ID      name    room    on_off  timeHHMI
 1       Main_bedroom_radiator     Main bedroom    on      08:00   
 ```
-It is then possible to create a generic, extensible overloading routine that for each row of the file overloads the MisterHouse Item that matches the `name' with the values for each column e.g. in this case it would set 
+It is then possible to create a generic, extensible overloading routine that for each row of the file overloads the MisterHouse Item that matches the `name' then sets the values for each column e.g. in this case it would set 
 ```perl
 $Main_bedroom_radiator->{room} = "Main bedroom";
 $Main_bedroom_radiator->{on_off} = "on";
