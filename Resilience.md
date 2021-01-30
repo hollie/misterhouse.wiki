@@ -13,7 +13,7 @@ The following techniques increase the reliability of a single MisterHouse instal
 
 * [MisterHouse Watchdog](Watchdog)
 * Use a hardware watchdog e.g. The [Raspberry Pi Watchdog](https://www.domoticz.com/wiki/Setting_up_the_raspberry_pi_watchdog)
-* Use SSD's instead of SD cards
+* Use SSD's instead of SD cards.  See [here](Minimising-disk-writes) for how to minimise disk writes.
 * [Have a backup/recovery strategy](Backups)
 
 With the widespread availability of very inexpensive, powerful computers like the Raspberry Pi, it is now viable to build in redundancy.
