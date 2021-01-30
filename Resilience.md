@@ -1,4 +1,11 @@
 It is essential that Smart Home systems are reliable. 
+## Monolith Vs Distributed
+MisterHouse is perfectly capable of running all of your Smart home on its own as Monolith, however if you have hardwired sensors e.g. wired PIRs, CM11, or 1-wire temperature sensors it becomes the single point of failure and is very difficult to have redundant standby instances to take over automatically in the event of a failure.
+
+The resolution to this is to implement a distributed architecture with wireless communications between the sensors and MisterHouse.
+For example the [ESP8266 developer boards](https://www.wemos.cc/en/latest/) cost less than $5, have wifi and up to 5 or 6 usable I/O pins, and when loaded with the [Tasmota](Tasmota) firmware have drivers for many devices (PIR, 1-wire etc..) and MQTT and a web server to communicate with MisterHouse. 
+
+Unfortunately WiFi based systems tend to use too much power for Battery power supplies to be on all of the time. Sometimes you can overcome this with devices that start and stop just when they need to transmit a signal, but usually you need to resort to a different wireless topology for battery powered 'always-on' devices such as remote controls, and then have a powered gateway device to link them to MisterHouse. 
 
 ## Increasing Reliability of a single MisterHouse instance
 
@@ -68,4 +75,4 @@ The `launchslave.pl` script does the following
 
     If MisterHouse is NOT running on the Master and MisterHouse is NOT running on the Slave, 
     start MisterHouse on the Slave and email what happened
-```
+``` 
