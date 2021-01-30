@@ -19,6 +19,44 @@ $Back_hall_detector->{room_name} = "Dining room";
 ```
 If they are volatile, then each time they change you will have to save this away in a file, then on startup add the routine that reloads the values from this file to your initialisation script above.
 
+## Dynamic overloading
+If you have a lot of dynamically overloaded items, you can save a huge amount of code by implementing dynamic overloading.
+
+The first line of a [vsDB](Items-vsDB) data file contains the names of the columns e.g.
+```
+ID      name    room    on_off  timeHHMI
+1       Main_bedroom_radiator     Main bedroom    on      08:00   
+```
+It is then possible to create a generic, extensible overloading routine that for each row of the file overloads the MisterHouse Item that matches the `name' with the values for each column e.g. in this case it would set 
+```perl
+$Main_bedroom_radiator->{room} = "Main bedroom";
+$Main_bedroom_radiator->{on_off} = "on";
+$Main_bedroom_radiator->{timeHHMI} = "08:00";
+```
+By using the column names this way you can add extra overloads by just adding them to the datafile e.g changing the datafile to;
+```
+ID      Name    Room    on_off  timeHHMI        days   
+1       Main bed on morning     Main bedroom    on      08:00   SMTWTFS
+```
+Would also set
+```perl
+$Main_bedroom_radiator->{days} = "SMTWTFS";
+```
+Without any change to your overloading code.
+
+It looks like this in Pseudocode;
+```
+Read in the first line of the datafile
+Split it to get a list of column names
+For each subsequent row
+    split it to get the values
+    $this_object = get_object_by_name(<name value>)
+    for each of the subsequent columns
+       $this_object->{<column_name>} = <column value>
+    next column
+next row
+``` 
+
 ## Logging
 Ìn order to be able to turn logging on and off without restarting MisterHouse, define a generic item `GENERIC, logging_level, Variable` in `items.mht` and create a new logger e.g.
 ```perl
