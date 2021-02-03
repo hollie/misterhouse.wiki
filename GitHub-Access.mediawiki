@@ -51,8 +51,8 @@ When developing an open source project, it is important to not have a single per
 * marcmerlin (Marc Merlin)
 
 Just send a request to the MisterHouse mailing list with the reason why you'd like to be added and we'll grant you access.
-== == 
-==Creating a pull request== 
+
+=Creating a pull request= 
 
 a.k.a. contributing code.
 
