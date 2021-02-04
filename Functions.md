@@ -753,27 +753,31 @@ You can use this function to return a time/date string.
     time_date_stamp($format, $file_or_time);
 
     $format can be any of the following:
-
-      1:   Monday, 08/26/96  11:01 PM
-      2:   Monday Jul 27 14:00 1996  (seems to be more compatable with javascript parsing)
-      3:   Monday Jul 27 at 6 AM
-      4:   6:05 AM on Monday, Jul 27
-      5:   6:05 AM
-      6:   Mon, Jul 27
-      7:   Mon 01:02PM
-      8:   6:05 (skip the AM PM)
-      9:   04/14/97 10:28 PM
-     10:   year_month, with leading 0, so log files are sorted ok (e.g. 97_01)
-     11:   01/31/98 (mm/dd/yy)
-     12:   04/14/97 14:28:00
-     13:   14:28:33
-     14:   Mon 04/14/99 14:28:00
-     15:   Sunday, December 25th
-     16:   04/14/97  2:28:00 PM
-     17:   2001-04-09 14:05:16  (POSIX strftime format)
-     18:   20011201 (i.e. YYYYMMDD)
+      1:   Sunday, 12/25/99  01:52 PM
+      2:   Sunday Dec 25 13:52 1999 (seems to be more compatible with javascript parsing)
+      3:   Sunday, Dec 25 at 1 PM
+      4:   1:52 PM on Sunday, Dec 25
+      5:   1:52 PM
+      6:   Sun, Dec 25
+      7:   Sun 01:52PM
+      8:   1:52  (skip the AM PM)
+      9:   12/25/99  01:52 PM
+      10:  1999_12 year_month, with leading 0, so log files are sorted ok (e.g. 97_01)
+      11:  12/25/99
+      12:  12/25/99 13:52:24
+      13:  13:52:24
+      14:  Sun 12/25/99 13:52:24
+      15:  Sunday, December 25th
+      16:  04/14/97  2:28:00 PM
+      17:  2001-04-09 14:05:16  (POSIX strftime format)
+      18:  YYYYMMDD (e.g. 20011201)
+      19:  Sun, 06 Nov 1994 08:49:37 GMT  (RFC 822 format, needed by web servers)
+      20:  YYYYMMDDHHMMSS
+      21:  12:52 Sun 25 (For short time/date displays)
+      22:  Sun, Dec 25 1:52 PM
+      23:  relative to now (eg, 6 seconds ago, 4 hours from now, yesterday, etc) 
 ```
-The second argument can be either time (in epoc seconds) or a file, where it will use the time that it was last modified. The default is $Time (current time).
+The second argument can be either time (in epoch seconds) or a file, where it will use the time that it was last modified. The default is $Time (current time).
 ```perl
     $lcd_data{1} = &time_date_stamp(14, $Time);
     speak "File was changed today" if time_date_stamp(6, $file) eq time_date_stamp(6);
