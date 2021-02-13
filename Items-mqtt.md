@@ -56,7 +56,7 @@ MQTT_BROKER, mqtt_1
 MQTT_DEVICE, Workshop_cutout, Stay_off_at_night , mqtt_1, cmnd/Workshop_cutout/POWER
 CODE, $Workshop_cutout->{states_casesensitive} = 1;
 ```
-NOTE: by default, the `Generic_item-set` method converts values to lower case. If you are expecting to receive the same case as the MQTT messages, you need to set `states_casesensitive` for this device e.g.
+NOTE: by default, the `Generic_item->set` method converts values to lower case. If you are expecting to receive the same case as the MQTT messages, you need to set `states_casesensitive` for this device e.g.
 ```perl
 $Workshop_cutout->{states_casesensitive} = 1;
 ```
