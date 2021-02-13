@@ -117,6 +117,15 @@ Point your browser at the Tasmota MQTT web interface on your device `http://devi
 You should now be able to control the device by any of the normal Misterhouse techniques, however there is no feedback about the actual state of the device. There is a number of ways to do this described below.
 
 # More advanced implementation notes
+## MQTT message case
+By default, the `Generic_item->set` method converts values to lower case. If you are expecting to receive the same case as the MQTT messages, you need to set `states_casesensitive` for this device e.g.
+```perl
+$Workshop_cutout->{states_casesensitive} = 1;
+```
+Or in `items.mht` e.g.
+```
+CODE, $Workshop_cutout->{states_casesensitive} = 1;
+```
 ## Sonoff switches
 Most Sonoff devices actually have 2 devices, a switch and a relay.  By default the switch just toggles the relay locally and sends an mqtt message with a topic of `stat/yourdevicetopic/POWER` with a payload of ON or OFF. The simple way to handle this to ensure that your MH switch value correctly reflects the actual state of the device is to add another MH device e.g. `MQTT_DEVICE, MQTT_test_status, Gym, mqtt_1, stat/MQTT_test/POWER`. then have a state change handler in MH that syncs the two, e.g.
 ```perl
