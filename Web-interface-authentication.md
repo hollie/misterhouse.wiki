@@ -4,6 +4,7 @@ This password comes into play when you want to control devices through the web i
 
 If you have a local LAN with 'known-good' devices that is e.g. ```192.168.1.x```, you can whitelist devices on that network segment by adding the following parameters to mh.private.ini:
 
-```
+```perl
 password_allow_clients=^192\.168\.1\..+
 ```
+See also [set password](Companion-programs#set_password)
