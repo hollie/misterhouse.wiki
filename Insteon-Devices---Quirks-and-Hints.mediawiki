@@ -224,7 +224,12 @@ $some_light->local_ramprate(2);
 
 $some_light->update_local_properties();
 
-# make sure that these commands are only invoked via some voice command or similar menu capability
+# make sure that these commands are only invoked via some voice command or similar menu capability, ex: by defining a voice command item such as Insteon_Local_Properties, for example "Set Insteon local properties" and then add this to your user code:
+if (said $Insteon_Local_Properties) {
+     $some_light->local_onlevel('50%');
+     $some_light->update_local_properties();
+}
+# Then, from whatever interface you prefer, run the voice command. 
 </pre>
 
 If you are doing this to a dimmable KeypadLinc, then the changes should be immediate. If you are applying the changes to a LampLinc or SwitchLinc, then you'll have to apply a power reset. For a LampLinc, remove from power or throw the circuit breaker for up to 10 seconds. For a SwitchLinc, throw the circuit breaker or "gap" the switch (pull out the reset switch and then barely push back in--being careful not to do a factory reset) for up to 10 seconds. I've not tried on an InlincLinc; presumably, you'd have to throw the breaker.
