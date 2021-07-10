@@ -2,8 +2,19 @@
 
 Here are some brief instructions on how to build a large, bright digital clock whose color and brightness can be remotely controlled from MH.
  
-This is built out of an Arduino (Pro Mini 3.3V) and a Tasmota (Wemos D1 Mini) hooked up to dual 8x8 dot matrix WS2812 programmable LED boards.  The Tasmota takes care of the time duties, running NTP plus timezone and DST calculations, as well as providing a nice UI for the color/brightness controls for the LEDs.  The Arduino receives time and color info from the Tasmota over the serial interface and calculates which LEDs should be set on the display.  The Arduino has a custom narrow font to make it all fit into an 8x16 format.  It isn't waterproof but can be located in a window or glass door to be visible outdoors.  Even in direct sunlight and at half brightness the LEDs are readable from a significant distance.
+This is built out of an Arduino (Pro Mini 3.3V) and a Tasmota (Wemos D1 Mini) hooked up to dual 8x8 dot matrix WS2812 programmable LED boards.  The Tasmota takes care of the time duties, running NTP plus timezone and DST calculations, as well as providing a nice UI for the color/brightness controls for the LEDs.  The Arduino receives time and color info from the Tasmota over the serial interface and calculates which LEDs should be set on the display.  The Arduino has a custom narrow font to make it all fit into an 8x16 format.  It isn't waterproof but can be located in a window or glass door to be visible outdoors.  Even in direct sunlight and at half brightness the LEDs are readable from a significant distance:
 
-The Tasmota has a web interface that makes it easy to remotely control it from MH.  This can be as simple as a couple of time_cron blocks that dim the display in the evening and brighten it in the day so it doesn't blind anyone at night.  Those WS2812 are pretty bright!  It is also possible to tie it into the MH motion sensing code so the LEDs only get bright when someone is present which should extend the life of the LED.
+![Clock](http://www.siddall.name/jeff/images/Clock.jpg)
+
+The Tasmota has a web interface that makes it easy to remotely control it from MH.  This can be as simple as a couple of time_cron blocks that dim the display in the evening and brighten it in the day so it doesn't blind anyone at night.  Those WS2812 are pretty bright!
+
+`if (time_now($Time_Sunset) || time_now('7 PM')) {
+    set $Web_Request 'get_url -quiet "http://tasmota-25/cm?cmnd=Color%201,1,2"';
+    start $Web_Request;
+}`
+
+  It is also possible to tie it into the MH motion sensing code so the LEDs only get bright when someone is present which should extend the life of the LED.
+
+![Screenshot](http://www.siddall.name/jeff/images/Screenshot.jpg)
 
 Tasmota config and Arduino sketch are available.
