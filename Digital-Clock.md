@@ -8,12 +8,14 @@ This is built out of an Arduino (Pro Mini 3.3V) and a Tasmota (Wemos D1 Mini) ho
 
 The Tasmota has a web interface that makes it easy to remotely control it from MH.  This can be as simple as a couple of time_cron blocks that dim the display in the evening and brighten it in the day so it doesn't blind anyone at night.  Those WS2812 are pretty bright!
 
-`if (time_now($Time_Sunset) || time_now('7 PM')) {
+`if (time_now($Time_Sunset)) {
     set $Web_Request 'get_url -quiet "http://tasmota-25/cm?cmnd=Color%201,1,2"';
     start $Web_Request;
 }`
 
-  It is also possible to tie it into the MH motion sensing code so the LEDs only get bright when someone is present which should extend the life of the LED.
+Where $Web_Request is a process_item.
+
+It is also possible to tie the get_url request into the MH motion sensing code so the LEDs only get bright when someone is present which should extend the life of the LEDs.
 
 ![Screenshot](http://www.siddall.name/jeff/images/Screenshot.jpg)
 
