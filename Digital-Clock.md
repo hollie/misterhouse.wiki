@@ -26,8 +26,9 @@ Tasmota config, which can be entered in the console, is:
 ```
 Backlog DeviceName Clock_Controller; SetOption17 1; Baudrate 19200; Timezone 99; TimeSTD 0,1,11,1,2,-300; TimeDST 0,2,3,1,2,-240; Template {"NAME":"Clock Controller","GPIO":[0,0,0,0,0,1376,0,0,0,0,0,0,0,0],"FLAG":0,"BASE":18}; Module 0
 Rule1
- ON Time#Minute DO SerialSend %timestamp%,%mem2% ENDON
- ON Color DO Backlog Mem2 %value%; SerialSend %timestamp%,%value% ENDON
+ ON Event#Update DO SerialSend %timestamp%,%mem2% ENDON
+ ON Time#Minute DO Event Update ENDON
+ ON Color DO Backlog Mem2 %value%; Event Update ENDON
 Rule1 1
 ```
 
