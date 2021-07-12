@@ -10,12 +10,12 @@ The Tasmota has a web interface that makes it easy to remotely control it from M
 
 ```
 if (time_now($Time_Sunset)) {
-    set $Web_Request 'get_url -quiet "http://tasmota-25/cm?cmnd=Color%201,1,2"';
+    set $Web_Request 'get_url -quiet "http://1.2.3.4/cm?cmnd=Color%201,1,2"';
     start $Web_Request;
 }
 ```
 
-Where $Web_Request is a process_item.
+Where `$Web_Request` is a process_item and `1.2.3.4` is the IP address of the Tasmota.
 
 It is also possible to tie the get_url request into the MH motion sensing code so the LEDs only get bright when someone is present which should extend the life of the LEDs.
 
