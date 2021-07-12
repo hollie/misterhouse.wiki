@@ -12,8 +12,7 @@ The Tasmota has a web interface that makes it easy to remotely control it from M
 if (time_now($Time_Sunset)) {
     set $Web_Request 'get_url -quiet "http://1.2.3.4/cm?cmnd=Color%201,1,2"';
     start $Web_Request;
-}
-```
+}```
 
 Where `$Web_Request` is a process_item and `1.2.3.4` is the IP address of the Tasmota.
 
@@ -29,8 +28,7 @@ Rule1
  ON Event#Update DO SerialSend %timestamp%,%mem2% ENDON
  ON Time#Minute DO Event Update ENDON
  ON Color DO Backlog Mem2 %value%; Event Update ENDON
-Rule1 1
-```
+Rule1 1```
 
 The configuration above is for EST/EDT but modify the `TimeSTD` and `TimeDST` commands as appropriate.  Also note that the WS2812 defined in the template is a dummy device used to enable the GUI controls.  No WS2812 need to be attached directly to Tasmota.
 
