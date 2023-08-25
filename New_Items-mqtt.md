@@ -9,6 +9,7 @@ It does not use the mqtt_Item class in mqtt.pm.
 Can be used together with mqtt_discovery.pm to publish and process Home Assistant format discovery messages.
 ## DESCRIPTION
 This is a misterhouse style items interface for MQTT devices
+
 MQTT Items (mqtt_items.pm)
 --------------------------
 
