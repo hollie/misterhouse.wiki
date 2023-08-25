@@ -3,11 +3,10 @@ Awaiting contributions
 
 ## SYNOPSIS
 An MQTT Items module for Misterhouse.
-    Uses existing interface class in mqtt.pm.
-    It does not use the mqtt_Item class in mqtt.pm.
+Uses existing interface class in mqtt.pm.
+It does not use the mqtt_Item class in mqtt.pm.
 
-    Can be used together with mqtt_discovery.pm to publish and process
-    Home Assistant format discovery messages.
+Can be used together with mqtt_discovery.pm to publish and process Home Assistant format discovery messages.
 ## DESCRIPTION
 This is a misterhouse style items interface for MQTT devices
 MQTT Items (mqtt_items.pm)
@@ -20,105 +19,73 @@ LWT messages can also be handled for remote items.
 
 There are several classes implemented in mqtt_items.pm:
 
-    mqtt_BaseItem:
-         - is the base class.
+mqtt_BaseItem:
+    - is the base class.
 
-	mqtt_LocalItem:
-	    - implements an mqtt mh item that is tied to a local item
-	    - when the local item changes state, this mqtt item will send mqtt state_topic messages
-	    - it will also listen for mqtt command_topic messages and set the state of the local item,
-	      if the set of the local item is successful, the mqtt item will send out the state_topic message
-	    - a LocalItem can be associated with a specific broker, in which case it will
-	      listen only to that broker for commands and will send state messages only to
-	      that broker
-	    - if there is no broker specified, then the LocalItem will listen to all brokers
-	      for command messages, and broadcast state messages to all brokers
-	    - can publish HA discovery info -- a fairly simple discovery language is
-	      used that is based on the insteon-mqtt project
+mqtt_LocalItem:
+    - implements an mqtt mh item that is tied to a local item
+    - when the local item changes state, this mqtt item will send mqtt state_topic messages
+    - it will also listen for mqtt command_topic messages and set the state of the local item, if the set of the local item is successful, the mqtt item will send out the state_topic message
+    - a LocalItem can be associated with a specific broker, in which case it will listen only to that broker for commands and will send state messages only to that broker
+    - if there is no broker specified, then the LocalItem will listen to all brokers for command messages, and broadcast state messages to all brokers
+    - can publish HA discovery info -- a fairly simple discovery language is used that is based on the insteon-mqtt project
 
-	mqtt_BaseRemoteItem:
-	    - implements a base class mh item that both sends commands to and
-	      receives state messages from a remote device that directly sends mqtt messages
-	    - a BaseRemoteItem is always associated with a specific mqtt broker
-	    - when set is called, will send command_topic messages to change the state of a device
-	        - local state will not change until state_topic message is received unless
-		  the item is marked as optimistic or does not have a state_topic
-	    - will listen for state_topic messages with stata changes
-	    - will also listen for last will and testiment (LWT) messages reporting
-	      when a device goes offline
+mqtt_BaseRemoteItem:
+    - implements a base class mh item that both sends commands to and receives state messages from a remote device that directly sends mqtt messages
+    - a BaseRemoteItem is always associated with a specific mqtt broker 
+    - when set is called, will send command_topic messages to change the state of a device 
+    - local state will not change until state_topic message is received unless the item is marked as optimistic or does not have a state_topic
+    - will listen for state_topic messages with stata changes
+    - will also listen for last will and testiment (LWT) messages reporting when a device goes offline
 
-	    mqtt_RemoteItem
-	        - implements a statically defined mh item for mqtt devices
-		- it is intended to work with Tasmota, IOT4 and ESPurna devices,
-		  BUT, I have a very limited set of devices to test with
-		    - currently implements switch, light, sensor, binary-sensor
-		    - I only have Tasmota switches, and with tuya convert broken,
-		      I am not able to setup other Tasmota devices
-		      (not into soldering at this point)
-		- Remote devices can also be discovered using the gear in mqtt_discovery.pm
-		  eliminating the need to statically define them, but you need to
-		  turn discovery on on your device (eg. Tasmota: SetOption19 1)
-		  -- note that the Tasmota discovery gear is not being developed anymore...
-		- can publish HA discovery info -- a simpler discovery message
-		  than the discontinued Tasmota discovery mentioned above
+mqtt_RemoteItem
+    - implements a statically defined mh item for mqtt devices
+    - it is intended to work with Tasmota, IOT4 and ESPurna devices, BUT, I have a very limited set of devices to test with
+    - currently implements switch, light, sensor, binary-sensor
+    - I only have Tasmota switches, and with tuya convert broken, I am not able to setup other Tasmota devices (not into soldering at this point)
+    - Remote devices can also be discovered using the gear in mqtt_discovery.pm eliminating the need to statically define them, but you need to turn discovery on on your device (eg. Tasmota: SetOption19 1)  -- note that the Tasmota discovery gear is not being developed anymore...
+    - can publish HA discovery info -- a simpler discovery message than the discontinued Tasmota discovery mentioned above
 
-	    mqtt_InstMqttItem
-	        - implements a statically defined mh item for Insteon devices managed
-		  by insteon-mqtt
-		- see https://github.com/TD22057/insteon-mqtt
-		- can pulish HA discovery info, as insteon-mqtt does not implement discovery yet
+mqtt_InstMqttItem
+    - implements a statically defined mh item for Insteon devices managed by insteon-mqtt
+    - see https://github.com/TD22057/insteon-mqtt
+    - can pulish HA discovery info, as insteon-mqtt does not implement discovery yet
     
 
-    Discovery (mqtt_discovery.pm):
-    -----------------------------
+Discovery (mqtt_discovery.pm):
+-----------------------------
 
-    This module implements MQTT discovery.  Both publishing discovery information for locally
-    defined devices, as well as receiving discovery information from mqtt devices.
-    The discovery definitions are based on the Home Assistant Discovery info:
-        https://www.home-assistant.io/docs/mqtt/discovery
-
-    There are several uses for mqtt discovery in MH:
-        - discover mqtt devices without having to statically define them in .mht files
-	- publish discovery information for locally defined devices.  This has multiple
-	  uses as well:
-	    - share device information with another MH instance
-	    - publish device information to Home Assistant.  This could be
-	      for environments where both are running, or used when
-	      transitioning one way or the other.
+This module implements MQTT discovery.  Both publishing discovery information for locally defined devices, as well as receiving discovery information from mqtt devices.
 
 
-    There are 2 classes implemented in mqtt_discovery.pm:
+The discovery definitions are based on the Home Assistant Discovery info: https://www.home-assistant.io/docs/mqtt/discovery
 
-	    mqtt_DiscoveredItem:
-		- implements an mh item from a mqtt discovery message
-		- this class extends the mqtt_BaseRemoteItem class
-		- it has been built to handle 2 types of discovery messages:
-		    1. discovery messages as published by the below discovery
-		       class primarily for mqtt_LocalItems, but discovery info
-		       for RemoteItems and InstMqttItems can also be published.
-		       This allows easy sharing of device definitions between MH instances,
-		       and also allows Home Assistant to know about MH items.
-		    2. discovery messages published by remote devices.
-		       It handles some Tasmota, IOT4 discovery messages published
-		       when Tasmota SetOption19 is set to 1, or HASS discovery turned on
-		       on the IOT4 device.  I don't have any ESPurna devices so I don't
-		       know about discovery for those devices.
-		       - it handles switch, light, sensor and binary-sensor
-		       - so far the handling of discovery messages is somewhat limited due
-			 to my very limited set of these devices
-		       - I have implemented these devices based on HomeAssistant documentation
-		         for discovery and information on blakaddr.com
-		       - In order to implement this properly, we would need a templating engine in perl
+There are several uses for mqtt discovery in MH:
+    - discover mqtt devices without having to statically define them in .mht files
+    - publish discovery information for locally defined devices.  This has multiple uses as well:
+    - share device information with another MH instance
+    - publish device information to Home Assistant.  This could be for environments where both are running, or used when transitioning one way or the other.
+
+
+There are 2 classes implemented in mqtt_discovery.pm:
+
+mqtt_DiscoveredItem:
+     - implements an mh item from a mqtt discovery message
+     - this class extends the mqtt_BaseRemoteItem class
+     - it has been built to handle 2 types of discovery messages:
+         1. discovery messages as published by the below discovery class primarily for mqtt_LocalItems, but discovery info for RemoteItems and InstMqttItems can also be published.  This allows easy sharing of device definitions between MH instances, and also allows Home Assistant to know about MH items.
+        2. discovery messages published by remote devices. It handles some Tasmota, IOT4 discovery messages published when Tasmota SetOption19 is set to 1, or HASS discovery turned on on the IOT4 device.  I don't have any ESPurna devices so I don't know about discovery for those devices.
+    - it handles switch, light, sensor and binary-sensor
+    - so far the handling of discovery messages is somewhat limited due to my very limited set of these devices
+    - I have implemented these devices based on HomeAssistant documentation for discovery and information on blakaddr.com
+    - In order to implement this properly, we would need a templating engine in perl
 	
-    mqtt_Discovery:
-         - is a class that listens for mqtt discovery messages
-           based on an mqtt wildcard
-	 - creates mqtt_DiscoveredItems based on the published discovery information
-	 - you can then write out these items to a .mht file using the write_discovered_items method
-	     - note that the discovered items will not appear as fully referencable MH items
-	       until you restart MH once.
-         - this class will also publish discovery information for mqtt_LocalItems and
-           even for any of the mqtt_BaseRemoteItems if they are created with the discovery flag set
+mqtt_Discovery:
+    - is a class that listens for mqtt discovery messages based on an mqtt wildcard
+    - creates mqtt_DiscoveredItems based on the published discovery information
+    - you can then write out these items to a .mht file using the write_discovered_items method
+    - note that the discovered items will not appear as fully referencable MH items until you restart MH once.
+    - this class will also publish discovery information for mqtt_LocalItems and even for any of the mqtt_BaseRemoteItems if they are created with the discovery flag set
 
 
 
@@ -200,12 +167,9 @@ There are several classes implemented in mqtt_items.pm:
     will want to qualify topics more.  That would require configuring
     your Tasmota devices to have a qualified prefix.
 
-    Discovery:
-    For discovery, there are a lot of devices types out there and a lot of different
-    discovery message formats.  I have handled common device types in this code,
-    but it can be extended to handle many more. I have only been able to implement
-    Tasmota switches and a rough implementation of Tasmota Dimmers based on zapping
-    a device I have to think that it is a dimmer.
+Discovery:
+    For discovery, there are a lot of devices types out there and a lot of different discovery message formats.  I have handled common device types in this code, but it can be extended to handle many more. I have only been able to implement Tasmota switches and a rough implementation of Tasmota Dimmers based on zapping a device I have to think that it is a dimmer.
+
 ## METHODS
 
 ## AUTHOR
