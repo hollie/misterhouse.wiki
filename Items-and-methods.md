@@ -80,7 +80,7 @@ Most items are inherited from the [Generic_item](Items-Generic_item), so the nov
 | Motion_Item | [Motion_Item](Items-Motion_Item) |
 | Motion_Tracker | [Motion_Tracker](Items-Motion_Tracker) |
 | Mp3Player | [Mp3Player](Items-Mp3Player) |
-| mqtt | [mqtt](Items-mqtt) |
+| mqtt | [mqtt](Items-mqtt), [mqtt items](New_Items-mqtt)|
 | MSN | [MSN](Items-MSN) |
 | Musica, <br/>Musica::Source, <br/>Musica::Zone | [Musica](Items-Musica) |
 | my_lib | [my_lib](Items-my_lib) |
