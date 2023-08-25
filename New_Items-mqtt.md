@@ -10,22 +10,15 @@ An MQTT Items module for Misterhouse.
     Home Assistant format discovery messages.
 ## DESCRIPTION
 This is a misterhouse style items interface for MQTT devices
+MQTT Items (mqtt_items.pm)
+--------------------------
 
-    For more information about the MQTT protocol:
-        http://mqtt.org
+There are several MQTT item types implemented in this module (see below).
 
-    Author(s):
-    Dave Neudoerffer <dave@neudoerffer.com>
+Each item can handle both commands and state messages to/from MQTT devices.
+LWT messages can also be handled for remote items.
 
-    MQTT Items (mqtt_items.pm)
-    --------------------------
-
-    There are several MQTT item types implemented in this module (see below).
-
-    Each item can handle both commands and state messages to/from MQTT devices.
-    LWT messages can also be handled for remote items.
-
-    There are several classes implemented in mqtt_items.pm:
+There are several classes implemented in mqtt_items.pm:
 
     mqtt_BaseItem:
          - is the base class.
@@ -129,8 +122,6 @@ This is a misterhouse style items interface for MQTT devices
 
 
 
-License:
-    This free software is licensed under the terms of the GNU public license.
 
 ## INHERITS
 
