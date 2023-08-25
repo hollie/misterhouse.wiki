@@ -9,7 +9,7 @@ This is the base interface class for Message Queue Telemetry Transport (MQTT) in
 
 The current version supports the following wildcards 
 * single level wildcards e.g. +/devicename/+
-* training multilevel wildcards e.g. stat/#
+* trailing multilevel wildcards e.g. stat/#
 
 If the Last Will and Testament (LWT) parameters are set in `mh.ini`, it will connect with these and you need to send an online message when MisterHouse starts up e.g. 
 
