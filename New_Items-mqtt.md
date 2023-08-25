@@ -96,7 +96,7 @@ mqtt_Discovery:
 
 
 ## Items.mht
-# MQTT_BROKER,	name,	   subscribe topic,	host/ip,	port,	user,	    pwd,	keepalive
+MQTT_BROKER,	name,	   subscribe topic,	host/ip,	port,	user,	    pwd,	keepalive
 	MQTT_BROKER,	mqtt_1,	   ,			localhost,	1883,	,	    ,		121
 
 	# Used to define mqtt items as published by insteon-mqtt project
