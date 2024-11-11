@@ -1,4 +1,35 @@
 ***
+### Version 6.0 - Released 20241111
+
+# System
+- 
+
+###             Enhancements / Bugfixes
+- 
+
+# Interface
+ 
+###              IA7 Web interface. Updated to v2.2.200
+-  
+
+# New Modules
+ 
+###              HA_Item
+- 
+
+###              Garagedoor_Item
+- 
+
+# Updated Modules
+ 
+###              Venstar Colortouch, Nanoleaf_Aurora, Opensprinkler, RaZberry, Yeelight, Schluter_Ditra
+- Added in startup warning that these modules are depreciated and to use Home Assistant/HA_Item for continued access
+
+###              mqtt_item
+
+
+***
+
 ### Version 5.0 - Released 20171031
 
 # System
