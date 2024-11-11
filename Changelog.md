@@ -1,31 +1,34 @@
 ***
 ### Version 6.0 - Released 20241111
+- 7 years of changes: 582 Commits and 988 changed files.
+- Notable changes: Home Assistant Integration, updated IA7 UI, piper voice support, mqtt improvements
+- Full details in changelog
 
 # System
-- 
-
-###             Enhancements / Bugfixes
-- 
+- Fully kiosk browser [\#869](https://github.com/hollie/misterhouse/pull/869) ([tobser](https://github.com/tobser))
+- Bond home Hub Integration [\#795](https://github.com/hollie/misterhouse/pull/795) ([waynieack](https://github.com/waynieack))
+- Piper voice system support
 
 # Interface
  
 ###              IA7 Web interface. Updated to v2.2.200
--  
+-  Number of features, color sliders, bugfixes.
 
 # New Modules
  
 ###              HA_Item
-- 
+- Integration with Home Assistant for light, cover, fan, lock, switch, number, sensor/binary sensor, and climate items
 
 ###              Garagedoor_Item
-- 
+- Combines sensors and relays into a generic garagedoor type item. Add 2 sensors for opening and closing states
 
 # Updated Modules
  
 ###              Venstar Colortouch, Nanoleaf_Aurora, Opensprinkler, RaZberry, Yeelight, Schluter_Ditra
 - Added in startup warning that these modules are depreciated and to use Home Assistant/HA_Item for continued access
 
-###              mqtt_item
+###              mqtt_item, mysensors, alexabridge, plcbus, cbus
+- Lots of misc fixes
 
 
 ***
